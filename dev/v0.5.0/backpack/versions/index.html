@@ -1134,6 +1134,50 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v054" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.4（待发布）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v053" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.3（2026-12-02）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v052" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.2（2026-12-01）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v051" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.1（2026-11-27）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v050" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2083,7 +2127,7 @@
 <h1 id="版本与升级">版本与升级<a class="headerlink" href="#版本与升级" title="锚点链接">¶</a></h1>
 <p>版本号以设备上读到的为准：采集单元与夹爪固件看控制台 系统 → <a href="../system/#device-info">设备信息</a>，头显在 Pico 设置里看，平板在系统设置里看。</p>
 <h2 id="baseline">版本基线<a class="headerlink" href="#baseline" title="锚点链接">¶</a></h2>
-<p>按 XTac UMI Collector 0.5.0 配套。升级任一组件后回到这张表核对。</p>
+<p>按 XTac UMI Collector 0.5.4 配套。升级任一组件后回到这张表核对。</p>
 <table>
 <thead>
 <tr>
@@ -2105,7 +2149,7 @@
 </tr>
 <tr>
 <td>XTac UMI Collector（采集单元）</td>
-<td>0.5.0</td>
+<td>0.5.4</td>
 <td>控制台 系统 → <a href="../system/#device-info">设备信息</a>；升级见<a href="#bundle">导入升级包</a></td>
 </tr>
 <tr>
@@ -2115,7 +2159,7 @@
 </tr>
 <tr>
 <td>XTac UMI XR（头显应用）</td>
-<td><strong>0.4.6</strong> 及以上（Collector 0.5.0 新增的头显功能需要）</td>
+<td><strong>0.4.6</strong> 及以上（Collector 0.5.0 新增的头显功能需要）；XHE 项目的头显直出 H.264 需 <!-- TODO: XR App 最低版本 --> 及以上</td>
 <td>在头显应用库查看。见<a href="../../common/pico4/#pico-app">安装或升级 XTac UMI XR</a></td>
 </tr>
 <tr>
@@ -2164,20 +2208,21 @@
 <ol>
 <li>停止录制，按<a href="#bundle">导入升级包</a>中的要求上传或导出所有录制数据并检查副本。</li>
 <li>对照<a href="#baseline">版本基线</a>核对夹爪固件。如果低于项目要求，先按<a href="#gripper-firmware">夹爪固件</a>升级，断电重启后复查版本。采用 1080p 腕部采集前，核对 1920×1080 标定。</li>
-<li><a href="#bundle">导入 Collector 0.5.0 OTA 包</a>。纳管模式需要同步升级 Core，请先向技术支持确认配套版本。直接调用设备 API 的下游应在升级前检查<a href="#api-compatibility">接口变更</a>。</li>
+<li><a href="#bundle">导入 Collector 0.5.4 OTA 包</a>。纳管模式需要同步升级 Core，请先向技术支持确认配套版本。直接调用设备 API 的下游应在升级前检查<a href="#api-compatibility">接口变更</a>。</li>
 </ol>
 <p>旧客户端传入的 <code>v2</code> 格式名称映射为 XHE。</p>
 <h3 id="bundle">导入升级包<a class="headerlink" href="#bundle" title="锚点链接">¶</a></h3>
 <div class="admonition danger">
 <p class="admonition-title">升级前务必上传或导出全部录制数据</p>
-<p>请将数据保存到设备外，确认副本可读取且覆盖所有录制。成功升级至 0.5.0 后，不支持降级至 0.4.7。旧版本无法读取新版生成的数据与缓存。升级后首次导出时会重新生成旧导出缓存。</p>
+<p>请将数据保存到设备外，确认副本可读取且覆盖所有录制。成功升级至 0.5.4 后，不支持降级至更早版本。旧版本无法读取新版生成的数据与缓存。从 0.4.7 及更早版本升级时，升级前的导出缓存会在首次导出时重新生成。</p>
 </div>
-<p>向<a href="../../common/reference/#support">技术支持</a>获取 aarch64 OTA 包 <code>taccap-collector-v0.5.0-447ec0631096-aarch64.tar.zst</code>（21.9MB）。</p>
+<!-- TODO: 0.5.4 OTA 包文件名、大小、SHA256 与发布日期 -->
+<p>向<a href="../../common/reference/#support">技术支持</a>获取 aarch64 OTA 包。</p>
 <p>此 OTA 仅更新 Collector 应用，RK3588 系统保持 V1.2.3，无需刷写整机镜像。现有项目保留原设置。新项目默认采用 XHE，需继续使用 Training MCAP 或 LeRobot 时，请在<a href="../monitor-record/#project-task">新建项目</a>时选择 V1。</p>
 <ol>
 <li>停止录制并完成备份。</li>
 <li>在控制台 系统 → 系统更新，点击「上传固件包」，选择 <code>.tar.zst</code> 文件并点击「上传并校验」。</li>
-<li>校验通过后，在「待应用版本」卡核对版本为 0.5.0。</li>
+<li>校验通过后，在「待应用版本」卡核对版本为 0.5.4。</li>
 <li>点击「应用更新并重启」并确认。等待服务重启，页面提示「更新已应用」即升级完成。若等待超时，请刷新页面。</li>
 <li>在<a href="../system/#device-info">设备信息</a>确认版本和构建时间，并通过短样本检查录制、回放及所需的导出流程。</li>
 </ol>
@@ -2185,10 +2230,10 @@
 <h3 id="rollback">回滚<a class="headerlink" href="#rollback" title="锚点链接">¶</a></h3>
 <ul>
 <li>Collector OTA 安装失败时，应用会自动回滚到升级前可运行的版本。自动回滚只适用于应用 OTA。持续无法访问时见<a href="../troubleshooting/#update">升级故障排查</a>。</li>
-<li>Collector 0.5.0 成功升级后，不支持主动降级至 0.4.7。0.4.7 起无手动回滚入口。0.4.6 及更早版本的历史入口只能回退一个版本，未升级过的出厂设备没有上一版本。</li>
+<li>Collector 0.5.4 成功升级后，不支持主动降级至更早版本：0.4.7 起无手动回滚入口，上传低于当前版本的升级包也会被拒绝。0.4.6 及更早版本的历史入口只能回退一个版本，未升级过的出厂设备没有上一版本。</li>
 </ul>
 <h3 id="system-image">背包系统镜像<a class="headerlink" href="#system-image" title="锚点链接">¶</a></h3>
-<p>背包系统保持 <strong>V1.2.3</strong>。随 Collector 0.4.7 交付的 V1.2.3 镜像用于 XENSE-3588Q 的整机刷写（含启动与系统分区）。升级 Collector 0.5.0 时使用<a href="#bundle">应用 OTA</a>。</p>
+<p>背包系统保持 <strong>V1.2.3</strong>。随 Collector 0.4.7 交付的 V1.2.3 镜像用于 XENSE-3588Q 的整机刷写（含启动与系统分区）。升级 Collector 0.5.4 时使用<a href="#bundle">应用 OTA</a>。</p>
 <ul>
 <li>镜像是 <code>.img</code> 文件，向技术支持获取并在指导下刷写；控制台「上传固件包」仅接受 <code>.tar.zst</code>，<strong>不要在该入口上传 <code>.img</code></strong>。</li>
 <li>刷写前把要保留的录制与导出数据下载或上传到设备以外，确认副本可用，并与技术支持确认配置备份与恢复安排；应用升级的数据保留与自动回退不适用于系统镜像刷写。</li>
@@ -2202,6 +2247,7 @@
 <li>在<a href="../system/#device-info">设备信息</a>核对固件版本；如标定卡显示「未标定」，请在<a href="../system/#gripper">夹爪配置</a>重新标定。</li>
 </ol>
 <p>从夹爪按<a href="../../follower/firmware/#mcu-ota">独立升级流程</a>操作，刷写后重新拔插 24V 电源线，无需拔插 USB。使用 1080p 前请核对 1920×1080 鱼眼标定。</p>
+<p>主夹爪固件 1.3.0 及以上时，背包记录的夹爪 IMU 为 200Hz；1.3.2 起 IMU 同时输出芯片原始计数，快速转动时角速度不再出现假跳变。更低版本照常使用，IMU 为 100Hz。见<a href="../../product/specs/#specs">技术参数</a>。</p>
 <p>刷写过程中可点击「中止」；刷写失败后可重新刷写，不会损坏夹爪。</p>
 <div class="admonition danger">
 <p class="admonition-title">按主从角色选择固件，刷写过程中不要断电</p>
@@ -2209,6 +2255,38 @@
 </div>
 <h2 id="history">各版本要点<a class="headerlink" href="#history" title="锚点链接">¶</a></h2>
 <p>这里只列近期版本；更早版本的更新内容，升级后首次进入控制台时会在设备上展示。</p>
+<!-- TODO: 0.5.4 发布日期（发布时改为实际日期） -->
+<h3 id="v054">0.5.4（待发布）<a class="headerlink" href="#v054" title="锚点链接">¶</a></h3>
+<p>相对 0.5.3 的变化：</p>
+<ol>
+<li><strong>XHE 0.3 与文件名</strong>：录制改用 XHE 0.3 格式。设备上的文件名带产品标签，为 <code>&lt;录制编号&gt;.g1.xhe.mcap</code>；下载或上传时仍用 <code>&lt;录制编号&gt;.xhe.mcap</code>。旧录制仍可回放和导出。下游读取 <code>.xhe.mcap</code> 的工具需要支持 0.3，见 <a href="../xhe-format/">XHE 数据格式</a>。</li>
+<li><strong>时间戳更准</strong>：夹爪、头显位姿和相机数据按实际到达的时间记录，同时记录各设备时钟到主机时钟的换算关系；USB 相机的帧间隔抖动基本消除。</li>
+<li><strong>录制内容</strong>：录制时记下每路相机的成像参数，例如曝光与白平衡。</li>
+<li><strong>头显直出</strong>：XHE 项目的头显画面可由头显自己编码为 H.264，录制时原样保存；需要 <!-- TODO: XR App 最低版本 --> 及以上的 XTac UMI XR，旧版头显应用照旧由背包编码。V1 项目仍由背包编码。</li>
+<li><strong>预览与丢帧</strong>：修复录制和上传时相机预览一起卡顿的问题。此前同样的卡顿也会导致录制丢帧，但停录时不提示。</li>
+<li><strong>3D 显示</strong>：浏览器不支持 3D 显示（WebGL 不可用）时，3D 视图只显示提示，其余功能照常使用；此前整个页面会变成空白。</li>
+<li><strong>COS 按设备分目录</strong>：腾讯云 COS 上传可按设备分目录，数据放在 <code>桶 / 路径（可留空）/ 项目名 / 出厂 SN / 模式前缀-任务名-日期 /</code> 下。新建的 COS 配置默认开启，升级前已有的配置保持原来的目录。读不到出厂 SN 的设备会拒绝上传。见<a href="../system/#upload">上传配置</a>。</li>
+</ol>
+<h3 id="v053">0.5.3（2026-12-02）<a class="headerlink" href="#v053" title="锚点链接">¶</a></h3>
+<p>相对 0.5.2 的变化：</p>
+<ol>
+<li><strong>XHE 0.2</strong>：<code>.xhe.mcap</code> 改用 XHE 0.2 格式，与数据平台的新版规范一致。回放和导出仍能读取旧版录制；下游读取 <code>.xhe.mcap</code> 的工具需要支持 0.2，见 <a href="../xhe-format/">XHE 数据格式</a>。</li>
+<li><strong>头显去畸变内参</strong>：头显使用去畸变画面时，录制中的相机内参改为正确顺序。此前这类录制在 Foxglove / Rerun 中显示为方形画面且位置偏移。</li>
+<li><strong>流式编码锁定导出编码</strong>：开启「流式编码」的项目，导出视频编码固定为项目的默认视频编码，导出对话框里其他编码置灰并注明原因；导出格式不受影响。</li>
+<li><strong>DEB 手动安装</strong>：用 DEB 安装包手动升级时，总会替换为新程序。此前在系统刚切换槽位的试运行期间手动安装可能不生效。</li>
+</ol>
+<h3 id="v052">0.5.2（2026-12-01）<a class="headerlink" href="#v052" title="锚点链接">¶</a></h3>
+<p>相对 0.5.1 的变化：</p>
+<ol>
+<li><strong>夹爪 IMU 对时</strong>：夹爪 MCU 改为双向对时，IMU 相对头显追踪器的偏差从 16–28ms 降到约 3ms；主夹爪固件 1.3.0 及以上时采样率升到 200Hz。主夹爪固件 1.3.2 起支持 IMU V3，提供芯片原始计数，快速转动时角速度不再出现假跳变。旧固件照常可用。</li>
+<li><strong>诊断包</strong>：加入前两次启动的系统与采集服务日志，设备异常重启后可直接从诊断包追查原因。见<a href="../system/#device-info">设备信息</a>。</li>
+<li><strong>单条录制上传接口</strong>：新增 <code>POST /api/episodes/{id}/upload</code>，请求体 <code>{"upload_backend_id": "..."}</code>，把单条录制的 <code>.xhe.mcap</code> 原件上传到指定的上传配置。返回成功只表示该文件已上传或远端已有同一文件，不改动任务的上传进度、归档状态和本地原件，因此同一条录制可以重复上传或换后端上传。仅 standalone 模式可用。</li>
+</ol>
+<h3 id="v051">0.5.1（2026-11-27）<a class="headerlink" href="#v051" title="锚点链接">¶</a></h3>
+<p>相对 0.5.0 的变化：</p>
+<ol>
+<li><strong>S3 寻址方式</strong>：在 系统 → 上传配置 → S3 对象存储 中可以手动选择 Path-style 或 Virtual-hosted-style。若存储服务要求桶名放在域名中，选择 Virtual-hosted-style。连接验证、上传与续传使用同一寻址方式；升级前保存的配置继续使用 Path-style。见<a href="../system/#upload">上传配置</a>。</li>
+</ol>
 <h3 id="v050">0.5.0（2026-11-25）<a class="headerlink" href="#v050" title="锚点链接">¶</a></h3>
 <p><span id="api-compatibility"></span></p>
 <div class="admonition danger">

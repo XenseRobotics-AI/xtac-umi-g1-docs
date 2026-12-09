@@ -2131,7 +2131,7 @@
 </details>
 <details class="question">
 <summary>How do I rectify the wrist fisheye, crop the black border and save it with OpenCV?</summary>
-<p>The script below reads the calibration and the wrist video, decodes one frame, undistorts and crops it with the device's recipe, and saves the result. It has been run against 0.5.x <code>.xhe.mcap</code> files (1920×1080, both sides).</p>
+<p>The script below reads the calibration and the wrist video, decodes one frame, undistorts and crops it with the device's recipe, and saves the result. It has been run against 0.5.x <code>.xhe.mcap</code> files (1920×1080, both sides).<!-- TODO: 确认脚本在 0.5.4 写出的 XHE 0.3 录制上可用 --></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>opencv-python-headless<span class="w"> </span>mcap
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>xhe_fisheye.py<span class="w"> </span>EP-xxxx.xhe.mcap<span class="w"> </span>--side<span class="w"> </span>left<span class="w"> </span>--frame<span class="w"> </span><span class="m">300</span><span class="w"> </span>-o<span class="w"> </span>left.png<span class="w">            </span><span class="c1"># single frame</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>python<span class="w"> </span>xhe_fisheye.py<span class="w"> </span>EP-xxxx.xhe.mcap<span class="w"> </span>--side<span class="w"> </span>left<span class="w"> </span>--frame<span class="w"> </span><span class="m">0</span><span class="w"> </span>--count<span class="w"> </span><span class="m">90</span><span class="w"> </span>-o<span class="w"> </span>left.mp4<span class="w">  </span><span class="c1"># 90 consecutive frames to mp4</span>
@@ -2400,7 +2400,7 @@
 </tr>
 <tr>
 <td>Tactile video and gripper IMU</td>
-<td>XHE records tactile video at 60fps and the gripper IMU at 100Hz. Through the SDK, gripper firmware 1.3.1 can report accelerometer and gyroscope at up to 1125Hz, magnetometer up to 100Hz</td>
+<td>XHE records tactile video at 60fps and the gripper IMU at 200Hz (leader firmware 1.3.0 or later; 100Hz on earlier firmware). Through the SDK, gripper firmware 1.3.1 can report accelerometer and gyroscope at up to 1125Hz, magnetometer up to 100Hz</td>
 </tr>
 </tbody>
 </table>
