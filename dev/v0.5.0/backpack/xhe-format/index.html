@@ -2578,18 +2578,6 @@
 <td>optional bool</td>
 <td>本帧重复上一帧的源帧（仅重定时的通道）</td>
 </tr>
-<tr>
-<td>7</td>
-<td><code>trigger_index</code></td>
-<td>optional uint64</td>
-<td>硬件触发序号；UMI 的相机没有硬件触发，不设</td>
-</tr>
-<tr>
-<td>8</td>
-<td><code>exposure_us</code></td>
-<td>optional uint32</td>
-<td>设备上报的曝光时间（µs）</td>
-</tr>
 </tbody>
 </table>
 <p><code>xhe.TrackingState</code>：一个跟踪本体的跟踪状态，与位姿消息一一对应。</p>
@@ -3076,7 +3064,7 @@
 <tr>
 <td><code>grippers</code></td>
 <td>是</td>
-<td>JSON：每侧 <code>{side, gripper_open_rad, gripper_closed_rad, source, calibrated_at}</code>；<code>gripper_open_rad</code> 为从闭合到全开的编码器行程</td>
+<td>JSON：每侧 <code>{side, gripper_open_rad, source}</code>；<code>gripper_open_rad</code> 为从闭合到全开的编码器行程</td>
 </tr>
 <tr>
 <td><code>tracker_to_tcp</code></td>
