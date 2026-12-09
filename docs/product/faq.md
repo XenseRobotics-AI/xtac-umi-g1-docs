@@ -99,7 +99,7 @@
     - **Foxglove / Rerun**：`/camera/{side}/wrist/calibration` 通道（`foxglove.CameraCalibration`，模型写作 `kannala_brandt`）可直接画去畸变画面。
 
 ??? question "怎么用 OpenCV 自己把腕部鱼眼矫正、裁掉黑边再保存？"
-    读标定和腕部视频，解出一帧，按设备配方去畸变、裁边、保存。已在 0.5.x 的 `.xhe.mcap`（1920×1080，左右两侧）上跑通。
+    读标定和腕部视频，解出一帧，按设备配方去畸变、裁边、保存。已在 0.5.x 的 `.xhe.mcap`（1920×1080，左右两侧）上跑通。<!-- TODO: 确认脚本在 0.5.4 写出的 XHE 0.3 录制上可用 -->
 
     ```bash
     pip install numpy opencv-python-headless mcap
@@ -352,7 +352,7 @@
     | 多设备时间同步 | 5ms |
     | 视触觉合力精度 / 变形场精度 | 0.2N / 0.1mm |
     | 头显位姿上报 | 由 [XTac UMI XR](../common/pico4.md#pico-app) 发送至采集单元 |
-    | 触觉与夹爪 IMU | XHE 记录触觉 60fps、夹爪 IMU 100Hz；固件 1.3.1 经 SDK 可把 IMU 加速度与角速度提到最高 1125Hz，磁力计最高 100Hz |
+    | 触觉与夹爪 IMU | XHE 记录触觉 60fps、夹爪 IMU 200Hz（主夹爪固件 1.3.0 及以上，更低版本 100Hz）；固件 1.3.1 经 SDK 可把 IMU 加速度与角速度提到最高 1125Hz，磁力计最高 100Hz |
 
     这是系统规格，不是逐台出厂报告；实际精度受追踪器视野、安装与现场光照影响。自己验证三步：
 

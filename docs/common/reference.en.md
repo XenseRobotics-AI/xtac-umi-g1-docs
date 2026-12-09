@@ -8,7 +8,7 @@ Terms, feedback channels, related repositories and the version matching table sh
 |---|---|
 | **XTac UMI G1** | The wearable UMI data-collection gripper, the sensor carrier shared by both editions; see [XTac UMI G1](../product/g1.md) |
 | **Backpack** | The Backpack Kit's collection unit (formally the XTac UMI Backpack): an RK3588 compute node that the grippers and the headset plug into and that runs XTac UMI Collector; see [The XTac UMI Backpack](../backpack/index.md) |
-| **XTac UMI Collector** | The collection software on the backpack: it takes in the cameras, the gripper MCUs and the headset pose, and handles recording, replay, export and device management; current release 0.5.0, the device's System page is authoritative |
+| **XTac UMI Collector** | The collection software on the backpack: it takes in the cameras, the gripper MCUs and the headset pose, and handles recording, replay, export and device management; current release 0.5.4, the device's System page is authoritative |
 | **Console** | Collector's browser UI (live monitor, projects, system pages), opened from a tablet, phone or PC connected to the backpack |
 | **Project / task / episode** | How the Backpack Kit organizes data: tasks under a project, each task carrying a LeRobot language instruction, and each start-to-stop recording being one episode |
 | **MCAP** | A file format that stores multi-stream time series by topic. The Backpack Kit uses it for recordings and exports: `.xhe.mcap` raw recordings in XHE projects, and raw recordings plus exported `.train.mcap` in V1 projects |

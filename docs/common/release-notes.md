@@ -2,6 +2,16 @@
 
 各文档版本的配套软件与主要改动。软件自身的变更见[背包版版本](../backpack/versions.md#history)、[PC 版版本](../pc/versions.md#whats-new)与 [SDK 迁移](../sdk/index.md#migrate)。
 
+<!-- TODO: 文档版本号、发布日期与锚点（发版时定，同时更新 mkdocs.yml 页脚与 reference.md 配套表） -->
+## 待发布 {#unreleased}
+
+配套：Collector 0.5.4、XR <!-- TODO: XR App 最低版本 -->、SDK 0.5.1（固件 1.3.1）、数采 v0.1.6。<!-- TODO: 核对 SDK 与数采版本是否变化 -->
+
+- 背包版更新到 Collector 0.5.4：补 [0.5.1–0.5.4 各版本要点](../backpack/versions.md#history)；XHE 录制为 0.3 格式，设备上的文件名为 `.g1.xhe.mcap`，下载和上传仍为 `.xhe.mcap`。
+- 上传配置补 S3 寻址方式与 COS 按设备分目录；诊断包含前两次启动的日志。
+- 夹爪 IMU 在背包版录制为 200Hz（主夹爪固件 1.3.0 及以上）；XHE 项目头显可直出 H.264。
+- 故障排查补 WebGL 不可用、COS 出厂 SN 与 S3 桶名相关条目。
+
 ## v0.1.4（2026-11-30） {#v014}
 
 配套：Collector 0.5.0、XR 0.4.6、SDK 0.5.1（固件 1.3.1）、数采 v0.1.6。

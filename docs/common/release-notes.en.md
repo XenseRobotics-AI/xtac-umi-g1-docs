@@ -2,6 +2,16 @@
 
 Matching software and main changes for each documentation version. Changes to the software itself are in [Backpack Kit versions](../backpack/versions.md#history), [Developer Kit versions](../pc/versions.md#whats-new) and [SDK migration](../sdk/index.md#migrate).
 
+<!-- TODO: 文档版本号、发布日期与锚点（发版时定，同时更新 mkdocs.yml 页脚与 reference.md 配套表） -->
+## Unreleased {#unreleased}
+
+Matching: Collector 0.5.4, XR <!-- TODO: XR App 最低版本 -->, SDK 0.5.1 (firmware 1.3.1), collection v0.1.6.<!-- TODO: 核对 SDK 与数采版本是否变化 -->
+
+- Backpack Kit updated to Collector 0.5.4: [highlights for 0.5.1–0.5.4](../backpack/versions.md#history) added; XHE recordings use format 0.3, named `.g1.xhe.mcap` on the device and still `.xhe.mcap` when downloaded or uploaded.
+- Upload configuration covers the S3 addressing style and per-device COS directories; the diagnostics package includes logs from the two previous boots.
+- The Backpack Kit records the gripper IMU at 200Hz (leader firmware 1.3.0 or later); XHE projects can take H.264 video directly from the headset.
+- Troubleshooting adds entries for WebGL being unavailable, the COS factory SN, and S3 bucket names.
+
 ## v0.1.4 (2026-11-30) {#v014}
 
 Matching: Collector 0.5.0, XR 0.4.6, SDK 0.5.1 (firmware 1.3.1), collection v0.1.6.

@@ -45,6 +45,8 @@ XTac UMI XR must be **0.4.6 or later**. Obtain the latest APK from [technical su
 
 Collector 0.5.0 has two headset video modes only: stereo at **1280×960** per eye and right eye only at **1920×1440**, both at 30fps. See [project settings](../backpack/monitor-record.md#project-task). These features need XTac UMI XR 0.4.6 or later.
 
+From Collector 0.5.4, XHE projects can have the headset encode its own video as H.264, recorded as received. This needs XTac UMI XR <!-- TODO: XR App 最低版本 --> or later. Older headset app versions still work, and the backpack keeps encoding the headset video.
+
 To install or upgrade:
 
 1. Connect the headset to the computer over USB and copy the APK from technical support into the headset's `Download/` directory. The screenshot shows an earlier APK filename as an example.
@@ -61,6 +63,7 @@ To install or upgrade:
 
 **Headset app release history**
 
+<!-- TODO: 支持头显直出 H.264 的 XR App 版本号、发布日期与说明 -->
 - **0.4.6**. Improved the stability of headset pose data streaming.
 - **0.4.4 (2026-11-26)**. Improved headset pose and IMU capture and time synchronization between trackers and the headset. This release reported IMU and pose data at approximately 60Hz.
 

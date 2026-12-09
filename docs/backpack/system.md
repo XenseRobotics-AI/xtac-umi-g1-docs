@@ -30,7 +30,7 @@
 
 报修时记设备 SN 和头显序列号，不要记 IP（会变）。
 
-**导出诊断**：点「导出诊断」下载加密 ZIP（运行日志、内核日志 dmesg 与版本信息），原样交给技术支持；其他反馈材料见[支持与反馈](../common/reference.md#support)。
+**导出诊断**：点「导出诊断」下载加密 ZIP（运行日志、内核日志 dmesg、前两次启动的系统与采集服务日志，以及版本信息），原样交给技术支持；设备异常重启后也可从中追查原因。其他反馈材料见[支持与反馈](../common/reference.md#support)。
 
 **清理残留数据**：点「扫描数据」，列出设备上不属于任何有效录制的残留文件与空文件夹，按「录制文件」「H264 归档」「导出文件」分类。勾选要清理的项，点「删除所选」，完成后提示删除、跳过与失败的数量。
 
@@ -112,17 +112,17 @@
 | 种类 | 支持格式 | 要填 |
 |---|---|---|
 | ModelScope | LeRobot、MCAP | Owner、Token、新建仓库可见性 |
-| S3 对象存储 | LeRobot、MCAP | 桶名、Endpoint、Region、Access Key、Secret Key |
-| 腾讯云 COS | LeRobot、MCAP | 地域（如 `ap-guangzhou`）、含 APPID 的完整桶名（如 `dataset-1250000000`）、SecretId、SecretKey，可选桶内路径 |
+| S3 对象存储 | LeRobot、MCAP | 桶名、寻址方式（Path-style / Virtual-hosted-style）、Endpoint、Region、Access Key、Secret Key |
+| 腾讯云 COS | LeRobot、MCAP | 地域（如 `ap-guangzhou`）、含 APPID 的完整桶名（如 `dataset-1250000000`）、SecretId、SecretKey，可选桶内路径与「按设备分目录（出厂 SN）」 |
 | FTP / FTPS | LeRobot、MCAP | 服务器、端口、用户名、密码、目标目录 |
 | NFS 网络存储 | LeRobot、MCAP | 服务器、导出路径、协议版本 |
 | STS | 仅 MCAP | Server、Account、Project、Project Type |
 
-上传目录统一为 **`<根>/ 项目名称 / 模式前缀-任务名-日期 /`**，前缀和日期由设备自动加（STS 除外）。
+上传目录统一为 **`<根>/ 项目名称 / 模式前缀-任务名-日期 /`**，前缀和日期由设备自动加（STS 除外）。腾讯云 COS 开启「按设备分目录」时，在项目名称后多一级出厂 SN。
 
 - **ModelScope**：Token 在 [ModelScope](https://www.modelscope.cn/my/overview) 头像 → 账号设置 → 访问令牌里新建；仓库可见性推荐私有。
-- **S3**：桶要提前建好。
-- **腾讯云 COS**：桶要提前建好，自动用 HTTPS。桶内路径（prefix）按数采商填，如 `vendors/vendor-a`，最终目录为 `桶 / 路径 / 项目名称 / 模式前缀-任务名-日期 /`；留空直接用桶根目录。只有上传权限的账号也能用。已有上传记录的任务不能再改路径，以免续传到不同目录。单个文件上限 625 GiB。
+- **S3**：桶要提前建好。「寻址方式」一般用 Path-style；存储服务要求把桶名放在域名中时选 Virtual-hosted-style，桶名须符合 DNS 命名规则。连接验证、上传与续传用同一方式，升级前保存的配置仍为 Path-style。
+- **腾讯云 COS**：桶要提前建好，自动用 HTTPS。桶内路径（prefix）按数采商填，如 `vendors/vendor-a`，可留空。勾选「按设备分目录（出厂 SN）」后，最终目录为 `桶 / 路径 / 项目名称 / 出厂 SN / 模式前缀-任务名-日期 /`，多台设备共用同一份配置时各进各的目录。新建的 COS 配置默认勾选，升级前已有的配置保持原目录，需要时编辑勾选。读不到出厂 SN 的设备不能用这类配置上传，配置页显示「未读到出厂 SN」。已有旧版上传记录的任务不能开启；切换这个开关后，已上传过的任务从新目录开始，同一格式下已上传的录制不会重传，旧文件不搬迁。只有上传权限的账号也能用。单个文件上限 625 GiB。
 - **FTP / FTPS**：推荐 FTPS；目标目录要提前建好，从 `/` 开始写。
 - **NFS**：目标目录要提前建好；协议版本默认「自动」。
 

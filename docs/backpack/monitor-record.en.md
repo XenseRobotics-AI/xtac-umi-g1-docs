@@ -24,7 +24,7 @@ Check each item before recording, and do not start if any is wrong:
 | Free disk space | The top bar's "Disk" usage is below 70% (recording disk, measured on the device); hovering shows the mount point, used, total and available space | At 70% recording is refused; [export and archive](projects-export.md#archive) the data you have, or delete recordings you do not need |
 | Recording state | The status line at the top right of the project / task card reads "Standby", followed by the capture-mode badge (for example "Dual gripper + stereo headset"); "Start recording" is clickable | When the badge says "Pico not ready" and the button is gray, the reason is below the status line: "Pico not ready" and "Tracker not ready" are separate and can appear together, each followed by the specific cause (for example disconnected or timed out, pose data missing or timed out, left-eye / right-eye video missing or timed out, clock synchronization missing or timed out, or the tracker out of view or stationary for over 5 seconds); a missing project / task is stated too. Deal with the reason first |
 
-- Preview and recording use separate paths. XHE always uses H.264 during recording. V1 projects can enable streaming encoding in advanced settings.
+- Preview and recording use separate paths. In XHE projects with a compatible newer headset app, the headset encodes its own video, and the backpack encodes the wrist and visuotactile cameras as H.264. V1 projects can enable streaming encoding in advanced settings.
 - On a weak tablet network, only the dropped feed shows "Network unstable; waiting to recover" and reconnects automatically; the others are unaffected and there is no need to refresh.
 
 ## Picking a project and task {#project-task}
@@ -33,12 +33,12 @@ Recordings sit under a "project → task" hierarchy. The two drop-downs at the b
 
 A new project fixes its **capture config** at creation. **Once created it is frozen**; for different settings, create a new project (an empty project can be deleted and recreated). The System page shows it [read-only](system.md#capture-mode). A project name cannot duplicate that of an unarchived project, and task names within a project must be unique too.
 
-- **Recording format and streaming encoding**: New projects default to XHE. XHE encodes video as H.264 during recording, writes it to `.xhe.mcap`, and exports only the original XHE MCAP. Only V1 projects can export LeRobot or Training MCAP. The streaming encoding setting applies only to V1. It is off by default and can be enabled in advanced settings. Existing projects retain their settings.
+- **Recording format and streaming encoding**: New projects default to XHE. XHE writes video to `.xhe.mcap` during recording, with the backpack encoding the wrist and visuotactile cameras as H.264. With a [compatible newer headset app](../common/pico4.md#pico-app), the headset encodes its own video as H.264; with an older headset app, the backpack still encodes it. XHE exports only the original XHE MCAP. Only V1 projects can export LeRobot or Training MCAP. The streaming encoding setting applies only to V1. It is off by default and can be enabled in advanced settings. Existing projects retain their settings.
 - **Capture mode**: Choose Dual gripper, Dual gripper + stereo headset, or Dual gripper + headset right eye. New projects default to dual grippers with stereo headset fisheye.
 - **PICO resolution**: When you create a project in the console, the capture mode sets the resolution automatically. Stereo uses 1280×960 per eye, and right-eye-only capture uses 1920×1440, both at 30fps. Existing projects keep their resolution. These features require a [compatible newer headset app](../common/pico4.md#pico-app).
 - **PICO image source**: fisheye or undistorted images.
 - **Headset mount**: In both Dual gripper + stereo headset and Dual gripper + headset right eye modes, choose On head or Around neck. The default is On head. Around neck records the pose at chest level, and the [starting-pose check](#initial-pose) uses the neck range. Use one mount per dataset.
-- **Export quality and video encoding**: New projects default to High. Standard and Compact are also available. H.265 and MJPEG apply only to V1 exports. XHE exports the original MCAP with H.264 video and ignores the video codec setting.
+- **Export quality and video encoding**: New projects default to High. Standard and Compact are also available. The video codec is chosen under advanced options when creating a V1 project (H.264, H.265 or MJPEG; H.264 by default). XHE exports the original MCAP without transcoding, so video keeps its recorded codec.
 - **Tactile rectified image export orientation**: 700 × 400 landscape by default, or a further 90° counterclockwise for 400 × 700.
 - **Wrist fisheye**: V1 projects can choose whether to rectify distortion on export. See [Wrist fisheye rectification](system.md#undistort).
 - **Upload backend and default export format**: you can bind one configured at [System → Upload configurations](system.md#upload) as the project's default; without a binding you pick one at upload time.
@@ -66,7 +66,7 @@ Camera parameters and rectification:
 
 - **Wrist cameras and tactile sensors**: Choose 640×480 or 1920×1080 wrist capture when creating a project. 1080p requires matching fisheye calibration. XHE records the tactile image rectified and color-corrected on the device, 700×400 at 60fps, see [XHE data format](xhe-format.md#topics).
 - **V1 export rectification**: Tactile images are geometrically rectified in the chosen orientation. If wrist fisheye rectification is enabled, export uses the calibration parameters saved at the start of recording.
-- **V1 LeRobot export**: Fixed at 30fps. When streaming encoding is enabled for V1, video is encoded at its native frame rate and written to disk during recording, at the same quality as High exports. Export can reuse the encoded video to reduce transcoding.
+- **V1 LeRobot export**: Fixed at 30fps. When streaming encoding is enabled for V1, video is encoded at its native frame rate and written to disk during recording, at the same quality as High exports. Export can reuse the encoded video to reduce transcoding; the export video codec is then fixed to the project's default video codec, and the other codecs are greyed out with the reason.
 
 ## Recording {#record}
 

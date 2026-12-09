@@ -99,7 +99,7 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
     - **In Foxglove / Rerun**: the `/camera/{side}/wrist/calibration` channel (`foxglove.CameraCalibration`, with the model reported as `kannala_brandt`) renders the undistorted view directly.
 
 ??? question "How do I rectify the wrist fisheye, crop the black border and save it with OpenCV?"
-    The script below reads the calibration and the wrist video, decodes one frame, undistorts and crops it with the device's recipe, and saves the result. It has been run against 0.5.x `.xhe.mcap` files (1920×1080, both sides).
+    The script below reads the calibration and the wrist video, decodes one frame, undistorts and crops it with the device's recipe, and saves the result. It has been run against 0.5.x `.xhe.mcap` files (1920×1080, both sides).<!-- TODO: 确认脚本在 0.5.4 写出的 XHE 0.3 录制上可用 -->
 
     ```bash
     pip install numpy opencv-python-headless mcap
@@ -353,7 +353,7 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
     | Multi-device time sync | 5ms |
     | Visuotactile force accuracy / deformation accuracy | 0.2N / 0.1mm |
     | Headset pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) sends the headset pose to the collection unit |
-    | Tactile video and gripper IMU | XHE records tactile video at 60fps and the gripper IMU at 100Hz. Through the SDK, gripper firmware 1.3.1 can report accelerometer and gyroscope at up to 1125Hz, magnetometer up to 100Hz |
+    | Tactile video and gripper IMU | XHE records tactile video at 60fps and the gripper IMU at 200Hz (leader firmware 1.3.0 or later; 100Hz on earlier firmware). Through the SDK, gripper firmware 1.3.1 can report accelerometer and gyroscope at up to 1125Hz, magnetometer up to 100Hz |
 
     These are system specifications, not a per-unit factory report; real accuracy depends on the tracker's field of view, mounting and site lighting. You can verify it yourself in three steps:
 
