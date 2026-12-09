@@ -135,8 +135,6 @@ Velocities and accelerations are recorded as read; zeros while a device is still
 | 4 | `receive_time` | optional Timestamp | time the host received (dequeued) the source frame |
 | 5 | `device_time` | optional uint64 | raw device clock (UVC PTS, wraps); clock and unit in channel metadata `device_clock` |
 | 6 | `repeated` | optional bool | this image repeats the previous image's source frame (re-timed channels only) |
-| 7 | `trigger_index` | optional uint64 | hardware trigger pulse index; UMI cameras have no hardware trigger and leave it unset |
-| 8 | `exposure_us` | optional uint32 | exposure time reported by the device (µs) |
 
 `xhe.TrackingState`: tracking state of one tracked body, one per pose message.
 
@@ -267,7 +265,7 @@ Fields of each entry: `device_id` (required, serial number; channel metadata `de
 
 | Key | Required | Description |
 |---|---|---|
-| `grippers` | yes | JSON: per side `{side, gripper_open_rad, gripper_closed_rad, source, calibrated_at}`; `gripper_open_rad` is the encoder travel from closed to fully open |
+| `grippers` | yes | JSON: per side `{side, gripper_open_rad, source}`; `gripper_open_rad` is the encoder travel from closed to fully open |
 | `tracker_to_tcp` | no | JSON: per side, the tracker-to-TCP extrinsic and its source; read the value from `/tf_static` |
 
 **Channel metadata** (string keys and values):

@@ -135,8 +135,6 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | 4 | `receive_time` | optional Timestamp | 主机收到（出队）源帧的时刻 |
 | 5 | `device_time` | optional uint64 | 设备原始时钟（UVC PTS，会回绕）；时钟与单位见通道元数据 `device_clock` |
 | 6 | `repeated` | optional bool | 本帧重复上一帧的源帧（仅重定时的通道） |
-| 7 | `trigger_index` | optional uint64 | 硬件触发序号；UMI 的相机没有硬件触发，不设 |
-| 8 | `exposure_us` | optional uint32 | 设备上报的曝光时间（µs） |
 
 `xhe.TrackingState`：一个跟踪本体的跟踪状态，与位姿消息一一对应。
 
@@ -267,7 +265,7 @@ MCAP 的 Metadata 记录只存字符串，结构化的值存成 JSON 字符串�
 
 | 键 | 必填 | 说明 |
 |---|---|---|
-| `grippers` | 是 | JSON：每侧 `{side, gripper_open_rad, gripper_closed_rad, source, calibrated_at}`；`gripper_open_rad` 为从闭合到全开的编码器行程 |
+| `grippers` | 是 | JSON：每侧 `{side, gripper_open_rad, source}`；`gripper_open_rad` 为从闭合到全开的编码器行程 |
 | `tracker_to_tcp` | 否 | JSON：每侧追踪器到 TCP 的外参及其来源；读取时以 `/tf_static` 为准 |
 
 **通道元数据**（字符串键值）：
