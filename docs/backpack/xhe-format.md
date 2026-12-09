@@ -103,7 +103,7 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 
 时间戳代表曝光的哪一点写在通道元数据 `exposure_reference` 里，UMI 一律是 `midpoint`。
 
-<!-- TODO: 腕部与视触觉写 `midpoint`（不加半个曝光）是 core f642b9a 的写法；0.5.4-rc.4 钉的 core 42f747af 仍写 `start`。正式 0.5.4 钉哪个 core 发布前要确认，若仍是 42f747af，这里与第 8 节要改回 `start`。 -->
+<!-- TODO: 发版前确认正式 0.5.4 的 `exposure_reference` 是 `midpoint` 还是 `start`；若为 `start`，这里与第 8 节一并改回。 -->
 
 ## 4. 坐标系与静态变换 {#frames}
 

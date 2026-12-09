@@ -103,7 +103,7 @@ Velocities and accelerations are written as the headset SDK reported them: a com
 
 Which point of the exposure the timestamps stand for is in the channel metadata `exposure_reference`; for UMI it is always `midpoint`.
 
-<!-- TODO: `midpoint` (no half exposure added) for wrist and visuotactile streams is what core f642b9a writes; the core 42f747af pinned by 0.5.4-rc.4 still writes `start`. Confirm which core the 0.5.4 release pins before publishing; if it is still 42f747af, change this and section 8 back to `start`. -->
+<!-- TODO: before release, confirm whether the final 0.5.4 writes `exposure_reference` as `midpoint` or `start`; if `start`, change this and section 8 back. -->
 
 ## 4. Frames and static transforms {#frames}
 
