@@ -2230,7 +2230,6 @@
 </ol>
 <h3 id="download">Download to device<a class="headerlink" href="#download" title="锚点链接">¶</a></h3>
 <p>Download the archive in the browser when it is ready. For XHE, select recordings by task to download a ZIP containing the original <code>.xhe.mcap</code> files. Multiple XHE recordings can also be selected from earlier projects.</p>
-<p>On the device the original file is named <code>&lt;episode ID&gt;.g1.xhe.mcap</code>; downloads and uploads always use <code>&lt;episode ID&gt;.xhe.mcap</code>, with the same content.</p>
 <p>Tick "Delete data from the backpack after the download completes" to free space after downloading, and pick one "What to delete" option:</p>
 <ul>
 <li><strong>Recordings and export package</strong> (default): delete the original files of these recordings and the package you just downloaded.</li>
@@ -2241,7 +2240,7 @@
 <p>Pick an <a href="../system/#upload">upload backend</a> (or choose "+ New upload backend…" in the list to create one on the spot); optionally tick "Automatically archive after upload (delete local source files; keep metadata only)". If no backend is configured yet, the upload uses the global credentials saved on the device.</p>
 <ul>
 <li><strong>What is uploaded</strong>: XHE projects upload one raw <code>&lt;episode ID&gt;.xhe.mcap</code> per recording; V1 projects upload a LeRobot dataset or one <code>.train.mcap</code> per recording, depending on the format chosen.</li>
-<li><strong>Remote folders</strong>: grouped by recording date, at <code>project name / prefix-task name-date /</code> (Tencent Cloud COS can add a path inside the bucket in front, and with "Separate directory per device" on, a factory SN level after the project name); recordings from the same day keep being appended to the same folder. Tasks with earlier upload records keep their original folder.</li>
+<li><strong>Remote folders</strong>: grouped by recording date, at <code>project name / prefix-task name-date /</code> (Tencent Cloud COS can add a path inside the bucket in front); recordings from the same day keep being appended to the same folder. Tasks with earlier upload records keep their original folder.</li>
 <li><strong>Confirm the file list</strong>: once packing finishes, "Confirm files to upload" lists the number of files, total size and each file; transfer starts only after you click "Confirm upload". If you close the dialog while it waits, reopening it lets you confirm.</li>
 <li><strong>Progress</strong>: shows the current group and file number, bytes sent, upload speed, the current group's estimated time remaining, and the attempt number when retrying. Multiple recordings can be exported and uploaded concurrently, failed uploads retry automatically, and S3 transfers resume. A LeRobot dataset's metadata is committed last, so if an upload fails partway the remote copy stays at the previous complete batch.</li>
 <li><strong>Appending to the same dataset</strong>: the video codec must match the data already on the remote.</li>
@@ -2279,7 +2278,7 @@
 <p>"MCAP" in the table means the raw <code>.xhe.mcap</code> for XHE projects and <code>.train.mcap</code> for V1 projects. XHE projects upload MCAP only.</p>
 <p><strong>Publishing to ModelScope</strong> is simply uploading with the ModelScope backend; there is no separate Publish button. Private or public applies only when the repo is first created; changing the setting later does not affect existing repos. A public release cannot be withdrawn from the device; use the ModelScope web console.</p>
 <h2 id="formats">Export formats<a class="headerlink" href="#formats" title="锚点链接">¶</a></h2>
-<p>V1 projects can export LeRobot or Training MCAP separately. XHE projects write <code>.xhe.mcap</code> (XHE 0.3) directly and do not generate <code>.train.mcap</code> by default. XHE preserves native camera and sensor rates and all sensor readings (60fps for tactile video); IMU readings come from the grippers, at 200Hz with leader firmware 1.3.0 or later. Gripper, headset pose and camera data are timestamped when they actually arrive, and the file records each camera's imaging settings (such as exposure and white balance), the mapping from each device clock to the host clock, device and version information, and camera intrinsics for undistortion. Open it directly in Foxglove; tools that read <code>.xhe.mcap</code> need to support 0.3, and older recordings can still be played back and exported.</p>
+<p>V1 projects can export LeRobot or Training MCAP separately. XHE projects write <code>.xhe.mcap</code> directly and do not generate <code>.train.mcap</code> by default. XHE preserves native camera and sensor rates and all sensor readings (60fps for tactile video). IMU readings come from the grippers. It stores USB camera capture timestamps, device and version information, and camera intrinsics for undistortion. Open it directly in Foxglove.</p>
 <h3 id="lerobot">LeRobot dataset<a class="headerlink" href="#lerobot" title="锚点链接">¶</a></h3>
 <p>A standard LeRobotDataset v3 at 30fps, with <code>meta/</code>, <code>data/</code> and <code>videos/</code>. The directory layout and how to load it are in the <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">LeRobotDataset v3.0 documentation</a>.</p>
 <table>
@@ -2498,7 +2497,7 @@
 </tr>
 <tr>
 <td>Rate</td>
-<td>Each stream at its device's native rate: visuotactile 120fps, wrist fisheye 30fps, gripper opening 100Hz, IMU 100Hz (200Hz with leader firmware 1.3.0 or later)</td>
+<td>Each stream at its device's native rate: visuotactile 120fps, wrist fisheye 30fps, gripper opening and IMU 100Hz</td>
 <td>Images and state / action aligned to the left wrist fisheye frame times (nominally 30fps); sensors keep their native rates</td>
 </tr>
 <tr>
