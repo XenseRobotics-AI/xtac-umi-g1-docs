@@ -14,7 +14,7 @@ XHE (Xense Human-Experience) is the default recording format from Collector 0.5.
 | Raw data only | whatever the device reports is recorded as reported. The only transform is remapping the headset SDK axes to `world`; no TCP pose, no opening, no alignment |
 | Native rates | cameras 30fps, visuotactile 60fps, gripper encoder 100Hz, gripper IMU 200Hz (200Hz with leader firmware 1.3.0 or later on the two-way clock sync, otherwise 100Hz), poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; video channel metadata `time_mapping: native` |
 | Message encoding | protobuf throughout, one type per topic. [Foxglove standard types](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction) where one exists, `xhe.*` otherwise (see [section 5](#messages)); the message definitions are stored in the file's MCAP schema records |
-| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. Wrist and visuotactile streams are encoded to H.264 by the collector, 2 seconds apart: every 60 frames for 30fps cameras, every 120 frames for 60fps visuotactile. Headset cameras may be encoded by the headset itself (H.264 or H.265, written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec |
+| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. Wrist and visuotactile streams are encoded to H.264 by the collector, 2 seconds apart: every 60 frames for 30fps cameras, every 120 frames for 60fps visuotactile. Headset cameras may be encoded by the headset itself (Collector 0.5.4 offers H.264 only; written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec |
 | Compression | the file is not compressed |
 | Layer | every channel's metadata carries `layer`; in an XHE recording all channels are `raw` |
 | Missing values | fields the device did not report are left unset (proto3 `optional`; check presence when reading); a missing sample has no message. No 0, -1 or NaN placeholders |
@@ -102,8 +102,6 @@ Velocities and accelerations are written as the headset SDK reported them: a com
 - **Headset cameras**: `frame_index`, `receive_time`, `device_time` (the capture time the headset reported), `time_source` (`device_two_way` or `receive`). When the capture time was mapped to the host through the two-way clock sync, `capture_time` is written too (equal to the image timestamp); when the sync failed at record start and the whole episode falls back to the receive time, there is no `capture_time`. Headset cameras have no per-frame exposure.
 
 Which point of the exposure the timestamps stand for is in the channel metadata `exposure_reference`; for UMI it is always `midpoint`.
-
-<!-- TODO: before release, confirm whether the final 0.5.4 writes `exposure_reference` as `midpoint` or `start`; if `start`, change this and section 8 back. -->
 
 ## 4. Frames and static transforms {#frames}
 

@@ -44,42 +44,21 @@
     参数在文件里怎么存、怎么用 OpenCV 重建，见下面两条。
 
 ??? question "去畸变参数在 `.xhe.mcap` 里是怎么存的？每个字段什么意思？"
-    文件级 metadata 记录 `xhe.capture` → 键 `taccap.recording` → `xumi.camera_calibration.v1`，按 topic 分相机；腕部是 `/camera/{left|right}/fisheye/h264`。实际内容（1920×1080 样本，数值截断）：
+    XHE 0.2 起（Collector 0.5.3 起；0.5.4 写的是 0.3）分两处存：
 
-    ```json
-    {
-      "rectify_kind": "fisheye",
-      "source_size": [1920, 1080],
-      "rectified": false,
-      "rectify_enabled": false,
-      "rectify_config": {
-        "fx": 474.6485, "fy": 473.8540, "cx": 969.8588, "cy": 555.7504,
-        "k1": -0.01787, "k2": -0.00044, "k3": -0.00084, "k4": -0.00006,
-        "calibrated_width": 1920, "calibrated_height": 1080,
-        "balance": 0.0, "edge_compression": 0.0
-      },
-      "projection": {
-        "model": "opencv_fisheye",
-        "width": 1920, "height": 1080,
-        "camera_matrix": [[474.6485, 0.0, 969.8588], [0.0, 473.8540, 555.7504], [0.0, 0.0, 1.0]],
-        "distortion_coefficients": [-0.01787, -0.00044, -0.00084, -0.00006]
-      }
-    }
-    ```
+    - **内参**：每侧一条 `/camera/{left|right}/wrist/calibration`（`foxglove.CameraCalibration`），开录时写入。`distortion_model` 为 `fisheye62`，`D` = k1、k2、k3、k4、p1、p2：k1–k4 是夹爪里的 OpenCV 鱼眼系数原样写入，p1 = p2 = 0。通道元数据 `source` 注明内参是 `per_unit`（本台标定）还是 `model_default`（机型级参考内参）。没有该分辨率标定的一侧没有这个通道，原因记在 `xhe.devices` 的 `unavailable`。详见 [XHE 数据格式 → 相机内参](../backpack/xhe-format.md#calibration)。
+    - **去畸变配方**：文件级 metadata 记录 `xhe.capture` → 键 `settings` → `fisheye_rectify`，例如 `{"enabled": false, "balance": 0.0, "edge_compression": 0.0}`。
 
     | 字段 | 含义 |
     |---|---|
-    | `source_size` | 文件里腕部原始画面的宽高 |
-    | `rectified` | 像素是否**已经**矫正过。`false` 是原始鱼眼；`true` 时不要再矫一遍 |
-    | `rectify_enabled` | 开录时冻结的导出开关：导出时是否去畸变 |
-    | `rectify_config` | 去畸变配方，与像素是否已矫正无关，离线也能据此重建重映射表 |
-    | `fx` / `fy` | 焦距（像素），基准是 `calibrated_width × calibrated_height` |
-    | `cx` / `cy` | 主点（像素），同一基准 |
-    | `k1`–`k4` | Kannala-Brandt 径向畸变系数，作用于入射角 θ，**与分辨率无关**、不参与缩放 |
-    | `calibrated_width` / `calibrated_height` | 这 8 个内参的标定分辨率：640×480（VGA 槽）或 1920×1080（固件 1.3.1 起的 1080p 槽） |
+    | `width` / `height` | 文件里腕部原始画面的宽高，也是内参的基准分辨率 |
+    | `K` | 3×3 相机矩阵：焦距 `fx` / `fy` 与主点 `cx` / `cy`（像素） |
+    | `D` 前 4 项 | Kannala-Brandt 径向畸变系数 k1–k4，作用于入射角 θ，**与分辨率无关**、不参与缩放 |
+    | `enabled` | 项目设置里的去畸变开关；XHE 录制的腕部画面始终是原始鱼眼图 |
     | `balance` | 取景 0–1：0 = 自然焦距 + 裁到无黑边；1 = 0.70 宽视野 + 保留全幅黑边 |
     | `edge_compression` | 边缘压缩 0–1：0 = 标准直线投影；1 = 边缘渐进压缩，视野更大、拉伸更少 |
-    | `projection` | 文件里像素的几何；原始鱼眼时是 `opencv_fisheye` 的 K 与 D，已换算到 `source_size` |
+
+    Collector 0.5.0–0.5.2 写的 XHE 0.1 把这些都放在 `xhe.capture` → `taccap.recording` → `xumi.camera_calibration.v1` 里，按 topic `/camera/{left|right}/fisheye/h264` 分相机（字段 `source_size`、`rectify_config`、`projection`）。下一条的脚本两种都能读。
 
     8 个内参由产测工具写进夹爪 flash，xhe 只是把开录时读到的那份连同标定分辨率记下来，所以没有设备的机器也能重建同一张表。设备用的就是 OpenCV 鱼眼（Kannala-Brandt）模型：
 
@@ -95,11 +74,10 @@
     - **有效像素**：源坐标在画幅内，且在光心为圆心、半径 `0.99 × min(cx, W−1−cx, cy, H−1−cy)` 的圆内。这套镜头成像圆基本内切于画幅高度，按整幅去畸变会在四周留黑边。
     - **裁边**：`balance = 0` 取最大居中全有效矩形，`balance = 1` 用整幅留黑边，中间线性插值；裁完缩回 `source_size`，形状与原始帧一致。
     - **两档内参不能互换**：640×480 与 1920×1080 是不同取景，`fx` / `cx` 不能按轴分别缩放；4:3 采集才能缩放复用 640×480 内参，16:9 必须用 1080p 槽，否则记录标记尺寸不匹配、开矫正时拒绝开录。
-    - **内参来源**：`fisheye_calibration_sources` 注明每侧是 `per_unit`（本台标定）还是 `model_default`（机型级参考内参）。
-    - **Foxglove / Rerun**：`/camera/{side}/wrist/calibration` 通道（`foxglove.CameraCalibration`，模型写作 `kannala_brandt`）可直接画去畸变画面。
+    - **Foxglove / Rerun**：`/camera/{side}/wrist/calibration` 通道（`foxglove.CameraCalibration`，模型写作 `fisheye62`）可直接画去畸变画面。
 
 ??? question "怎么用 OpenCV 自己把腕部鱼眼矫正、裁掉黑边再保存？"
-    读标定和腕部视频，解出一帧，按设备配方去畸变、裁边、保存。已在 0.5.x 的 `.xhe.mcap`（1920×1080，左右两侧）上跑通。<!-- TODO: 确认脚本在 0.5.4 写出的 XHE 0.3 录制上可用 -->
+    读标定和腕部视频，解出一帧，按设备配方去畸变、裁边、保存。已在 Collector 0.5.0–0.5.4 写的 `.xhe.mcap`（XHE 0.1、0.2、0.3，1920×1080，左右两侧）上跑通。
 
     ```bash
     pip install numpy opencv-python-headless mcap
@@ -111,7 +89,7 @@
 
     ```python
     #!/usr/bin/env python3
-    # 从 .xhe.mcap 取腕部鱼眼标定与视频，按设备同一几何去畸变、裁边，保存单帧 / 多帧 / mp4。
+    # 从 .xhe.mcap 取腕部鱼眼标定与视频，按设备同一几何去畸变、裁边，保存单帧 / 多帧 / mp4。支持 XHE 0.1–0.3。
     # 依赖：pip install numpy opencv-python-headless mcap
     # 用法：
     #   python xhe_fisheye.py EP.xhe.mcap --side left --frame 300 -o left.png
@@ -125,18 +103,39 @@
 
 
     def read_calibration(path, side):
-        key = f'/camera/{side}/fisheye/h264'
+        # XHE 0.2 / 0.3（Collector 0.5.3 起）：内参在 /camera/<side>/wrist/calibration，
+        # 去畸变配方在 xhe.capture → settings → fisheye_rectify。
+        # XHE 0.1（Collector 0.5.0–0.5.2）：都在 xhe.capture → taccap.recording 里。
+        recipe, legacy = {}, None
         with open(path, 'rb') as f:
             for md in make_reader(f).iter_metadata():
-                if md.name == 'xhe.capture':
+                if md.name != 'xhe.capture':
+                    continue
+                if 'settings' in md.metadata:
+                    recipe = json.loads(md.metadata['settings']).get('fisheye_rectify', {})
+                if 'taccap.recording' in md.metadata:
                     episode = json.loads(md.metadata['taccap.recording'])
                     cameras = json.loads(episode['xumi.camera_calibration.v1'])['cameras']
-                    if key in cameras:
-                        cal = cameras[key]
-                        if cal.get('rectified'):
-                            raise SystemExit('rectified=true：像素已矫正，不要再去畸变')
-                        return cal
-        raise SystemExit(f'{path} 里没有 {key} 的标定')
+                    legacy = cameras.get(f'/camera/{side}/fisheye/h264')
+        if legacy is not None:
+            if legacy.get('rectified'):
+                raise SystemExit('rectified=true：像素已矫正，不要再去畸变')
+            return legacy
+
+        topic = f'/camera/{side}/wrist/calibration'
+        with open(path, 'rb') as f:
+            msg = next((m.data for _, _, m in make_reader(f).iter_messages(topics=[topic])), None)
+        if msg is None:
+            raise SystemExit(f'{path} 里没有 {topic}：这一侧没有采集分辨率的标定，原因见 xhe.devices 的 unavailable')
+        # foxglove.CameraCalibration：2 width、3 height、4 distortion_model、5 D、6 K
+        fs = fields(msg)
+        model = fs[4].decode()
+        D = list(np.frombuffer(fs[5], '<f8'))
+        K = np.frombuffer(fs[6], '<f8').reshape(3, 3)
+        if model != 'fisheye62' or any(D[4:]):
+            raise SystemExit(f'腕部内参不是 4 参数鱼眼（{model}，D={D}），本脚本不适用')
+        return {'source_size': [fs[2], fs[3]], 'rectify_config': recipe,
+                'projection': {'camera_matrix': K.tolist(), 'distortion_coefficients': D[:4]}}
 
 
     def varint(buf, i):
@@ -149,24 +148,29 @@
             shift += 7
 
 
-    def video_payload(buf):
-        # foxglove.CompressedVideo：只取 field 3（H.264 数据）
-        i = 0
+    def fields(buf):
+        # 只解析顶层字段：{字段号: 值}，长度型给 bytes，fixed32 给整数
+        out, i = {}, 0
         while i < len(buf):
             key, i = varint(buf, i)
             field, wire = key >> 3, key & 7
             if wire == 2:
                 n, i = varint(buf, i)
-                value, i = buf[i:i + n], i + n
-                if field == 3:
-                    return value
+                out[field], i = buf[i:i + n], i + n
             elif wire == 0:
-                _, i = varint(buf, i)
+                out[field], i = varint(buf, i)
             elif wire == 5:
-                i += 4
+                out[field], i = int.from_bytes(buf[i:i + 4], 'little'), i + 4
             elif wire == 1:
-                i += 8
-        return None
+                out[field], i = buf[i:i + 8], i + 8
+            else:
+                raise ValueError(f'unsupported wire type {wire}')
+        return out
+
+
+    def video_payload(buf):
+        # foxglove.CompressedVideo：field 3 是码流
+        return fields(buf).get(3)
 
 
     def iter_frames(path, side, start, count):

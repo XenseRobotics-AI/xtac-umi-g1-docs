@@ -44,42 +44,21 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
     How the parameters are stored in the file, and how to rebuild the rectification in OpenCV, is covered in the next two questions.
 
 ??? question "How are the undistortion parameters stored in an `.xhe.mcap`, and what does each field mean?"
-    They live in the file-level metadata record `xhe.capture`, under the `taccap.recording` key, as `xumi.camera_calibration.v1`, keyed by camera topic; the wrist camera is `/camera/{left|right}/fisheye/h264`. Below is the actual content from a 1920×1080 sample (numbers truncated):
+    From XHE 0.2 (Collector 0.5.3 and later; 0.5.4 writes 0.3) they are stored in two places:
 
-    ```json
-    {
-      "rectify_kind": "fisheye",
-      "source_size": [1920, 1080],
-      "rectified": false,
-      "rectify_enabled": false,
-      "rectify_config": {
-        "fx": 474.6485, "fy": 473.8540, "cx": 969.8588, "cy": 555.7504,
-        "k1": -0.01787, "k2": -0.00044, "k3": -0.00084, "k4": -0.00006,
-        "calibrated_width": 1920, "calibrated_height": 1080,
-        "balance": 0.0, "edge_compression": 0.0
-      },
-      "projection": {
-        "model": "opencv_fisheye",
-        "width": 1920, "height": 1080,
-        "camera_matrix": [[474.6485, 0.0, 969.8588], [0.0, 473.8540, 555.7504], [0.0, 0.0, 1.0]],
-        "distortion_coefficients": [-0.01787, -0.00044, -0.00084, -0.00006]
-      }
-    }
-    ```
+    - **Intrinsics**: one `/camera/{left|right}/wrist/calibration` channel per side (`foxglove.CameraCalibration`), written at record start. `distortion_model` is `fisheye62` and `D` = k1, k2, k3, k4, p1, p2: k1–k4 are the gripper's OpenCV fisheye coefficients written as they are, and p1 = p2 = 0. The channel metadata `source` says whether the intrinsics are `per_unit` (calibrated on this gripper) or `model_default` (model-level reference intrinsics). A side with no calibration for the capture resolution has no such channel, and the reason is recorded under `unavailable` in `xhe.devices`. See [XHE data format → Camera intrinsics](../backpack/xhe-format.md#calibration).
+    - **Undistortion recipe**: the file-level metadata record `xhe.capture` → key `settings` → `fisheye_rectify`, for example `{"enabled": false, "balance": 0.0, "edge_compression": 0.0}`.
 
     | Field | Meaning |
     |---|---|
-    | `source_size` | Width and height of the raw wrist frames in this file |
-    | `rectified` | Whether the pixels in the file are **already** rectified. `false` means raw fisheye; if `true`, do not rectify again |
-    | `rectify_enabled` | Export switch frozen at record start: whether export applies undistortion |
-    | `rectify_config` | The undistortion recipe. Independent of whether the pixels are already rectified, so the remap table can be rebuilt offline |
-    | `fx` / `fy` | Focal length in pixels, in the units of `calibrated_width × calibrated_height` |
-    | `cx` / `cy` | Principal point in pixels, on the same basis |
-    | `k1`–`k4` | Kannala-Brandt radial distortion coefficients acting on the incidence angle θ; **resolution-independent** and never scaled |
-    | `calibrated_width` / `calibrated_height` | Resolution the eight intrinsics were calibrated at: 640×480 (VGA slot) or 1920×1080 (the 1080p slot introduced in firmware 1.3.1) |
+    | `width` / `height` | Width and height of the raw wrist frames in this file, which is also the resolution the intrinsics refer to |
+    | `K` | 3×3 camera matrix: focal length `fx` / `fy` and principal point `cx` / `cy`, in pixels |
+    | First 4 entries of `D` | Kannala-Brandt radial distortion coefficients k1–k4 acting on the incidence angle θ; **resolution-independent** and never scaled |
+    | `enabled` | The project's undistortion switch; the wrist frames in an XHE recording are always the raw fisheye image |
     | `balance` | Framing 0–1: 0 = natural focal length cropped to no black border; 1 = 0.70 wide view keeping the full-frame border |
     | `edge_compression` | Edge compression 0–1: 0 = standard pinhole projection; 1 = progressive edge compression, a wider usable view with less stretch |
-    | `projection` | Geometry of the pixels in this file. For raw fisheye it is the `opencv_fisheye` K and D, already converted to `source_size` |
+
+    XHE 0.1, written by Collector 0.5.0–0.5.2, keeps all of this under `xhe.capture` → `taccap.recording` → `xumi.camera_calibration.v1`, keyed by camera topic `/camera/{left|right}/fisheye/h264` (fields `source_size`, `rectify_config` and `projection`). The script in the next entry reads both layouts.
 
     The eight intrinsics are written into each gripper's flash by the production test tool; xhe only records the copy read at record start together with its calibration resolution, so the same remap table can be rebuilt on a machine without the device. The device uses the OpenCV fisheye (Kannala-Brandt) model:
 
@@ -95,11 +74,10 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
     - **Valid pixels**: the source coordinate must lie inside the frame and inside a circle centred on the principal point with radius `0.99 × min(cx, W−1−cx, cy, H−1−cy)`. This lens's image circle is essentially inscribed in the frame height, so undistorting the whole frame leaves black borders all around.
     - **Crop**: `balance = 0` takes the largest centred all-valid rectangle; `balance = 1` uses the full frame and keeps the black border; values in between interpolate linearly. The crop is then scaled back to `source_size`, so the shape matches the raw frames.
     - **The two intrinsics slots are not interchangeable**: 640×480 and 1920×1080 are different crops, so `fx` / `cx` cannot be scaled per axis. Only a 4:3 capture can reuse the 640×480 intrinsics by scaling; a 16:9 capture must use the 1080p slot, otherwise the recording is flagged with a size mismatch and recording is refused while correction is on.
-    - **Intrinsic source**: `fisheye_calibration_sources` in the same recording says whether each side is `per_unit` (calibrated on this gripper) or `model_default` (model-level reference intrinsics).
-    - **In Foxglove / Rerun**: the `/camera/{side}/wrist/calibration` channel (`foxglove.CameraCalibration`, with the model reported as `kannala_brandt`) renders the undistorted view directly.
+    - **In Foxglove / Rerun**: the `/camera/{side}/wrist/calibration` channel (`foxglove.CameraCalibration`, with the model reported as `fisheye62`) renders the undistorted view directly.
 
 ??? question "How do I rectify the wrist fisheye, crop the black border and save it with OpenCV?"
-    The script below reads the calibration and the wrist video, decodes one frame, undistorts and crops it with the device's recipe, and saves the result. It has been run against 0.5.x `.xhe.mcap` files (1920×1080, both sides).<!-- TODO: 确认脚本在 0.5.4 写出的 XHE 0.3 录制上可用 -->
+    The script below reads the calibration and the wrist video, decodes one frame, undistorts and crops it with the device's recipe, and saves the result. It has been run against `.xhe.mcap` files written by Collector 0.5.0–0.5.4 (XHE 0.1, 0.2 and 0.3; 1920×1080, both sides).
 
     ```bash
     pip install numpy opencv-python-headless mcap
@@ -113,6 +91,7 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
     #!/usr/bin/env python3
     # Read the wrist fisheye calibration and video from an .xhe.mcap, undistort and crop with the
     # same geometry the device uses, then save a single frame, several frames or an mp4.
+    # Supports XHE 0.1–0.3.
     # Requires: pip install numpy opencv-python-headless mcap
     # Usage:
     #   python xhe_fisheye.py EP.xhe.mcap --side left --frame 300 -o left.png
@@ -126,18 +105,39 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
 
 
     def read_calibration(path, side):
-        key = f'/camera/{side}/fisheye/h264'
+        # XHE 0.2 / 0.3 (Collector 0.5.3 and later): intrinsics in /camera/<side>/wrist/calibration,
+        # undistortion recipe in xhe.capture → settings → fisheye_rectify.
+        # XHE 0.1 (Collector 0.5.0–0.5.2): both under xhe.capture → taccap.recording.
+        recipe, legacy = {}, None
         with open(path, 'rb') as f:
             for md in make_reader(f).iter_metadata():
-                if md.name == 'xhe.capture':
+                if md.name != 'xhe.capture':
+                    continue
+                if 'settings' in md.metadata:
+                    recipe = json.loads(md.metadata['settings']).get('fisheye_rectify', {})
+                if 'taccap.recording' in md.metadata:
                     episode = json.loads(md.metadata['taccap.recording'])
                     cameras = json.loads(episode['xumi.camera_calibration.v1'])['cameras']
-                    if key in cameras:
-                        cal = cameras[key]
-                        if cal.get('rectified'):
-                            raise SystemExit('rectified=true: the pixels are already rectified, do not undistort again')
-                        return cal
-        raise SystemExit(f'{path} has no calibration for {key}')
+                    legacy = cameras.get(f'/camera/{side}/fisheye/h264')
+        if legacy is not None:
+            if legacy.get('rectified'):
+                raise SystemExit('rectified=true: the pixels are already rectified, do not undistort again')
+            return legacy
+
+        topic = f'/camera/{side}/wrist/calibration'
+        with open(path, 'rb') as f:
+            msg = next((m.data for _, _, m in make_reader(f).iter_messages(topics=[topic])), None)
+        if msg is None:
+            raise SystemExit(f'{path} has no {topic}: this side has no calibration for the capture resolution; see unavailable in xhe.devices')
+        # foxglove.CameraCalibration: 2 width, 3 height, 4 distortion_model, 5 D, 6 K
+        fs = fields(msg)
+        model = fs[4].decode()
+        D = list(np.frombuffer(fs[5], '<f8'))
+        K = np.frombuffer(fs[6], '<f8').reshape(3, 3)
+        if model != 'fisheye62' or any(D[4:]):
+            raise SystemExit(f'The wrist intrinsics are not a 4-parameter fisheye ({model}, D={D}); this script does not apply')
+        return {'source_size': [fs[2], fs[3]], 'rectify_config': recipe,
+                'projection': {'camera_matrix': K.tolist(), 'distortion_coefficients': D[:4]}}
 
 
     def varint(buf, i):
@@ -150,24 +150,29 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
             shift += 7
 
 
-    def video_payload(buf):
-        # foxglove.CompressedVideo: take only field 3 (the H.264 data)
-        i = 0
+    def fields(buf):
+        # Top-level fields only: {field number: value}; length-delimited as bytes, fixed32 as int
+        out, i = {}, 0
         while i < len(buf):
             key, i = varint(buf, i)
             field, wire = key >> 3, key & 7
             if wire == 2:
                 n, i = varint(buf, i)
-                value, i = buf[i:i + n], i + n
-                if field == 3:
-                    return value
+                out[field], i = buf[i:i + n], i + n
             elif wire == 0:
-                _, i = varint(buf, i)
+                out[field], i = varint(buf, i)
             elif wire == 5:
-                i += 4
+                out[field], i = int.from_bytes(buf[i:i + 4], 'little'), i + 4
             elif wire == 1:
-                i += 8
-        return None
+                out[field], i = buf[i:i + 8], i + 8
+            else:
+                raise ValueError(f'unsupported wire type {wire}')
+        return out
+
+
+    def video_payload(buf):
+        # foxglove.CompressedVideo: field 3 is the bitstream
+        return fields(buf).get(3)
 
 
     def iter_frames(path, side, start, count):

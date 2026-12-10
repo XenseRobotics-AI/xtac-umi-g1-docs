@@ -12,7 +12,7 @@ The following baseline applies to XTac UMI Collector 0.5.4. Check it after upgra
 | Backpack system firmware | RK3588 V1.2.3 | Factory-installed. See [System image](#system-image) |
 | XTac UMI Collector (collection unit) | 0.5.4 | Console System → [Device information](system.md#device-info). See [Importing an upgrade bundle](#bundle) |
 | Pico OS | **5.15.8** or later (required) | Headset Settings → General → About. See [Pico4 headset and tracker setup](../common/pico4.md#pico-system) |
-| XTac UMI XR (headset app) | **0.4.6** or later (needed for the headset features new in Collector 0.5.0); <!-- TODO: XR App 最低版本 --> or later for H.264 directly from the headset in XHE projects | Headset app library. See [Installing or upgrading XTac UMI XR](../common/pico4.md#pico-app) |
+| XTac UMI XR (headset app) | **0.4.6** or later (needed for the headset features new in Collector 0.5.0); **0.4.9** or later for H.264 directly from the headset in XHE projects | Headset app library. See [Installing or upgrading XTac UMI XR](../common/pico4.md#pico-app) |
 | Leader gripper firmware | **1.3.1** or later | Console System → [Device information](system.md#device-info). See [Gripper firmware](#gripper-firmware) |
 | Follower gripper firmware | **1.3.1** or later | See [Follower firmware](../follower/firmware.md#check-version) |
 
@@ -90,15 +90,14 @@ You can click "Abort" during flashing; if flashing fails, simply flash again. Th
 
 Only recent versions are listed here; for earlier versions, the device shows each version's changes the first time you enter the console after upgrading.
 
-<!-- TODO: 0.5.4 发布日期（发布时改为实际日期） -->
-### 0.5.4 (unreleased) {#v054}
+### 0.5.4 (2026-12-10) {#v054}
 
 Changes since 0.5.3:
 
 1. **XHE 0.3 and file names**: recordings use XHE format 0.3. On the device the file name carries the product label, `<episode ID>.g1.xhe.mcap`; downloads and uploads still use `<episode ID>.xhe.mcap`. Older recordings can still be played back and exported. Downstream tools that read `.xhe.mcap` need to support 0.3; see [XHE data format](xhe-format.md).
 2. **More accurate timestamps**: gripper, headset pose and camera data are timestamped when they actually arrive, and the mapping from each device clock to the host clock is recorded; USB camera frame interval jitter is essentially gone.
 3. **Recorded content**: each camera's imaging settings, such as exposure and white balance, are recorded.
-4. **Video directly from the headset**: in XHE projects the headset can encode its own video as H.264, and the recording keeps it as received. This needs XTac UMI XR <!-- TODO: XR App 最低版本 --> or later; with older headset app versions the backpack keeps encoding the headset video. V1 projects are still encoded by the backpack.
+4. **Video directly from the headset**: in XHE projects the headset can encode its own video as H.264, and the recording keeps it as received. This needs XTac UMI XR 0.4.9 or later, upgraded after the backpack; 0.5.4 offers H.264 only, not H.265 from the headset; with older headset app versions the backpack keeps encoding the headset video. V1 projects are still encoded by the backpack.
 5. **Preview and dropped frames**: fixes camera previews stalling together during recording and upload. The same stalls also dropped frames from recordings without any warning at stop.
 6. **3D views**: when the browser cannot show 3D (WebGL unavailable), 3D views show a notice and everything else keeps working; previously the whole page went blank.
 7. **Per-device COS directories**: Tencent Cloud COS uploads can be split by device, under `bucket / path (optional) / project / factory SN / mode-task-date /`. New COS configurations have it on; configurations saved before the upgrade keep their original directories. A device whose factory SN cannot be read refuses to upload with such a configuration. See [Upload configuration](system.md#upload).
