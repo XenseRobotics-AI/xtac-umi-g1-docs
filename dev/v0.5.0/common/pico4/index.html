@@ -2061,9 +2061,8 @@
 </div>
 <p>不关的话，采集间隙灭屏/休眠（摘下头显放置也会触发）会挂起或杀掉 XTac UMI XR：背包版正在录制的那条会中断，PC 版重启后会重设世界系（见<a href="#pico-frame">坐标系对齐</a>）。</p>
 <h2 id="pico-app">安装 XTac UMI XR<a class="headerlink" href="#pico-app" title="锚点链接">¶</a></h2>
-<p>XTac UMI XR 须为 <strong>0.4.6 或更高版本</strong>，当前最新为 <strong>0.4.9</strong>。请通过<a href="../reference/#support">技术支持</a>获取最新 APK，在头显文件管理中安装或升级。头显应用单独更新；背包版请先把背包升级到 Collector 0.5.4，再升级 XTac UMI XR。</p>
+<p>XTac UMI XR 须为 <strong>0.4.6 或更高版本</strong>。请通过<a href="../reference/#support">技术支持</a>获取最新 APK，在头显文件管理中安装或升级。头显应用单独更新。</p>
 <p>Collector 0.5.0 的头显图像只有两种：双目每眼 <strong>1280×960</strong>、右眼单目 <strong>1920×1440</strong>，均为 30fps，见<a href="../../backpack/monitor-record/#project-task">项目设置</a>。使用这些新功能需要 XTac UMI XR 0.4.6 或更高版本。</p>
-<p>Collector 0.5.4 起，XHE 项目的头显画面可由头显直接编码为 H.264 并原样录制，需要 XTac UMI XR <strong>0.4.9</strong> 或更高版本。Collector 0.5.4 只开放 H.264，不开放头显 H.265。旧版头显应用仍可使用，头显画面照旧由背包编码。</p>
 <p>安装或升级步骤：</p>
 <ol>
 <li>
@@ -2081,7 +2080,6 @@
 </ol>
 <p><strong>头显应用版本记录</strong></p>
 <ul>
-<li><strong>0.4.9（2026-12-10）</strong>：配合 Collector 0.5.4，XHE 项目的头显画面可由头显直接编码为 H.264。网络带宽不足时优先保证位姿上报，视频让路。启动时不再弹出地面边界确认（首次启动 0.4.9 后，从下一次开机起生效）。显示刷新率固定为 90Hz，电量很低时系统会保持 72Hz。</li>
 <li><strong>0.4.6</strong>：优化头显 Pose 数据上报的稳定性。</li>
 <li><strong>0.4.4（2026-11-26）</strong>：优化了头显位姿和 IMU 数据采集，以及追踪器与头显的数据时间同步。该版本的 IMU 和位姿数据上报频率约为 60Hz。</li>
 </ul>

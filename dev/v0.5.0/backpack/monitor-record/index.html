@@ -2088,19 +2088,19 @@
 </tbody>
 </table>
 <ul>
-<li>预览与录制使用独立链路。XHE 项目在新版头显应用下由头显直接编码头显画面，腕部与视触觉相机由背包编 H.264；V1 可在高级设置中开启流式编码。</li>
+<li>预览与录制使用独立链路。XHE 在录制时固定使用 H.264 编码，V1 可在高级设置中开启流式编码。</li>
 <li>平板弱网时只有断的那路显示「网络抖动，等待恢复」并自动重连，其它路不受影响，无需刷新页面。</li>
 </ul>
 <h2 id="project-task">选项目与任务<a class="headerlink" href="#project-task" title="锚点链接">¶</a></h2>
 <p>录制条目归在「项目 → 任务」两级下。监控页底部两个下拉选项目和任务，末项「新建项目...」「新建任务...」可就地新建；也可在<a href="../projects-export/">项目页</a>新建并把任务「设为当前目标」。</p>
 <p>新建项目时一并定下<strong>采集配置</strong>，<strong>建完冻结</strong>，换参数要新建项目（空项目可删掉重建）；系统页<a href="../system/#capture-mode">只读展示</a>。项目名称不能与未归档的项目重名，同一项目下的任务也不能重名。</p>
 <ul>
-<li><strong>录制格式与流式编码</strong>：新建项目默认 XHE。XHE 在录制时将视频写入 <code>.xhe.mcap</code>，腕部与视触觉相机由背包编 H.264。头显画面在<a href="../../common/pico4/#pico-app">配套新版头显应用</a>下由头显直接编码为 H.264；旧版头显应用下仍由背包编码。导出仅支持原始 XHE MCAP。只有 V1 项目支持导出 LeRobot 或 Training MCAP。流式编码开关仅对 V1 生效，默认关闭，可在高级设置中开启。已有项目沿用原配置。</li>
+<li><strong>录制格式与流式编码</strong>：新建项目默认 XHE。XHE 在录制时将视频编码为 H.264 并写入 <code>.xhe.mcap</code>，导出仅支持原始 XHE MCAP。只有 V1 项目支持导出 LeRobot 或 Training MCAP。流式编码开关仅对 V1 生效，默认关闭，可在高级设置中开启。已有项目沿用原配置。</li>
 <li><strong>采集模式</strong>：「双爪」「双爪 + 头显双目」「双爪 + 头显右单目」三选一，新建项目默认双爪 + 头显双目鱼眼。</li>
 <li><strong>PICO 分辨率</strong>：控制台新建项目时按采集模式自动设置分辨率。双目每眼 1280×960，右眼单目 1920×1440，均为 30fps。已有项目保留原分辨率。相关功能需要<a href="../../common/pico4/#pico-app">配套新版头显应用</a>。</li>
 <li><strong>PICO 图像源</strong>：鱼眼图像 / 去畸变图像。</li>
 <li><strong>头显佩戴方式</strong>：「双爪 + 头显双目」和「双爪 + 头显右单目」均可选择戴头或挂脖，默认戴头。挂脖时头显记录胸前位姿，<a href="#initial-pose">开录初始位姿检查</a>按挂脖的范围判断。一个数据集只能用一种佩戴方式。</li>
-<li><strong>导出质量与视频编码</strong>：新建项目默认 High（高质量），也可选择标准或紧凑。视频编码设置在新建 V1 项目时于高级选项中选择（H.264、H.265 或 MJPEG，默认 H.264）。XHE 导出原始 MCAP，不做转码，视频保持录制时的编码。</li>
+<li><strong>导出质量与视频编码</strong>：新建项目默认 High（高质量），也可选择标准或紧凑。H.265 和 MJPEG 仅对 V1 项目的导出生效。XHE 导出 H.264 编码的原始 MCAP，忽略视频编码设置。</li>
 <li><strong>触觉矫正图导出方向</strong>：默认 700 × 400 横图，可再逆时针 90° 得 400 × 700。</li>
 <li><strong>腕部鱼眼</strong>：V1 项目可设置导出时是否矫正畸变，见<a href="../system/#undistort">腕部鱼眼矫正</a>。</li>
 <li><strong>上传后端与默认导出格式</strong>：可绑定<a href="../system/#upload">系统 → 上传配置</a>里配好的一个作为项目默认，不绑定就上传时再选。</li>
@@ -2145,7 +2145,7 @@
 <ul>
 <li><strong>腕部相机与触觉</strong>：新建项目可选 640×480 或 1920×1080 腕部图像。1080p 需要对应鱼眼标定。XHE 录制的触觉图像是采集端矫正、校色后的 700×400，60fps，见 <a href="../xhe-format/#topics">XHE 数据格式</a>。</li>
 <li><strong>V1 导出图像矫正</strong>：触觉按所选方向做几何矫正。腕部鱼眼开启矫正时，使用录制开始时保存的标定参数。</li>
-<li><strong>V1 LeRobot 导出</strong>：固定 30fps。V1 开启流式编码后，视频按原生帧率编码并实时写盘，画质与 High 导出一致。导出时可复用编码结果以减少转码；导出视频编码固定为项目的默认视频编码，其他编码置灰并注明原因。</li>
+<li><strong>V1 LeRobot 导出</strong>：固定 30fps。V1 开启流式编码后，视频按原生帧率编码并实时写盘，画质与 High 导出一致。导出时可复用编码结果以减少转码。</li>
 </ul>
 <h2 id="record">录制<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
 <ul>
