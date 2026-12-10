@@ -59,4 +59,72 @@ From XTac UMI Collector 0.4.6, the poses in state and action in the Backpack Kit
 
 The three axes of the headset's own body frame follow the same convention as the world frame: X forward (along the normal of the front camera mounting face), Y left, Z up, right-handed. <!-- TBD: origin definition -->
 
-The gripper's local frames, end-effector (EEF) definition, tracker mounting position and follower flange interface are defined in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) (URDF / MJCF / USD and a frame specification). The `tcp.*` the Developer Kit writes is the gripper tip under that definition; to customize it, see [RobotConfig options](../pc/recording.md#robotconfig).
+The gripper's local frames, end-effector (EEF) definition, tracker mounting position and follower flange interface are defined in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) (URDF / MJCF / USD and a frame specification); the models and key values are summarized in [Gripper models](#gripper-model) below. The `tcp.*` the Developer Kit writes is the gripper tip under that definition; to customize it, see [RobotConfig options](../pc/recording.md#robotconfig).
+
+## Gripper models {#gripper-model}
+
+[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.0** provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the follower gripper. There are two follower models, with the same link and joint names:
+
+| | RS00 follower (current) | EL05 follower (earlier, still supported for existing units) |
+|---|---|---|
+| Finger motor | RobStride RS00, 3.6N·m continuous stall torque | RobStride EL05, 1.1N·m maximum output torque |
+| Left / right | Separate left and right models; every entry point takes `side` | One model for both sides |
+| ROS 2 package | `taccap_slave_rs00_description` | `taccap_slave_description` |
+| Python module | `taccap_description.slave_rs00` | `taccap_description.slave` |
+| Mass (bare / with adapter) | 0.930 / 0.965kg | 0.750 / 0.785kg |
+| EEF (from `taccap_base_link`, m) | `[0.03485, 0, 0.2092578]` | `[0.036575, 0, 0.2009217]` |
+| Offset from the leader | See below; teleoperation must compensate | Within 0.1mm |
+
+- RS00 follower mass breakdown: body 199g, motor 397g, each finger 158g, camera 18g, adapter 35g. The adapter uses the material `taccap_al6061_t6_anodized`.
+- RS00 finger hinges, from `taccap_base_link`: left finger (12.85, +19.925, 56.85) mm, right finger (7.85, −19.925, 56.85) mm.
+- With the adapter, the model's root is `taccap_mount_link`, 12mm below `taccap_base_link`.
+- The leader's `<side>_follower_link` coincides with the follower's `taccap_base_link`.
+
+!!! warning "The RS00 follower is not aligned with the leader"
+    In `<side>_follower_link` (follower minus leader), the RS00 follower's EEF is offset by (−1.725, 0, +8.336) mm and its wrist camera by (−1.80, 0, +8.35) mm. Teleoperation that retargets leader poses to an RS00 follower must compensate for these offsets. The EL05 follower is aligned with the leader and needs no compensation.
+
+**Wrist camera origin**: from v0.4.0, every model puts it at the lens optical centre, on the dome-window axis, 22.7mm behind the window ring (25.7mm behind the lens outer surface).
+
+| Model | Parent | From v0.4.0 (m) | Before v0.4.0 (m) |
+|---|---|---|---|
+| RS00 follower `taccap_camera_link` | `taccap_base_link` | `[-0.02465, 0, 0.06685]` | — (new in v0.4.0) |
+| EL05 follower `taccap_camera_link` | `taccap_base_link` | `[-0.02275, 0, 0.0585]` | `[-0.02275, 0, 0.06125]` |
+| Leader `<side>_camera_link` | `<side>_base_link` | `[-0.02285, 0, 0.047]` | `[-0.02285, 0, 0.04975]` |
+
+On the EL05 follower and the leader, the camera origin moves 2.75mm along −Z; the optical frames move with it and the axes are unchanged. The old point was a placeholder on the camera PCB. Only the frames in URDF / MJCF / USD moved: the wrist-camera extrinsics in Backpack Kit XHE recordings (`{left,right}_tcp` → `{left,right}_wrist_optical`) have always used the lens optical centre, so recorded data needs no correction, and extrinsics calibrated on the real camera are unaffected.
+
+**Installation**. Python only, no ROS needed:
+
+```bash
+pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
+```
+
+```python
+from taccap_description import master, slave, slave_rs00
+
+slave_rs00.get_urdf_path(side="left", with_mount=True)   # RS00, side is required
+slave.get_urdf_path(with_mount=True)                     # EL05
+master.get_urdf_path(side="right")
+```
+
+`slave_rs00` also offers `get_xacro_path()`, `get_mjcf_path(side=...)`, `get_usd_path(side=...)` and `get_config_path(side=...)`.
+
+ROS 2 (Humble / Jazzy):
+
+```bash
+cd ~/ws/src && git clone --branch v0.4.0 https://github.com/XenseRobotics-AI/xtac-umi-description.git
+cd ~/ws && rosdep install --from-paths src --ignore-src -y
+colcon build && source install/setup.bash
+ros2 launch taccap_slave_rs00_description display.launch.py side:=left with_mount:=true
+```
+
+To attach an RS00 follower to an arm:
+
+```xml
+<xacro:include filename="$(find taccap_slave_rs00_description)/urdf/taccap_g1_slave_rs00_macro.xacro"/>
+<xacro:taccap_g1_slave_rs00 side="left" prefix="left_" with_mount="false"/>
+```
+
+For the EL05 follower, use `<xacro:taccap_g1_slave prefix="right_" with_mount="false"/>` from `$(find taccap_slave_description)/urdf/taccap_g1_slave_macro.xacro`.
+
+**RViz colours**: RViz2 colours all of a link's visuals with that link's first material. From v0.4.0, `display.launch.py` in each package moves every extra visual onto a fixed child link `<link>__visual<N>`, so the colours follow the materials. To get the same result when you embed these macros in your own robot model, reuse `one_visual_per_link()` from the launch files.

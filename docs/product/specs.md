@@ -38,20 +38,24 @@
 
 ## 从夹爪 {#follower}
 
-| 参数 | 规格 |
-|---|---|
-| 结构 | 二指夹爪，装在机器人末端 |
-| 外形尺寸 | 200 × 157 × 111mm（长 × 宽 × 高），见下图 |
-| 电机 | RobStride EL05 |
-| 最大输出力矩 | 1.1N·m |
-| 开合角度 | 0–70° |
-| 控制方式 | 阻抗控制（默认）、力位控制 |
-| 接口与供电 | USB Type-C 通信 + 24V 电源适配器（24V 2.5A） |
-| 工作温度 | 0–50°C |
+从夹爪有两款：**RS00**（当前款）和 **EL05**（早期款，现有设备继续支持）。两款的区别在指部电机与配套的 SDK 和固件，其余参数相同。
 
-![从夹爪外形尺寸（mm）](../assets/product/follower-dimensions.webp){ width="760" }
+| 参数 | RS00 从夹爪（当前款） | EL05 从夹爪（早期款） |
+|---|---|---|
+| 结构 | 二指夹爪，装在机器人末端 | 同左 |
+| 外形尺寸 | 比 EL05 款略长，见[夹爪模型](../common/coordinates.md#gripper-model) | 200 × 157 × 111mm（长 × 宽 × 高），见下图 |
+| 电机 | RobStride RS00 | RobStride EL05 |
+| 持续堵转力矩 | 3.6N·m | 1.1N·m |
+| 左右 | 左右两只是不同型号（齿轮镜像安装） | 左右通用 |
+| 开合角度 | 0–70° | 同左 |
+| 控制方式 | 阻抗控制（默认）、力位控制 | 同左 |
+| 接口与供电 | USB Type-C 通信 + 24V 电源适配器（24V 2.5A） | 同左 |
+| 配套 SDK 与夹爪固件 | TacCap-Gripper SDK 0.5.2，固件 1.3.3 | TacCap-Gripper SDK 0.5.1，固件 1.3.1 |
+| 工作温度 | 0–50°C | 同左 |
 
-使用见[从夹爪](../follower/index.md)；法兰接口、坐标系与三维模型见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)。
+![EL05 从夹爪外形尺寸（mm）](../assets/product/follower-dimensions.webp){ width="760" }
+
+使用见[从夹爪](../follower/index.md)；法兰接口、坐标系与三维模型见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)，RS00 与 EL05 两款从夹爪的模型差异见[夹爪模型](../common/coordinates.md#gripper-model)。
 
 ## 定位与同步 {#tracking}
 

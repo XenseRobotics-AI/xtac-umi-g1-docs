@@ -25,7 +25,7 @@
 
     **解决**：[升级夹爪固件](firmware.md#mcu-ota)到 SDK 附带的版本，然后断电重启。
 
-??? failure "`hello()` 显示的版本不是 0.5.1，或 `import` 报错"
+??? failure "`hello()` 显示的版本与从夹爪型号不符（RS00 应为 0.5.2，EL05 应为 0.5.1），或 `import` 报错"
     **原因**：没有激活正确的环境、SDK 未重新编译，或（PC 版数采环境）子模块未更新。
 
     **解决**：
@@ -48,15 +48,22 @@
 ??? failure "数据帧率明显低于 100Hz，或未显示 `OK`"
     **解决**：关闭其他占用夹爪的程序，更换线缆或 USB 口，断电重启后重新自检。
 
-??? failure "`get_spec()` 显示的不是 EL05"
-    **解决**：停止使用，联系[技术支持](../common/reference.md#support)。
+??? failure "`get_spec()` 显示的电机型号与铭牌不符"
+    `get_spec()` 应显示铭牌上的型号：RS00（当前款）或 EL05（早期款）。
+
+    **解决**：两者不一致时停止使用，联系[技术支持](../common/reference.md#support)。
+
+??? failure "RS00 从夹爪打开时警告电机 CAN ID 不符，或力位控制夹不紧"
+    **原因**：RS00 从夹爪的电机 CAN ID 须为 17（左）/ 18（右），不能是出厂默认的 127。EL05 不受影响。
+
+    **解决**：联系[技术支持](../common/reference.md#support)设置。
 
 ## 启动控制时报错 {#start-errors}
 
 ??? failure "报错 `ValueError: ... exceeds ...` 或 `RuntimeError: ... stored motor startup torque limit ...`"
     **原因**：控制器配置中的力矩超出电机额定值。
 
-    **解决**：用 `for_spec(g.motor.get_spec())` 生成配置，夹持力不超过 1.1N·m。仍报错时联系[技术支持](../common/reference.md#support)。
+    **解决**：用 `for_spec(g.motor.get_spec())` 生成配置，夹持力不超过电机的持续堵转额定（RS00 3.6N·m，EL05 1.1N·m）。仍报错时联系[技术支持](../common/reference.md#support)。
 
 ??? failure "刚上电时报错 `SysBusy`，或电机无响应"
     **原因**：上电后约 10 秒内夹爪正在自动标定。

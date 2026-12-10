@@ -57,7 +57,7 @@ add_subdirectory(path/to/TacCap-Gripper taccap-gripper-build)
 target_link_libraries(my_target PRIVATE taccap_core)
 ```
 
-编译使用上面单独安装时创建的 `taccap` 环境，其中已含全部编译依赖。C++ 接口与 Python 同名，位于 `xense::taccap` 命名空间。ROS 2 里的夹爪模型（URDF / Xacro）见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)。
+编译使用上面单独安装时创建的 `taccap` 环境，其中已含全部编译依赖。C++ 接口与 Python 同名，位于 `xense::taccap` 命名空间。ROS 2 里的夹爪模型（URDF / Xacro）见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)，安装与用法见[夹爪模型](../common/coordinates.md#gripper-model)。
 
 ## API 要点 {#api}
 
