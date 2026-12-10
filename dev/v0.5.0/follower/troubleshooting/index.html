@@ -1986,7 +1986,7 @@
 <p><strong>解决</strong>：<a href="../firmware/#mcu-ota">升级夹爪固件</a>到 SDK 附带的版本，然后断电重启。</p>
 </details>
 <details class="failure">
-<summary><code>hello()</code> 显示的版本不是 0.5.1，或 <code>import</code> 报错</summary>
+<summary><code>hello()</code> 显示的版本与从夹爪型号不符（RS00 应为 0.5.2，EL05 应为 0.5.1），或 <code>import</code> 报错</summary>
 <p><strong>原因</strong>：没有激活正确的环境、SDK 未重新编译，或（PC 版数采环境）子模块未更新。</p>
 <p><strong>解决</strong>：</p>
 <ul>
@@ -2008,14 +2008,20 @@
 <p><strong>解决</strong>：关闭其他占用夹爪的程序，更换线缆或 USB 口，断电重启后重新自检。</p>
 </details>
 <details class="failure">
-<summary><code>get_spec()</code> 显示的不是 EL05</summary>
-<p><strong>解决</strong>：停止使用，联系<a href="../../common/reference/#support">技术支持</a>。</p>
+<summary><code>get_spec()</code> 显示的电机型号与铭牌不符</summary>
+<p><code>get_spec()</code> 应显示铭牌上的型号：RS00（当前款）或 EL05（早期款）。</p>
+<p><strong>解决</strong>：两者不一致时停止使用，联系<a href="../../common/reference/#support">技术支持</a>。</p>
+</details>
+<details class="failure">
+<summary>RS00 从夹爪打开时警告电机 CAN ID 不符，或力位控制夹不紧</summary>
+<p><strong>原因</strong>：RS00 从夹爪的电机 CAN ID 须为 17（左）/ 18（右），不能是出厂默认的 127。EL05 不受影响。</p>
+<p><strong>解决</strong>：联系<a href="../../common/reference/#support">技术支持</a>设置。</p>
 </details>
 <h2 id="start-errors">启动控制时报错<a class="headerlink" href="#start-errors" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>报错 <code>ValueError: ... exceeds ...</code> 或 <code>RuntimeError: ... stored motor startup torque limit ...</code></summary>
 <p><strong>原因</strong>：控制器配置中的力矩超出电机额定值。</p>
-<p><strong>解决</strong>：用 <code>for_spec(g.motor.get_spec())</code> 生成配置，夹持力不超过 1.1N·m。仍报错时联系<a href="../../common/reference/#support">技术支持</a>。</p>
+<p><strong>解决</strong>：用 <code>for_spec(g.motor.get_spec())</code> 生成配置，夹持力不超过电机的持续堵转额定（RS00 3.6N·m，EL05 1.1N·m）。仍报错时联系<a href="../../common/reference/#support">技术支持</a>。</p>
 </details>
 <details class="failure">
 <summary>刚上电时报错 <code>SysBusy</code>，或电机无响应</summary>

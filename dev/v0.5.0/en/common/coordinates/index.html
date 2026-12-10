@@ -2152,7 +2152,7 @@
 </tr>
 </tbody>
 </table>
-<p>On the EL05 follower and the leader, the camera origin moves 2.75mm along −Z; the optical frames move with it and the axes are unchanged. The old point was a placeholder on the camera PCB, so extrinsics calibrated on the real camera are unaffected.</p>
+<p>On the EL05 follower and the leader, the camera origin moves 2.75mm along −Z; the optical frames move with it and the axes are unchanged. The old point was a placeholder on the camera PCB. Only the frames in URDF / MJCF / USD moved: the wrist-camera extrinsics in Backpack Kit XHE recordings (<code>{left,right}_tcp</code> → <code>{left,right}_wrist_optical</code>) have always used the lens optical centre, so recorded data needs no correction, and extrinsics calibrated on the real camera are unaffected.</p>
 <p><strong>Installation</strong>. Python only, no ROS needed:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
 </span></code></pre></div>

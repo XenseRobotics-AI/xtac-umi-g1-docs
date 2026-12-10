@@ -2152,7 +2152,7 @@
 </tr>
 </tbody>
 </table>
-<p>EL05 从夹爪和主夹爪的相机原点都沿 −Z 移动了 2.75mm，光学系跟着移动，轴向不变。旧位置是相机电路板上的占位点，在真实相机上标定的外参不受影响。</p>
+<p>EL05 从夹爪和主夹爪的相机原点都沿 −Z 移动了 2.75mm，光学系跟着移动，轴向不变。旧位置是相机电路板上的占位点。只有 URDF / MJCF / USD 里的坐标系移动了：背包版 XHE 录制里的腕部相机外参（<code>{left,right}_tcp</code> → <code>{left,right}_wrist_optical</code>）一直使用镜头光心这个点，已录数据不需要修正；在真实相机上标定的外参也不受影响。</p>
 <p><strong>安装</strong>。只用 Python 时不需要 ROS：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
 </span></code></pre></div>
