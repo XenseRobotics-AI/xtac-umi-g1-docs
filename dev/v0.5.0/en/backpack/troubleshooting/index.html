@@ -2095,6 +2095,11 @@
 <p><strong>Cause:</strong> the backpack is overheating.</p>
 <p><strong>Fix:</strong> restart the backpack to recover. Check that the fan outlet is not blocked and the fan is running. If the problem recurs, report it for repair.</p>
 </details>
+<details class="failure">
+<summary>3D views show “3D view unavailable in this browser (WebGL not supported)”</summary>
+<p><strong>Cause:</strong> the current browser cannot use WebGL. 3D views such as the gripper pose view on the monitor and playback pages and the model preview on the calibration page show only this notice; everything else keeps working, and you can record and export as usual.</p>
+<p><strong>Fix:</strong> to see the 3D views, open the console in a browser or on a device that can display 3D.<!-- TODO: 是否给出推荐浏览器 / 开启硬件加速的具体说明 --></p>
+</details>
 <h2 id="record">Collection and recording<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>The record button is grayed out, or the gripper button fails to start recording (solid yellow LED)</summary>
@@ -2255,6 +2260,21 @@
 <li><strong>FTPS</strong>: check that the server address matches the certificate and whether a private CA is required.</li>
 <li>Save the changes and click "Test read/write" again. If it still fails, contact technical support with the exact check message, device SN, console version and backend type.</li>
 </ul>
+</details>
+<details class="failure">
+<summary>Saving an S3 configuration fails with “Virtual-hosted addressing requires a DNS-compatible bucket name”</summary>
+<p><strong>Cause:</strong> the addressing style is Virtual-hosted-style, but the bucket name contains characters that cannot go in a host name, such as capitals or underscores.</p>
+<p><strong>Fix:</strong> check which addressing style the storage service requires. If it supports Path-style, switch to Path-style; if it requires Virtual-hosted-style, use a bucket name with only lowercase letters, digits, hyphens and dots. See <a href="../system/#upload">Upload configuration</a>.</p>
+</details>
+<details class="failure">
+<summary>A COS upload is refused with “factory SN could not be read” or “Factory SN … cannot be used as a COS directory name”</summary>
+<p><strong>Cause:</strong> this COS configuration has "Separate directory per device (factory SN)" on, but the device cannot read its factory SN, or the SN cannot be used as a directory name. The device does not fall back to the shared directory, so data from several devices never mixes. The configuration list shows "factory SN unavailable" for it.</p>
+<p><strong>Fix:</strong> note the SN on the body label and contact technical support. If you need to upload urgently, edit the configuration under System → <a href="../system/#upload">Upload configuration</a>, untick "Separate directory per device" and upload again; the data then goes into the shared directory.</p>
+</details>
+<details class="failure">
+<summary>A COS upload is refused with “This legacy task already has uploads and cannot be split by device”</summary>
+<p><strong>Cause:</strong> this task was already uploaded on an earlier version and keeps its original remote directory, which cannot gain a device level.</p>
+<p><strong>Fix:</strong> to continue into the original directory, edit the COS configuration and untick "Separate directory per device"; to split by device, create a new task and upload from it.</p>
 </details>
 <details class="failure">
 <summary>The LeRobot dataset is larger than expected</summary>

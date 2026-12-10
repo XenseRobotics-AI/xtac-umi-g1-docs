@@ -2132,7 +2132,7 @@
 <li><strong>Cameras</strong>: the camera list, with offline ones marked "(Offline)".</li>
 </ul>
 <p>When reporting a fault, note the device SN and headset serial number, not the IP (it changes).</p>
-<p><strong>Export diagnostics</strong>: click "Export diagnostics" to download an encrypted ZIP (application logs, the kernel log dmesg and version information) and send it to technical support as is; the other information to include is in <a href="../../common/reference/#support">Support and feedback</a>.</p>
+<p><strong>Export diagnostics</strong>: click "Export diagnostics" to download an encrypted ZIP (application logs, the kernel log dmesg, system and collection-service logs from the two previous boots, and version information) and send it to technical support as is; it also helps trace an unexpected restart; the other information to include is in <a href="../../common/reference/#support">Support and feedback</a>.</p>
 <p><strong>Clean up leftover data</strong>: click "Scan data" to list leftover files and empty folders that belong to no valid recording, grouped as "Recording files", "H264 archives" and "Export files". Tick what to remove and click "Delete selected"; the result shows how many were deleted, skipped and failed.</p>
 <ul>
 <li>Deletion cannot be undone.</li>
@@ -2234,12 +2234,12 @@
 <tr>
 <td>S3 object storage</td>
 <td>LeRobot, MCAP</td>
-<td>Bucket, Endpoint, Region, Access Key, Secret Key</td>
+<td>Bucket, addressing style (Path-style / Virtual-hosted-style), Endpoint, Region, Access Key, Secret Key</td>
 </tr>
 <tr>
 <td>Tencent Cloud COS</td>
 <td>LeRobot, MCAP</td>
-<td>Region (such as <code>ap-guangzhou</code>), full bucket name including APPID (such as <code>dataset-1250000000</code>), SecretId, SecretKey, optional path within the bucket</td>
+<td>Region (such as <code>ap-guangzhou</code>), full bucket name including APPID (such as <code>dataset-1250000000</code>), SecretId, SecretKey, optional path within the bucket and "Separate directory per device (factory SN)"</td>
 </tr>
 <tr>
 <td>FTP / FTPS</td>
@@ -2258,11 +2258,11 @@
 </tr>
 </tbody>
 </table>
-<p>Uploads go to <strong><code>&lt;root&gt;/ project name / mode prefix-task name-date /</code></strong>; the device adds the prefix and date (except for STS).</p>
+<p>Uploads go to <strong><code>&lt;root&gt;/ project name / mode prefix-task name-date /</code></strong>; the device adds the prefix and date (except for STS). With "Separate directory per device" on, Tencent Cloud COS adds a factory SN level after the project name.</p>
 <ul>
 <li><strong>ModelScope</strong>: create a token at <a href="https://www.modelscope.cn/my/overview">ModelScope</a> under avatar → Account settings → Access tokens; private repositories are recommended.</li>
-<li><strong>S3</strong>: create the bucket beforehand.</li>
-<li><strong>Tencent Cloud COS</strong>: create the bucket beforehand; HTTPS is used automatically. Set the path (prefix) per data supplier, such as <code>vendors/vendor-a</code>, giving <code>bucket / path / project name / mode prefix-task name-date /</code>; leave it empty for the bucket root. Upload-only accounts work. A task that already has upload records cannot change its path, so a resumed upload never lands in a different directory. Each file can be at most 625 GiB.</li>
+<li><strong>S3</strong>: create the bucket beforehand. Path-style is the usual "Addressing style"; choose Virtual-hosted-style when the storage service requires the bucket name in the host name, in which case the bucket name must follow DNS naming rules. Connection checks, uploads and resumed uploads use the same style, and configurations saved before the upgrade stay on Path-style.</li>
+<li><strong>Tencent Cloud COS</strong>: create the bucket beforehand; HTTPS is used automatically. Set the path (prefix) per data supplier, such as <code>vendors/vendor-a</code>, or leave it empty. With "Separate directory per device (factory SN)" ticked, uploads go to <code>bucket / path / project name / factory SN / mode prefix-task name-date /</code>, so devices sharing one configuration each upload into their own directory. New COS configurations have it ticked; configurations saved before the upgrade keep their original directories until you edit them and tick it. A device whose factory SN cannot be read cannot upload with such a configuration, and the configuration list shows "factory SN unavailable". Tasks with earlier-version upload records cannot turn it on; after switching it, tasks already uploaded start in the new directory, recordings already uploaded in the same format are not uploaded again, and old files are not moved. Upload-only accounts work. Each file can be at most 625 GiB.</li>
 <li><strong>FTP / FTPS</strong>: FTPS is recommended; create the target directory beforehand and write it starting with <code>/</code>.</li>
 <li><strong>NFS</strong>: create the target directory beforehand; the protocol version defaults to "Automatic".</li>
 </ul>
