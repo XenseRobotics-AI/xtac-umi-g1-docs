@@ -59,4 +59,72 @@
 
 头显本体坐标系的三轴与世界系同一约定：X 前（前部相机安装面法线方向）、Y 左、Z 上，右手系。<!-- 待补：原点定义 -->
 
-夹爪的局部坐标系、末端（EEF）定义、追踪器安装位置与从夹爪法兰接口，以 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) 为准（URDF / MJCF / USD 与坐标系说明）。PC 版落盘的 `tcp.*` 即该定义下的夹爪末端；需要自定义时见 [RobotConfig 配置项](../pc/recording.md#robotconfig)。
+夹爪的局部坐标系、末端（EEF）定义、追踪器安装位置与从夹爪法兰接口，以 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) 为准（URDF / MJCF / USD 与坐标系说明），型号与要点见下方[夹爪模型](#gripper-model)。PC 版落盘的 `tcp.*` 即该定义下的夹爪末端；需要自定义时见 [RobotConfig 配置项](../pc/recording.md#robotconfig)。
+
+## 夹爪模型 {#gripper-model}
+
+[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.0** 提供主夹爪（左 / 右）与从夹爪的 URDF、Xacro、MJCF、USD 模型。从夹爪有两款，链接与关节名相同：
+
+| | RS00 从夹爪（当前款） | EL05 从夹爪（早期款，现有设备继续支持） |
+|---|---|---|
+| 指部电机 | RobStride RS00，持续堵转力矩 3.6N·m | RobStride EL05，最大输出力矩 1.1N·m |
+| 左右 | 左右分开建模，每个接口都要指定 `side` | 左右共用一个模型 |
+| ROS 2 包 | `taccap_slave_rs00_description` | `taccap_slave_description` |
+| Python 模块 | `taccap_description.slave_rs00` | `taccap_description.slave` |
+| 质量（不带 / 带转接件） | 0.930 / 0.965kg | 0.750 / 0.785kg |
+| EEF（相对 `taccap_base_link`，米） | `[0.03485, 0, 0.2092578]` | `[0.036575, 0, 0.2009217]` |
+| 与主夹爪的偏差 | 见下方，遥操作需要补偿 | 0.1mm 以内 |
+
+- RS00 从夹爪的质量分布：本体 199g、电机 397g、每根手指 158g、相机 18g、转接件 35g。转接件材质为 `taccap_al6061_t6_anodized`。
+- RS00 的两根手指铰链在 `taccap_base_link` 下的位置：左指 (12.85, +19.925, 56.85) mm，右指 (7.85, −19.925, 56.85) mm。
+- 带转接件的模型以 `taccap_mount_link` 为根，它在 `taccap_base_link` 下方 12mm。
+- 主夹爪的 `<side>_follower_link` 与从夹爪的 `taccap_base_link` 重合。
+
+!!! warning "RS00 从夹爪与主夹爪不对齐"
+    在 `<side>_follower_link` 下（从夹爪减主夹爪），RS00 从夹爪的 EEF 偏 (−1.725, 0, +8.336) mm，腕部相机偏 (−1.80, 0, +8.35) mm。遥操作把主夹爪位姿重定向到 RS00 从夹爪时必须补偿这段偏差。EL05 从夹爪与主夹爪对齐，不需要补偿。
+
+**腕部相机原点**：v0.4.0 起所有型号统一为镜头光心，位于球罩窗口轴线上、窗口圈后方 22.7mm（镜头外表面后方 25.7mm）。
+
+| 型号 | 父系 | v0.4.0 起（米） | v0.4.0 之前（米） |
+|---|---|---|---|
+| RS00 从夹爪 `taccap_camera_link` | `taccap_base_link` | `[-0.02465, 0, 0.06685]` | —（v0.4.0 新增） |
+| EL05 从夹爪 `taccap_camera_link` | `taccap_base_link` | `[-0.02275, 0, 0.0585]` | `[-0.02275, 0, 0.06125]` |
+| 主夹爪 `<side>_camera_link` | `<side>_base_link` | `[-0.02285, 0, 0.047]` | `[-0.02285, 0, 0.04975]` |
+
+EL05 从夹爪和主夹爪的相机原点都沿 −Z 移动了 2.75mm，光学系跟着移动，轴向不变。旧位置是相机电路板上的占位点，在真实相机上标定的外参不受影响。
+
+**安装**。只用 Python 时不需要 ROS：
+
+```bash
+pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
+```
+
+```python
+from taccap_description import master, slave, slave_rs00
+
+slave_rs00.get_urdf_path(side="left", with_mount=True)   # RS00，必须指定 side
+slave.get_urdf_path(with_mount=True)                     # EL05
+master.get_urdf_path(side="right")
+```
+
+`slave_rs00` 还提供 `get_xacro_path()`、`get_mjcf_path(side=...)`、`get_usd_path(side=...)` 与 `get_config_path(side=...)`。
+
+ROS 2（Humble / Jazzy）：
+
+```bash
+cd ~/ws/src && git clone --branch v0.4.0 https://github.com/XenseRobotics-AI/xtac-umi-description.git
+cd ~/ws && rosdep install --from-paths src --ignore-src -y
+colcon build && source install/setup.bash
+ros2 launch taccap_slave_rs00_description display.launch.py side:=left with_mount:=true
+```
+
+把 RS00 从夹爪接到机械臂上：
+
+```xml
+<xacro:include filename="$(find taccap_slave_rs00_description)/urdf/taccap_g1_slave_rs00_macro.xacro"/>
+<xacro:taccap_g1_slave_rs00 side="left" prefix="left_" with_mount="false"/>
+```
+
+EL05 从夹爪用 `$(find taccap_slave_description)/urdf/taccap_g1_slave_macro.xacro` 里的 `<xacro:taccap_g1_slave prefix="right_" with_mount="false"/>`。
+
+**RViz 颜色**：RViz2 用一个链接的第一个材质给它的所有可视件上色。v0.4.0 起各包的 `display.launch.py` 把多出来的可视件挂到固定子链接 `<link>__visual<N>` 上，所以能按材质分色显示。把这些宏嵌进自己的机器人模型时，可以复用 launch 文件里的 `one_visual_per_link()`。

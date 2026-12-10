@@ -88,7 +88,7 @@
 
     ![从夹爪法兰安装尺寸](../assets/hardware/follower-flange-2.webp){ width="420" }
 
-转接件孔位、安装坐标系与夹爪模型（URDF / MJCF / USD）见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)。
+转接件孔位、安装坐标系与夹爪模型（URDF / MJCF / USD）见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)；RS00 与 EL05 两款从夹爪的区别见[夹爪模型](coordinates.md#gripper-model)。
 
 ### 电源与通信连接
 
