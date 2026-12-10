@@ -1868,7 +1868,7 @@
 
 
 <h1 id="follower-gripper-overview">Follower gripper overview<a class="headerlink" href="#follower-gripper-overview" title="锚点链接">¶</a></h1>
-<p>The follower gripper mounts on the robot's end effector, opens and closes under motor drive, and performs the motion captured with the leader gripper. This chapter shows how to control it with the <code>xense.taccap</code> SDK. It is written against <a href="https://github.com/XenseRobotics-AI/taccap-gripper">TacCap-Gripper</a> <strong>v0.5.1</strong> and applies to both the Backpack Kit and the Developer Kit; features marked “0.4.4 and later” need 0.4.4 or newer.</p>
+<p>The follower gripper mounts on the robot's end effector, opens and closes under motor drive, and performs the motion captured with the leader gripper. This chapter shows how to control it with the <code>xense.taccap</code> SDK. It is written against <a href="https://github.com/XenseRobotics-AI/taccap-gripper">TacCap-Gripper</a> and applies to both the Backpack Kit and the Developer Kit. There are two follower models: the <strong>RS00</strong> (current) needs SDK <strong>0.5.2</strong> and gripper firmware <strong>1.3.3</strong>; the <strong>EL05</strong> (earlier, still supported for existing units) is used with SDK <strong>0.5.1</strong> and gripper firmware <strong>1.3.1</strong>. Both are used the same way; where they differ, each page says so; features marked “0.4.4 and later” need 0.4.4 or newer.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/product/follower-scene-front.webp" data-desc-position="bottom"><img alt="XTac UMI G1 follower gripper" src="../../assets/product/follower-scene-front.webp" width="720"></a></p>
 <h2 id="vs-leader">How it differs from the leader gripper<a class="headerlink" href="#vs-leader" title="锚点链接">¶</a></h2>
 <table>
@@ -1888,7 +1888,7 @@
 <tr>
 <td>Motor</td>
 <td>None</td>
-<td>RobStride EL05</td>
+<td>RobStride RS00 (current) or EL05 (earlier)</td>
 </tr>
 <tr>
 <td>Power</td>
@@ -1916,32 +1916,39 @@
 <td><code>s</code></td>
 </tr>
 <tr>
-<td>Firmware bundled with SDK 0.5.1</td>
-<td>1.3.1</td>
-<td>1.3.1</td>
+<td>Gripper firmware</td>
+<td>Paired with RS00: 1.3.3 (SDK 0.5.2); paired with EL05: 1.3.1 (SDK 0.5.1)</td>
+<td>RS00: 1.3.3 (SDK 0.5.2); EL05: 1.3.1 (SDK 0.5.1)</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Leader and follower grippers use separate firmware images under a shared version numbering scheme. The current version for both is <strong>1.3.1</strong>.</li>
+<li>Leader and follower grippers use separate firmware images with independent version numbers. The two images bundled with SDK 0.5.2 both happen to be <strong>1.3.3</strong>, and those bundled with SDK 0.5.1 are both <strong>1.3.1</strong>.</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/product/follower-five-views.webp" data-desc-position="bottom"><img alt="Follower gripper, five views" src="../../assets/product/follower-five-views.webp" width="720"></a></p>
 <h2 id="sn">Serial number<a class="headerlink" href="#sn" title="锚点链接">¶</a></h2>
 <p>Taking <code>TCGU01A24A0001s</code> as an example:</p>
 <ul>
 <li>The <strong>last letter</strong> is the role: <code>m</code> = leader gripper, <code>s</code> = follower gripper. Use it to pick the image when flashing firmware.</li>
-<li>The <strong>last digit of the running number</strong>, just before the role letter (<code>1</code> here), gives the side: odd = left, even = right. The follower gripper is mechanically not side-specific; the software uses this to tell two follower grippers apart.</li>
+<li>The <strong>last digit of the running number</strong>, just before the role letter (<code>1</code> here), gives the side: odd = left, even = right. The EL05 follower is mechanically not side-specific, and the software uses this to tell two of them apart; the left and right RS00 followers are different models (gear train mirror-mounted, opening in opposite directions), so mount each on its own side.</li>
 </ul>
 <h2 id="motor-model">Motor<a class="headerlink" href="#motor-model" title="锚点链接">¶</a></h2>
 <table>
 <thead>
 <tr>
+<th>Model</th>
 <th>Continuous stall rating</th>
 <th>Max. speed</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>RS00 (current)</td>
+<td>3.6N·m</td>
+<td>33rad/s</td>
+</tr>
+<tr>
+<td>EL05 (earlier)</td>
 <td>1.1N·m</td>
 <td>50rad/s</td>
 </tr>
@@ -1963,7 +1970,7 @@
 <li>Write your own program: <a href="api/">API and examples</a></li>
 <li>Upgrade the firmware: <a href="firmware/">Firmware and motor upgrades</a></li>
 <li>When something goes wrong: <a href="troubleshooting/">Follower gripper troubleshooting</a></li>
-<li>Add it to your robot model: <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> (URDF, Xacro, MJCF, USD; ROS 2 supported)</li>
+<li>Add it to your robot model: <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> (URDF, Xacro, MJCF, USD; ROS 2 supported); for the two follower models see <a href="../common/coordinates/#gripper-model">Gripper models</a></li>
 </ol>
 
 

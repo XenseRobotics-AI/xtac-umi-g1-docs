@@ -1988,8 +1988,12 @@
 </thead>
 <tbody>
 <tr>
+<td>1.3.3</td>
+<td>随 SDK 0.5.2 附带，<strong>RS00 从夹爪</strong>使用这一版，使用命令集 V2.12。修复 1125Hz IMU 采样丢点，以及失能后电机偶发被重新使能的问题。</td>
+</tr>
+<tr>
 <td>1.3.1</td>
-<td>随 SDK 0.5.0 / 0.5.1 附带，使用命令集 V2.11。640×480 与 1920×1080 分别存储鱼眼标定。<br>新版支持 IMU 校准及磁力计数据采集，并优化初始化和回零。</td>
+<td>随 SDK 0.5.0 / 0.5.1 附带，<strong>EL05 从夹爪</strong>使用这一版，使用命令集 V2.11。640×480 与 1920×1080 分别存储鱼眼标定。<br>新版支持 IMU 校准及磁力计数据采集，并优化初始化和回零。</td>
 </tr>
 <tr>
 <td>1.2.17</td>
@@ -2033,7 +2037,8 @@
 </span></code></pre></div>
 <ul>
 <li>接着多只从夹爪、只刷其中一只时，在角色后加左右：<code>python python/examples/ota_update.py slave left</code>（SDK 0.5.0 起）。</li>
-<li>刷写约 1 秒，之后夹爪自动重启。升级至 1.3.1 会保留电机参数、电机型号、夹爪配置和原有 640×480 标定。旧设备的 1920×1080 标定槽为空，使用前请完成对应标定。</li>
+<li>用与从夹爪型号对应的 SDK 刷写：RS00 用 SDK 0.5.2（刷入 1.3.3），EL05 用 SDK 0.5.1（刷入 1.3.1）。</li>
+<li>刷写约 1 秒，之后夹爪自动重启。升级至 1.3.1 及以上会保留电机参数、电机型号、夹爪配置和原有 640×480 标定。旧设备的 1920×1080 标定槽为空，使用前请完成对应标定。</li>
 <li>脚本发现固件与夹爪角色不符时会拒绝刷写，<strong>不要加 <code>--force</code> 强制</strong>。</li>
 <li>刷写中断不会损坏夹爪，原固件继续运行，重新刷一次即可。</li>
 </ul>
@@ -2057,7 +2062,7 @@
 <p>刷写技术支持提供的固件文件：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>python/examples/motor_ota_update.py<span class="w"> </span>el05-1.0.5.0.4.bin<span class="w"> </span>left<span class="w"> </span>--model<span class="w"> </span>EL05
 </span></code></pre></div>
-<p>按提示输入 <code>yes</code> 开始刷写；提示 <code>confirm the nameplate</code> 时，确认电机铭牌是 EL05 即可。</p>
+<p>这是 EL05 的示例；RS00 电机使用技术支持提供的 RS00 固件文件。按提示输入 <code>yes</code> 开始刷写；提示 <code>confirm the nameplate</code> 时，确认电机铭牌与型号一致即可。</p>
 </li>
 <li>
 <p>断电重启。夹爪上电后能正常自己开合一次，说明升级成功。
@@ -2076,7 +2081,28 @@
 </li>
 </ol>
 <h2 id="motor-version">电机固件版本<a class="headerlink" href="#motor-version" title="锚点链接">¶</a></h2>
-<p>SDK 0.5.1 随包提供 EL05 电机固件 <strong>1.0.5.0.4</strong>。EL05 要求 1.0.5.0.4 或以上，低版本可能导致速度反馈异常或运动抖动。按<a href="../../common/reference/#support">技术支持</a>指引获取所需文件并升级。</p>
+<table>
+<thead>
+<tr>
+<th>电机</th>
+<th>最低电机固件</th>
+<th>低版本的症状</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RS00</td>
+<td>0.0.3.32</td>
+<td>运动抖动</td>
+</tr>
+<tr>
+<td>EL05</td>
+<td>1.0.5.0.4（随 SDK 附带）</td>
+<td>速度反馈异常</td>
+</tr>
+</tbody>
+</table>
+<p>SDK 随包提供 EL05 电机固件 <strong>1.0.5.0.4</strong>，不附带 RS00 电机固件。需要升级时按<a href="../../common/reference/#support">技术支持</a>指引获取所需文件。</p>
 <p>查看版本（不要在控制运行时执行，读取可能让电机停下；需要夹爪固件 1.2.14 及以上）：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>

@@ -1988,8 +1988,12 @@
 </thead>
 <tbody>
 <tr>
+<td>1.3.3</td>
+<td>Bundled with SDK 0.5.2; the version for the <strong>RS00 follower</strong>. Uses command set V2.12. Fixes lost IMU samples at 1125Hz and an occasional re-enable of the motor after it was disabled.</td>
+</tr>
+<tr>
 <td>1.3.1</td>
-<td>Bundled with SDK 0.5.0 / 0.5.1 and uses command set V2.11. Stores separate fisheye calibration for 640×480 and 1920×1080.<br>Adds IMU calibration and magnetometer capture, and improves initialization and homing.</td>
+<td>Bundled with SDK 0.5.0 / 0.5.1; the version for the <strong>EL05 follower</strong>. Uses command set V2.11. Stores separate fisheye calibration for 640×480 and 1920×1080.<br>Adds IMU calibration and magnetometer capture, and improves initialization and homing.</td>
 </tr>
 <tr>
 <td>1.2.17</td>
@@ -2033,7 +2037,8 @@
 </span></code></pre></div>
 <ul>
 <li>With several follower grippers connected, to flash just one of them, add the side after the role: <code>python python/examples/ota_update.py slave left</code> (SDK 0.5.0 and later).</li>
-<li>Flashing takes about one second, then the gripper restarts automatically. Upgrading to 1.3.1 preserves motor parameters, motor model, gripper settings, and existing 640×480 calibration. Upgraded devices have an empty 1920×1080 calibration slot. Calibrate that resolution before use.</li>
+<li>Flash with the SDK that matches the follower model: SDK 0.5.2 for the RS00 (flashes 1.3.3), SDK 0.5.1 for the EL05 (flashes 1.3.1).</li>
+<li>Flashing takes about one second, then the gripper restarts automatically. Upgrading to 1.3.1 or later preserves motor parameters, motor model, gripper settings, and existing 640×480 calibration. Upgraded devices have an empty 1920×1080 calibration slot. Calibrate that resolution before use.</li>
 <li>If the script finds that the firmware does not match the gripper's role it refuses to flash. <strong>Do not force it with <code>--force</code>.</strong></li>
 <li>An interrupted flash does not damage the gripper; the original firmware keeps running, and you can simply flash again.</li>
 </ul>
@@ -2057,7 +2062,7 @@ Without a power-cycle the gripper appears to work normally but silently loses da
 <p>Flash the firmware file provided by technical support:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>python/examples/motor_ota_update.py<span class="w"> </span>el05-1.0.5.0.4.bin<span class="w"> </span>left<span class="w"> </span>--model<span class="w"> </span>EL05
 </span></code></pre></div>
-<p>Type <code>yes</code> when prompted to start flashing; when it prompts <code>confirm the nameplate</code>, just confirm that the motor's nameplate reads EL05.</p>
+<p>This is the EL05 example; for an RS00 motor, use the RS00 firmware file from technical support. Type <code>yes</code> when prompted to start flashing; when it prompts <code>confirm the nameplate</code>, confirm that the motor's nameplate matches the model.</p>
 </li>
 <li>
 <p>Power-cycle. If the gripper opens and closes once by itself after power-on, the upgrade succeeded.
@@ -2076,7 +2081,28 @@ Without a power-cycle the gripper appears to work normally but silently loses da
 </li>
 </ol>
 <h2 id="motor-version">Motor firmware version<a class="headerlink" href="#motor-version" title="锚点链接">¶</a></h2>
-<p>SDK 0.5.1 ships EL05 motor firmware <strong>1.0.5.0.4</strong>. EL05 requires 1.0.5.0.4 or later. Older versions may cause irregular speed feedback or motion jitter. Contact <a href="../../common/reference/#support">technical support</a> for the required file and upgrade guidance.</p>
+<table>
+<thead>
+<tr>
+<th>Motor</th>
+<th>Minimum motor firmware</th>
+<th>Symptom on older versions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RS00</td>
+<td>0.0.3.32</td>
+<td>Motion jitter</td>
+</tr>
+<tr>
+<td>EL05</td>
+<td>1.0.5.0.4 (bundled with the SDK)</td>
+<td>Irregular speed feedback</td>
+</tr>
+</tbody>
+</table>
+<p>The SDK ships EL05 motor firmware <strong>1.0.5.0.4</strong>; it does not include RS00 motor firmware. When an upgrade is needed, contact <a href="../../common/reference/#support">technical support</a> for the file and guidance.</p>
 <p>Check the version (do not run this while control is running; the read may stop the motor; requires gripper firmware 1.2.14 or later):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>

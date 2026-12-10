@@ -2162,7 +2162,7 @@
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">path/to/TacCap-Gripper</span><span class="w"> </span><span class="s">taccap-gripper-build</span><span class="p">)</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_target</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">taccap_core</span><span class="p">)</span>
 </span></code></pre></div>
-<p>编译使用上面单独安装时创建的 <code>taccap</code> 环境，其中已含全部编译依赖。C++ 接口与 Python 同名，位于 <code>xense::taccap</code> 命名空间。ROS 2 里的夹爪模型（URDF / Xacro）见 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>。</p>
+<p>编译使用上面单独安装时创建的 <code>taccap</code> 环境，其中已含全部编译依赖。C++ 接口与 Python 同名，位于 <code>xense::taccap</code> 命名空间。ROS 2 里的夹爪模型（URDF / Xacro）见 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>，安装与用法见<a href="../common/coordinates/#gripper-model">夹爪模型</a>。</p>
 <h2 id="api">API 要点<a class="headerlink" href="#api" title="锚点链接">¶</a></h2>
 <p>示例为 Python；完整说明可用 <code>help()</code> 查看，例如 <code>help(t.FollowerGripper)</code>。</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xense.taccap</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">t</span>

@@ -1986,7 +1986,7 @@
 <p><strong>Fix</strong>: <a href="../firmware/#mcu-ota">upgrade the gripper firmware</a> to the version bundled with the SDK, then power-cycle.</p>
 </details>
 <details class="failure">
-<summary><code>hello()</code> shows a version other than 0.5.1, or <code>import</code> fails</summary>
+<summary><code>hello()</code> shows a version that does not match the follower model (0.5.2 for RS00, 0.5.1 for EL05), or <code>import</code> fails</summary>
 <p><strong>Cause</strong>: the wrong environment is active, the SDK was not rebuilt, or (Developer Kit collection environment) the submodule was not updated.</p>
 <p><strong>Fix</strong>:</p>
 <ul>
@@ -2008,14 +2008,20 @@
 <p><strong>Fix</strong>: close other programs using the gripper, try another cable or USB port, power-cycle, and run the self-check again.</p>
 </details>
 <details class="failure">
-<summary><code>get_spec()</code> shows a motor other than EL05</summary>
-<p><strong>Fix</strong>: stop using the gripper and contact <a href="../../common/reference/#support">technical support</a>.</p>
+<summary><code>get_spec()</code> shows a motor model that does not match the nameplate</summary>
+<p><code>get_spec()</code> should show the model on the nameplate: RS00 (current) or EL05 (earlier).</p>
+<p><strong>Fix</strong>: if they differ, stop using the gripper and contact <a href="../../common/reference/#support">technical support</a>.</p>
+</details>
+<details class="failure">
+<summary>An RS00 follower warns about the motor CAN ID on open, or force-position control does not close fully</summary>
+<p><strong>Cause</strong>: the RS00 follower's motor CAN ID must be 17 (left) / 18 (right), not the factory default 127. The EL05 is not affected.</p>
+<p><strong>Fix</strong>: contact <a href="../../common/reference/#support">technical support</a> to set it.</p>
 </details>
 <h2 id="start-errors">Errors when starting control<a class="headerlink" href="#start-errors" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>Error <code>ValueError: ... exceeds ...</code> or <code>RuntimeError: ... stored motor startup torque limit ...</code></summary>
 <p><strong>Cause</strong>: a torque value in the controller configuration exceeds the motor's rating.</p>
-<p><strong>Fix</strong>: generate the configuration with <code>for_spec(g.motor.get_spec())</code> and keep the grip force at or below 1.1N·m. If the error persists, contact <a href="../../common/reference/#support">technical support</a>.</p>
+<p><strong>Fix</strong>: generate the configuration with <code>for_spec(g.motor.get_spec())</code> and keep the grip force at or below the motor's continuous stall rating (RS00 3.6N·m, EL05 1.1N·m). If the error persists, contact <a href="../../common/reference/#support">technical support</a>.</p>
 </details>
 <details class="failure">
 <summary>Error <code>SysBusy</code> immediately after power-on, or the motor does not respond</summary>
