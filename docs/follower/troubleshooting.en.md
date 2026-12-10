@@ -25,7 +25,7 @@ Run the [self-check](setup.md#self-check) first; most problems can be identified
 
     **Fix**: [upgrade the gripper firmware](firmware.md#mcu-ota) to the version bundled with the SDK, then power-cycle.
 
-??? failure "`hello()` shows a version other than 0.5.1, or `import` fails"
+??? failure "`hello()` shows a version that does not match the follower model (0.5.2 for RS00, 0.5.1 for EL05), or `import` fails"
     **Cause**: the wrong environment is active, the SDK was not rebuilt, or (Developer Kit collection environment) the submodule was not updated.
 
     **Fix**:
@@ -48,15 +48,22 @@ Run the [self-check](setup.md#self-check) first; most problems can be identified
 ??? failure "The data frame rate is well below 100Hz, or `OK` is not shown"
     **Fix**: close other programs using the gripper, try another cable or USB port, power-cycle, and run the self-check again.
 
-??? failure "`get_spec()` shows a motor other than EL05"
-    **Fix**: stop using the gripper and contact [technical support](../common/reference.md#support).
+??? failure "`get_spec()` shows a motor model that does not match the nameplate"
+    `get_spec()` should show the model on the nameplate: RS00 (current) or EL05 (earlier).
+
+    **Fix**: if they differ, stop using the gripper and contact [technical support](../common/reference.md#support).
+
+??? failure "An RS00 follower warns about the motor CAN ID on open, or force-position control does not close fully"
+    **Cause**: the RS00 follower's motor CAN ID must be 17 (left) / 18 (right), not the factory default 127. The EL05 is not affected.
+
+    **Fix**: contact [technical support](../common/reference.md#support) to set it.
 
 ## Errors when starting control {#start-errors}
 
 ??? failure "Error `ValueError: ... exceeds ...` or `RuntimeError: ... stored motor startup torque limit ...`"
     **Cause**: a torque value in the controller configuration exceeds the motor's rating.
 
-    **Fix**: generate the configuration with `for_spec(g.motor.get_spec())` and keep the grip force at or below 1.1N·m. If the error persists, contact [technical support](../common/reference.md#support).
+    **Fix**: generate the configuration with `for_spec(g.motor.get_spec())` and keep the grip force at or below the motor's continuous stall rating (RS00 3.6N·m, EL05 1.1N·m). If the error persists, contact [technical support](../common/reference.md#support).
 
 ??? failure "Error `SysBusy` immediately after power-on, or the motor does not respond"
     **Cause**: for about 10 seconds after power-on, the gripper is calibrating itself.

@@ -122,7 +122,7 @@ Which point of the exposure the timestamps stand for is in the channel metadata 
 | Parent → child | `umi` | `pico-stereo` | `pico-mono` | Source |
 |---|---|---|---|---|
 | `{left,right}_tracker` → `{left,right}_tcp` | Required | Required | Required | each gripper's tracker-to-TCP extrinsic, as used at the start of the recording |
-| `{left,right}_tcp` → `{left,right}_wrist_optical` | Required | Required | Required | design values from the gripper model ([XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)), not a per-unit calibration |
+| `{left,right}_tcp` → `{left,right}_wrist_optical` | Required | Required | Required | design values from the gripper model, with the origin at the lens optical centre, matching the [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) v0.4.0 models (see [Gripper models](../common/coordinates.md#gripper-model)); not a per-unit calibration |
 | `head` → `head_{left,right}_optical` | — | Required | — | camera extrinsics reported by the headset, converted into `head` |
 | `head` → `head_optical` | — | — | Required | as above |
 

@@ -38,18 +38,22 @@ The frame rate used during collection can be set as needed: Backpack Kit XHE rec
 
 ## Follower gripper {#follower}
 
-| Parameter | Specification |
-|---|---|
-| Structure | Two-finger gripper, mounted on the robot's end effector |
-| Dimensions | 200 × 157 × 111mm (L × W × H), see the drawing below |
-| Motor | RobStride EL05 |
-| Maximum output torque | 1.1N·m |
-| Opening angle | 0–70° |
-| Control | Impedance control (default), force-position control |
-| Connector and power | USB Type-C for communication + 24V power adapter (24V 2.5A) |
-| Operating temperature | 0–50°C |
+There are two follower models: **RS00** (current) and **EL05** (earlier, still supported for existing units). They differ in the finger motor and in the SDK and firmware they need; everything else is the same.
 
-![Follower gripper dimensions (mm)](../assets/product/follower-dimensions.webp){ width="760" }
+| Parameter | RS00 follower (current) | EL05 follower (earlier) |
+|---|---|---|
+| Structure | Two-finger gripper, mounted on the robot's end effector | Same |
+| Dimensions | Slightly longer than the EL05; see [Gripper models](../common/coordinates.md#gripper-model) | 200 × 157 × 111mm (L × W × H), see the drawing below |
+| Motor | RobStride RS00 | RobStride EL05 |
+| Continuous stall torque | 3.6N·m | 1.1N·m |
+| Left / right | The left and right units are different models (gear train mirror-mounted) | Either side |
+| Opening angle | 0–70° | Same |
+| Control | Impedance control (default), force-position control | Same |
+| Connector and power | USB Type-C for communication + 24V power adapter (24V 2.5A) | Same |
+| SDK and gripper firmware | TacCap-Gripper SDK 0.5.2, firmware 1.3.3 | TacCap-Gripper SDK 0.5.1, firmware 1.3.1 |
+| Operating temperature | 0–50°C | Same |
+
+![EL05 follower gripper dimensions (mm)](../assets/product/follower-dimensions.webp){ width="760" }
 
 How to use it is in [Follower gripper](../follower/index.md); the flange interface, frames and 3D models are in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description), and the model differences between the RS00 and EL05 followers are in [Gripper models](../common/coordinates.md#gripper-model).
 
