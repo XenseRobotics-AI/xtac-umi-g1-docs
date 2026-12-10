@@ -91,7 +91,7 @@ The gripper's local frames, end-effector (EEF) definition, tracker mounting posi
 | EL05 follower `taccap_camera_link` | `taccap_base_link` | `[-0.02275, 0, 0.0585]` | `[-0.02275, 0, 0.06125]` |
 | Leader `<side>_camera_link` | `<side>_base_link` | `[-0.02285, 0, 0.047]` | `[-0.02285, 0, 0.04975]` |
 
-On the EL05 follower and the leader, the camera origin moves 2.75mm along −Z; the optical frames move with it and the axes are unchanged. The old point was a placeholder on the camera PCB, so extrinsics calibrated on the real camera are unaffected.
+On the EL05 follower and the leader, the camera origin moves 2.75mm along −Z; the optical frames move with it and the axes are unchanged. The old point was a placeholder on the camera PCB. Only the frames in URDF / MJCF / USD moved: the wrist-camera extrinsics in Backpack Kit XHE recordings (`{left,right}_tcp` → `{left,right}_wrist_optical`) have always used the lens optical centre, so recorded data needs no correction, and extrinsics calibrated on the real camera are unaffected.
 
 **Installation**. Python only, no ROS needed:
 

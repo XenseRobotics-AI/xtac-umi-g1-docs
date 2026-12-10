@@ -8,7 +8,8 @@ The `[fw]` line of the [self-check](setup.md#self-check) output is the gripper f
 
 | Gripper firmware version | Notes |
 |---|---|
-| 1.3.1 | Bundled with SDK 0.5.0 / 0.5.1 and uses command set V2.11. Stores separate fisheye calibration for 640×480 and 1920×1080.<br>Adds IMU calibration and magnetometer capture, and improves initialization and homing. |
+| 1.3.3 | Bundled with SDK 0.5.2; the version for the **RS00 follower**. Uses command set V2.12. Fixes lost IMU samples at 1125Hz and an occasional re-enable of the motor after it was disabled. |
+| 1.3.1 | Bundled with SDK 0.5.0 / 0.5.1; the version for the **EL05 follower**. Uses command set V2.11. Stores separate fisheye calibration for 640×480 and 1920×1080.<br>Adds IMU calibration and magnetometer capture, and improves initialization and homing. |
 | 1.2.17 | Bundled with SDK 0.4.5 / 0.4.6; upgrade to 1.3.1; device timestamps use a 1MHz timebase, so the host needs SDK 0.4.5 or newer |
 | 1.2.16 | Bundled with SDK 0.4.3 / 0.4.4, fine to use |
 | 1.2.11 – 1.2.15 | Usable, upgrade recommended |
@@ -36,7 +37,8 @@ python python/examples/follower_status.py left
 ```
 
 - With several follower grippers connected, to flash just one of them, add the side after the role: `python python/examples/ota_update.py slave left` (SDK 0.5.0 and later).
-- Flashing takes about one second, then the gripper restarts automatically. Upgrading to 1.3.1 preserves motor parameters, motor model, gripper settings, and existing 640×480 calibration. Upgraded devices have an empty 1920×1080 calibration slot. Calibrate that resolution before use.
+- Flash with the SDK that matches the follower model: SDK 0.5.2 for the RS00 (flashes 1.3.3), SDK 0.5.1 for the EL05 (flashes 1.3.1).
+- Flashing takes about one second, then the gripper restarts automatically. Upgrading to 1.3.1 or later preserves motor parameters, motor model, gripper settings, and existing 640×480 calibration. Upgraded devices have an empty 1920×1080 calibration slot. Calibrate that resolution before use.
 - If the script finds that the firmware does not match the gripper's role it refuses to flash. **Do not force it with `--force`.**
 - An interrupted flash does not damage the gripper; the original firmware keeps running, and you can simply flash again.
 
@@ -64,7 +66,7 @@ This requires gripper firmware 1.2.8 or later. The motor does not need to be rem
     python python/examples/motor_ota_update.py el05-1.0.5.0.4.bin left --model EL05
     ```
 
-    Type `yes` when prompted to start flashing; when it prompts `confirm the nameplate`, just confirm that the motor's nameplate reads EL05.
+    This is the EL05 example; for an RS00 motor, use the RS00 firmware file from technical support. Type `yes` when prompted to start flashing; when it prompts `confirm the nameplate`, confirm that the motor's nameplate matches the model.
 
 4. Power-cycle. If the gripper opens and closes once by itself after power-on, the upgrade succeeded.
    With gripper firmware 1.2.14 or later, the script records the new motor firmware version in the gripper after flashing, so you can [check it](#motor-version) at any time afterwards.
@@ -82,7 +84,12 @@ This requires gripper firmware 1.2.8 or later. The motor does not need to be rem
 
 ## Motor firmware version {#motor-version}
 
-SDK 0.5.1 ships EL05 motor firmware **1.0.5.0.4**. EL05 requires 1.0.5.0.4 or later. Older versions may cause irregular speed feedback or motion jitter. Contact [technical support](../common/reference.md#support) for the required file and upgrade guidance.
+| Motor | Minimum motor firmware | Symptom on older versions |
+|---|---|---|
+| RS00 | 0.0.3.32 | Motion jitter |
+| EL05 | 1.0.5.0.4 (bundled with the SDK) | Irregular speed feedback |
+
+The SDK ships EL05 motor firmware **1.0.5.0.4**; it does not include RS00 motor firmware. When an upgrade is needed, contact [technical support](../common/reference.md#support) for the file and guidance.
 
 Check the version (do not run this while control is running; the read may stop the motor; requires gripper firmware 1.2.14 or later):
 
