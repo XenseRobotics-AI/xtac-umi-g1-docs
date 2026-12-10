@@ -62,10 +62,11 @@ The repositories below belong to the Developer Kit (apart from the gripper model
 
 ## Documentation version and matching software {#doc-version}
 
-The page footer shows the documentation version, which is independent of software and firmware versions. The table records the component versions at each documentation release; what changed in each version is in the [Release notes](release-notes.md). This update covers Collector 0.5.0, XTac UMI XR 0.4.6, TacCap SDK 0.5.0, leader and follower firmware 1.3.1, `xense-taccap-lerobot` 0.1.6, and `lerobot-xense` 0.5.1. Before upgrading, check the [Backpack Kit compatibility requirements](../backpack/versions.md#baseline) or [Developer Kit requirements](../pc/versions.md#required).
+The page footer shows the documentation version, which is independent of software and firmware versions. The table records the component versions at each documentation release; what changed in each version is in the [Release notes](release-notes.md). This update covers Collector 0.5.4, XTac UMI XR 0.4.9, TacCap SDK 0.5.2 (bundling leader and follower firmware 1.3.3; the EL05 follower stays on SDK 0.5.1 and firmware 1.3.1), `xense-taccap-lerobot` 0.1.6, and `lerobot-xense` 0.5.1. Before upgrading, check the [Backpack Kit compatibility requirements](../backpack/versions.md#baseline) or [Developer Kit requirements](../pc/versions.md#required).
 
 | Docs version | xense-taccap-lerobot (Developer Kit collection) | XTac UMI XR (headset app) | XTac UMI Collector (Backpack Kit collection unit) | TacCap-Gripper SDK (gripper SDK) |
 |---|---|---|---|---|
+| v0.1.5 | v0.1.6 | 0.4.9 | 0.5.4 | 0.5.2 (EL05 follower 0.5.1) |
 | v0.1.4 | v0.1.6 | 0.4.6 | 0.5.0 | 0.5.1 |
 | v0.1.3 | v0.1.6 | 0.3.9 | 0.4.7 | 0.4.6 |
 | v0.1.2 | v0.1.5 | 0.3.6 | 0.4.6 | 0.4.5 |

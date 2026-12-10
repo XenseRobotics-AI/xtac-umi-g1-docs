@@ -2,8 +2,8 @@
 
 各文档版本的配套软件与主要改动。软件自身的变更见[背包版版本](../backpack/versions.md#history)、[PC 版版本](../pc/versions.md#whats-new)与 [SDK 迁移](../sdk/index.md#migrate)。
 
-<!-- TODO: 文档版本号、发布日期与锚点（发版时定，同时更新 mkdocs.yml 页脚与 reference.md 配套表） -->
-## 待发布 {#unreleased}
+<!-- TODO: 发布日期（发版时把「待发布」改为实际日期） -->
+## v0.1.5（待发布） {#v015}
 
 配套：Collector 0.5.4、XR 0.4.9、SDK 0.5.1（EL05 从夹爪，固件 1.3.1）/ 0.5.2（RS00 从夹爪，固件 1.3.3）、数采 v0.1.6。
 

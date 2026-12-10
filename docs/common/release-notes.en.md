@@ -2,8 +2,8 @@
 
 Matching software and main changes for each documentation version. Changes to the software itself are in [Backpack Kit versions](../backpack/versions.md#history), [Developer Kit versions](../pc/versions.md#whats-new) and [SDK migration](../sdk/index.md#migrate).
 
-<!-- TODO: 文档版本号、发布日期与锚点（发版时定，同时更新 mkdocs.yml 页脚与 reference.md 配套表） -->
-## Unreleased {#unreleased}
+<!-- TODO: release date (replace "unreleased" with the actual date at release) -->
+## v0.1.5 (unreleased) {#v015}
 
 Matching: Collector 0.5.4, XR 0.4.9, SDK 0.5.1 (EL05 follower, firmware 1.3.1) / 0.5.2 (RS00 follower, firmware 1.3.3), collection v0.1.6.
 
