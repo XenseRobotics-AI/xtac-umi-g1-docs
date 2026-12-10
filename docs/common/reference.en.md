@@ -57,7 +57,7 @@ The repositories below belong to the Developer Kit (apart from the gripper model
 | Gripper SDK `TacCap-Gripper` | <https://github.com/XenseRobotics-AI/taccap-gripper> | Submodule `third_party/taccap-gripper/`; SDK docs in `docs/` |
 | Tracker PC service `XenseVR-PC-Service` | <https://github.com/XenseRobotics-AI/xensevr-pc-service> | Not a submodule; installed as a `.deb` into `/opt/apps/roboticsservice`, see [One-shot install](../pc/install.md#24) |
 | Visuotactile sensor SDK `xensesdk` | <https://github.com/XenseRobotics/xensesdk> | [Docs site](https://docs.xenserobotics.com/) |
-| Gripper models `XTac-UMI-Description` | <https://github.com/XenseRobotics-AI/xtac-umi-description> | URDF, Xacro, MJCF and USD models of the leader (left / right) and follower grippers, including the follower flange adapter; for ROS 2 and plain Python |
+| Gripper models `XTac-UMI-Description` | <https://github.com/XenseRobotics-AI/xtac-umi-description> | URDF, Xacro, MJCF and USD models of the leader (left / right) and follower grippers (RS00, current; EL05, earlier), including the follower flange adapter; for ROS 2 and plain Python; current release v0.4.0, key values in [Gripper models](coordinates.md#gripper-model) |
 | Local viewer `xense-lerobot-viewer` | <https://github.com/XenseRobotics-AI/xense-lerobot-viewer> | Open source; browse a local LeRobot dataset in the browser |
 
 ## Documentation version and matching software {#doc-version}

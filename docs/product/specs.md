@@ -51,7 +51,7 @@
 
 ![从夹爪外形尺寸（mm）](../assets/product/follower-dimensions.webp){ width="760" }
 
-使用见[从夹爪](../follower/index.md)；法兰接口、坐标系与三维模型见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)。
+使用见[从夹爪](../follower/index.md)；法兰接口、坐标系与三维模型见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)，RS00 与 EL05 两款从夹爪的模型差异见[夹爪模型](../common/coordinates.md#gripper-model)。
 
 ## 定位与同步 {#tracking}
 
