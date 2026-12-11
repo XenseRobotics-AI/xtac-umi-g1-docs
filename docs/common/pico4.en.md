@@ -43,7 +43,7 @@ Otherwise, screen-off or sleep between episodes (also triggered by taking the he
 
 XTac UMI XR must be **0.4.6 or later**; the latest release is **0.4.9**. Obtain the latest APK from [technical support](reference.md#support) and use the headset's file manager to install or upgrade it. Update the headset app separately; for the Backpack Kit, upgrade the backpack to Collector 0.5.4 first, then upgrade XTac UMI XR.
 
-Collector 0.5.0 has two headset video modes only: stereo at **1280×960** per eye and right eye only at **1920×1440**, both at 30fps. See [project settings](../backpack/monitor-record.md#project-task). These features need XTac UMI XR 0.4.6 or later.
+From Collector 0.5.0 there are two headset video modes only: stereo at **1280×960** per eye and right eye only at **1920×1440**, both at 30fps. See [project settings](../backpack/monitor-record.md#project-task). These features need XTac UMI XR 0.4.6 or later.
 
 From Collector 0.5.4, XHE projects can have the headset encode its own video as H.264, recorded as received. This needs XTac UMI XR **0.4.9** or later. Collector 0.5.4 offers H.264 only, not H.265 from the headset. Older headset app versions still work, and the backpack keeps encoding the headset video.
 

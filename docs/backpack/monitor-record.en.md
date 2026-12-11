@@ -6,7 +6,7 @@ description: Before recording, confirm the views, poses, gripper opening and dis
 
 This page covers the console's "Live monitoring" page. Button gestures, LED patterns and voice prompts are in [Gripper buttons, LEDs and voice](gripper.md).
 
-![Earlier Live monitoring screen. Collector 0.5.0 distinguishes the left and right grippers](../assets/backpack/monitor-live-en.webp)
+![Earlier Live monitoring screen. From Collector 0.5.0, the left and right grippers are shown separately](../assets/backpack/monitor-live-en.webp)
 
 - **Top bar**: device status (bandwidth, CPU, memory, disk, cameras, live time, recording time, system).
 - **Middle**: the side columns each hold one gripper's fisheye view plus its left-finger / right-finger visuotactile feeds; the center column holds the headset's stereo pair, the "Arm / headset pose" 3D view (with a trail of about 1.5 seconds behind each end effector; "Reset view" turns the view to face the direction the wearer is facing; the left gripper's fingers, TCP point and trail are teal, the right gripper's magenta) and, below it, the left and right gripper opening-angle cards.
@@ -149,7 +149,7 @@ The two refusal messages:
 
 Long-press the left gripper or click "Stop recording": the episode is saved into the current task, and the LED flashes white once and returns to standby. Numbering is in the [Project page](projects-export.md#projects).
 
-**XHE finalization check (Collector 0.5.0)**: When you stop recording, the system checks each camera separately. The recording passes this check if no camera skipped more than **2%** of the frames it captured. If any camera exceeds the limit, the system identifies that camera and reports the counts of captured, written, and skipped frames.
+**XHE finalization check (from Collector 0.5.0)**: When you stop recording, the system checks each camera separately. The recording passes this check if no camera skipped more than **2%** of the frames it captured. If any camera exceeds the limit, the system identifies that camera and reports the counts of captured, written, and skipped frames.
 
 After an XHE recording is finalized, you can [play it back](projects-export.md#playback) from the Project page.
 

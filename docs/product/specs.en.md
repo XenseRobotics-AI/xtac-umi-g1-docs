@@ -63,7 +63,7 @@ How to use it is in [Follower gripper](../follower/index.md); the flange interfa
 |---|---|
 | Pose source | Pico4 Ultra Enterprise headset + trackers, 6-DoF |
 | Pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) (0.4.6 or later) sends headset and tracker poses to the collection unit |
-| Collector 0.5.0 headset video specifications | Stereo (per eye): 1280×960 @ 30fps<br>Right eye only: 1920×1440 @ 30fps |
+| Headset video specifications (from Collector 0.5.0) | Stereo (per eye): 1280×960 @ 30fps<br>Right eye only: 1920×1440 @ 30fps |
 | Positioning accuracy | < 3mm |
 | Multi-device time sync | 5ms |
 | Coordinate frame | X forward, Y left, Z up, see [Coordinate frames](../common/coordinates.md) |
@@ -76,7 +76,7 @@ The Backpack Kit's collection unit; see [The XTac UMI Backpack](../backpack/inde
 |---|---|
 | Processor | RK3588 |
 | Storage | eMMC system disk + 1TB NVMe data disk; recordings and exports live on the data disk |
-| Disk-full rule | Collector 0.5.0 blocks new recordings when the recording disk reaches 70% usage |
+| Disk-full rule | From Collector 0.5.0, new recordings are blocked when the recording disk reaches 70% usage |
 | Exported data size | About 0.5GB per hour of exported LeRobot dataset |
 | Power | 12V 3A power adapter, or a 20000mAh power bank through a 12V PD power cable |
 | Power draw | About 20W |

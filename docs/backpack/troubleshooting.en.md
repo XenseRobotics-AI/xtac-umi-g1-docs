@@ -177,7 +177,7 @@ Find the cause and fix by symptom. Before troubleshooting, listen for the voice 
     **Fix:** make sure the headset is connected, XTac UMI XR is running in the foreground and shows "Connected", and its version matches the [version baseline](versions.md#baseline), then retry.
 
 ??? failure "Recording refused: “Recording disk is N% used, at the 70% limit”"
-    **Cause:** Collector 0.5.0 blocks new recordings at 70% recording-disk usage to leave space for exports.
+    **Cause:** from Collector 0.5.0, new recordings are blocked at 70% recording-disk usage to leave space for exports.
 
     **Fix:**
 

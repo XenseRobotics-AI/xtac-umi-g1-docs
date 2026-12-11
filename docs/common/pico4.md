@@ -43,7 +43,7 @@ Pico4 Ultra 企业版配套的独立运动追踪器装在夹爪顶部提供 6-Do
 
 XTac UMI XR 须为 **0.4.6 或更高版本**，当前最新为 **0.4.9**。请通过[技术支持](reference.md#support)获取最新 APK，在头显文件管理中安装或升级。头显应用单独更新；背包版请先把背包升级到 Collector 0.5.4，再升级 XTac UMI XR。
 
-Collector 0.5.0 的头显图像只有两种：双目每眼 **1280×960**、右眼单目 **1920×1440**，均为 30fps，见[项目设置](../backpack/monitor-record.md#project-task)。使用这些新功能需要 XTac UMI XR 0.4.6 或更高版本。
+自 Collector 0.5.0 起，头显图像只有两种：双目每眼 **1280×960**、右眼单目 **1920×1440**，均为 30fps，见[项目设置](../backpack/monitor-record.md#project-task)。使用这些新功能需要 XTac UMI XR 0.4.6 或更高版本。
 
 Collector 0.5.4 起，XHE 项目的头显画面可由头显直接编码为 H.264 并原样录制，需要 XTac UMI XR **0.4.9** 或更高版本。Collector 0.5.4 只开放 H.264，不开放头显 H.265。旧版头显应用仍可使用，头显画面照旧由背包编码。
 
