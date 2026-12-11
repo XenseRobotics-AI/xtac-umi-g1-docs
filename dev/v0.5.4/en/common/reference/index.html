@@ -1970,7 +1970,7 @@
 
 
 <h1 id="glossary-and-support">Glossary and support<a class="headerlink" href="#glossary-and-support" title="锚点链接">¶</a></h1>
-<p>Terms, feedback channels, related repositories and the version matching table shared by both editions. The Developer Kit's <code>RobotConfig</code> options are in <a href="../../pc/recording/#robotconfig">RobotConfig options</a>.</p>
+<p>Terms, feedback channels, related repositories and the version matching table shared by both kits. For the Developer Kit's <code>RobotConfig</code>, see <a href="../../pc/recording/#robotconfig">RobotConfig options</a>.</p>
 <h2 id="glossary">Glossary<a class="headerlink" href="#glossary" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -1982,15 +1982,15 @@
 <tbody>
 <tr>
 <td><strong>XTac UMI G1</strong></td>
-<td>The wearable UMI data-collection gripper, the sensor carrier shared by both editions; see <a href="../../product/g1/">XTac UMI G1</a></td>
+<td>The wearable UMI data-collection gripper, shared by both kits; see <a href="../../product/g1/">XTac UMI G1</a></td>
 </tr>
 <tr>
 <td><strong>Backpack</strong></td>
-<td>The Backpack Kit's collection unit (formally the XTac UMI Backpack): an RK3588 compute node that the grippers and the headset plug into and that runs XTac UMI Collector; see <a href="../../backpack/">The XTac UMI Backpack</a></td>
+<td>The Backpack Kit's collection unit (XTac UMI Backpack): an RK3588 compute node that connects the grippers and the headset and runs XTac UMI Collector; see <a href="../../backpack/">The XTac UMI Backpack</a></td>
 </tr>
 <tr>
 <td><strong>XTac UMI Collector</strong></td>
-<td>The collection software on the backpack: it takes in the cameras, the gripper MCUs and the headset pose, and handles recording, replay, export and device management; current release 0.5.4, the device's System page is authoritative</td>
+<td>The collection software on the backpack, handling recording, replay, export and device management; current release 0.5.4, the System page is authoritative</td>
 </tr>
 <tr>
 <td><strong>Console</strong></td>
@@ -1998,15 +1998,15 @@
 </tr>
 <tr>
 <td><strong>Project / task / episode</strong></td>
-<td>How the Backpack Kit organizes data: tasks under a project, each task carrying a LeRobot language instruction, and each start-to-stop recording being one episode</td>
+<td>The Backpack Kit's data hierarchy: tasks under a project, each with a LeRobot language instruction; one start-to-stop recording is one episode</td>
 </tr>
 <tr>
 <td><strong>MCAP</strong></td>
-<td>A file format that stores multi-stream time series by topic. The Backpack Kit uses it for recordings and exports: <code>.xhe.mcap</code> raw recordings in XHE projects, and raw recordings plus exported <code>.train.mcap</code> in V1 projects</td>
+<td>A file format storing multi-stream time series by topic, used for Backpack Kit recordings and exports: <code>.xhe.mcap</code> raw recordings in XHE projects, raw recordings and exported <code>.train.mcap</code> in V1 projects</td>
 </tr>
 <tr>
 <td><strong>XHE</strong></td>
-<td>Xense Human-Experience, the default recording format for new projects from Collector 0.5.0: each recording is written directly as one <code>.xhe.mcap</code> holding the raw layer only; see <a href="../../backpack/xhe-format/">XHE data format</a></td>
+<td>Xense Human-Experience, the default recording format for new projects from Collector 0.5.0; each recording is written as one <code>.xhe.mcap</code> holding the raw layer only; see <a href="../../backpack/xhe-format/">XHE data format</a></td>
 </tr>
 <tr>
 <td><strong>V1</strong></td>
@@ -2014,11 +2014,11 @@
 </tr>
 <tr>
 <td><strong>OTA bundle</strong></td>
-<td>The Backpack Kit's Collector upgrade package (<code>.tar.zst</code>), uploaded, verified, applied and rebooted into on the console's System → System update page, falling back to the previous version automatically if the upgrade fails. Gripper firmware OTA on the Developer Kit is in <a href="../../pc/versions/#ota">Firmware OTA upgrade</a></td>
+<td>The Backpack Kit's Collector upgrade package (<code>.tar.zst</code>), uploaded, verified, applied and rebooted into on the console's System → System update page; rolls back automatically on failure. For Developer Kit gripper firmware OTA, see <a href="../../pc/versions/#ota">Firmware OTA upgrade</a></td>
 </tr>
 <tr>
 <td><strong>SoftAP</strong></td>
-<td>The backpack's own always-on Wi-Fi hotspot, SSID <code>xense-&lt;last 6 of the serial&gt;</code>, 5GHz only, gateway fixed at <code>192.168.44.1</code>; the fallback entry point that does not depend on any site network</td>
+<td>The backpack's always-on Wi-Fi hotspot, SSID <code>xense-&lt;last 6 of the serial&gt;</code>, 5GHz only, gateway <code>192.168.44.1</code>; a fallback entry point independent of the site network</td>
 </tr>
 <tr>
 <td><strong>TacCap</strong></td>
@@ -2034,11 +2034,11 @@
 </tr>
 <tr>
 <td><strong>V2.1</strong> (firmware)</td>
-<td>The firmware's <strong>command set</strong> version, i.e. which commands it implements. Not the build number (that is leader <code>≥ 1.2.0</code> / follower <code>≥ 1.1.0</code>, and higher builds support it too), and not the frame format (which is V1.8). The travel-calibration command arrived in V2.1 → <a href="../../pc/versions/#v21">Three numbering schemes: V2.1 is a command set, not a firmware version</a></td>
+<td>The firmware's <strong>command set</strong> version. Not the build number (leader <code>≥ 1.2.0</code> / follower <code>≥ 1.1.0</code> and higher all support it), and not the frame format (V1.8). The travel-calibration command arrived in V2.1 → <a href="../../pc/versions/#v21">Three numbering schemes: V2.1 is a command set, not a firmware version</a></td>
 </tr>
 <tr>
 <td><strong>Odd is left, even is right</strong></td>
-<td>The last digit of the 4-digit serial number: odd → left, even → right; grippers, sensors and trackers all follow it, see <a href="../gripper/#sn">Serial numbers and side identification</a></td>
+<td>The last digit of the 4-digit serial number: odd → left, even → right; applies to grippers, sensors and trackers, see <a href="../gripper/#sn">Serial numbers and side identification</a></td>
 </tr>
 <tr>
 <td><strong>GSPS</strong></td>
@@ -2050,11 +2050,11 @@
 </tr>
 <tr>
 <td><strong>XTac UMI XR</strong></td>
-<td>The VR client app on the Pico4U headset (formerly XenseVR-Toolkit); it sends the headset and tracker poses to the collection unit; on the Developer Kit it establishes the world frame at launch, on the Backpack Kit the frame is reset at each recording start; see <a href="../pico4/">Pico4 headset and tracker setup</a></td>
+<td>The VR client app on the Pico4U headset (formerly XenseVR-Toolkit) that sends headset and tracker poses to the collection unit; the Developer Kit establishes the world frame at its launch, the Backpack Kit resets it at each recording start; see <a href="../pico4/">Pico4 headset and tracker setup</a></td>
 </tr>
 <tr>
 <td><strong>XenseVR PC Service / runtime</strong></td>
-<td>The service on the collection unit that receives the headset pose, XTac UMI XR's counterpart (the service name did not change with the app): on the Developer Kit a daemon on the collection PC that you start by hand; on the Backpack Kit built into Collector</td>
+<td>The service on the collection unit that receives headset poses, XTac UMI XR's counterpart (the service kept its old name): started by hand on the Developer Kit's collection PC, built into Collector on the Backpack Kit</td>
 </tr>
 <tr>
 <td><strong>tcp</strong></td>
@@ -2076,25 +2076,25 @@
 </table>
 <h2 id="support">Support and feedback<a class="headerlink" href="#support" title="锚点链接">¶</a></h2>
 <ul>
-<li>Check troubleshooting first: <a href="../../pc/troubleshooting/">Developer Kit</a> (it includes the FAQ), <a href="../../backpack/troubleshooting/">Backpack Kit</a>.</li>
-<li>Problems with the documentation's content, links or examples: file them in the <a href="https://github.com/XenseRobotics-AI/xtac-umi-g1-docs/issues">docs repository Issues</a>.</li>
+<li>Check troubleshooting first: <a href="../../pc/troubleshooting/">Developer Kit</a> (includes the FAQ), <a href="../../backpack/troubleshooting/">Backpack Kit</a>.</li>
+<li>Documentation content, links or examples: file an issue in the <a href="https://github.com/XenseRobotics-AI/xtac-umi-g1-docs/issues">docs repository Issues</a>.</li>
 <li>Hardware, firmware, missing items or repairs: contact our after-sales team with the device SN.</li>
 </ul>
 <p>Please include:</p>
 <ul>
 <li>The complete error text, plus the matching log:<ul>
-<li>Developer Kit: attach the complete log file for that run, <code>~/xenselogs/session_&lt;timestamp&gt;.log</code> (the whole file, not just the last few lines on screen); see <a href="../../pc/troubleshooting/#logs">Troubleshooting</a>.</li>
-<li>Backpack Kit: open System → <a href="../../backpack/system/#device-info">Device information</a>, click "Export diagnostics" and attach the completed encrypted ZIP download, along with the approximate time of the error. If the console is unreachable or the download fails, send error screenshots first and explain the situation. Screenshots of the top-bar "System logs" panel can supplement the package.</li>
+<li>Developer Kit: the complete log for that run, <code>~/xenselogs/session_&lt;timestamp&gt;.log</code> (not just the last few lines); see <a href="../../pc/troubleshooting/#logs">Troubleshooting</a>.</li>
+<li>Backpack Kit: System → <a href="../../backpack/system/#device-info">Device information</a> → "Export diagnostics"; attach the encrypted ZIP and the approximate time of the error. If the console is unreachable or the download fails, attach error screenshots; screenshots of the top-bar "System logs" panel help too.</li>
 </ul>
 </li>
-<li>Device identity: on the Backpack Kit, copy the device SN, the Collector version and each gripper's SN / firmware version from the console's System → Device info page; on the Developer Kit, the side / role / firmware_sn output from <code>scan_grippers</code> and the output of the command in <a href="../../pc/versions/#check-versions">How to check versions</a>.</li>
-<li>For backpack system upgrade or startup issues, include the backpack OS version or the name of the last image flashed, if known. State if it is unknown; the Collector version does not identify the OS version.</li>
-<li>Steps to reproduce, the full command or console actions, single or bimanual, and whether the tracker was enabled.</li>
-<li>For recording issues, include the project / task / episode number. If technical support requests the raw data, provide the corresponding file using <a href="../../backpack/projects-export/#raw-mcap">Downloading raw recordings</a>.</li>
-<li>For anything involving cameras or hardware assembly, photos of the device connections and of what looks wrong.</li>
+<li>Device identity: on the Backpack Kit, the device SN, Collector version and each gripper's SN / firmware version from the console's System → Device info page; on the Developer Kit, the side / role / firmware_sn output of <code>scan_grippers</code> and the output of the command in <a href="../../pc/versions/#check-versions">How to check versions</a>.</li>
+<li>Backpack system upgrade or startup issues: the backpack OS version or the name of the last image flashed, or state that it is unknown; the Collector version does not identify the OS version.</li>
+<li>Steps to reproduce: the full command or console actions, single or bimanual, and whether the tracker was enabled.</li>
+<li>Recording issues: the project / task / episode number; if technical support requests raw data, provide it via <a href="../../backpack/projects-export/#raw-mcap">Downloading raw recordings</a>.</li>
+<li>Camera or hardware assembly issues: photos of the connections and of the abnormal image.</li>
 </ul>
 <h2 id="references">References<a class="headerlink" href="#references" title="锚点链接">¶</a></h2>
-<p>The repositories below belong to the Developer Kit (apart from the gripper models) and are all open source except <code>xensesdk</code>, whose license is not stated; the Backpack Kit's collection software is not open source and is not listed.</p>
+<p>Apart from the gripper models, the repositories below belong to the Developer Kit; all are open source except <code>xensesdk</code> (license not stated). The Backpack Kit's collection software is not open source and is not listed.</p>
 <table>
 <thead>
 <tr>
@@ -2127,7 +2127,7 @@
 <tr>
 <td>Gripper models <code>XTac-UMI-Description</code></td>
 <td><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">https://github.com/XenseRobotics-AI/xtac-umi-description</a></td>
-<td>URDF, Xacro, MJCF and USD models of the leader (left / right) and follower grippers (RS00, current; EL05, earlier), including the follower flange adapter; for ROS 2 and plain Python; current release v0.4.0, key values in <a href="../coordinates/#gripper-model">Gripper models</a></td>
+<td>URDF, Xacro, MJCF and USD models of the leader (left / right) and follower grippers (RS00, current; EL05, earlier), including the follower flange adapter; for ROS 2 and plain Python; current release v0.4.0, see <a href="../coordinates/#gripper-model">Gripper models</a></td>
 </tr>
 <tr>
 <td>Local viewer <code>xense-lerobot-viewer</code></td>
@@ -2137,7 +2137,7 @@
 </tbody>
 </table>
 <h2 id="doc-version">Documentation version and matching software<a class="headerlink" href="#doc-version" title="锚点链接">¶</a></h2>
-<p>The page footer shows the documentation version, which is independent of software and firmware versions. The table records the component versions at each documentation release; what changed in each version is in the <a href="../release-notes/">Release notes</a>. This update covers Collector 0.5.4, XTac UMI XR 0.4.9, TacCap SDK 0.5.2 (bundling leader and follower firmware 1.3.3; the EL05 follower stays on SDK 0.5.1 and firmware 1.3.1), <code>xense-taccap-lerobot</code> 0.1.6, and <code>lerobot-xense</code> 0.5.1. Before upgrading, check the <a href="../../backpack/versions/#baseline">Backpack Kit compatibility requirements</a> or <a href="../../pc/versions/#required">Developer Kit requirements</a>.</p>
+<p>The documentation version, shown in the page footer, is independent of software and firmware versions. The table lists the matching software for each documentation version; for changes, see the <a href="../release-notes/">Release notes</a>. The latest releases are Collector 0.5.4, XTac UMI XR 0.4.9, TacCap SDK 0.5.2 (bundling leader and follower firmware 1.3.3; the EL05 follower stays on SDK 0.5.1 and firmware 1.3.1), <code>xense-taccap-lerobot</code> 0.1.6, and <code>lerobot-xense</code> 0.5.1. Before upgrading, check the <a href="../../backpack/versions/#baseline">Backpack Kit compatibility requirements</a> or <a href="../../pc/versions/#required">Developer Kit requirements</a>.</p>
 <table>
 <thead>
 <tr>
@@ -2193,9 +2193,9 @@
 </tr>
 </tbody>
 </table>
-<p>The gripper firmware ships with the SDK (SDK 0.5.1 ships leader and follower 1.3.1) and is not listed separately. How to upgrade each component is in <a href="../../pc/versions/">Developer Kit · Versions and upgrades</a> and <a href="../../backpack/versions/">Backpack Kit · Versions</a>.</p>
+<p>The gripper firmware ships with the SDK (SDK 0.5.1 ships leader and follower 1.3.1) and is not listed separately. For upgrades, see <a href="../../pc/versions/">Developer Kit · Versions and upgrades</a> and <a href="../../backpack/versions/">Backpack Kit · Versions</a>.</p>
 <h2 id="scope">What this manual covers<a class="headerlink" href="#scope" title="锚点链接">¶</a></h2>
-<p>This manual covers the path from the data-collection gripper hardware to data on disk: XHE MCAP recordings and V1 Training MCAP or LeRobot exports on the Backpack Kit, a <code>LeRobotDataset</code> on the Developer Kit. Model training, inference and deployment are out of scope; see the separate documentation of those projects.</p>
+<p>This manual covers the gripper hardware through to data on disk: XHE MCAP recordings and V1 Training MCAP or LeRobot exports on the Backpack Kit, a <code>LeRobotDataset</code> on the Developer Kit. Model training, inference and deployment are out of scope; see those projects' own documentation.</p>
 
 
 

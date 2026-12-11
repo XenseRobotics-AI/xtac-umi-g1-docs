@@ -1970,21 +1970,21 @@
 
 
 <h1 id="一页速通">一页速通<a class="headerlink" href="#一页速通" title="锚点链接">¶</a></h1>
-<p>从上电到录出第一条数据。开始前确认五项都已完成：</p>
+<p>从上电到录出第一条数据。开始前确认：</p>
 <ul>
 <li>硬件已接好 → <a href="../../common/gripper/#install">夹爪连接</a></li>
-<li>环境已安装，已进入采集环境（<code>mamba activate xense-taccap</code> 或 Docker 容器） → <a href="../install/">安装</a></li>
-<li>主机已卸载 brltty、配置串口权限、屏蔽 ModemManager（缺一项夹爪连不上） → <a href="../host-setup/#first-use">主机配置 · 首次使用必做</a></li>
-<li>每只主夹爪已标定（没标定会被拒绝连接） → <a href="../calibration/#41">夹爪标定</a></li>
-<li>仓库、SDK 与夹爪固件都是最新版本 → <a href="../versions/#required">必须升级到最新版本</a></li>
+<li>已进入采集环境（<code>mamba activate xense-taccap</code> 或 Docker 容器） → <a href="../install/">安装</a></li>
+<li>主机已卸载 brltty、配置串口权限、屏蔽 ModemManager（缺一项夹爪即连不上） → <a href="../host-setup/#first-use">主机配置 · 首次使用必做</a></li>
+<li>每只主夹爪已标定（未标定会被拒绝连接） → <a href="../calibration/#41">夹爪标定</a></li>
+<li>仓库、SDK 与夹爪固件均为最新版本 → <a href="../versions/#required">必须升级到最新版本</a></li>
 </ul>
 <h2 id="power-on">1. 上电与连接<a class="headerlink" href="#power-on" title="锚点链接">¶</a></h2>
 <ol>
 <li>插上夹爪 USB。</li>
-<li>头显接上有线网络，<strong>关闭电脑 WiFi</strong>。</li>
+<li>头显用有线连接电脑，<strong>关闭电脑 WiFi</strong>，否则追踪不稳（见<a href="../../common/pico4/#pico-network">网络连接</a>）。</li>
 <li>打开头显，短按追踪器电源键至蓝灯亮起。</li>
 <li>启动 XenseVR PC Service：<code>/opt/apps/roboticsservice/runService.sh</code></li>
-<li><strong>与机器人朝向一致</strong>打开 XTac UMI XR，连接方式选「USB网络」，点「连接」，网络状态变为「连接成功」。</li>
+<li><strong>与机器人朝向一致</strong>打开 XTac UMI XR，连接方式选「USB网络」→「连接」，网络状态显示「连接成功」。</li>
 </ol>
 <div class="tc-pair">
 <figure class="tc-shot">
@@ -1997,21 +1997,20 @@
 </figure>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">三个容易出错的地方</p>
+<p class="admonition-title">启动顺序与重启</p>
 <ul>
-<li>先启动 PC Service，再打开 XR 应用，否则连不上。</li>
-<li>头显走有线时必须关闭电脑 WiFi，否则追踪不稳。见 <a href="../../common/pico4/#pico-network">网络连接</a>。</li>
-<li>采集期间不要重启 XR 应用：重启会重设世界原点，同一数据集里的位姿就对不上了。</li>
+<li>先启动 PC Service，再打开 XR，否则连不上。</li>
+<li>采集期间不要重启 XR：世界原点会重置，同一数据集内的位姿将无法对齐。</li>
 </ul>
 </div>
-<p>下电按相反顺序：先停止录制并等当前这一集存盘，再退出 XR 应用、停掉 PC Service，最后拔线，拔线顺序见<a href="../../common/gripper/#power">供电与连接要求</a>。</p>
+<p>下电顺序相反：停止录制并等当前 episode 存盘 → 退出 XR → 停止 PC Service → 拔线（顺序见<a href="../../common/gripper/#power">供电与连接要求</a>）。</p>
 <h2 id="self-check">2. 自检<a class="headerlink" href="#self-check" title="锚点链接">¶</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from xense.taccap import scan_grippers</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="s2">for g in scan_grippers(): print(g.side.name, g.role.name, repr(g.firmware_sn))"</span>
 </span></code></pre></div>
-<p>每只夹爪一行，<code>role</code> 为 <code>Leader</code> 或 <code>Follower</code>，序列号不为空。出问题见 <a href="../troubleshooting/">故障排查</a>。</p>
+<p>每只夹爪一行，<code>role</code> 为 <code>Leader</code> 或 <code>Follower</code>，序列号非空。异常见<a href="../troubleshooting/">故障排查</a>。</p>
 <h2 id="3-预览检查">3. 预览检查<a class="headerlink" href="#3-预览检查" title="锚点链接">¶</a></h2>
-<p>启动前把追踪器放在头显视野内，被遮挡会丢跟踪。</p>
+<p>启动前把追踪器置于头显视野内，遮挡会丢失跟踪。</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">② 带腕部位姿</label><label for="__tabbed_1_2">③ 完全体</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2034,15 +2033,15 @@
 </div>
 </div>
 </div>
-<p>移动、开合夹爪，确认各路画面、触觉和位姿都在更新，然后按 Ctrl+C 退出。</p>
+<p>移动并开合夹爪，确认画面、触觉和位姿都在更新，按 Ctrl+C 退出。</p>
 <ul>
 <li>① 只有夹爪（不需要 PC Service）：在 ② 的命令里加 <code>--robot.enable_tracker=false</code>。</li>
-<li>单夹爪：<code>--robot.type=taccap_gripper</code>，两只夹爪都接着时再加 <code>--robot.side=left</code> 或 <code>right</code>。</li>
-<li><code>--robot.id</code> 必填，直接填工位号数字（<code>0</code>、<code>1</code>…），一套设备一个。</li>
+<li>单夹爪：<code>--robot.type=taccap_gripper</code>；两只都接着时加 <code>--robot.side=left</code> 或 <code>right</code>。</li>
+<li><code>--robot.id</code> 必填，填工位号数字（<code>0</code>、<code>1</code>…），每套设备一个。</li>
 </ul>
-<p>各档包含的数据与逐项检查表见<a href="../recording/#preview">开录前预览</a>。</p>
+<p>各档数据与检查表见<a href="../recording/#preview">开录前预览</a>。</p>
 <h2 id="4-正式录制">4. 正式录制<a class="headerlink" href="#4-正式录制" title="锚点链接">¶</a></h2>
-<p><code>--robot.type</code>（以及是否加 <code>--robot.enable_tracker=false</code>）<strong>与预览时保持一致</strong>；③ 完全体把下面的类型换成 <code>xtac_umi_g1</code>。</p>
+<p><code>--robot.type</code> 和 <code>--robot.enable_tracker</code> <strong>与预览保持一致</strong>；③ 完全体把类型换成 <code>xtac_umi_g1</code>。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>lerobot-record<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--robot.type<span class="o">=</span>bi_taccap_gripper<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--robot.id<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
@@ -2054,12 +2053,12 @@
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span>--dataset.reset_time_s<span class="o">=</span><span class="m">60</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span>--dataset.push_to_hub<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
-<p>② 每帧记录 6 路画面（四路视触觉与左右腕部相机）以及开合度和夹爪位姿；③ 再加头显双目与头部位姿，共 8 路：</p>
+<p>② 每帧记录 6 路画面（四路视触觉、左右腕部相机）、开合度和夹爪位姿；③ 再加头显双目与头部位姿，共 8 路：</p>
 <figure class="tc-shot tc-shot--narrow">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/dataset/sensor-key-map.webp" data-desc-position="bottom"><img alt="八路画面与数据键的对应" src="../../assets/dataset/sensor-key-map.webp"></a></p>
 <figcaption>八路画面及其在数据集里的键名</figcaption>
 </figure>
-<p>全部参数见 <a href="../recording/#params">录制参数</a>。</p>
+<p>全部参数见<a href="../recording/#params">录制参数</a>。</p>
 <h2 id="5-检查与上传">5. 检查与上传<a class="headerlink" href="#5-检查与上传" title="锚点链接">¶</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 检查数据集完整性</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>lerobot-check-dataset<span class="w"> </span>--repo-id<span class="w"> </span>&lt;你的org&gt;/&lt;数据集名&gt;
@@ -2070,7 +2069,7 @@
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span>--dataset-path<span class="w"> </span>~/.cache/huggingface/lerobot/&lt;你的org&gt;/&lt;数据集名&gt;<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span>--upload-large-folder
 </span></code></pre></div>
-<p>数据集的结构与字段见 <a href="../dataset/">数据集</a>。</p>
+<p>数据集结构见<a href="../dataset/">数据集</a>。</p>
 
 
 

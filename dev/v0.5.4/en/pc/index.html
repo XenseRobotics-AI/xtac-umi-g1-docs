@@ -1868,7 +1868,7 @@
 
 
 <h1 id="xtac-umi-g1-developer-kit">XTac UMI G1 Developer Kit<a class="headerlink" href="#xtac-umi-g1-developer-kit" title="锚点链接">¶</a></h1>
-<p>The Developer Kit (PC edition) runs collection on your own x86 collection PC: the grippers and headset connect to it directly by cable, recording runs on open-source LeRobot and produces a LeRobotDataset v3 you can push to the Hugging Face Hub. The collection software and gripper SDK are open source, built for research and algorithm teams who want to customize freely. To operate from a tablet in the field instead, choose the <a href="../backpack/">Backpack Kit</a>; the two are compared in <a href="../product/editions/">Product line and configuration comparison</a>.</p>
+<p>The Developer Kit collects on your own x86 workstation: grippers and headset connect to it directly, and open-source LeRobot records a LeRobotDataset v3 you can push to the Hugging Face Hub. The collection software and gripper SDK are open source and built for customization. To operate from a tablet in the field, choose the <a href="../backpack/">Backpack Kit</a>; see <a href="../product/editions/">Product line and configuration comparison</a>.</p>
 <h2 id="workflow">The collection workflow<a class="headerlink" href="#workflow" title="锚点链接">¶</a></h2>
 <div class="tc-flow">
 <div class="tc-flow__group">
@@ -1914,9 +1914,9 @@
 </ol>
 </div>
 </div>
-<p class="tc-flow__more">To mount the follower gripper on a robot and drive it from code, see <a href="../follower/">Follower gripper</a>; to call the gripper SDK directly, see <a href="../sdk/">SDK &amp; development</a>.</p>
+<p class="tc-flow__more">Mounting and controlling the follower gripper: <a href="../follower/">Follower gripper</a>. Calling the gripper SDK directly: <a href="../sdk/">SDK &amp; development</a>.</p>
 <h2 id="system">System components<a class="headerlink" href="#system" title="锚点链接">¶</a></h2>
-<p>Collection runs inside one <code>lerobot-record</code> process on the collection PC. Hover over (or tap) any block to see where its data comes from and where it goes; the buttons above switch between the three tiers.</p>
+<p>All collection runs in one <code>lerobot-record</code> process on the collection PC. Hover over or tap a block to see its data flow; the buttons above switch tiers.</p>
 <div class="tc-arch"><script type="application/json">
 {
   "title": "XTac UMI G1 collection system architecture",
@@ -2027,7 +2027,7 @@
 
 <p>The tier is chosen with <code>--robot.type</code>; the switches, required devices and commands for each tier are in <a href="recording/#preview">Preview before recording</a>.</p>
 <h2 id="frame">What each frame records<a class="headerlink" href="#frame" title="锚点链接">¶</a></h2>
-<p>Taking a bimanual setup as the example, each dataset row is the <strong>observation</strong> from frame t-1 plus the <strong>action</strong> from frame t. Hover over or tap any item to see where it comes from and where it is stored.</p>
+<p>For a bimanual setup, each row is the <strong>observation</strong> from frame t-1 plus the <strong>action</strong> from frame t. Hover over or tap an item to see its source and storage.</p>
 <div class="tc-arch" data-diagram="frame"><script type="application/json">
 {
   "title": "What makes up one XTac UMI G1 dataset row",
@@ -2062,12 +2062,12 @@
 </script></div>
 
 <ul>
-<li>Dimensions per tier: ① state and action 2-D each, 6 image streams; ② 20-D each, 6 streams; ③ 29-D each, 8 streams.</li>
+<li>Dimensions: ① state and action 2-D each, 6 image streams; ② 20-D each, 6 streams; ③ 29-D each, 8 streams.</li>
 <li>With a single gripper (<code>--robot.type=taccap_gripper</code>) the keys have no <code>left_</code> / <code>right_</code> prefix and the wrist camera is <code>wrist_cam</code>.</li>
 </ul>
 <p>Field details are in <a href="recording/#53">What each frame records</a>, the dataset format in <a href="dataset/">Dataset</a>.</p>
 <h2 id="repos">Developer Kit open-source repositories<a class="headerlink" href="#repos" title="锚点链接">¶</a></h2>
-<p>Everything is open source except <code>xensesdk</code>, whose license is not stated. The Backpack Kit's collection software is not open source and is not listed here.</p>
+<p>Everything is open source except <code>xensesdk</code> (license not stated). The Backpack Kit's collection software is not open source.</p>
 <table>
 <thead>
 <tr>
@@ -2100,7 +2100,7 @@
 <tr>
 <td><a href="https://github.com/XenseRobotics-AI/xense-lerobot-viewer"><code>xense-lerobot-viewer</code></a></td>
 <td>Apache-2.0</td>
-<td>Open-source local visualization tool for browsing LeRobot datasets in the browser</td>
+<td>Browse local LeRobot datasets in the browser</td>
 </tr>
 </tbody>
 </table>

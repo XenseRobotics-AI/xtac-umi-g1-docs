@@ -1868,9 +1868,9 @@
 
 
 <h1 id="backpack-kit-the-xtac-umi-backpack">Backpack Kit: the XTac UMI Backpack<a class="headerlink" href="#backpack-kit-the-xtac-umi-backpack" title="锚点链接">¶</a></h1>
-<p>The <strong>XTac UMI Backpack</strong> is the Backpack Kit's collection host: the grippers and headset plug straight in, the collection software, XTac UMI Collector, runs on the backpack, and a tablet, phone or computer just opens the console in a browser; no computer and no site network needed.</p>
+<p>The <strong>XTac UMI Backpack</strong> is the Backpack Kit's collection host: the grippers and headset plug straight in, XTac UMI Collector runs on the backpack, and a tablet, phone or computer opens the console in a browser. No computer or site network is needed.</p>
 <ul>
-<li><strong>One-person operation</strong>: the gripper buttons start and stop recording, and the LEDs and voice prompts report the state.</li>
+<li><strong>One-person operation</strong>: gripper buttons start and stop recording; LEDs and voice prompts report the state.</li>
 <li><strong>Raw recordings</strong>: each demonstration is saved as one MCAP file, organized by project and task.</li>
 <li><strong>Delivery</strong>: export per task as a LeRobot dataset or MCAP; download, or upload to ModelScope, S3, FTP, NFS and more.</li>
 </ul>
@@ -1878,7 +1878,7 @@
 <p><a class="md-button md-button--primary" href="quickstart/">Quickstart</a>
 <a class="md-button" href="../product/editions/">Compare the two editions</a></p>
 <h2 id="first-deploy">Where to start<a class="headerlink" href="#first-deploy" title="锚点链接">¶</a></h2>
-<p>Read <a href="../product/safety/">Safety and compliance</a> before operating. For a first deployment, work through the table below in order; after that, follow the <a href="quickstart/">Quickstart</a> every working day.</p>
+<p>Read <a href="../product/safety/">Safety and compliance</a> before operating. For a first deployment, work through the table in order; for daily work, follow the <a href="quickstart/">Quickstart</a>.</p>
 <table>
 <thead>
 <tr>
@@ -1895,7 +1895,7 @@
 </tr>
 <tr>
 <td>2. Wiring and power</td>
-<td>Grippers → headset → power the backpack on; adapter or power-bank power</td>
+<td>Grippers → headset → power the backpack on; adapter or power bank</td>
 <td><a href="unbox-connect/">Unboxing, cabling and power</a></td>
 </tr>
 <tr>
@@ -1904,7 +1904,7 @@
 <td><a href="network/">Network and console access</a></td>
 </tr>
 <tr>
-<td>4. Connect the headset to the backpack</td>
+<td>4. Connect the headset</td>
 <td>Open XTac UMI XR; it connects to the backpack automatically</td>
 <td><a href="unbox-connect/#pico-link">Connecting the headset to the backpack</a></td>
 </tr>
@@ -1915,18 +1915,18 @@
 </tr>
 <tr>
 <td>6. Create a project and task</td>
-<td>Choose the capture mode when you create the project; it cannot be changed afterwards</td>
+<td>Choose the capture mode at creation; it cannot be changed later</td>
 <td><a href="monitor-record/#project-task">Picking a project and task</a></td>
 </tr>
 <tr>
 <td>7. Upload configuration (optional)</td>
-<td>Save the remote account and bind it when you create a project</td>
+<td>Save the remote account and bind it when creating a project</td>
 <td><a href="system/#upload">Upload configurations</a></td>
 </tr>
 </tbody>
 </table>
 <h2 id="console">The console<a class="headerlink" href="#console" title="锚点链接">¶</a></h2>
-<p>Open the backpack's address in a browser to reach the console; the top bar has four pages:</p>
+<p>Open the backpack's address in a browser to reach the console. The top bar has four pages:</p>
 <table>
 <thead>
 <tr>
@@ -1958,9 +1958,9 @@
 </tr>
 </tbody>
 </table>
-<p>Recording is mainly driven by the gripper buttons: long-press right to start, long-press left to stop, with no browser needed; see <a href="gripper/">Gripper buttons, LEDs and voice</a>.</p>
+<p>Record with the gripper buttons in daily use: long-press right to start, long-press left to stop, no browser needed. See <a href="gripper/">Gripper buttons, LEDs and voice</a>.</p>
 <h2 id="system">System composition<a class="headerlink" href="#system" title="锚点链接">¶</a></h2>
-<p>Every device plugs into the backpack, which stores the raw recordings; datasets are generated per task at export. Hover over (or tap) any block to see where its data comes from and where it goes; the buttons above switch between the three <a href="system/#capture-mode">capture modes</a>.</p>
+<p>Every device plugs into the backpack, which stores the raw recordings; datasets are generated per task at export. Hover over (or tap) a block to see its data flow; the buttons above switch between the three <a href="system/#capture-mode">capture modes</a>.</p>
 <div class="tc-arch" data-layout="backpack"><script type="application/json">
 {
   "defaultTier": 2,
@@ -1978,7 +1978,7 @@
     "up": "Retrieve and upload"
   },
   "group": "Leader grippers ×2 (left / right)",
-  "hint": "Hover over (or tap) any block to see where its data comes from and where it goes.",
+  "hint": "Hover over or tap a block to see where its data comes from and goes.",
   "sep": ": ",
   "offNote": " (not used in the selected mode)",
   "legend": [
@@ -1996,27 +1996,27 @@
     "grip": {
       "title": "MCU · encoder",
       "sub": "Opening · IMU · buttons",
-      "desc": "The leader gripper's MCU reports the finger angle, IMU and button gestures to the backpack over USB."
+      "desc": "Reports finger angle, IMU and button gestures to the backpack over USB."
     },
     "tact": {
       "title": "Visuotactile ×2",
       "sub": "One per finger",
-      "desc": "One visuotactile sensor per finger, 640×480 at the sensor. From Collector 0.5.0, XHE recordings store the 700×400 image rectified and color-corrected on the device, at 60fps."
+      "desc": "One per finger, 640×480 at the sensor. From Collector 0.5.0, XHE stores the 700×400 image rectified and color-corrected on the device, at 60fps."
     },
     "wrist": {
       "title": "Wrist camera",
       "sub": "Wrist-view fisheye",
-      "desc": "Choose 640×480 or 1920×1080 wrist capture in the project. 1080p requires matching calibration; gripper firmware must be 1.3.1 or later."
+      "desc": "640×480 or 1920×1080 per project; 1080p needs matching calibration. Gripper firmware must be 1.3.1 or later."
     },
     "tracker": {
       "title": "Tracker ×2",
       "sub": "Pico4U",
-      "desc": "Mounted on top of each gripper; the headset tracks its 6-DoF pose. Every Backpack Kit capture mode needs it."
+      "desc": "Mounted on top of each gripper; the headset tracks its 6-DoF pose. Required in every Backpack Kit capture mode."
     },
     "headset": {
       "title": "Headset",
       "sub": "Pico4 Ultra Enterprise",
-      "desc": "Runs XTac UMI XR and sends poses to the backpack over a Type-C cable (wired only); in modes that record the headset it also sends stereo or right-eye images at the project resolution."
+      "desc": "Runs XTac UMI XR and sends poses over a Type-C cable (wired only); in headset modes it also sends stereo or right-eye images at the project resolution."
     },
     "mcu": {
       "title": "Gripper data",
@@ -2026,37 +2026,37 @@
     "tcam": {
       "title": "Tactile capture",
       "sub": "XHE · 60fps",
-      "desc": "Captured and saved as raw frames; rectified at export with the sensor's own calibration, in the orientation chosen for the project (700 × 400 by default)."
+      "desc": "Saves raw frames; rectified at export with the sensor's own parameters, in the project's orientation (700 × 400 by default)."
     },
     "fcam": {
       "title": "Fisheye capture",
       "sub": "Raw frames · 30fps",
-      "desc": "Saved as raw fisheye frames; the undistortion parameters are frozen at record start and applied at export."
+      "desc": "Saves raw fisheye frames; undistortion parameters are recorded at record start and applied at export."
     },
     "xvr": {
       "title": "Built-in pose service",
       "sub": "Starts with the backpack",
-      "desc": "A pose service built into the backpack, up as soon as it boots with nothing to start; clocks are synced with the headset before recording, and headset frames carry capture timestamps."
+      "desc": "Runs from boot, nothing to start; syncs clocks with the headset before recording, and headset frames carry capture timestamps."
     },
     "enc": {
       "title": "Hardware encoding",
       "sub": "H.264 · preview only",
-      "desc": "The backpack hardware-encodes each view once and pushes it to every device with the console open for live preview; recordings use a separate path, and XHE always encodes H.264 while recording."
+      "desc": "Encodes each view once and pushes it to every open console for preview; recording uses a separate path, and XHE always records H.264."
     },
     "rec": {
       "title": "Recording",
       "sub": "Buttons or console",
-      "desc": "Checks that every camera and the gripper data are ready before recording; while recording it saves raw frames, opening, IMU and poses, counts bad frames and tracking loss, and flags quality issues afterwards."
+      "desc": "Checks that every camera and the gripper data are ready; records raw frames, opening, IMU and poses, counts bad frames and tracking loss, and reports quality afterwards."
     },
     "console": {
       "title": "Browser console",
       "sub": "Tablet · phone · computer",
-      "desc": "Open the backpack's console in a browser: Live monitoring, Project, Playback and System settings."
+      "desc": "Live monitoring, Project, Playback and System settings."
     },
     "mcap": {
       "title": "MCAP raw recording",
       "sub": "One file per episode · NVMe",
-      "desc": "Each demonstration is one MCAP file on the backpack's NVMe data disk, holding every raw frame, sensor stream and calibration."
+      "desc": "One MCAP file per demonstration on the backpack's NVMe data disk, with every raw frame, sensor stream and calibration."
     },
     "export": {
       "title": "Export per task",
@@ -2064,12 +2064,12 @@
         "XHE MCAP / V1",
         "Pre-checked first"
       ],
-      "desc": "Process recordings by task. Download or upload original XHE MCAP files, or export LeRobotDataset v3 or Training MCAP from V1 projects."
+      "desc": "XHE: download or upload original MCAP files. V1: export LeRobotDataset v3 or Training MCAP."
     },
     "dl": {
       "title": "Download",
       "sub": "Packed archive",
-      "desc": "Pack the export in the console and download it to a tablet or computer."
+      "desc": "Pack the export and download it to a tablet or computer."
     },
     "upload": {
       "title": "Upload",
@@ -2077,14 +2077,14 @@
         "ModelScope · S3",
         "FTP · NFS"
       ],
-      "desc": "Upload to a backend configured beforehand: ModelScope, S3, FTP / FTPS or NFS; local files are kept by default, archive them when you need the space."
+      "desc": "Upload to a preconfigured ModelScope, S3, FTP / FTPS or NFS backend; local files are kept by default, archive them to free space."
     }
   }
 }
 </script></div>
 
 <h2 id="frame">What each frame records<a class="headerlink" href="#frame" title="锚点链接">¶</a></h2>
-<p>In an exported LeRobot dataset, each row is the <strong>observation</strong> from frame t-1 plus the <strong>action</strong> from frame t. Hover over (or tap) any data item to see where it comes from and where it is stored.</p>
+<p>Each row of an exported LeRobot dataset is the <strong>observation</strong> from frame t-1 plus the <strong>action</strong> from frame t. Hover over (or tap) a data item to see its source and storage.</p>
 <div class="tc-arch" data-diagram="frame"><script type="application/json">
 {
   "title": "What makes up one row of a LeRobot dataset exported from the backpack",
@@ -2168,19 +2168,19 @@
     "act": "action",
     "row": "one dataset row"
   },
-  "hint": "Hover over (or tap) any data item, source or storage block to see where it comes from and where it is stored.",
+  "hint": "Hover over or tap a data item, source or storage block to see where it comes from and where it is stored.",
   "sep": ": ",
   "offNote": " (not recorded in the selected mode)",
   "dims": " {n} dimensions in total.",
-  "obsNote": " The observation holds the value from frame t-1.",
-  "actNote": " The action holds the value from frame t, one step ahead of the observation.",
+  "obsNote": " The observation holds frame t-1.",
+  "actNote": " The action holds frame t, one step ahead of the observation.",
   "keys": {
-    "tactile": "The visuotactile image from one finger of this gripper, rectified at export: 700 × 400 landscape by default (400 × 700 can be chosen per project), 30fps.",
-    "wrist": "This gripper's wrist fisheye view at the project resolution; exported rectified when the project turns on wrist fisheye rectification.",
-    "headimg": "One eye of the headset camera at the project resolution. Stereo mode records both eyes; right-eye mode records the right eye only.",
-    "tcp": "The pose of this gripper's tip (midpoint between the fingers) in the world frame: position x, y, z (meters) plus the 6-D rotation r1–r6, derived from the tracker pose. Recorded in all three modes.",
-    "grip": "This gripper's opening, closed = 0, open = 1.",
-    "headpose": "The headset pose in the world frame, same format as tcp.*; written only in the modes that record headset images."
+    "tactile": "Visuotactile image from one finger of this gripper, rectified at export: 700 × 400 landscape by default (400 × 700 selectable per project), 30fps.",
+    "wrist": "This gripper's wrist fisheye view at the project resolution; rectified at export if the project enables wrist fisheye rectification.",
+    "headimg": "One headset eye at the project resolution. Stereo mode records both eyes; right-eye mode only the right.",
+    "tcp": "Pose of this gripper's tip (midpoint between the fingers) in the world frame: position x, y, z (meters) plus 6-D rotation r1–r6, derived from the tracker pose. Recorded in all three modes.",
+    "grip": "This gripper's opening: closed = 0, open = 1.",
+    "headpose": "Headset pose in the world frame, same format as tcp.*; written only in headset modes."
   },
   "nodes": {
     "lgrip": {
@@ -2191,7 +2191,7 @@
     "ltrk": {
       "title": "Left tracker",
       "sub": "Via headset + backpack",
-      "desc": "Its pose is transformed to the left gripper tip as left_tcp.*, stored once in the observation and once in the action. Recorded in all three modes."
+      "desc": "Transformed to the left gripper tip as left_tcp.*, stored in both observation and action. Recorded in all three modes."
     },
     "rgrip": {
       "title": "Right gripper",
@@ -2201,12 +2201,12 @@
     "rtrk": {
       "title": "Right tracker",
       "sub": "Via headset + backpack",
-      "desc": "Its pose is transformed to the right gripper tip as right_tcp.*, stored once in the observation and once in the action. Recorded in all three modes."
+      "desc": "Transformed to the right gripper tip as right_tcp.*, stored in both observation and action. Recorded in all three modes."
     },
     "head": {
       "title": "Headset",
       "sub": "Stereo camera · head pose",
-      "desc": "Provides the headset images (stereo or right eye) and the head pose head.*, which is stored in both the observation and the action. Not recorded in Dual gripper mode."
+      "desc": "Provides the headset images (stereo or right eye) and the head pose head.*, stored in both observation and action. Not recorded in Dual gripper mode."
     },
     "mp4": {
       "title": "MP4 video",
@@ -2219,24 +2219,50 @@
         "data/ · one row per frame",
         "state + action + index"
       ],
-      "desc": "One row per frame: the observation.state and action vectors, plus index columns such as timestamp, frame index and episode index, stored under data/."
+      "desc": "One row per frame: the observation.state and action vectors plus index columns (timestamp, frame index, episode index), stored under data/."
     }
   }
 }
 </script></div>
 
 <ul>
-<li>The action leads the observation by one step; the first frame of each episode has nothing to pair with, so each episode is one frame shorter.</li>
-<li>The poses <code>*_tcp.*</code> and <code>head.*</code> are 9-D each: position x, y, z plus a 6-D rotation; for the convention and the origin see <a href="projects-export/#lerobot">Export formats</a>.</li>
-<li>Dimensions: Dual gripper, state and action 20-D each, 6 image streams; Dual gripper + stereo headset, 29-D each, 8 streams; Dual gripper + headset right eye, 29-D each, 7 streams (<code>head_right</code> only).</li>
+<li>The action leads the observation by one step, so each episode is one frame shorter than the raw recording.</li>
+<li>The poses <code>*_tcp.*</code> and <code>head.*</code> are 9-D: position x, y, z plus a 6-D rotation. For the convention and origin see <a href="projects-export/#lerobot">Export formats</a>.</li>
+<li>Dimensions and image streams:</li>
 </ul>
+<table>
+<thead>
+<tr>
+<th>Capture mode</th>
+<th>State / action</th>
+<th>Images</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dual gripper</td>
+<td>20-D each</td>
+<td>6 streams</td>
+</tr>
+<tr>
+<td>Dual gripper + stereo headset</td>
+<td>29-D each</td>
+<td>8 streams</td>
+</tr>
+<tr>
+<td>Dual gripper + headset right eye</td>
+<td>29-D each</td>
+<td>7 streams (<code>head_right</code> only)</td>
+</tr>
+</tbody>
+</table>
 <h2 id="faq">Known limitations<a class="headerlink" href="#faq" title="锚点链接">¶</a></h2>
 <ul>
-<li>Each time you press start recording, the headset resets the world frame from that frame's gravity direction; face the work area when you start, see <a href="../common/pico4/#pico-frame">Startup and frame alignment</a>.</li>
-<li>Playback cannot run alongside live preview, and playback and export exclude each other. See <a href="projects-export/#playback">Playback</a>.</li>
+<li>At each record start, the headset resets the world frame from that frame's gravity direction; face the work area when you start. See <a href="../common/pico4/#pico-frame">Startup and frame alignment</a>.</li>
+<li>Playback cannot run alongside live preview or export. See <a href="projects-export/#playback">Playback</a>.</li>
 <li>The backpack only joins 5GHz Wi-Fi; with 2.4GHz only on site, use a cable or the backpack hotspot.</li>
-<li>Some phones and Windows cannot open the <code>.local</code> device name; use the IP address instead.</li>
-<li>While a recording is in progress, switching project / task, gripper calibration, firmware upgrades and system updates are all refused; stop recording first.</li>
+<li>Some phones and Windows cannot open the <code>.local</code> device name; use the IP address.</li>
+<li>During recording, switching project / task, gripper calibration, firmware upgrades and system updates are refused; stop recording first.</li>
 </ul>
 <p>For problems see <a href="troubleshooting/">Troubleshooting</a>; component versions are in <a href="versions/">Versions and upgrades</a>.</p>
 

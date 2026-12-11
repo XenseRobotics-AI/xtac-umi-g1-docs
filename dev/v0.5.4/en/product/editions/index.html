@@ -1959,10 +1959,10 @@
 
 
 <h1 id="product-line-and-configuration-comparison">Product line and configuration comparison<a class="headerlink" href="#product-line-and-configuration-comparison" title="锚点链接">¶</a></h1>
-<p>XTac UMI comes in two configurations that share the same XTac UMI G1 grippers and Pico4 Ultra Enterprise headset and record the same data:</p>
+<p>Both editions use the same XTac UMI G1 grippers and Pico4 Ultra Enterprise headset and produce the same data:</p>
 <ul>
-<li><strong>Backpack Kit</strong>: the backpack runs all collection and a tablet browser is the console; turnkey and built for large-scale field collection. The collection software is not open source.</li>
-<li><strong>Developer Kit (open source)</strong>: the grippers and headset connect straight to your collection PC and record with open-source LeRobot; built for research and algorithm teams who want to customize freely.</li>
+<li><strong>Backpack Kit</strong>: the backpack runs all collection and a tablet browser is the console; turnkey, for large-scale field collection.</li>
+<li><strong>Developer Kit (open source)</strong>: grippers and headset connect directly to your workstation and record with open-source LeRobot; for research and algorithm teams that need to customize.</li>
 </ul>
 <h2 id="how-the-two-differ">How the two differ<a class="headerlink" href="#how-the-two-differ" title="锚点链接">¶</a></h2>
 <table>
@@ -2101,7 +2101,7 @@
 </tr>
 </tbody>
 </table>
-<p>Use the adapter at a fixed workstation and the power bank for mobile collection:</p>
+<p>Adapter for a fixed station, power bank for mobile collection:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Adapter power (fixed station)</label><label for="__tabbed_2_2">Power bank (mobile collection)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2112,7 +2112,11 @@
 </div>
 </div>
 </div>
-<p>The wiring steps are in <a href="../../backpack/unbox-connect/#adapter">Adapter power</a> and <a href="../../backpack/unbox-connect/#powerbank">Power-bank power</a>; the safety requirements for powering and unplugging in order are in <a href="../safety/#backpack-power">The backpack and its power</a>; opening the console is in <a href="../../backpack/network/#tablet">Recommended: the tablet over USB</a>, or use <a href="../../backpack/network/#softap">the backpack hotspot</a> without a tablet.</p>
+<ul>
+<li>Wiring: <a href="../../backpack/unbox-connect/#adapter">Adapter power</a>, <a href="../../backpack/unbox-connect/#powerbank">Power-bank power</a></li>
+<li>Power safety: <a href="../safety/#backpack-power">The backpack and its power</a></li>
+<li>Opening the console: <a href="../../backpack/network/#tablet">the tablet over USB</a>, or <a href="../../backpack/network/#softap">the backpack hotspot</a> without a tablet</li>
+</ul>
 </div>
 <div class="tabbed-block">
 <table>
@@ -2178,44 +2182,44 @@
 </tr>
 </tbody>
 </table>
-<p>You supply the collection PC; the requirements are in <a href="../../pc/install/#host-spec">Collection PC requirements</a>. Three cables in total:</p>
+<p>You supply the collection PC; see <a href="../../pc/install/#host-spec">Collection PC requirements</a>. Three cables in total:</p>
 <ul>
-<li><strong>Leader grippers × 2</strong>: a Type-C to USB-A cable from each gripper to a USB-A port on the collection PC; put the two grippers on two separate USB buses, see <a href="../../pc/host-setup/#usb-budget">USB bandwidth budget</a>.</li>
-<li><strong>Headset × 1</strong>: a Type-C to Type-C cable to the collection PC, over wired network sharing, see <a href="../../common/pico4/#pico-network">Network connection</a>.</li>
+<li><strong>Leader grippers × 2</strong>: Type-C to USB-A, into USB-A ports on the PC; put the two grippers on separate USB buses, see <a href="../../pc/host-setup/#usb-budget">USB bandwidth budget</a>.</li>
+<li><strong>Headset × 1</strong>: Type-C to Type-C to the PC (wired network sharing), see <a href="../../common/pico4/#pico-network">Network connection</a>.</li>
 </ul>
-<p>The power-up order and your first collection run are in <a href="../../pc/quickstart/#power-on">Developer Kit quickstart</a>.</p>
+<p>Power-up order and first collection: <a href="../../pc/quickstart/#power-on">Developer Kit quickstart</a>.</p>
 </div>
 </div>
 </div>
 <h2 id="common-questions">Common questions<a class="headerlink" href="#common-questions" title="锚点链接">¶</a></h2>
 <details class="question">
-<summary>Can data from the two editions be trained on together?</summary>
-<p>Yes. Both produce LeRobotDataset v3 and the same LeRobot tools read them; camera keys and field layout differ slightly, so compare each <code>meta/info.json</code> before merging.</p>
+<summary>Can data from both editions be trained together?</summary>
+<p>Yes; both are LeRobotDataset v3. Camera keys and field layout differ slightly, so compare each <code>meta/info.json</code> before merging.</p>
 </details>
 <details class="question">
 <summary>Can the Backpack Kit be customized?</summary>
-<p>Only lightly: the collection software is not open source, so customization builds on the exported data, the upload configuration and the capture settings. To change the collection logic or connect your own robot, choose the open-source Developer Kit.</p>
+<p>Only lightly, through the exported data, upload configuration and capture settings. To change the collection logic or connect your own robot, choose the Developer Kit.</p>
 </details>
 <details class="question">
 <summary>Does the Developer Kit need an NVIDIA GPU?</summary>
-<p>An NVIDIA GPU is recommended for real collection, see <a href="../../pc/install/#host-spec">Collection PC requirements</a>. It still records without one, but saving is slower and frames drop more easily, see <a href="../../pc/recording/#no-gpu">Recording on a collection PC with no NVIDIA GPU</a>.</p>
+<p>Recommended for production collection; see <a href="../../pc/install/#host-spec">Collection PC requirements</a>. It records without one, but saving is slower and frames drop more easily; see <a href="../../pc/recording/#no-gpu">Recording on a collection PC with no NVIDIA GPU</a>.</p>
 </details>
 <details class="question">
 <summary>Is the headset required?</summary>
-<p>On the Backpack Kit, yes: every capture mode takes its poses from the headset and trackers. On the Developer Kit you can record grippers only (tactile, wrist views, opening) without the headset.</p>
+<p>On the Backpack Kit, yes: every capture mode relies on the headset and trackers for poses. On the Developer Kit it is optional when recording gripper data only (tactile, wrist views, opening).</p>
 </details>
 <details class="question">
 <summary>Can a phone be the Backpack Kit console?</summary>
-<p>Yes. Tablets, phones and computers all open the console in a browser; how to connect is in <a href="../../backpack/network/">Network and console access</a>.</p>
+<p>Yes. Any device with a browser can open the console; see <a href="../../backpack/network/">Network and console access</a>.</p>
 </details>
 <details class="question">
 <summary>Does the Backpack Kit need internet access?</summary>
-<p>Not for collection; the backpack has its own hotspot. You only need a network to upload: ModelScope and S3 need internet access, while FTP / NFS on your LAN only need the same LAN.</p>
+<p>Not for collection; the backpack has its own hotspot. Uploading to ModelScope or S3 needs internet access; FTP / NFS on your LAN only needs the same LAN.</p>
 </details>
 <h2 id="after-sales-support">After-sales support<a class="headerlink" href="#after-sales-support" title="锚点链接">¶</a></h2>
 <ul>
-<li><strong>Missing or damaged items in the box</strong>: contact our after-sales team for a replacement; do not substitute other cables or power supplies.</li>
-<li><strong>Problems in use</strong>: check the troubleshooting page for your edition first; if that does not solve it, contact our after-sales team with the device serial numbers and logs described in <a href="../../common/reference/#support">Support and feedback</a>.</li>
+<li><strong>Missing or damaged items</strong>: contact after-sales for a replacement; do not substitute other cables or power supplies.</li>
+<li><strong>Problems in use</strong>: check your edition's troubleshooting page first; if unresolved, contact after-sales with the device serial numbers and logs described in <a href="../../common/reference/#support">Support and feedback</a>.</li>
 </ul>
 
 

@@ -1992,15 +1992,15 @@
 
 
 <h1 id="安全与合规">安全与合规<a class="headerlink" href="#安全与合规" title="锚点链接">¶</a></h1>
-<p>两种配置共用的安全要求：首次使用前读完，连接、上电、拆装前再看对应一节。</p>
+<p>适用于两种配置。首次使用前通读；连接、上电、拆装前查阅对应一节。</p>
 <div class="admonition danger">
 <p class="admonition-title">出现异味、冒烟、明显发热、结构破损或线缆破皮</p>
 <p>立即断电并停止使用，记下机身序列号联系<a href="../../common/reference/#support">支持</a>。</p>
 </div>
 <h2 id="责任与限制">责任与限制<a class="headerlink" href="#责任与限制" title="锚点链接">¶</a></h2>
 <ul>
-<li>按本手册安装、使用和维护产品；未按说明操作、擅自拆解或改装、使用非配套配件或在规定环境外使用造成的损坏与损失，不在保修范围内。</li>
-<li>本产品采集人类示范数据，供科研与开发；数据及据此训练的模型在实际应用中的安全性由使用者自行评估。</li>
+<li>按本手册安装、使用和维护。未按说明操作、擅自拆改、使用非配套配件或超出规定环境造成的损坏，不在保修范围内。</li>
+<li>本产品供科研与开发；数据及所训练模型在实际应用中的安全性由使用者评估。</li>
 <li>软件与文档持续更新，以最新版本为准。</li>
 </ul>
 <h2 id="环境要求">环境要求<a class="headerlink" href="#环境要求" title="锚点链接">¶</a></h2>
@@ -2027,7 +2027,7 @@
 </tbody>
 </table>
 <h2 id="gripper">夹爪<a class="headerlink" href="#gripper" title="锚点链接">¶</a></h2>
-<p>采集时主夹爪电机始终不使能，由操作员手持完成动作，安全要点在供电、线缆和传感器表面。</p>
+<p>采集时主夹爪电机不使能，由操作员手持操作；安全要点在供电、线缆和传感器表面。</p>
 <table>
 <thead>
 <tr>
@@ -2039,17 +2039,17 @@
 <tbody>
 <tr>
 <td>主夹爪供电</td>
-<td>只用配套 Type-C 线连数采终端（PC 的 USB 口或背包的 <code>UMI-L</code> / <code>UMI-R</code>），总线供电 DC 5V / 500mA</td>
+<td>只用配套 Type-C 线连采集单元（PC 的 USB 口或背包 <code>UMI-L</code> / <code>UMI-R</code>），总线供电 DC 5V / 500mA</td>
 <td>规格不符可能损坏设备</td>
 </tr>
 <tr>
 <td>从夹爪供电</td>
-<td>24V 适配器供电，Type-C 只做通信；勿用规格不匹配或有故障的电源</td>
+<td>24V 适配器供电，Type-C 仅通信；勿用不匹配或有故障的电源</td>
 <td>电源接错可能损坏硬件</td>
 </tr>
 <tr>
 <td>线缆插拔</td>
-<td>插拔锁紧 Type-C 前先停止采集，拔出前先松螺钉；接线与拔线顺序见<a href="../../common/gripper/#power">供电与连接要求</a></td>
+<td>插拔前停止采集，拔出前先松螺钉；顺序见<a href="../../common/gripper/#power">供电与连接要求</a></td>
 <td>接口受力、数据中断</td>
 </tr>
 <tr>
@@ -2059,7 +2059,7 @@
 </tr>
 <tr>
 <td>传感器表面</td>
-<td>不用尖锐物触碰、划伤、挤压视触觉表面；不撕扯贴合面；未确认时不用酒精或溶剂擦拭，见<a href="../../common/maintenance/#sensor">维护保养</a></td>
+<td>勿用尖锐物触碰、划伤、挤压；勿撕扯贴合面；未经确认勿用酒精或溶剂擦拭，见<a href="../../common/maintenance/#sensor">维护保养</a></td>
 <td>弹性体或光学损伤只能换传感器</td>
 </tr>
 </tbody>
@@ -2068,49 +2068,48 @@
 <p class="admonition-title">禁止 9V / 12V 快充适配器直连主夹爪</p>
 <p>快充电压会烧毁主夹爪控制板。</p>
 </div>
-<p>从夹爪安装前机器人停机、处于安全姿态，首次运行先低速测试，确认无机械干涉，见<a href="../../common/gripper/#follower-install">从夹爪安装与连接</a>；停止控制时夹爪会松开等运动安全要点见<a href="../../follower/#safety-model">从夹爪安全须知</a>。</p>
+<p>安装从夹爪前，机器人停机并处于安全姿态；首次运行低速测试，确认无机械干涉，见<a href="../../common/gripper/#follower-install">从夹爪安装与连接</a>。运动安全（如停止控制时夹爪松开）见<a href="../../follower/#safety-model">从夹爪安全须知</a>。</p>
 <div class="admonition danger">
-<p class="admonition-title">刷夹爪固件：刷错角色返厂，刷完必须断电重插</p>
+<p class="admonition-title">刷夹爪固件：刷错角色须返厂，刷完必须断电重插</p>
 <ul>
-<li>主 / 从夹爪镜像不通用，刷错角色无法启动；刷写期间不要断电或拔线。</li>
-<li>刷完不断电重插，夹爪会停在版本号正确却悄悄丢帧的降级状态。</li>
-<li>等夹爪重启完成后，主夹爪重新拔插 USB。从夹爪重新拔插 24V 电源，USB 无需拔插。见 <a href="../../pc/versions/#ota">PC 版固件 OTA</a>与<a href="../../backpack/versions/#gripper-firmware">背包版固件升级</a>。</li>
+<li>主 / 从夹爪镜像不通用，刷错无法启动；刷写期间勿断电或拔线。</li>
+<li>刷完不断电重插，夹爪版本号正确但会静默丢帧。</li>
+<li>夹爪重启完成后：主夹爪重插 USB；从夹爪重插 24V 电源，USB 不动。见 <a href="../../pc/versions/#ota">PC 版固件 OTA</a>与<a href="../../backpack/versions/#gripper-firmware">背包版固件升级</a>。</li>
 </ul>
 </div>
 <h2 id="backpack-power">数采背包与供电<a class="headerlink" href="#backpack-power" title="锚点链接">¶</a></h2>
 <ul>
-<li>背包 <code>DC</code> 口只接配套 12V 3A（36W）适配器，或配套充电宝经随货 0.3m 12V PD 电源线，勿换用其他电源或线缆；接法见<a href="../../backpack/unbox-connect/#adapter">适配器供电</a>与<a href="../../backpack/unbox-connect/#powerbank">充电宝供电</a>。</li>
-<li>夹爪接 <code>UMI-L</code> / <code>UMI-R</code> 由背包供电，接拔顺序见<a href="../../common/gripper/#power">供电与连接要求</a>，拔线前先停止录制（控制台「结束录制」或左爪长按）。</li>
-<li>头显供电不足会掉电关机、中断采集，中途勿往充电宝上加设备。</li>
-<li>个别设备 <code>DC</code>、<code>PICO</code> 或 <code>USB</code> 口可能接触不良，属硬件问题，勿用力掰扯，记下机身 SN 报修。</li>
-<li>勿挡风扇出风口；长时间使用后过热会断 WiFi，重启即恢复，检查风扇是否转动，持续出现请报修。</li>
-<li>应用 Collector OTA 前，请停止采集，并将所有录制上传或导出到设备外。见<a href="../../backpack/versions/#bundle">升级兼容性与备份要求</a>。</li>
-<li>设备后台仅供技术支持使用，勿自行登录或改配置，需诊断时联系技术支持，见<a href="../../backpack/network/#ssh">高级排查</a>。</li>
+<li>背包 <code>DC</code> 口只接配套 12V 3A（36W）适配器，或配套充电宝经随货 0.3m 12V PD 电源线，见<a href="../../backpack/unbox-connect/#adapter">适配器供电</a>与<a href="../../backpack/unbox-connect/#powerbank">充电宝供电</a>。</li>
+<li>夹爪由背包 <code>UMI-L</code> / <code>UMI-R</code> 供电，接拔顺序见<a href="../../common/gripper/#power">供电与连接要求</a>；拔线前停止录制（控制台「结束录制」或左爪长按）。</li>
+<li>采集中勿往充电宝上加设备，头显供电不足会关机并中断采集。</li>
+<li><code>DC</code>、<code>PICO</code> 或 <code>USB</code> 口接触不良属硬件问题，勿用力掰扯，记下机身 SN 报修。</li>
+<li>勿挡风扇出风口。过热会断 WiFi，重启即恢复；检查风扇是否转动，反复出现请报修。</li>
+<li>Collector OTA 前停止采集，并将全部录制上传或导出，见<a href="../../backpack/versions/#bundle">升级兼容性与备份要求</a>。</li>
+<li>设备后台仅供技术支持使用，勿自行登录或改配置，见<a href="../../backpack/network/#ssh">高级排查</a>。</li>
 <li>功耗与充电宝续航见<a href="../specs/">技术参数</a>。</li>
 </ul>
 <h2 id="headset">头显与追踪器<a class="headerlink" href="#headset" title="锚点链接">¶</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">PC 版采集全程不要重启 XTac UMI XR</p>
-<p>PC 版的世界坐标系在 XR 启动时建立，重启会重设，同一数据集前后 episode 的位姿参考系不一致，数据里却看不出异常；灭屏或休眠同样会把它挂起。背包版每次开录都会重置世界坐标系，重启 XR 不影响数据。见<a href="../../common/pico4/#pico-frame">启动与坐标系对齐</a>。</p>
+<p>PC 版世界坐标系在 XR 启动时建立，重启会重设，导致同一数据集前后 episode 参考系不一致且无法从数据中发现；灭屏或休眠同样会挂起 XR。背包版每次开录都重置世界坐标系，不受影响。见<a href="../../common/pico4/#pico-frame">启动与坐标系对齐</a>。</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">把头显的系统休眠与灭屏都设为「永不」</p>
-<p>先设系统休眠再设灭屏，反了灭屏的「永不」会被钳回有限值，步骤见 <a href="../../common/pico4/#pico-system">Pico4 头显与追踪器</a>。</p>
+<p>先设系统休眠再设灭屏，否则灭屏的「永不」不生效，见 <a href="../../common/pico4/#pico-system">Pico4 头显与追踪器</a>。</p>
 </div>
 <ul>
-<li>追踪器序列号末位单数装左爪、双数装右爪，装反则位姿对不上夹爪；绑定与核对见<a href="../../common/pico4/#pico-tracker-bind">追踪器绑定</a>。</li>
+<li>追踪器序列号末位单数装左爪、双数装右爪，装反则位姿与夹爪不对应，见<a href="../../common/pico4/#pico-tracker-bind">追踪器绑定</a>。</li>
 <li>头显佩戴、充电与视觉健康按 Pico 官方《PICO 4 Ultra 用户指南》执行。</li>
 </ul>
 <h2 id="data">数据安全<a class="headerlink" href="#data" title="锚点链接">¶</a></h2>
 <ul>
-<li><strong>控制台没有登录门</strong>：连上背包网络（热点、有线或现场 WiFi）的人都能操作设备、下载和删除数据；热点密码印在机身标签上，设备离手或接入不受控网络时留意。</li>
-<li><strong>「彻底删除」是硬删</strong>：删除任务下全部条目及磁盘上的 MCAP、H264 与 LeRobot 导出文件，不可恢复，须输入名称确认。</li>
-<li>上传后条目标为「已上传」，本地文件默认保留，仅上传前勾选清理或之后手动<a href="../../backpack/projects-export/#archive">归档</a>才删，删后无法回放，也导不出任何格式。</li>
-<li>要本地留档，导出对话框选去向「下载到设备」取回压缩包，再清理或归档。</li>
+<li><strong>控制台无登录验证</strong>：连上背包网络（热点、有线或现场 WiFi）即可操作设备、下载和删除数据。热点密码印在机身标签上，设备离手或接入不受控网络时须留意。</li>
+<li><strong>「彻底删除」不可恢复</strong>：删除任务下全部条目及磁盘上的 MCAP、H264 与 LeRobot 导出文件，须输入名称确认。</li>
+<li>上传后条目标为「已上传」，本地文件默认保留；勾选上传前清理或手动<a href="../../backpack/projects-export/#archive">归档</a>后才删除，之后无法回放或导出。本地留档请先在导出对话框选「下载到设备」取回压缩包。</li>
 <li>上传凭据（ModelScope 令牌、S3 密钥、FTP 密码等）存在设备上，保存后不回显。</li>
-<li>新建上传配置选「私有」仓库，公开发布不可逆；传错账号后程序化删除受限，只能去 ModelScope 网页控制台处理，建项目时核对绑定哪一档。</li>
-<li>PC 版上传 Hugging Face Hub 时私有仓库加 <code>--private</code>，见<a href="../../pc/dataset/#64">上传 Hub 与备份</a>。</li>
-<li>数据只存于本地设备和你配置的上传目标。画面可能含人脸、屏幕等个人信息，事先告知并取得同意，依当地法规处理与存储。</li>
+<li>上传配置选「私有」仓库，公开发布不可逆。传错账号只能在 ModelScope 网页控制台处理，建项目时核对绑定的配置。</li>
+<li>PC 版上传 Hugging Face Hub 私有仓库时加 <code>--private</code>，见<a href="../../pc/dataset/#64">上传 Hub 与备份</a>。</li>
+<li>数据只存于本地设备和你配置的上传目标。画面可能含人脸、屏幕等个人信息，须事先告知并取得同意，按当地法规处理。</li>
 </ul>
 <h2 id="合规声明">合规声明<a class="headerlink" href="#合规声明" title="锚点链接">¶</a></h2>
 <ul>

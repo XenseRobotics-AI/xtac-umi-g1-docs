@@ -1959,10 +1959,10 @@
 
 
 <h1 id="产品线与配置对比">产品线与配置对比<a class="headerlink" href="#产品线与配置对比" title="锚点链接">¶</a></h1>
-<p>XTac UMI 提供两种配置，使用同一套 XTac UMI G1 夹爪与 Pico4 Ultra 企业版头显，采集到的数据定义一致：</p>
+<p>两种配置使用同一套 XTac UMI G1 夹爪与 Pico4 Ultra 企业版头显，数据定义一致：</p>
 <ul>
-<li><strong>背包版</strong>：数采背包完成全部采集，平板浏览器即控制台，开箱即用，适合规模化现场采集；采集软件不开源。</li>
-<li><strong>PC 版（开源）</strong>：夹爪与头显直连您的工作站，基于开源 LeRobot 录制，适合科研与算法团队自由二次开发。</li>
+<li><strong>背包版</strong>：数采背包完成全部采集，平板浏览器作控制台，开箱即用，适合规模化现场采集。</li>
+<li><strong>PC 版（开源）</strong>：夹爪与头显直连您的工作站，基于开源 LeRobot 录制，适合需要二次开发的科研与算法团队。</li>
 </ul>
 <h2 id="两种配置的差别">两种配置的差别<a class="headerlink" href="#两种配置的差别" title="锚点链接">¶</a></h2>
 <table>
@@ -2101,7 +2101,7 @@
 </tr>
 </tbody>
 </table>
-<p>固定工位用适配器供电，移动采集用充电宝供电：</p>
+<p>固定工位用适配器，移动采集用充电宝：</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">适配器供电（固定工位）</label><label for="__tabbed_2_2">充电宝供电（移动采集）</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2112,7 +2112,11 @@
 </div>
 </div>
 </div>
-<p>接线见<a href="../../backpack/unbox-connect/#adapter">适配器供电</a>与<a href="../../backpack/unbox-connect/#powerbank">充电宝供电</a>；供电与拔线顺序的安全要求见<a href="../safety/#backpack-power">数采背包与供电</a>；打开控制台见<a href="../../backpack/network/#tablet">平板插 USB</a>，无平板时用<a href="../../backpack/network/#softap">背包热点</a>。</p>
+<ul>
+<li>接线：<a href="../../backpack/unbox-connect/#adapter">适配器供电</a>、<a href="../../backpack/unbox-connect/#powerbank">充电宝供电</a></li>
+<li>供电安全：<a href="../safety/#backpack-power">数采背包与供电</a></li>
+<li>打开控制台：<a href="../../backpack/network/#tablet">平板插 USB</a>，无平板时用<a href="../../backpack/network/#softap">背包热点</a></li>
+</ul>
 </div>
 <div class="tabbed-block">
 <table>
@@ -2178,44 +2182,44 @@
 </tr>
 </tbody>
 </table>
-<p>主机自备，配置要求见<a href="../../pc/install/#host-spec">采集主机配置要求</a>。一共 3 条线：</p>
+<p>主机自备，见<a href="../../pc/install/#host-spec">采集主机配置要求</a>。共 3 条线：</p>
 <ul>
-<li><strong>主夹爪 × 2</strong>：Type-C 转 USB-A 线，左右各一条接主机的 USB-A 口；两只夹爪要分挂两条 USB 总线，见 <a href="../../pc/host-setup/#usb-budget">USB 带宽预算</a>。</li>
-<li><strong>头显 × 1</strong>：双头 Type-C 线接主机，走有线共享网络，见<a href="../../common/pico4/#pico-network">网络连接</a>。</li>
+<li><strong>主夹爪 × 2</strong>：Type-C 转 USB-A 线接主机 USB-A 口；两只夹爪分挂两条 USB 总线，见 <a href="../../pc/host-setup/#usb-budget">USB 带宽预算</a>。</li>
+<li><strong>头显 × 1</strong>：双头 Type-C 线接主机（有线共享网络），见<a href="../../common/pico4/#pico-network">网络连接</a>。</li>
 </ul>
-<p>上电顺序与第一次采集见 <a href="../../pc/quickstart/#power-on">PC 版一页速通</a>。</p>
+<p>上电顺序与首次采集见 <a href="../../pc/quickstart/#power-on">PC 版一页速通</a>。</p>
 </div>
 </div>
 </div>
 <h2 id="常见问题">常见问题<a class="headerlink" href="#常见问题" title="锚点链接">¶</a></h2>
 <details class="question">
-<summary>两种配置采的数据能混在一起训练吗</summary>
-<p>可以。两边导出的都是 LeRobotDataset v3，同一套 LeRobot 工具都能读；相机键名与字段布局略有不同，合并前对照各自的 <code>meta/info.json</code>。</p>
+<summary>两种配置的数据能混合训练吗</summary>
+<p>可以，两者均为 LeRobotDataset v3。相机键名与字段布局略有不同，合并前对照各自的 <code>meta/info.json</code>。</p>
 </details>
 <details class="question">
 <summary>背包版能二次开发吗</summary>
-<p>只能轻量定制：采集软件不开源，可以基于导出的数据、上传配置与采集设置做定制。要改采集逻辑或接自己的机器人，选开源的 PC 版。</p>
+<p>仅限基于导出数据、上传配置与采集设置的轻量定制。要改采集逻辑或接自己的机器人，选 PC 版。</p>
 </details>
 <details class="question">
 <summary>PC 版一定要 NVIDIA 显卡吗</summary>
-<p>正式采集建议配 NVIDIA 显卡，配置见<a href="../../pc/install/#host-spec">主机配置要求</a>。没有显卡也能录，但存盘慢、容易掉帧，见<a href="../../pc/recording/#no-gpu">没有 NVIDIA GPU 的主机怎么录</a>。</p>
+<p>正式采集建议配，见<a href="../../pc/install/#host-spec">主机配置要求</a>。无显卡也能录，但存盘慢、易掉帧，见<a href="../../pc/recording/#no-gpu">没有 NVIDIA GPU 的主机怎么录</a>。</p>
 </details>
 <details class="question">
 <summary>头显是必需的吗</summary>
-<p>背包版必需，所有采集模式都要靠头显和追踪器提供位姿。PC 版只录夹爪数据（触觉、腕部画面、开合度）时可以不用头显。</p>
+<p>背包版必需，所有采集模式都依赖头显和追踪器提供位姿。PC 版只录夹爪数据（触觉、腕部画面、开合度）时可不用。</p>
 </details>
 <details class="question">
 <summary>手机能当背包版的控制台吗</summary>
-<p>可以，平板、手机、电脑都只用浏览器打开控制台，连接方法见<a href="../../backpack/network/">网络与控制台入口</a>。</p>
+<p>可以，任何设备用浏览器即可打开控制台，见<a href="../../backpack/network/">网络与控制台入口</a>。</p>
 </details>
 <details class="question">
 <summary>背包版需要联网吗</summary>
-<p>采集不需要，背包自带热点。只有上传到远端时才要联网：传 ModelScope、S3 要能上外网，传局域网里的 FTP / NFS 连上同一局域网即可。</p>
+<p>采集不需要，背包自带热点。上传 ModelScope、S3 需要外网；上传局域网内的 FTP / NFS 只需接入同一局域网。</p>
 </details>
 <h2 id="售后">售后<a class="headerlink" href="#售后" title="锚点链接">¶</a></h2>
 <ul>
-<li><strong>开箱缺件或配件损坏</strong>：请联系售后团队补发，不要用其他线缆或电源替代。</li>
-<li><strong>使用中遇到问题</strong>：先查对应版本的故障排查，仍未解决请联系售后团队，并按<a href="../../common/reference/#support">支持与反馈</a>附上设备序列号与日志。</li>
+<li><strong>缺件或配件损坏</strong>：联系售后补发，勿用其他线缆或电源替代。</li>
+<li><strong>使用中遇到问题</strong>：先查对应版本的故障排查；仍未解决，按<a href="../../common/reference/#support">支持与反馈</a>附设备序列号与日志联系售后。</li>
 </ul>
 
 

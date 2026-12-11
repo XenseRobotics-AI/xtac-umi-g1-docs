@@ -2031,7 +2031,7 @@
 
 
 <h1 id="故障排查">故障排查<a class="headerlink" href="#故障排查" title="锚点链接">¶</a></h1>
-<p>多数连接问题由 <code>brltty</code> 未卸载、串口权限不足或 ModemManager 抢占串口引起，先确认已完成<a href="../host-setup/#first-use">主机配置 · 首次使用必做</a>，并跑一次<a href="../quickstart/#self-check">自检</a>。</p>
+<p>多数连接问题由 <code>brltty</code> 未卸载、串口权限不足或 ModemManager 抢占串口引起。先确认已完成<a href="../host-setup/#first-use">主机配置 · 首次使用必做</a>，并跑一次<a href="../quickstart/#self-check">自检</a>。</p>
 <h2 id="logs">反馈问题请附上完整日志<a class="headerlink" href="#logs" title="锚点链接">¶</a></h2>
 <p>完整日志位于 <code>~/xenselogs/session_&lt;时间戳&gt;.log</code>，每次运行一份，反馈时附上整个文件。</p>
 <ul>
@@ -2042,7 +2042,7 @@
 <details class="failure">
 <summary><code>setup_env.sh --install</code> 启动即报 <code>needs system packages that are not installed</code></summary>
 <p><strong>原因</strong>：缺少 <code>build-essential</code> / <code>cmake</code> / <code>pkg-config</code> / <code>git</code> / <code>curl</code> 中的部分软件包。</p>
-<p><strong>解决</strong>：按输出中的命令安装，清单见<a href="../install/#apt">系统依赖包</a>。<code>libusb-0.1.so.4</code>（由 <code>libusb-dev</code> 提供）与 <code>v4l-utils</code> 缺失只告警，同样要装。</p>
+<p><strong>解决</strong>：按输出中的命令安装，清单见<a href="../install/#apt">系统依赖包</a>。<code>libusb-0.1.so.4</code>（<code>libusb-dev</code>）与 <code>v4l-utils</code> 缺失只告警，同样要装。</p>
 </details>
 <details class="failure">
 <summary><code>import xensesdk</code> / <code>import xensevr_pc_service_sdk</code> / <code>import xense.taccap</code> 失败</summary>
@@ -2055,7 +2055,7 @@
 <p><strong>解决</strong>：重跑 <code>setup_env.sh --install</code> 自动校正。带 <code>libsvtav1</code> 的系统 FFmpeg 需单独安装。</p>
 </details>
 <h2 id="hardware">硬件异常<a class="headerlink" href="#hardware" title="锚点链接">¶</a></h2>
-<p>请记录序列号、连接方式、报错信息与现场照片；上下电时注意防静电。</p>
+<p>记录序列号、连接方式、报错信息与现场照片；上下电时注意防静电。</p>
 <div class="admonition danger">
 <p class="admonition-title">异味、冒烟、明显发热、结构破损或线缆破皮</p>
 <p>立即断电并停止使用。</p>
@@ -2063,12 +2063,12 @@
 <details class="failure">
 <summary>软件无法识别主夹爪 / <code>lsusb</code> 设备数量不符</summary>
 <p><strong>原因</strong>：线缆未锁紧、接触不良或线缆故障。主夹爪只能用配套 Type-C 线供电（DC 5V/500mA），不能接 9V/12V 快充。</p>
-<p><strong>解决</strong>：<code>lsusb</code> 应列出双夹爪的 6 个 UVC 设备（4 个 <code>Xense Robotics ... GSPS01…</code> 触觉传感器 + 2 个 <code>Sunplus ... XCA…</code> 腕相机），单臂为 3 个，左右识别见<a href="../../common/gripper/#sn">序列号与左右识别</a>。数量不符时检查线缆锁紧与左右接法，重启软件，更换 USB 口或线缆；已列出但打不开见下一节。</p>
+<p><strong>解决</strong>：<code>lsusb</code> 应列出双夹爪的 6 个 UVC 设备（4 个 <code>Xense Robotics ... GSPS01…</code> 触觉传感器 + 2 个 <code>Sunplus ... XCA…</code> 腕相机），单臂 3 个，左右识别见<a href="../../common/gripper/#sn">序列号与左右识别</a>。数量不符时检查线缆锁紧与左右接法，重启软件，更换 USB 口或线缆；已列出但打不开见下一节。</p>
 </details>
 <details class="failure">
 <summary>图像黑屏 / 无图像</summary>
 <p><strong>原因</strong>：UVC 设备未识别、传感器连接异常或通道选择错误。</p>
-<p><strong>解决</strong>：用 <code>lsusb</code> 确认设备已识别，重启软件，然后重新上电。</p>
+<p><strong>解决</strong>：用 <code>lsusb</code> 确认设备已识别，重启软件，再重新上电。</p>
 </details>
 <details class="failure">
 <summary>图像有污点 / 模糊</summary>
@@ -2082,30 +2082,41 @@
 </details>
 <details class="failure">
 <summary>绑定从夹爪时报 <code>从爪固件版本过低,必须升级后才能使用本 SDK</code> / <code>Follower firmware too old</code></summary>
-<p><strong>原因</strong>：从夹爪固件低于 1.2.5，<code>--robot.role=follower</code> 与 SDK 均拒绝连接（自 1.2.5 起，闭合零位才位于机械止点）。1.2.5–1.2.10 可以连接，但会提示升级。</p>
-<p><strong>解决</strong>：刷写 SDK 附带的从夹爪镜像，然后<strong>拔下 24V 电源线，等约 2 秒再插回</strong>（无需拔 USB 线）。下面的命令仅适用于只接一只从夹爪，多只见下一条或<a href="../versions/#ota">固件 OTA 升级</a>：</p>
+<p><strong>原因</strong>：从夹爪固件低于 1.2.5（自 1.2.5 起闭合零位才位于机械止点），<code>--robot.role=follower</code> 与 SDK 均拒绝连接。1.2.5–1.2.10 可连接，但会提示升级。</p>
+<p><strong>解决</strong>：刷写 SDK 附带的从夹爪镜像，然后<strong>拔下 24V 电源线，约 2 秒后插回</strong>（无需拔 USB 线）。下面的命令仅适用于只接一只从夹爪，多只见下一条或<a href="../versions/#ota">固件 OTA 升级</a>：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>third_party/taccap-gripper/python/examples/ota_update.py<span class="w"> </span>slave
 </span></code></pre></div>
 </details>
 <details class="failure">
 <summary>刷写固件时报 <code>firmware file not found</code></summary>
-<p><strong>原因</strong>：第一个参数被当作镜像文件名但找不到：用了不带版本号的 <code>tc-gu-01-master.bin</code> / <code>tc-gu-01-slave.bin</code>，或用 SDK 0.4.6 及更早版本写了 <code>slave left</code> / <code>master left</code>（角色后带左右，0.5.0 起才支持）。</p>
-<p><strong>解决</strong>：通常用 <code>ota_update.py --all</code>；该角色只接一只时用 <code>ota_update.py master</code> / <code>ota_update.py slave</code>；指定某一只时用 <code>ota_update.py slave left</code>，或用报错中 <code>shipped images</code> 列出的文件名加左右或序列号，如 <code>ota_update.py tc-gu-01-slave-1.3.1.bin left</code>。见<a href="../versions/#ota">固件 OTA 升级</a>。</p>
+<p><strong>原因</strong>：第一个参数被当作镜像文件名但找不到：用了不带版本号的 <code>tc-gu-01-master.bin</code> / <code>tc-gu-01-slave.bin</code>，或在 SDK 0.4.6 及更早版本写了 <code>slave left</code> / <code>master left</code>（0.5.0 起才支持角色后带左右）。</p>
+<p><strong>解决</strong>：</p>
+<ul>
+<li>通常用 <code>ota_update.py --all</code>；</li>
+<li>该角色只接一只时用 <code>ota_update.py master</code> / <code>ota_update.py slave</code>；</li>
+<li>指定某一只用 <code>ota_update.py slave left</code>，或用报错中 <code>shipped images</code> 列出的文件名加左右或序列号，如 <code>ota_update.py tc-gu-01-slave-1.3.1.bin left</code>。</li>
+</ul>
+<p>见<a href="../versions/#ota">固件 OTA 升级</a>。</p>
 </details>
 <h2 id="串口权限与设备发现">串口权限与设备发现<a class="headerlink" href="#串口权限与设备发现" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary><code>connect()</code> 报 <code>No leader gripper discovered for the &lt;side&gt; side.</code></summary>
-<p><strong>原因</strong>（最常见）：当前用户不在 <code>dialout</code> 组，打不开串口读 SN，<code>role=Unknown</code> / <code>firmware_sn</code> 为空。底层报错为 <code>IoError: SerialBus: open(...): Permission denied</code>。</p>
+<p><strong>原因</strong>（最常见）：当前用户不在 <code>dialout</code> 组，无法打开串口读 SN，<code>role=Unknown</code> / <code>firmware_sn</code> 为空。底层报错为 <code>IoError: SerialBus: open(...): Permission denied</code>。</p>
 <p><strong>解决</strong>：<code>sudo usermod -aG dialout "$USER"</code>，重新登录（或 <code>newgrp dialout</code>）后重新插拔夹爪，见<a href="../host-setup/#31">串口权限</a>。</p>
 </details>
 <details class="failure">
-<summary><code>Device or resource busy</code>（热插拔后立即启动时出现；容器内 <code>/dev/ttyACM*</code> 报 busy 也属此类）</summary>
-<p><strong>原因</strong>：ModemManager 在热插拔时探测 CH343 串口数秒，或 <code>brltty</code> 占用串口（用容器时规则要装在宿主机上）；也可能是上一次的采集、标定或示例脚本未退出，仍独占串口。</p>
-<p><strong>解决</strong>：先关闭占用串口的程序；<a href="../host-setup/#brltty">卸载 brltty</a>；ModemManager 临时等约 3 秒再启动，永久方案是装 udev 规则，见<a href="../host-setup/#32">关闭 ModemManager 抢占</a>。装好后重新插拔夹爪。</p>
+<summary><code>Device or resource busy</code>（热插拔后立即启动时；容器内 <code>/dev/ttyACM*</code> 报 busy 同理）</summary>
+<p><strong>原因</strong>：以下之一占用串口：</p>
+<ul>
+<li>ModemManager 在热插拔时探测 CH343 串口数秒；</li>
+<li><code>brltty</code>（用容器时规则要装在宿主机上）；</li>
+<li>上一次的采集、标定或示例脚本未退出。</li>
+</ul>
+<p><strong>解决</strong>：关闭占用串口的程序；<a href="../host-setup/#brltty">卸载 brltty</a>；ModemManager 临时等约 3 秒再启动，永久方案是装 udev 规则，见<a href="../host-setup/#32">关闭 ModemManager 抢占</a>。装好后重新插拔夹爪。</p>
 </details>
 <details class="failure">
 <summary>修复权限后 <code>firmware_sn</code> 仍为空 / <code>role=Unknown</code></summary>
-<p><strong>原因</strong>：SN 未烧录、串口读取仍然失败，或固件通信、设备配置异常。SN 为空时无法推断固件版本。</p>
+<p><strong>原因</strong>：SN 未烧录、串口读取仍失败，或固件通信、设备配置异常。SN 为空时无法推断固件版本。</p>
 <p><strong>解决</strong>：保存底层报错，换线缆和 USB 口复测；仍为空请联系设备或固件团队。</p>
 </details>
 <details class="failure">
@@ -2120,16 +2131,16 @@
 </details>
 <h3 id="usb-bandwidth">USB 带宽不足<a class="headerlink" href="#usb-bandwidth" title="锚点链接">¶</a></h3>
 <div class="admonition warning">
-<p class="admonition-title">双夹爪装机当天即应测量，不要等到相机无法打开时再查</p>
+<p class="admonition-title">双夹爪装机当天即测量带宽</p>
 <p>这是双夹爪最常见的故障，取决于夹爪所接的物理端口。预算与 <code>lsusb -t</code> 的读法见 <a href="../host-setup/#usb-budget">USB 带宽预算</a>。</p>
 </div>
 <details class="failure">
 <summary>某一路相机无法打开（<code>Cannot open camera N</code>），且每次失败的不是同一路</summary>
-<p><strong>原因</strong>：USB 带宽不足。超出总线预算（约 384 Mbit/s）时最后打开的一路失败，所以故障位置不固定。</p>
-<p><strong>确认</strong>：用 <code>lsusb -t</code> 数每条 <code>480M</code> 总线上的相机，六个共用一条时很可能超出。启动时在另一个终端看内核日志（必须加 <code>--line-buffered</code>，否则 <code>grep</code> 缓冲输出），出现 <code>Not enough bandwidth for altsetting N</code> 即确诊：</p>
+<p><strong>原因</strong>：USB 带宽不足。超出总线预算（约 384 Mbit/s）时最后打开的一路失败，因此故障位置不固定。</p>
+<p><strong>确认</strong>：用 <code>lsusb -t</code> 数每条 <code>480M</code> 总线上的相机，六个共用一条时很可能超出。启动时在另一个终端看内核日志（须加 <code>--line-buffered</code>，否则 <code>grep</code> 会缓冲输出），出现 <code>Not enough bandwidth for altsetting N</code> 即确诊：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>dmesg<span class="w"> </span>-w<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>--line-buffered<span class="w"> </span>-iE<span class="w"> </span><span class="s2">"uvcvideo|bandwidth|disconnect"</span>
 </span></code></pre></div>
-<p>也可分两组运行，各自正常、同时运行失败即为带宽问题（<code>enable_tactile=false</code> 仅用于诊断，不要用于录制）：</p>
+<p>也可分两组运行：各自正常、同时运行失败即为带宽问题（<code>enable_tactile=false</code> 仅用于诊断，不要用于录制）：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 只开触觉(关掉腕相机)</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>lerobot-teleoperate<span class="w"> </span>--robot.type<span class="o">=</span>bi_taccap_gripper<span class="w"> </span>--robot.id<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>--robot.left_enable_wrist_camera<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--robot.right_enable_wrist_camera<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
@@ -2142,8 +2153,8 @@
 </span></code></pre></div>
 <p><strong>解决</strong>：</p>
 <ul>
-<li>确认腕相机未从默认的 <code>MJPG</code> 改为 <code>YUYV</code>（<code>--robot.wrist_camera_fourcc</code>）；</li>
-<li>仍超出时增加 USB 主控制器而不是 hub（Thunderbolt / USB4 扩展坞自带 xHCI 控制器）。一只夹爪改接到新控制器后，<code>lsusb -t</code> 应多出一行 <code>480M</code> root_hub；</li>
+<li>确认腕相机仍为默认的 <code>MJPG</code> 而非 <code>YUYV</code>（<code>--robot.wrist_camera_fourcc</code>）。</li>
+<li>仍超出时增加 USB 主控制器而不是 hub（Thunderbolt / USB4 扩展坞自带 xHCI 控制器）。一只夹爪改接到新控制器后，<code>lsusb -t</code> 应多出一行 <code>480M</code> root_hub。</li>
 <li>新控制器到位前可关闭腕相机录制（数据中无 <code>{side}_wrist</code> 键）。开录前定好方案，同一数据集不要混用两种配置。</li>
 </ul>
 </details>
@@ -2176,7 +2187,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>altsetting 6</code> 每微帧 944 字节，即每枚触觉传感器预留 60.4 Mbit/s（320x240 YUYV@30 的实际数据仅约 37 Mbit/s），腕相机申请的更多。自行读取：</p>
+<p><code>altsetting 6</code> 每微帧 944 字节，即每枚触觉传感器预留 60.4 Mbit/s（320x240 YUYV@30 实际数据仅约 37 Mbit/s），腕相机申请的更多。自行读取：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># I:* 是当前生效的 altsetting;类名在这个文件里是小写的 (video)</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"^(T:|I:\*.*video|E:.*Isoc)"</span><span class="w"> </span>/sys/kernel/debug/usb/devices
 </span></code></pre></div>
@@ -2186,31 +2197,31 @@
 <summary>更换 USB 口、调低 <code>tactile_fps</code>、设置 <code>uvcvideo quirks=128</code> 是否有效？</summary>
 <p>均无效：</p>
 <ul>
-<li>更换物理 USB 口（含蓝色 USB 3 口）：同一控制器下的端口共用一条 USB 2.0 总线，要换的是控制器；</li>
-<li>调低 <code>--robot.tactile_fps</code>：仅限制 Python 侧的读取频率，USB 数据流不变；</li>
-<li><code>uvcvideo quirks=128</code>（<code>UVC_QUIRK_FIX_BANDWIDTH</code>）：按 <code>宽 × 高 × bpp</code> 重算带宽，覆盖不到占用最多的 MJPEG 腕相机，实测无效。</li>
+<li>更换物理 USB 口（含蓝色 USB 3 口）：同一控制器下的端口共用一条 USB 2.0 总线，要换的是控制器。</li>
+<li>调低 <code>--robot.tactile_fps</code>：仅限制 Python 侧的读取频率，USB 数据流不变。</li>
+<li><code>uvcvideo quirks=128</code>（<code>UVC_QUIRK_FIX_BANDWIDTH</code>）：按 <code>宽 × 高 × bpp</code> 重算带宽，覆盖不到占用最多的 MJPEG 腕相机。</li>
 </ul>
 </details>
 <h2 id="pico4-追踪器与位姿">Pico4 追踪器与位姿<a class="headerlink" href="#pico4-追踪器与位姿" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>无位姿 / 追踪器无法连接 / 位姿不稳</summary>
-<p><strong>原因</strong>：最常见是电脑 WiFi 与 Pico4 Ultra 企业版的有线共享网络冲突；其次是服务或 XTac UMI XR 未启动，或追踪器未配对、没电。</p>
-<p><strong>解决</strong>：关闭电脑 WiFi（见<a href="../../common/pico4/#pico-network">网络连接</a>）；按<a href="../quickstart/#power-on">上电顺序</a>逐项确认；必要时跑 <code>python -m lerobot.robots.taccap_gripper.check_tracker</code> 自检。</p>
+<p><strong>原因</strong>：最常见是电脑 WiFi 与头显的有线共享网络冲突；其次是服务或 XTac UMI XR 未启动，或追踪器未配对、没电。</p>
+<p><strong>解决</strong>：关闭电脑 WiFi（见<a href="../../common/pico4/#pico-network">网络连接</a>）；按<a href="../quickstart/#power-on">上电顺序</a>逐项确认；必要时运行 <code>python -m lerobot.robots.taccap_gripper.check_tracker</code> 自检。</p>
 </details>
 <details class="failure">
 <summary>位姿参考系在 episode 之间漂移</summary>
-<p><strong>原因</strong>：分段采集期间重启了 XTac UMI XR，世界原点被重置。</p>
+<p><strong>原因</strong>：采集期间重启了 XTac UMI XR，世界原点被重置。</p>
 <p><strong>解决</strong>：episode 之间不要重启 XTac UMI XR；重启后的数据作为新数据集，见<a href="../../common/pico4/#pico-frame">坐标系对齐</a>。</p>
 </details>
 <details class="failure">
 <summary>采集间隙位姿中断 / 头显自动灭屏</summary>
 <p><strong>原因</strong>：头显未关闭灭屏与休眠，挂起后 XTac UMI XR 被暂停或终止。</p>
-<p><strong>解决</strong>：企业设置 → 系统设置 → 电源策略，先将「系统休眠」、再将「灭屏」设为「永不」（顺序颠倒时灭屏会被限制回有限值），见<a href="../../common/pico4/#pico-system">系统设置</a>。</p>
+<p><strong>解决</strong>：企业设置 → 系统设置 → 电源策略，先将「系统休眠」、再将「灭屏」设为「永不」（顺序颠倒时灭屏不生效），见<a href="../../common/pico4/#pico-system">系统设置</a>。</p>
 </details>
 <details class="failure">
-<summary>追踪模式中无法选择追踪器 / PC Service 无法发现该 SN / 配对界面无法搜索到追踪器</summary>
+<summary>追踪模式中无法选择追踪器 / PC Service 无法发现该 SN / 配对界面搜不到追踪器</summary>
 <p><strong>原因</strong>：追踪器未绑定到当前头显（新设备、换过设备或恢复出厂后）。配对界面搜不到，是因为追踪器未进入配对状态（蓝灯常亮）。</p>
-<p><strong>解决</strong>：在「体感追踪器」App 中绑定两枚追踪器。配对前长按追踪器电源键约 6 秒至蓝红交替闪烁，再点「开始配对」，见<a href="../../common/pico4/#pico-tracker-bind">绑定追踪器</a>。</p>
+<p><strong>解决</strong>：在「体感追踪器」App 中绑定两枚追踪器：先长按追踪器电源键约 6 秒至蓝红交替闪烁，再点「开始配对」，见<a href="../../common/pico4/#pico-tracker-bind">绑定追踪器</a>。</p>
 </details>
 <details class="failure">
 <summary>XTac UMI XR 始终无法连接（未连接或连接失败）</summary>
@@ -2218,9 +2229,9 @@
 <p><strong>解决</strong>：有线连接选「USB网络」；WiFi 连接选「WiFi网络」并在「PC IP」填主机 IP，再点「连接」。仍连不上按<a href="../../common/pico4/#pico-network">网络连接</a>重连，界面说明见<a href="../../common/pico4/#pico-toolkit-ui">打开 App 后的界面</a>。</p>
 </details>
 <details class="failure">
-<summary>头显显示「连接成功」，PC 端却收不到任何位姿</summary>
+<summary>头显显示「连接成功」，PC 端却收不到位姿</summary>
 <p><strong>原因</strong>：「连接成功」仅表示 App 已连到服务。主机服务可能未启动，或追踪器未开机、未绑定。</p>
-<p><strong>解决</strong>：启动 <a href="../host-setup/#35">XenseVR PC Service</a>；跑 <code>/opt/apps/roboticsservice/</code> 中的 <code>ConsoleDemo</code> 或 <code>python -m lerobot.robots.taccap_gripper.check_tracker</code>，看能否读到带 <code>sn</code> 的位姿。读不到时回<a href="../../common/pico4/#pico-tracker-bind">绑定</a>确认两枚追踪器均为「已连接」。</p>
+<p><strong>解决</strong>：启动 <a href="../host-setup/#35">XenseVR PC Service</a>；运行 <code>/opt/apps/roboticsservice/</code> 中的 <code>ConsoleDemo</code> 或 <code>python -m lerobot.robots.taccap_gripper.check_tracker</code>，看能否读到带 <code>sn</code> 的位姿。读不到时回到<a href="../../common/pico4/#pico-tracker-bind">绑定</a>，确认两枚追踪器均为「已连接」。</p>
 </details>
 <details class="failure">
 <summary>追踪器左右匹配错误 / PC 服务枚举不稳定</summary>
@@ -2236,7 +2247,7 @@
 <details class="failure">
 <summary>录制头显时一直停在等待首帧</summary>
 <p><strong>原因</strong>：头显画面经 PC Service 转发。服务低于 v0.2.0（v0.1.0 不转发头显画面），或 App 未推流。</p>
-<p><strong>解决</strong>：按顺序检查，再确认头显已连接 PC Service 且 App 正在推流（与追踪器共用同一连接）：</p>
+<p><strong>解决</strong>：按顺序检查以下两项，再确认头显已连接 PC Service 且 App 正在推流（与追踪器共用同一连接）：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 1) 服务 deb 版本:需要 ≥ 0.2.0</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>dpkg<span class="w"> </span>-s<span class="w"> </span>xensevr-pc-service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(Version|Architecture):'</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># 2) 是否带相机接口</span>
@@ -2248,8 +2259,8 @@
 <p><strong>原因</strong>：加载的是旧版接口（相机接口自 v0.2.0 起提供）。该模块链接 <code>.deb</code> 中的 C SDK，先看版本：<code>dpkg -s xensevr-pc-service | grep -E '^(Status|Version):'</code>。</p>
 <p><strong>解决</strong>：</p>
 <ul>
-<li>更新到发布 tag（见<a href="../versions/#repo-update">仓库与子模块更新</a>）后重跑 <code>./setup_env.sh --install</code>，<code>.deb</code> 同时升到基线版本；</li>
-<li>仍为 <code>False</code> 时，用 <code>python -c "import xensevr_pc_service_sdk as x; print(x.__file__)"</code> 确认实际加载的模块；</li>
+<li>更新到发布 tag（见<a href="../versions/#repo-update">仓库与子模块更新</a>）后重跑 <code>./setup_env.sh --install</code>，<code>.deb</code> 同时升到基线版本。</li>
+<li>仍为 <code>False</code> 时，用 <code>python -c "import xensevr_pc_service_sdk as x; print(x.__file__)"</code> 确认实际加载的模块。</li>
 <li><code>Status</code> 不是 <code>install ok installed</code> 时（如曾用 <code>dpkg -r</code> 删除，残留 <code>deinstall ok config-files</code>），同样重新安装。</li>
 </ul>
 </details>
@@ -2259,9 +2270,9 @@
 <p><strong>解决</strong>：告警不中断录制，但相关帧可能不同步。降低负载（减少相机数量，或 <code>--robot.head_camera_eyes=left</code> 只录一只眼）；链路问题见<a href="../../common/pico4/#pico-network">网络连接</a>；确认仅为链路抖动后再放宽阈值。</p>
 </details>
 <details class="failure">
-<summary><code>head_camera_width/_height</code> 报尺寸不支持，或尺寸合法但 connect 时仍报首帧尺寸不符</summary>
+<summary><code>head_camera_width/_height</code> 报尺寸不支持，或 connect 时报首帧尺寸不符</summary>
 <p><strong>原因</strong>：仅支持 <code>640x480</code>（默认）、<code>1024x768</code>、<code>1280x960</code>。尺寸合法但仍报不符，说明参数与头显实际输出不一致。</p>
-<p><strong>解决</strong>：默认每眼 640x480，不加这两个参数即可。头显分辨率改过时，联系<a href="../../common/reference/#support">技术支持</a>确认后把两个参数设为相同的值，见<a href="../recording/#56">头显相机</a>。改尺寸前后的 episode 不能混用。</p>
+<p><strong>解决</strong>：默认每眼 640x480，不加这两个参数即可。头显分辨率改过时，联系<a href="../../common/reference/#support">技术支持</a>确认后将两个参数设为相同的值，见<a href="../recording/#56">头显相机</a>。改尺寸前后的 episode 不能混用。</p>
 </details>
 <h2 id="采集与录制">采集与录制<a class="headerlink" href="#采集与录制" title="锚点链接">¶</a></h2>
 <details class="failure">
@@ -2271,8 +2282,8 @@
 </details>
 <details class="failure">
 <summary>续录时硬件与数据集记录不一致</summary>
-<p><strong>原因</strong>：<code>--resume</code> 时更换了夹爪或触觉传感器。这不是错误：硬件清单在当前集数处新建 epoch，日志输出 <code>... recorded as a new epoch in .../hardware.json</code>。仅当 <code>--robot.type</code> 不一致时才保留原文件并告警。</p>
-<p><strong>解决</strong>：有意更换时继续录制即可；否则（如插错夹爪）停止录制并换回原设备。</p>
+<p><strong>原因</strong>：<code>--resume</code> 时更换了夹爪或触觉传感器。这不是错误：硬件清单在当前集数处新建 epoch，日志输出 <code>... recorded as a new epoch in .../hardware.json</code>。仅 <code>--robot.type</code> 不一致时才保留原文件并告警。</p>
+<p><strong>解决</strong>：有意更换时继续录制；否则（如插错夹爪）停止录制并换回原设备。</p>
 </details>
 <details class="failure">
 <summary>续录报 <code>refusing to resume it</code></summary>
@@ -2281,7 +2292,7 @@
 </details>
 <details class="failure">
 <summary>录制中途异常退出，报 <code>ValueError: You must add one or several frames</code></summary>
-<p><strong>原因</strong>：两个 episode 之间约 2 秒不读键盘（存盘与编码器预热），此间按下的<strong>方向右键</strong>被保留，常见于上一集 reset 恰好超时结束时。下一集一帧未录即退出，存盘时抛错，整场采集中止。报错比按键晚两分钟以上。</p>
+<p><strong>原因</strong>：两个 episode 之间约 2 秒不读键盘（存盘与编码器预热），此间按下的<strong>方向右键</strong>被保留，常见于上一集 reset 恰好超时结束时。下一集一帧未录即结束，存盘时抛错，整场采集中止。报错比按键晚两分钟以上。</p>
 <p><strong>解决</strong>：升级到 <code>0.0.7</code> 及以上，间隙内的按键会被丢弃。键盘监听是全局的，在<strong>任何窗口</strong>（含 Rerun）按方向右键都会结束 episode，可用<a href="#logs">会话日志</a>中的键盘时间戳排查。</p>
 </details>
 <details class="failure">
@@ -2291,21 +2302,26 @@
 </span></code></pre></div>
 <p><strong>解决</strong>：</p>
 <ul>
-<li><strong>单帧</strong>重复属预期：采集与录制各按标称帧率运行，相位漂移偶尔让同一帧被采到两次，无需处理。</li>
+<li><strong>单帧</strong>重复属预期（采集与录制的相位漂移），无需处理。</li>
 <li><strong>长连续段</strong>才是真卡顿，多见于 8 路相机同时编码时 GPU 编码器占满，触觉线程停顿 0.3~0.9 秒。</li>
 <li>重复率在个位数百分比且均为短段时数据可用；有很长连续段的 episode 应弃用。</li>
 <li>持续出现时按 <a href="#usb-bandwidth">USB 带宽不足</a> 排查，或减少相机路数。</li>
 </ul>
-<p><code>[loop_summary]</code> 给出实际帧率，如 <code>= 29.0 fps (nominal 30; dataset timestamps assume nominal)</code>。数据集时间戳仍按标称帧率写入。</p>
+<p><code>[loop_summary]</code> 给出实际帧率，如 <code>= 29.0 fps (nominal 30; dataset timestamps assume nominal)</code>；数据集时间戳仍按标称帧率写入。</p>
 </details>
 <details class="failure">
 <summary>日志出现 <code>[slow_frame] ... overrun=</code></summary>
 <p><strong>原因</strong>：某帧耗时超出帧预算（30fps 时为 33.3ms）。Rerun 显示在独立线程，<strong>不是原因</strong>。</p>
-<p><strong>解决</strong>：看 <code>| phases obs=… build=… add=… display=…</code>（各阶段耗时）和行末的 <code>top_obs=</code>（最慢的几路传感器）。每个 episode 的前 5 条 <code>[slow_frame]</code> 显示在屏幕上，其余写入<a href="#logs">会话日志</a>，屏幕改为每 5 秒一条 <code>[slow_frame_summary]</code>。偶发不影响数据；持续指向同一路相机时按 <a href="#usb-bandwidth">USB 带宽不足</a> 排查；没有 NVIDIA 显卡见<a href="../recording/#no-gpu">没有 NVIDIA GPU 的主机怎么录</a>。</p>
+<p><strong>解决</strong>：</p>
+<ul>
+<li>看 <code>| phases obs=… build=… add=… display=…</code>（各阶段耗时）和行末 <code>top_obs=</code>（最慢的几路传感器）。</li>
+<li>每个 episode 前 5 条 <code>[slow_frame]</code> 显示在屏幕上，其余写入<a href="#logs">会话日志</a>，屏幕改为每 5 秒一条 <code>[slow_frame_summary]</code>。</li>
+<li>偶发不影响数据；持续指向同一路相机时按 <a href="#usb-bandwidth">USB 带宽不足</a> 排查；没有 NVIDIA 显卡见<a href="../recording/#no-gpu">没有 NVIDIA GPU 的主机怎么录</a>。</li>
+</ul>
 </details>
 <details class="failure">
 <summary>录制中途停止，提示 <code>Device lost mid-recording</code></summary>
-<p><strong>原因</strong>：相机或夹爪编码器掉线：线缆松动或受力、螺钉未拧紧、hub 掉电、供电不稳或接触不良。已录制的部分已保存。</p>
+<p><strong>原因</strong>：相机或夹爪编码器掉线，如线缆松动或受力、螺钉未拧紧、hub 掉电、供电不稳或接触不良。已录部分已保存。</p>
 <p><strong>解决</strong>：掉线 episode 末尾约 1~2 秒为旧值，建议弃用。检查螺钉、走线与 USB 口（反复出现且换口无效见 <a href="#usb-bandwidth">USB 带宽不足</a>），再用 <code>--resume</code> 续录，见<a href="../recording/#52">录制</a>。</p>
 </details>
 <details class="failure">
@@ -2321,21 +2337,21 @@
 <details class="failure">
 <summary>夹爪开度不正确 / 闭合时不为 0</summary>
 <p><strong>原因</strong>：编码器零点漂移或未标定（未标定的主夹爪会被拒绝，并提示标定命令）。</p>
-<p><strong>解决</strong>：跑 <code>python third_party/taccap-gripper/python/examples/calibrate.py left</code>（或 <code>right</code>）重新标定，每台只需一次，见<a href="../calibration/#41">夹爪标定</a>。</p>
+<p><strong>解决</strong>：运行 <code>python third_party/taccap-gripper/python/examples/calibrate.py left</code>（或 <code>right</code>）重新标定，每台只需一次，见<a href="../calibration/#41">夹爪标定</a>。</p>
 </details>
 <details class="failure">
 <summary>标定报 <code>encoder-max calibration needs command set &gt;= V2.1</code></summary>
-<p><strong>原因</strong>：固件命令集低于 V2.1（即 leader &lt; 1.2.0），不支持行程标定；<code>calibrate.py</code> 不做任何修改即退出。</p>
-<p><strong>解决</strong>：按<a href="../versions/#ota">固件 OTA 升级</a>刷固件（先升级 SDK），再重跑 <code>calibrate.py</code>。</p>
+<p><strong>原因</strong>：固件命令集低于 V2.1（即 leader &lt; 1.2.0），不支持行程标定；<code>calibrate.py</code> 不做修改即退出。</p>
+<p><strong>解决</strong>：先升级 SDK，再按<a href="../versions/#ota">固件 OTA 升级</a>刷固件，然后重跑 <code>calibrate.py</code>。</p>
 </details>
 <h2 id="数据与磁盘">数据与磁盘<a class="headerlink" href="#数据与磁盘" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>采集变慢 / 磁盘写满</summary>
-<p><strong>原因</strong>：磁盘空间不足、写入速度慢或编码处理不及时（双夹爪原始视频吞吐可达约 280MB/s）。</p>
+<p><strong>原因</strong>：磁盘空间不足、写入慢或编码处理不及时（双夹爪原始视频吞吐可达约 280MB/s）。</p>
 <p><strong>解决</strong>：先录几条 episode 实测体积与丢帧；定期 <code>df -h</code> 检查磁盘空间，见<a href="../dataset/#storage-planning">存储规划</a>。</p>
 </details>
 <h2 id="docker">Docker 交付镜像<a class="headerlink" href="#docker" title="锚点链接">¶</a></h2>
-<p>本节仅适用于 <a href="../install/#docker">Docker 交付镜像</a>路径。容器内串口报 busy，见上文 <code>Device or resource busy</code>。</p>
+<p>本节仅适用于 <a href="../install/#docker">Docker 交付镜像</a>。容器内串口报 busy 见上文 <code>Device or resource busy</code>。</p>
 <details class="failure">
 <summary><code>could not select device driver ... gpu</code> / 容器内看不到显卡</summary>
 <p><strong>原因</strong>：NVIDIA Container Toolkit 未正确安装，或安装后未重启 Docker daemon。</p>
@@ -2355,32 +2371,32 @@
 <p><strong>原因</strong>：X11 未授权；或容器未获得 NVIDIA 的 Vulkan ICD，典型是把 <code>compose.yaml</code> 中的 <code>runtime: nvidia</code> 改成了 <code>gpus: all</code>，此时 <code>vulkaninfo</code> 报 <code>INCOMPATIBLE_DRIVER</code> 或列不出 NVIDIA 设备。</p>
 <p><strong>解决</strong>：</p>
 <ul>
-<li>以宿主机桌面用户执行 <code>xhost +si:localuser:root</code>，确认 <code>echo "$DISPLAY"</code> 非空且 <code>/tmp/.X11-unix</code> 存在；</li>
-<li><code>docker info --format '{{json .Runtimes}}'</code> 未列出 nvidia 时按上一条注册；已列出时把 <code>compose.yaml</code> 改回 <code>runtime: nvidia</code>；</li>
+<li>以宿主机桌面用户执行 <code>xhost +si:localuser:root</code>，确认 <code>echo "$DISPLAY"</code> 非空且 <code>/tmp/.X11-unix</code> 存在。</li>
+<li><code>docker info --format '{{json .Runtimes}}'</code> 未列出 nvidia 时按上一条注册；已列出时把 <code>compose.yaml</code> 改回 <code>runtime: nvidia</code>。</li>
 <li>确认容器内 <code>vulkaninfo --summary</code> 能识别显卡。</li>
 </ul>
 </details>
 <details class="failure">
 <summary><code>pull access denied ... 'docker login'</code>，或修改 <code>LEROBOT_IMAGE_TAG</code> 后拉取的仍是旧镜像</summary>
-<p><strong>原因</strong>：镜像公开，无需登录。问题在于镜像名解析错误、改 <code>.env</code> 后未重新拉取，或当前不在 <code>docker compose</code> 所在目录。</p>
+<p><strong>原因</strong>：镜像公开，无需登录。问题在于镜像名解析错误、改 <code>.env</code> 后未重新拉取，或不在 <code>docker compose</code> 所在目录。</p>
 <p><strong>解决</strong>：<code>docker compose config --images</code> 查看镜像名，检查 <code>.env</code> 中的 <code>LEROBOT_IMAGE</code>（默认 <code>ghcr.io/xenserobotics-ai/xense-taccap-lerobot</code>，通常只需填 tag），再 <code>docker compose pull</code>，见<a href="../install/#docker-pin">钉死镜像版本</a>。</p>
 </details>
 <details class="failure">
 <summary>进入容器时打印 <code>groups: cannot find name for group ID &lt;n&gt;</code></summary>
-<p>该提示无害：NVIDIA runtime 注入了宿主机 <code>render</code> 组的 GID，而容器内没有同名组。</p>
+<p>无害：NVIDIA runtime 注入了宿主机 <code>render</code> 组的 GID，容器内没有同名组。</p>
 </details>
 <details class="failure">
-<summary><code>0.0.5</code> 及更早的镜像：<code>mamba activate</code> 报 <code>Shell not initialized</code>；开始录制即异常退出，报 <code>FileNotFoundError: 'spd-say'</code>；导出的 <code>.mp4</code> 均报 <code>Permission denied</code>，元数据却可以正常复制</summary>
-<p><strong>原因</strong>：旧镜像的三个已知问题，自 <code>0.0.6</code> 起已修复：</p>
+<summary><code>0.0.5</code> 及更早镜像：<code>mamba activate</code> 报 <code>Shell not initialized</code>；开始录制即退出，报 <code>FileNotFoundError: 'spd-say'</code>；导出的 <code>.mp4</code> 报 <code>Permission denied</code>，元数据可正常复制</summary>
+<p><strong>原因</strong>：旧镜像的三个已知问题，<code>0.0.6</code> 起已修复：</p>
 <ul>
-<li>进入容器时环境已激活，无需执行 activate；</li>
-<li>镜像缺少语音播报所需的 <code>spd-say</code>，而 <code>--play_sounds</code> 默认为 <code>true</code>，进程以 <code>terminate called without an active exception</code> 退出；</li>
-<li>视频文件权限为 <code>-rw------- root</code>（元数据为 <code>0644</code>），非 root 用户无法复制，但文件本身完好。</li>
+<li>进入容器时环境已激活，无需 activate。</li>
+<li>镜像缺少语音播报所需的 <code>spd-say</code>，而 <code>--play_sounds</code> 默认为 <code>true</code>，进程以 <code>terminate called without an active exception</code> 退出。</li>
+<li>视频文件权限为 <code>-rw------- root</code>（元数据为 <code>0644</code>），非 root 用户无法复制，文件本身完好。</li>
 </ul>
 <p><strong>解决</strong>：升级镜像（见<a href="../install/#docker-pin">钉死镜像版本</a>）。继续用旧镜像时：</p>
 <ul>
-<li>手动切换环境前先执行 <code>eval "$(mamba shell hook --shell bash)"</code>；</li>
-<li>录制时加 <code>--play_sounds=false</code>，不影响采集；</li>
+<li>手动切换环境前先执行 <code>eval "$(mamba shell hook --shell bash)"</code>。</li>
+<li>录制时加 <code>--play_sounds=false</code>，不影响采集。</li>
 <li>旧镜像录的视频升级后权限不变，按<a href="../install/#docker-data">数据放在哪</a>以 root 复制并 <code>chown</code>，不要用 <code>--user</code>。</li>
 </ul>
 </details>
@@ -2390,8 +2406,8 @@
 <p><strong>解决</strong>：用 <code>docker compose run --rm xense-taccap</code> 进入容器，<code>ls /dev/v4l/by-id/*GSPS*</code> 检查节点。为空时在宿主机重新插拔 USB hub，再执行 <code>sudo udevadm settle --timeout=20</code>。</p>
 </details>
 <details class="failure">
-<summary>容器重启后需重新读取传感器配置，启动变慢</summary>
-<p><strong>原因</strong>：<code>xensesdk-cache</code> volume 被删除。该 volume 按序列号缓存传感器配置，避免每次启动都重读 flash 并重新枚举 USB。</p>
+<summary>容器重启后重新读取传感器配置，启动变慢</summary>
+<p><strong>原因</strong>：<code>xensesdk-cache</code> volume 被删除。该 volume 按序列号缓存传感器配置，避免每次启动重读 flash 并重新枚举 USB。</p>
 <p><strong>解决</strong>：保留该 volume，见<a href="../install/#docker-data">数据放在哪</a>。</p>
 </details>
 <hr>

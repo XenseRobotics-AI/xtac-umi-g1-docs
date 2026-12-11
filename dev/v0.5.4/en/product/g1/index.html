@@ -1970,7 +1970,11 @@
 
 
 <h1 id="xtac-umi-g1">XTac UMI G1<a class="headerlink" href="#xtac-umi-g1" title="锚点链接">¶</a></h1>
-<p>Xense XTac UMI G1 is a wearable data-collection gripper system for building embodied manipulation datasets. The leader gripper integrates tri-color visuotactile sensors, a wrist fisheye camera and a high-precision pose sensor, capturing vision, touch, pose, gripper state and IMU data in sync; the follower gripper mounts on the robot's end effector to execute or replay motions. The system serves imitation learning, VLA / VTLA model training and tactile world model research.</p>
+<p>Xense XTac UMI G1 is a wearable data-collection gripper system for building embodied manipulation datasets, aimed at imitation learning, VLA / VTLA model training and tactile world model research.</p>
+<ul>
+<li><strong>Leader gripper</strong>: integrates tri-color visuotactile sensors, a wrist fisheye camera and a high-precision pose sensor, capturing vision, touch, pose, gripper state and IMU data in sync.</li>
+<li><strong>Follower gripper</strong>: mounts on the robot's end effector to execute or replay motions.</li>
+</ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/product/xtac-umi-g1-hero.webp" data-desc-position="bottom"><img alt="XTac UMI G1 product photo" src="../../../assets/product/xtac-umi-g1-hero.webp" width="720"></a></p>
 <h2 id="system-components">System components<a class="headerlink" href="#system-components" title="锚点链接">¶</a></h2>
 <table>
@@ -1991,11 +1995,11 @@
 </tr>
 <tr>
 <td>Pico4 Ultra Enterprise headset</td>
-<td>Tracks the trackers and sets the world frame; can also record a first-person stereo view, see <a href="../../common/pico4/">Pico4 headset and tracker setup</a></td>
+<td>Tracks the trackers and sets the world frame; can record a first-person stereo view, see <a href="../../common/pico4/">Pico4 headset and tracker setup</a></td>
 </tr>
 <tr>
 <td>Collection unit</td>
-<td>The <a href="../../backpack/">backpack</a> on the Backpack Kit, your own collection PC on the Developer Kit, see <a href="../editions/">Product line and configuration comparison</a></td>
+<td>The <a href="../../backpack/">backpack</a> on the Backpack Kit, your own workstation on the Developer Kit, see <a href="../editions/">Product line and configuration comparison</a></td>
 </tr>
 <tr>
 <td>Follower grippers (optional)</td>
@@ -2017,19 +2021,19 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/highlights/handheld.webp" data-desc-position="bottom"><img alt="Holding a leader gripper" class="tc-card-img" loading="lazy" src="../../../assets/highlights/handheld.webp"></a></p>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 9a1 1 0 0 1 1-1 1 1 0 0 1 1 1v4.47l1.21.13 4.94 2.19c.53.24.85.77.85 1.35v4.36c-.03.82-.68 1.47-1.5 1.5H11c-.38 0-.74-.15-1-.43l-4.9-4.2.74-.77c.19-.21.46-.32.74-.32h.22L10 19zm-1 3.44V9a2 2 0 0 1 2-2 2 2 0 0 1 2 2v3.44c1.19-.69 2-1.97 2-3.44a4 4 0 0 0-4-4 4 4 0 0 0-4 4c0 1.47.81 2.75 2 3.44"></path></svg></span> <strong>Close to the human hand, faster collection</strong></p>
 <hr>
-<p>The wearable leader gripper is light and easy to pick up, covering grasping, carrying, insertion, thin-part picking and more.</p>
+<p>The wearable leader gripper is light and easy to use for grasping, carrying, insertion, thin-part picking and more.</p>
 </li>
 <li>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/highlights/system-sync.webp" data-desc-position="bottom"><img alt="Two leader grippers with live pose axes overlaid" class="tc-card-img" loading="lazy" src="../../../assets/highlights/system-sync.webp"></a></p>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 0 1-6-6c0-1 .25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12a8 8 0 0 0 8 8v3l4-4-4-4m0-11V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12a8 8 0 0 0-8-8"></path></svg></span> <strong>High-precision pose, high-quality data</strong></p>
 <hr>
-<p>Multi-device time sync of <strong>5ms</strong> and positioning accuracy of <strong>&lt; 3mm</strong>; every stream is aligned to the same instant.</p>
+<p>Multi-device time sync of <strong>5ms</strong>, positioning accuracy of <strong>&lt; 3mm</strong>.</p>
 </li>
 <li>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/highlights/toolchain.webp" data-desc-position="bottom"><img alt="Data path from gripper and backpack through the toolchain to the cloud" class="tc-card-img" loading="lazy" src="../../../assets/highlights/toolchain.webp"></a></p>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.4 7.5c.8.8.8 2.1 0 2.8l-2.8 2.8-7.8-7.8 2.8-2.8c.8-.8 2.1-.8 2.8 0l1.8 1.8 3-3 1.4 1.4-3 3zm-5.8 5.8-1.4-1.4-2.8 2.8-2.1-2.1 2.8-2.8-1.4-1.4-2.8 2.8-1.5-1.4-2.8 2.8c-.8.8-.8 2.1 0 2.8l1.8 1.8-4 4 1.4 1.4 4-4 1.8 1.8c.8.8 2.1.8 2.8 0l2.8-2.8-1.4-1.4z"></path></svg></span> <strong>Mainstream ecosystem, data ready to use</strong></p>
 <hr>
-<p>Native support for <strong>LeRobot, MCAP</strong> and other mainstream formats and tools, so data is ready for training as soon as it is collected.</p>
+<p>Native support for <strong>LeRobot, MCAP</strong> and other mainstream formats and tools; data is ready to train on once collected.</p>
 </li>
 <li>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/highlights/backpack.webp" data-desc-position="bottom"><img alt="A wearable collection unit" class="tc-card-img" loading="lazy" src="../../../assets/highlights/backpack.webp"></a></p>
@@ -2065,18 +2069,18 @@
 </div>
 <ul>
 <li><strong>Embodied-AI data factories</strong>: large-scale manipulation data collection across many stations, operators and tasks.</li>
-<li><strong>Robot algorithm R&amp;D</strong>: a source of real interaction data for robotics companies, university labs and embodied-AI teams.</li>
+<li><strong>Robot algorithm R&amp;D</strong>: real interaction data for robotics companies, university labs and embodied-AI teams.</li>
 <li><strong>Home and service robots</strong>: tidying desks, picking and placing items, opening containers, using tools.</li>
 <li><strong>Flexible industrial manipulation</strong>: 3C assembly, small-part sorting, cable insertion, part picking.</li>
 <li><strong>Tactile and real-interaction research</strong>: contact-state understanding, tactile representation and tactile foundation models.</li>
 </ul>
 <h2 id="dataflow">Data flow<a class="headerlink" href="#dataflow" title="锚点链接">¶</a></h2>
-<p>The sensor side is identical in both editions; they differ only from the collection unit onward. Each edition has its own interactive architecture diagram:</p>
+<p>Both editions share the same sensor side and differ from the collection unit onward. Interactive architecture diagrams:</p>
 <ul>
 <li>Backpack Kit: <a href="../../backpack/#system">System overview</a></li>
 <li>Developer Kit: <a href="../../pc/#system">System overview</a></li>
 </ul>
-<p>Both editions record poses in the same coordinate frame, see <a href="../../common/coordinates/">Coordinate frames</a>; the differences, box contents and wiring are in <a href="../editions/">Product line and configuration comparison</a>.</p>
+<p>Both editions record poses in the same coordinate frame; see <a href="../../common/coordinates/">Coordinate frames</a>.</p>
 
 
 

@@ -2021,37 +2021,37 @@
 
 <h1 id="dataset">Dataset<a class="headerlink" href="#dataset" title="锚点链接">¶</a></h1>
 <h2 id="61">The LeRobotDataset format at a glance<a class="headerlink" href="#61" title="锚点链接">¶</a></h2>
-<p>Collection produces a standard <strong>LeRobotDataset v3</strong>: episodes merged into large Parquet/MP4 files, relational metadata locating episode boundaries, and native Hub streaming. Official documentation: <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">LeRobotDataset v3.0</a> (format, loading/streaming, migrating v2.1→v3.0), the <a href="https://huggingface.co/docs/lerobot/il_robots#record-a-dataset">recording guide</a> and the <a href="https://huggingface.co/docs/lerobot">lerobot documentation home</a>.</p>
+<p>Collection produces a standard <strong>LeRobotDataset v3.0</strong> with native Hub streaming. Official docs: <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">LeRobotDataset v3.0</a>, the <a href="https://huggingface.co/docs/lerobot/il_robots#record-a-dataset">recording guide</a>, the <a href="https://huggingface.co/docs/lerobot">lerobot documentation home</a>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lerobot.datasets.lerobot_dataset</span><span class="w"> </span><span class="kn">import</span> <span class="n">LeRobotDataset</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">ds</span> <span class="o">=</span> <span class="n">LeRobotDataset</span><span class="p">(</span><span class="s2">"&lt;your_org&gt;/&lt;your_dataset&gt;"</span><span class="p">)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">sample</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>          <span class="c1"># one frame: observation + action, all torch tensors</span>
 </span></code></pre></div>
-<p>The default location is <code>~/.cache/huggingface/lerobot/&lt;repo_id&gt;/</code>; <code>--dataset.root &lt;path&gt;</code> moves it to a bigger or faster disk:</p>
+<p>The default location is <code>~/.cache/huggingface/lerobot/&lt;repo_id&gt;/</code>; use <code>--dataset.root &lt;path&gt;</code> to write elsewhere:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&lt;repo_id&gt;/
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── data/     # parquet (observations, actions and other tabular data)
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>├── videos/   # mp4 (tactile + wrist camera)
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>└── meta/     # json/jsonl: info · episodes · stats · tasks · hardware
 </span></code></pre></div>
 <ul>
-<li>Key fields in <code>meta/info</code>: <code>fps</code>, <code>features</code>, <code>total_episodes</code>, <code>total_frames</code>, <code>robot_type</code>, <code>data_path</code>, <code>video_path</code>. <code>robot_type</code> is the <code>--robot.type</code> used for recording; right after it, <code>collection_stack</code> is always <code>"xense-taccap-lerobot"</code>, marking data recorded directly by this program.</li>
-<li>Temporal queries: <code>delta_timestamps = {"observation.image": [-1, -0.5, -0.2, 0]}</code> returns the current frame plus the ones 1s, 0.5s and 0.2s before it in one call.</li>
-<li>For the per-frame observation and action keys, see <a href="../recording/#53">What each frame records</a>.</li>
-<li><code>meta/hardware.json</code> is a separate hardware manifest written by this program (upstream <code>info</code> is untouched), see <a href="../recording/#robot-id"><code>--robot.id</code> and the hardware manifest</a>. Datasets derived with <code>lerobot-edit-dataset</code> (deleting or splitting episodes, removing features, 8 → 6 camera conversion) carry it along; <strong><code>merge</code> refuses outright</strong>, because no single manifest could describe every episode's real sensors after a merge.</li>
+<li>Key <code>meta/info</code> fields: <code>fps</code>, <code>features</code>, <code>total_episodes</code>, <code>total_frames</code>, <code>robot_type</code>, <code>data_path</code>, <code>video_path</code>. <code>robot_type</code> is the recording's <code>--robot.type</code>; the following <code>collection_stack</code> is always <code>"xense-taccap-lerobot"</code>, marking data recorded by this program.</li>
+<li>Temporal queries: <code>delta_timestamps = {"observation.image": [-1, -0.5, -0.2, 0]}</code> returns the current frame plus those 1s, 0.5s and 0.2s earlier.</li>
+<li>Per-frame observation and action keys: <a href="../recording/#53">What each frame records</a>.</li>
+<li><code>meta/hardware.json</code> is a separate hardware manifest (upstream <code>info</code> is unchanged), see <a href="../recording/#robot-id"><code>--robot.id</code> and the hardware manifest</a>. <code>lerobot-edit-dataset</code> keeps it when deleting or splitting episodes, removing features, or converting 8 → 6 cameras; <strong><code>merge</code> is refused with an error</strong>, because one manifest cannot describe every episode's sensors after a merge.</li>
 </ul>
 <p><span id="stats-std"></span></p>
 <div class="admonition warning">
 <p class="admonition-title">Datasets recorded before 0.0.8: the image <code>std</code> statistic is 0</p>
-<p>The <code>std</code> of image and video features in <code>meta/stats.json</code> is always 0 (<code>mean</code>, <code>min</code>, <code>max</code> and quantiles are unaffected). If you normalize images by <code>std</code> during training, recompute the statistics first.</p>
+<p>In <code>meta/stats.json</code>, <code>std</code> for image and video features is always 0 (other statistics are correct). Recompute the statistics before normalizing images by <code>std</code>.</p>
 </div>
 <h2 id="naming">Naming<a class="headerlink" href="#naming" title="锚点链接">¶</a></h2>
 <ul>
-<li><code>repo_id</code> has the form <code>&lt;org&gt;/&lt;name&gt;</code>: lower case with hyphens or underscores, no spaces or non-ASCII characters; as a team use <code>&lt;org&gt;/&lt;task&gt;_&lt;variant&gt;_&lt;YYYYMMDD&gt;</code>, e.g. <code>Xense/insert_plug_left_20260703</code>.</li>
-<li>One dataset per task/variant; different tasks or clearly different variants get different <code>repo_id</code>s.</li>
-<li>Use a stable, clear English sentence for <code>--dataset.single_task</code> and keep it identical within a dataset (written into <code>meta/tasks</code>).</li>
+<li><code>repo_id</code> has the form <code>&lt;org&gt;/&lt;name&gt;</code>: lower case, hyphens or underscores, no spaces or non-ASCII characters; teams use <code>&lt;org&gt;/&lt;task&gt;_&lt;variant&gt;_&lt;YYYYMMDD&gt;</code>, e.g. <code>Xense/insert_plug_left_20260703</code>.</li>
+<li>One task/variant per dataset; use a separate <code>repo_id</code> for each.</li>
+<li>Use a clear English sentence for <code>--dataset.single_task</code>, identical within a dataset (written into <code>meta/tasks</code>).</li>
 </ul>
 <h2 id="62">Checking the data<a class="headerlink" href="#62" title="锚点链接">¶</a></h2>
-<p><code>lerobot-check-dataset</code> is installed with the collection program and works on both the Mamba and the Docker path:</p>
+<p><code>lerobot-check-dataset</code> is installed with the collection program (Mamba and Docker):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>lerobot-check-dataset<span class="w"> </span>--repo-id<span class="w"> </span>&lt;your_org&gt;/&lt;your_dataset&gt;<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>--root<span class="w"> </span>~/.cache/huggingface/lerobot
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -2084,13 +2084,13 @@
 <ul>
 <li><code>meta/</code> is complete and the episode count agrees.</li>
 <li>Parquet row counts and indices are contiguous, with no NaNs.</li>
-<li>Video files exist and their frame counts <strong>exactly</strong> match what is declared.</li>
-<li><strong>Camera format</strong>: a bimanual dataset is classified as 6 cameras (four tactile streams plus two wrist cameras) or 8 (plus the headset's two eyes); the two have different training input dimensions. Single-gripper datasets, and those with the wrist camera off or only one eye recorded, show <code>not recognized</code> with a warning; the other checks are unaffected.</li>
+<li>Videos exist and frame counts <strong>exactly</strong> match the declared counts.</li>
+<li><strong>Camera format</strong>: a bimanual dataset is classified as 6 cameras (four tactile plus two wrist) or 8 (plus both headset eyes); the two have different training input dimensions. Other combinations (single gripper, no wrist camera, one eye) show <code>not recognized</code> with a warning; other checks are unaffected.</li>
 </ul>
-<p>The result is summarized on the last line:</p>
+<p>The last line is a summary:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Summary: 0 error(s), 0 warning(s) | Camera format: 6-camera (no headset)
 </span></code></pre></div>
-<p>A video frame-count mismatch is graded by direction:</p>
+<p>Video frame-count mismatches:</p>
 <table>
 <thead>
 <tr>
@@ -2103,38 +2103,38 @@
 <tr>
 <td><strong>Fewer</strong> than declared</td>
 <td>error (<code>... frames but episodes declare ... (N missing ...)</code>)</td>
-<td>Episodes reference frames the video does not have; decoding runs past the end of the stream</td>
+<td>Episodes reference missing frames; decoding runs past the end of the stream</td>
 </tr>
 <tr>
 <td><strong>More</strong> than declared</td>
 <td>warning (<code>... more than the ... episodes declare -- unreferenced leftover frames</code>)</td>
-<td>Leftover frames no episode refers to (e.g. after deleting episodes); the data is usable</td>
+<td>Unreferenced frames (e.g. after deleting episodes); data is usable</td>
 </tr>
 </tbody>
 </table>
 <h3 id="8to6">Bimanual 8 cameras → 6 cameras<a class="headerlink" href="#8to6" title="锚点链接">¶</a></h3>
-<p>A bimanual dataset recorded with the <a href="../recording/#56">head camera</a> on is in the 8-camera format. It can be reduced to the 6-camera format, the same shape as a <code>bi_taccap_gripper</code> recording, and the recorded type becomes <code>bi_taccap_gripper</code>:</p>
+<p>A bimanual dataset recorded with the <a href="../recording/#56">head camera</a> is in 8-camera format. Convert it to 6-camera format; the recorded type becomes <code>bi_taccap_gripper</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lerobot-edit-dataset<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>--repo_id<span class="w"> </span>&lt;your_org&gt;/&lt;dataset_8cam&gt;<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>--new_repo_id<span class="w"> </span>&lt;your_org&gt;/&lt;dataset_6cam&gt;<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span>--operation.type<span class="w"> </span>convert_8_to_6_cameras
 </span></code></pre></div>
-<p>It drops the two headset eye image keys and the <code>head.*</code> dimensions from <code>action</code> / <code>observation.state</code>; <strong>the source dataset is left untouched</strong> and the result goes to <code>--new_repo_id</code>. A source that is already 6-camera, or whose camera keys are unexpected, is refused with an error.</p>
+<p>This removes both headset eye image keys and the <code>head.*</code> dimensions from <code>action</code> / <code>observation.state</code>; <strong>the source dataset is unchanged</strong> and the result goes to <code>--new_repo_id</code>. A source that is already 6-camera or has unexpected camera keys is refused with an error.</p>
 <div class="admonition warning">
-<p class="admonition-title">Double-check <code>--repo_id</code></p>
-<p>If the dataset is not found locally this conversion fetches it from the Hugging Face Hub, and <code>--local_files_only</code> has no effect on it. Check the spelling, or point <code>--root</code> straight at the local dataset folder.</p>
+<p class="admonition-title">Check the <code>--repo_id</code> spelling</p>
+<p>If the dataset is not found locally, it is downloaded from the Hugging Face Hub; <code>--local_files_only</code> has no effect. Use <code>--root</code> to point directly at the local folder.</p>
 </div>
 <h2 id="replay">Replay and visualization<a class="headerlink" href="#replay" title="锚点链接">¶</a></h2>
 <ul>
-<li>Online: once on the Hub, browse each episode's video and data with the <a href="https://huggingface.co/spaces/lerobot/visualize_dataset">LeRobot Dataset Visualizer</a>.</li>
-<li>3D trajectory: add <code>--display_data=true</code> during the <a href="../recording/#preview">pre-recording preview</a> to see the gripper pose and trajectory in Rerun.</li>
-<li>Local, frame by frame: open the parquet + mp4 with the visualization script your local <code>lerobot</code> provides.</li>
+<li>Online: after uploading, browse episodes in the <a href="https://huggingface.co/spaces/lerobot/visualize_dataset">LeRobot Dataset Visualizer</a>.</li>
+<li>3D trajectory: add <code>--display_data=true</code> during the <a href="../recording/#preview">pre-recording preview</a> and view it in Rerun.</li>
+<li>Local, frame by frame: open the parquet + mp4 with the visualization script bundled with <code>lerobot</code>.</li>
 </ul>
 <h2 id="64">Pushing to the Hugging Face Hub and backup<a class="headerlink" href="#64" title="锚点链接">¶</a></h2>
-<p>Uploading serves as both an off-site backup and a way to deliver the dataset. Run <code>lerobot-check-dataset</code> first; back up the whole <code>&lt;repo_id&gt;/</code> before deleting or moving an important dataset.</p>
+<p>Uploading doubles as off-site backup and delivery. Run <code>lerobot-check-dataset</code> first. Back up the whole <code>&lt;repo_id&gt;/</code> before deleting or moving an important dataset.</p>
 <div class="admonition warning">
 <p class="admonition-title">Log in to the Hub first</p>
-<p>Before uploading, run <code>hf auth login</code> (older versions also accept <code>huggingface-cli login</code>) or set <code>HF_TOKEN</code>; otherwise the push fails on authentication.</p>
+<p>Run <code>hf auth login</code> (older versions: <code>huggingface-cli login</code>) or set <code>HF_TOKEN</code>; otherwise authentication fails.</p>
 </div>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>lerobot-push-dataset-to-hub<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--repo-id<span class="w"> </span>&lt;your_org&gt;/&lt;your_dataset&gt;<span class="w"> </span><span class="se">\</span>
@@ -2163,21 +2163,21 @@
 </tbody>
 </table>
 <ul>
-<li>On success the dataset is available at <code>https://huggingface.co/datasets/&lt;repo_id&gt;</code>.</li>
-<li>The upload generates a dataset card (README) and writes <code>assets/</code> (three card images, about 12MB in total) into the local dataset folder, uploading it too, even with <code>--no-videos</code>.</li>
-<li><code>--repo-id</code> and <code>--dataset-path</code> are both required; <code>--dataset-path</code> reads local files only, so a wrong path fails with <code>Cannot find dataset metadata in local directory</code> and nothing is downloaded from the Hub.</li>
+<li>The uploaded dataset is at <code>https://huggingface.co/datasets/&lt;repo_id&gt;</code>.</li>
+<li>A dataset card (README) is generated, and <code>assets/</code> (three card images, about 12MB) is written to the dataset folder and uploaded, even with <code>--no-videos</code>.</li>
+<li><code>--repo-id</code> and <code>--dataset-path</code> are both required. <code>--dataset-path</code> is local only; a wrong path fails with <code>Cannot find dataset metadata in local directory</code>.</li>
 </ul>
 <h2 id="storage-planning">Planning and estimating disk usage<a class="headerlink" href="#storage-planning" title="锚点链接">¶</a></h2>
 <ul>
-<li>A bimanual multi-camera setup can produce around <strong>280MB/s</strong> of raw video; that is not the encoded write rate, so do not estimate on-disk size from it.</li>
-<li>Per episode ≈ average bitrate of each encoded video stream × duration + Parquet and metadata; camera count, resolution, scene content, <code>fps</code>, encoder, bitrate and <code>episode_time_s</code> all affect it.</li>
-<li>Before a large run, record 2–3 representative episodes and run the integrity check, then extrapolate from the measured size to the planned episode count; during collection, watch the target disk with <code>df -h</code> so a run does not fill it mid-session:</li>
+<li>Raw bimanual video throughput is about <strong>280MB/s</strong>; this is not the encoded write rate and cannot be used for estimates.</li>
+<li>Per episode ≈ average bitrate of each video stream × duration + Parquet and metadata, depending on camera count, resolution, scene content, <code>fps</code>, encoder, bitrate and <code>episode_time_s</code>.</li>
+<li>Before a large run, record 2–3 representative episodes and multiply the measured size by the planned count; check free space with <code>df -h</code> during collection:</li>
 </ul>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>du<span class="w"> </span>-sh<span class="w"> </span>~/.cache/huggingface/lerobot/&lt;your_org&gt;/&lt;your_dataset&gt;
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>df<span class="w"> </span>-h<span class="w"> </span>~/.cache/huggingface/lerobot<span class="w">          </span><span class="c1"># free space on the target disk</span>
 </span></code></pre></div>
 <h2 id="cleanup-and-maintenance">Cleanup and maintenance<a class="headerlink" href="#cleanup-and-maintenance" title="锚点链接">¶</a></h2>
-<p>Before deleting, confirm the data passed <code>lerobot-check-dataset</code> and is backed up or uploaded. Move it into a quarantine directory first, and delete it through the file manager once you are sure:</p>
+<p>Before deleting, confirm the dataset passed <code>lerobot-check-dataset</code> and is backed up or uploaded. Move it to a quarantine directory first, then delete it in the file manager once confirmed:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>/data/lerobot-trash
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>realpath<span class="w"> </span>~/.cache/huggingface/lerobot/&lt;your_org&gt;/&lt;old_dataset&gt;
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>du<span class="w"> </span>-sh<span class="w"> </span>~/.cache/huggingface/lerobot/&lt;your_org&gt;/&lt;old_dataset&gt;
@@ -2185,10 +2185,10 @@
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Check the <code>realpath</code> output before moving</p>
-<p>It must be the single dataset directory you meant; never run a recursive delete against the cache root.</p>
+<p>It must be the intended single dataset directory. Never delete the cache root recursively.</p>
 </div>
 <h2 id="ledger">Collection record<a class="headerlink" href="#ledger" title="锚点链接">¶</a></h2>
-<p>Log one row per dataset. Gripper and tactile SNs are already in <code>meta/hardware.json</code>; copying them here is only for offline lookup, and the dataset wins if they disagree. The tracker SN has to be written down by hand.</p>
+<p>Log one row per dataset. Gripper and tactile SNs are already in <code>meta/hardware.json</code>; the record is for offline lookup only, and the dataset wins on conflict. Enter the tracker SN by hand.</p>
 <table>
 <thead>
 <tr>

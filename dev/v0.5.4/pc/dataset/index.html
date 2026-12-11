@@ -2021,37 +2021,37 @@
 
 <h1 id="数据集">数据集<a class="headerlink" href="#数据集" title="锚点链接">¶</a></h1>
 <h2 id="61">LeRobotDataset 格式速览<a class="headerlink" href="#61" title="锚点链接">¶</a></h2>
-<p>采集产出标准 <strong>LeRobotDataset v3.0</strong>：多集合并进大 Parquet/MP4 文件，靠关系型元数据定位集边界，支持 Hub 原生流式。官方文档：<a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">LeRobotDataset v3.0</a>（格式、加载/流式、v2.1→v3.0 迁移）、<a href="https://huggingface.co/docs/lerobot/il_robots#record-a-dataset">录制指南</a>、<a href="https://huggingface.co/docs/lerobot">lerobot 文档首页</a>。</p>
+<p>采集产出标准 <strong>LeRobotDataset v3.0</strong>，支持 Hub 流式加载。官方文档：<a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">LeRobotDataset v3.0</a>、<a href="https://huggingface.co/docs/lerobot/il_robots#record-a-dataset">录制指南</a>、<a href="https://huggingface.co/docs/lerobot">lerobot 文档首页</a>。</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lerobot.datasets.lerobot_dataset</span><span class="w"> </span><span class="kn">import</span> <span class="n">LeRobotDataset</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">ds</span> <span class="o">=</span> <span class="n">LeRobotDataset</span><span class="p">(</span><span class="s2">"&lt;your_org&gt;/&lt;your_dataset&gt;"</span><span class="p">)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">sample</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>          <span class="c1"># 单帧:观测 + 动作,均为 torch tensor</span>
 </span></code></pre></div>
-<p>默认写到 <code>~/.cache/huggingface/lerobot/&lt;repo_id&gt;/</code>，<code>--dataset.root &lt;path&gt;</code> 可改到更大或更快的盘：</p>
+<p>默认写到 <code>~/.cache/huggingface/lerobot/&lt;repo_id&gt;/</code>，可用 <code>--dataset.root &lt;path&gt;</code> 改到其他磁盘：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&lt;repo_id&gt;/
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── data/     # parquet(观测/动作等表格数据)
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>├── videos/   # mp4(触觉 + 腕相机)
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>└── meta/     # json/jsonl:info · episodes · stats · tasks · hardware
 </span></code></pre></div>
 <ul>
-<li><code>meta/info</code> 的关键字段：<code>fps</code>、<code>features</code>、<code>total_episodes</code>、<code>total_frames</code>、<code>robot_type</code>、<code>data_path</code>、<code>video_path</code>。<code>robot_type</code> 是录制时的 <code>--robot.type</code>；紧跟其后的 <code>collection_stack</code> 固定为 <code>"xense-taccap-lerobot"</code>，标明由本程序直接录制。</li>
-<li>时序查询：<code>delta_timestamps = {"observation.image": [-1, -0.5, -0.2, 0]}</code> 一次取当前帧及其前 1s / 0.5s / 0.2s 三帧。</li>
+<li><code>meta/info</code> 关键字段：<code>fps</code>、<code>features</code>、<code>total_episodes</code>、<code>total_frames</code>、<code>robot_type</code>、<code>data_path</code>、<code>video_path</code>。<code>robot_type</code> 即录制时的 <code>--robot.type</code>；其后的 <code>collection_stack</code> 固定为 <code>"xense-taccap-lerobot"</code>，表示由本程序录制。</li>
+<li>时序查询：<code>delta_timestamps = {"observation.image": [-1, -0.5, -0.2, 0]}</code> 取当前帧及其前 1s / 0.5s / 0.2s 的帧。</li>
 <li>每帧的观测与动作键见<a href="../recording/#53">每帧记录内容</a>。</li>
-<li><code>meta/hardware.json</code> 是本程序另写的硬件清单（不动上游 <code>info</code>），见 <a href="../recording/#robot-id"><code>--robot.id</code> 与硬件清单</a>。<code>lerobot-edit-dataset</code> 删集、拆分、去特征、8 → 6 相机转换得到的新数据集会带上它；<strong>合并（<code>merge</code>）直接报错拒绝</strong>，因为合并后没有一份清单能对应每集的真实传感器。</li>
+<li><code>meta/hardware.json</code> 是本程序另写的硬件清单（不改上游 <code>info</code>），见 <a href="../recording/#robot-id"><code>--robot.id</code> 与硬件清单</a>。<code>lerobot-edit-dataset</code> 删集、拆分、去特征、8 → 6 相机转换后会保留它；<strong>合并（<code>merge</code>）会报错拒绝</strong>，因为合并后清单无法对应每集的传感器。</li>
 </ul>
 <p><span id="stats-std"></span></p>
 <div class="admonition warning">
 <p class="admonition-title">0.0.8 之前录的数据集：图像的 <code>std</code> 统计量是 0</p>
-<p><code>meta/stats.json</code> 里图像和视频特征的 <code>std</code> 恒为 0（<code>mean</code>、<code>min</code>、<code>max</code> 和分位数不受影响）。训练时如果按 <code>std</code> 对图像做归一化，需要先重新计算统计量。</p>
+<p><code>meta/stats.json</code> 中图像和视频特征的 <code>std</code> 恒为 0（其他统计量正常）。按 <code>std</code> 归一化图像前需重新计算统计量。</p>
 </div>
 <h2 id="naming">命名规范<a class="headerlink" href="#naming" title="锚点链接">¶</a></h2>
 <ul>
-<li><code>repo_id</code> 形如 <code>&lt;org&gt;/&lt;name&gt;</code>：小写 + 连字符/下划线，无空格与中文；团队统一用 <code>&lt;org&gt;/&lt;任务&gt;_&lt;变体&gt;_&lt;YYYYMMDD&gt;</code>，例：<code>Xense/insert_plug_left_20260703</code>。</li>
-<li>一个数据集一个任务/变体，不同任务或明显不同的变体拆成不同 <code>repo_id</code>。</li>
-<li><code>--dataset.single_task</code> 用稳定清晰的英文短句，同一数据集内保持一致（写入 <code>meta/tasks</code>）。</li>
+<li><code>repo_id</code> 形如 <code>&lt;org&gt;/&lt;name&gt;</code>：小写，用连字符或下划线，无空格与中文；团队统一用 <code>&lt;org&gt;/&lt;任务&gt;_&lt;变体&gt;_&lt;YYYYMMDD&gt;</code>，例：<code>Xense/insert_plug_left_20260703</code>。</li>
+<li>一个数据集只含一个任务/变体，不同任务或变体用不同 <code>repo_id</code>。</li>
+<li><code>--dataset.single_task</code> 用清晰的英文短句，同一数据集内保持一致（写入 <code>meta/tasks</code>）。</li>
 </ul>
 <h2 id="62">数据校验<a class="headerlink" href="#62" title="锚点链接">¶</a></h2>
-<p><code>lerobot-check-dataset</code> 随采集程序装好，Mamba 和 Docker 下都能用：</p>
+<p><code>lerobot-check-dataset</code> 随采集程序安装（Mamba 与 Docker 均可用）：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>lerobot-check-dataset<span class="w"> </span>--repo-id<span class="w"> </span>&lt;your_org&gt;/&lt;your_dataset&gt;<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>--root<span class="w"> </span>~/.cache/huggingface/lerobot
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -2083,14 +2083,14 @@
 <p>检查项：</p>
 <ul>
 <li><code>meta/</code> 是否齐全、集数是否一致。</li>
-<li>parquet 行数与索引是否连续、有没有 NaN。</li>
-<li>视频文件是否存在，帧数与声明是否<strong>完全相等</strong>。</li>
-<li><strong>相机格式</strong>：双臂数据集判为 6 相机（四路触觉 + 两路腕相机）或 8 相机（再加头显两只眼），两者训练输入维度不同。单夹爪、关了腕相机或只录一只眼的数据集显示 <code>not recognized</code> 并告警，不影响其余检查。</li>
+<li>parquet 行数与索引是否连续、有无 NaN。</li>
+<li>视频是否存在，帧数是否与声明<strong>完全相等</strong>。</li>
+<li><strong>相机格式</strong>：双臂数据集判为 6 相机（四路触觉 + 两路腕相机）或 8 相机（再加头显双目），两者训练输入维度不同。其他组合（单夹爪、无腕相机、单眼）显示 <code>not recognized</code> 并告警，不影响其余检查。</li>
 </ul>
-<p>结果汇总在最后一行：</p>
+<p>最后一行为汇总：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Summary: 0 error(s), 0 warning(s) | Camera format: 6-camera (no headset)
 </span></code></pre></div>
-<p>视频帧数不符时按方向区分：</p>
+<p>视频帧数不符时：</p>
 <table>
 <thead>
 <tr>
@@ -2103,38 +2103,38 @@
 <tr>
 <td>比声明<strong>少</strong></td>
 <td>error（<code>... frames but episodes declare ... (N missing ...)</code>）</td>
-<td>episode 引用了视频里不存在的帧，解码会越过流末尾</td>
+<td>episode 引用了不存在的帧，解码会越过流末尾</td>
 </tr>
 <tr>
 <td>比声明<strong>多</strong></td>
 <td>warning（<code>... more than the ... episodes declare -- unreferenced leftover frames</code>）</td>
-<td>多出来的帧没有 episode 引用（例如删过集），不影响使用</td>
+<td>多余帧无 episode 引用（如删过集），不影响使用</td>
 </tr>
 </tbody>
 </table>
 <h3 id="8to6">双臂 8 相机 → 6 相机<a class="headerlink" href="#8to6" title="锚点链接">¶</a></h3>
-<p>开了<a href="../recording/#56">头显相机</a>的双臂数据集是 8 相机格式，可降成与 <code>bi_taccap_gripper</code> 同构的 6 相机格式，记录类型也改为 <code>bi_taccap_gripper</code>：</p>
+<p>开启<a href="../recording/#56">头显相机</a>的双臂数据集为 8 相机格式，可转为 6 相机格式，记录类型改为 <code>bi_taccap_gripper</code>：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lerobot-edit-dataset<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>--repo_id<span class="w"> </span>&lt;your_org&gt;/&lt;dataset_8cam&gt;<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>--new_repo_id<span class="w"> </span>&lt;your_org&gt;/&lt;dataset_6cam&gt;<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span>--operation.type<span class="w"> </span>convert_8_to_6_cameras
 </span></code></pre></div>
-<p>丢掉头显两只眼的图像键，以及 <code>action</code> / <code>observation.state</code> 里的 <code>head.*</code> 维度；<strong>原数据集不动</strong>，结果写到 <code>--new_repo_id</code>。源数据集已是 6 相机或相机键不符预期时直接报错。</p>
+<p>转换删除头显双目图像键及 <code>action</code> / <code>observation.state</code> 中的 <code>head.*</code> 维度；<strong>原数据集不变</strong>，结果写到 <code>--new_repo_id</code>。源数据集已是 6 相机或相机键不符时报错。</p>
 <div class="admonition warning">
-<p class="admonition-title">先确认 <code>--repo_id</code> 拼对了</p>
-<p>这项转换在本地找不到数据集时会去 Hugging Face Hub 取，<code>--local_files_only</code> 对它不起作用。确认拼写，或用 <code>--root</code> 直接指向本地数据集目录。</p>
+<p class="admonition-title">确认 <code>--repo_id</code> 拼写</p>
+<p>本地找不到数据集时会从 Hugging Face Hub 下载，<code>--local_files_only</code> 无效。可用 <code>--root</code> 直接指向本地目录。</p>
 </div>
 <h2 id="replay">回放与可视化<a class="headerlink" href="#replay" title="锚点链接">¶</a></h2>
 <ul>
-<li>在线浏览：上传 Hub 后用 <a href="https://huggingface.co/spaces/lerobot/visualize_dataset">LeRobot Dataset Visualizer</a> 逐集查看视频与数据。</li>
-<li>3D 轨迹：<a href="../recording/#preview">开录前预览</a>时加 <code>--display_data=true</code>，在 Rerun 里看夹爪位姿与轨迹。</li>
-<li>本地逐帧：用本地 <code>lerobot</code> 自带的可视化脚本打开 parquet + mp4。</li>
+<li>在线：上传 Hub 后用 <a href="https://huggingface.co/spaces/lerobot/visualize_dataset">LeRobot Dataset Visualizer</a> 逐集查看。</li>
+<li>3D 轨迹：<a href="../recording/#preview">开录前预览</a>时加 <code>--display_data=true</code>，在 Rerun 中查看。</li>
+<li>本地逐帧：用 <code>lerobot</code> 自带的可视化脚本打开 parquet + mp4。</li>
 </ul>
 <h2 id="64">上传 Hugging Face Hub 与备份<a class="headerlink" href="#64" title="锚点链接">¶</a></h2>
-<p>上传即异地备份加交付，上传前先跑 <code>lerobot-check-dataset</code>；重要数据集删除或迁移前先备份整个 <code>&lt;repo_id&gt;/</code>。</p>
+<p>上传兼作异地备份与交付，上传前先运行 <code>lerobot-check-dataset</code>。重要数据集删除或迁移前备份整个 <code>&lt;repo_id&gt;/</code>。</p>
 <div class="admonition warning">
 <p class="admonition-title">先登录 Hub</p>
-<p>上传前执行 <code>hf auth login</code>（旧版也可使用 <code>huggingface-cli login</code>），或设置 <code>HF_TOKEN</code>，否则会因鉴权失败。</p>
+<p>执行 <code>hf auth login</code>（旧版可用 <code>huggingface-cli login</code>）或设置 <code>HF_TOKEN</code>，否则鉴权失败。</p>
 </div>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>lerobot-push-dataset-to-hub<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--repo-id<span class="w"> </span>&lt;your_org&gt;/&lt;your_dataset&gt;<span class="w"> </span><span class="se">\</span>
@@ -2163,21 +2163,21 @@
 </tbody>
 </table>
 <ul>
-<li>成功后地址为 <code>https://huggingface.co/datasets/&lt;repo_id&gt;</code>。</li>
-<li>上传时自动生成数据集卡片（README），在数据集目录写 <code>assets/</code>（三张卡片图约 12MB）一并上传，<code>--no-videos</code> 亦然。</li>
-<li><code>--repo-id</code> 与 <code>--dataset-path</code> 都必填；<code>--dataset-path</code> 只读本地，路径不对报 <code>Cannot find dataset metadata in local directory</code>，不会从 Hub 下载。</li>
+<li>上传后地址为 <code>https://huggingface.co/datasets/&lt;repo_id&gt;</code>。</li>
+<li>自动生成数据集卡片（README），并在数据集目录写入 <code>assets/</code>（三张卡片图约 12MB）一并上传，<code>--no-videos</code> 时也上传。</li>
+<li><code>--repo-id</code> 与 <code>--dataset-path</code> 均必填。<code>--dataset-path</code> 只读本地，路径错误报 <code>Cannot find dataset metadata in local directory</code>。</li>
 </ul>
 <h2 id="storage-planning">磁盘规划与估算<a class="headerlink" href="#storage-planning" title="锚点链接">¶</a></h2>
 <ul>
-<li>双夹爪多相机的原始视频吞吐可达约 <strong>280MB/s</strong>，不是编码后的写盘速度，不能据此推算落盘量。</li>
-<li>单条 episode 体积 ≈ 各编码视频流平均码率 × 时长 + Parquet 与元数据；相机数、分辨率、画面内容、<code>fps</code>、编码器、码率、<code>episode_time_s</code> 都影响体积。</li>
-<li>大批量采集前先录 2–3 条代表性 episode 并跑完整性检查，按实测体积和计划集数估算；采集期间定期用 <code>df -h</code> 盯住目标盘，免得中途写满：</li>
+<li>双夹爪原始视频吞吐约 <strong>280MB/s</strong>，这不是编码后的写盘速度，不能用于估算。</li>
+<li>单条 episode 体积 ≈ 各视频流平均码率 × 时长 + Parquet 与元数据，受相机数、分辨率、画面内容、<code>fps</code>、编码器、码率、<code>episode_time_s</code> 影响。</li>
+<li>大批量采集前先录 2–3 条代表性 episode，按实测体积乘计划集数估算；采集中定期用 <code>df -h</code> 检查剩余空间：</li>
 </ul>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>du<span class="w"> </span>-sh<span class="w"> </span>~/.cache/huggingface/lerobot/&lt;your_org&gt;/&lt;your_dataset&gt;
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>df<span class="w"> </span>-h<span class="w"> </span>~/.cache/huggingface/lerobot<span class="w">          </span><span class="c1"># 看目标盘剩余空间</span>
 </span></code></pre></div>
 <h2 id="清理与维护">清理与维护<a class="headerlink" href="#清理与维护" title="锚点链接">¶</a></h2>
-<p>删除前确认已通过 <code>lerobot-check-dataset</code> 并已备份或上传；先移到隔离目录，确认无误再用文件管理器删除：</p>
+<p>删除前确认已通过 <code>lerobot-check-dataset</code> 并已备份或上传。先移到隔离目录，确认无误后再用文件管理器删除：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>/data/lerobot-trash
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>realpath<span class="w"> </span>~/.cache/huggingface/lerobot/&lt;your_org&gt;/&lt;old_dataset&gt;
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>du<span class="w"> </span>-sh<span class="w"> </span>~/.cache/huggingface/lerobot/&lt;your_org&gt;/&lt;old_dataset&gt;
@@ -2185,10 +2185,10 @@
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">移动前核对 <code>realpath</code> 输出</p>
-<p>必须是预期的单个数据集目录；不要对缓存根目录执行递归删除。</p>
+<p>必须是预期的单个数据集目录。不要对缓存根目录递归删除。</p>
 </div>
 <h2 id="ledger">采集台账<a class="headerlink" href="#ledger" title="锚点链接">¶</a></h2>
-<p>每份数据集记一行台账。夹爪与触觉 SN 已自动写进 <code>meta/hardware.json</code>，照抄只为离线可查，不一致时以数据集为准；追踪器 SN 需手工填写。</p>
+<p>每个数据集记一行。夹爪与触觉 SN 已写入 <code>meta/hardware.json</code>，台账仅供离线查阅，不一致时以数据集为准；追踪器 SN 需手工填写。</p>
 <table>
 <thead>
 <tr>

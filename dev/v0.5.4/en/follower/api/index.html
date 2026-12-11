@@ -1982,7 +1982,7 @@
 
 <h1 id="api-and-examples">API and examples<a class="headerlink" href="#api-and-examples" title="锚点链接">¶</a></h1>
 <p><span id="first-motion"></span><span id="full-chain"></span><span id="basic"></span><span id="impedance"></span><span id="force-position"></span><span id="fault"></span></p>
-<p>For installation, see <a href="../setup/#install">Setup and self-check</a>. For keyboard and programmatic control, see <a href="../control/">Motion control</a>. The examples use Python. C++ interfaces share the names, and <code>help(t.FollowerGripper)</code> provides the full reference.</p>
+<p>Installation: <a href="../setup/#install">Setup and self-check</a>. Control examples: <a href="../control/">Motion control</a>. Examples are in Python; the C++ interfaces use the same names. Full reference: <code>help(t.FollowerGripper)</code>.</p>
 <h2 id="open">Opening the follower gripper<a class="headerlink" href="#open" title="锚点链接">¶</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xense.taccap</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">t</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -2032,7 +2032,7 @@
 <li>Always generate the config with <code>for_spec(g.motor.get_spec())</code>, and change only the grip force as needed.</li>
 <li>Run only one controller per gripper at a time.</li>
 </ul>
-<p>See <a href="../control/#basic">Control from a program</a> for worked examples.</p>
+<p>Full examples: <a href="../control/#basic">Control from a program</a>.</p>
 <h2 id="state">Reading state<a class="headerlink" href="#state" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2072,12 +2072,12 @@
 <code>set_model()</code>, <code>set_startup_limit_torque()</code>, <code>switch_protocol()</code>, <code>set_can_id()</code>, <code>set_private_param()</code>,
 <code>set_zero()</code>, <code>set_gripper_config()</code>, <code>set_envelope()</code>, <code>set_auto_cal_config()</code>, <code>set_motor_fw_version()</code>.</p>
 <h2 id="camera">Wrist camera<a class="headerlink" href="#camera" title="锚点链接">¶</a></h2>
-<p>Off by default; enable it the same way as on the leader gripper, see <a href="../../sdk/#camera">Wrist camera and fisheye undistortion</a>.</p>
+<p>Off by default; enable it as on the leader gripper, see <a href="../../sdk/#camera">Wrist camera and fisheye undistortion</a>.</p>
 <h2 id="examples">Example scripts<a class="headerlink" href="#examples" title="锚点链接">¶</a></h2>
-<p>Scripts are in <code>python/examples/</code>; run them from the SDK source directory (the collection repository's <code>third_party/taccap-gripper</code>, or a standalone <code>TacCap-Gripper</code>). Pick the gripper with <code>left</code>, <code>right</code> or the full serial, optional with only one connected; options via <code>--help</code>.</p>
+<p>Scripts are in <code>python/examples/</code>; run them from the SDK source directory (the collection repository's <code>third_party/taccap-gripper</code>, or a standalone <code>TacCap-Gripper</code>). Select the gripper with <code>left</code>, <code>right</code> or the full serial number (optional with only one connected); options via <code>--help</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Before running the examples</p>
-<p>Complete <a href="../setup/">Setup and self-check</a> before the first run and review the safety requirements in <a href="../control/">Motion control</a>. Scripts scan for devices at start-up. Stop any active control or data collection program first.</p>
+<p>Complete <a href="../setup/">Setup and self-check</a> and read the safety requirements in <a href="../control/">Motion control</a>. Scripts scan for devices at start-up, so stop any running control or collection program first.</p>
 </div>
 <table>
 <thead>

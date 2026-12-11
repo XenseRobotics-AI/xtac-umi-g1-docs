@@ -1868,7 +1868,7 @@
 
 
 <h1 id="pc-版xtac-umi-g1-开发套件">PC 版：XTac UMI G1 开发套件<a class="headerlink" href="#pc-版xtac-umi-g1-开发套件" title="锚点链接">¶</a></h1>
-<p>PC 版把采集交给您自己的 x86 工作站：夹爪和头显用线直连工作站，基于开源 LeRobot 录制，直接得到 LeRobotDataset v3，可推送到 Hugging Face Hub。采集软件与夹爪 SDK 开源，适合科研与算法团队二次开发。想在现场用平板操作选<a href="../backpack/">背包版</a>，对比见<a href="../product/editions/">产品线与配置对比</a>。</p>
+<p>PC 版在您自己的 x86 工作站上采集：夹爪和头显直连工作站，基于开源 LeRobot 录制 LeRobotDataset v3，可推送到 Hugging Face Hub。采集软件与夹爪 SDK 开源，适合二次开发。现场用平板操作请选<a href="../backpack/">背包版</a>，对比见<a href="../product/editions/">产品线与配置对比</a>。</p>
 <h2 id="workflow">采集全流程<a class="headerlink" href="#workflow" title="锚点链接">¶</a></h2>
 <div class="tc-flow">
 <div class="tc-flow__group">
@@ -1914,9 +1914,9 @@
 </ol>
 </div>
 </div>
-<p class="tc-flow__more">把从夹爪装到机器人上、用程序控制开合与夹持，见<a href="../follower/">从夹爪</a>；直接调用夹爪 SDK，见<a href="../sdk/">SDK 与二次开发</a>。</p>
+<p class="tc-flow__more">从夹爪上机与控制见<a href="../follower/">从夹爪</a>；直接调用夹爪 SDK 见<a href="../sdk/">SDK 与二次开发</a>。</p>
 <h2 id="system">数采系统组成<a class="headerlink" href="#system" title="锚点链接">¶</a></h2>
-<p>整套采集在数采电脑上的一个 <code>lerobot-record</code> 进程里完成。把鼠标移到（手机上点按）任一模块，查看它的数据从哪来、到哪去；上方按钮切换三档。</p>
+<p>采集全部在数采电脑上的一个 <code>lerobot-record</code> 进程中完成。悬停或点按模块查看数据流向，上方按钮切换三档。</p>
 <div class="tc-arch"><script type="application/json">
 {
   "title": "XTac UMI G1 数采系统架构",
@@ -2027,7 +2027,7 @@
 
 <p>三档用 <code>--robot.type</code> 选择，各档的开关、所需设备与命令见<a href="recording/#preview">开录前预览</a>。</p>
 <h2 id="frame">每帧记录什么<a class="headerlink" href="#frame" title="锚点链接">¶</a></h2>
-<p>以双夹爪为例，数据集的每一行由第 t-1 帧的<strong>观测</strong>和第 t 帧的<strong>动作</strong>组成。悬停或点按任一项查看它从哪来、存到哪。</p>
+<p>以双夹爪为例，每一行由第 t-1 帧的<strong>观测</strong>和第 t 帧的<strong>动作</strong>组成。悬停或点按查看来源与落盘位置。</p>
 <div class="tc-arch" data-diagram="frame"><script type="application/json">
 {
   "title": "XTac UMI G1 数据集每一行的组成",
@@ -2062,12 +2062,12 @@
 </script></div>
 
 <ul>
-<li>三档的维数：① 观测状态与动作各 2 维、6 路画面；② 各 20 维、6 路画面；③ 各 29 维、8 路画面。</li>
+<li>维数：① 观测状态与动作各 2 维、6 路画面；② 各 20 维、6 路画面；③ 各 29 维、8 路画面。</li>
 <li>单夹爪（<code>--robot.type=taccap_gripper</code>）的键名不带 <code>left_</code> / <code>right_</code> 前缀，腕部相机叫 <code>wrist_cam</code>。</li>
 </ul>
 <p>字段明细见<a href="recording/#53">每帧记录内容</a>，数据集格式见<a href="dataset/">数据集</a>。</p>
 <h2 id="repos">PC 版开源仓库<a class="headerlink" href="#repos" title="锚点链接">¶</a></h2>
-<p>除 <code>xensesdk</code>（许可证未声明）外均开源。背包版的采集软件不开源，不在此列。</p>
+<p>除 <code>xensesdk</code>（许可证未声明）外均开源。背包版采集软件不开源。</p>
 <table>
 <thead>
 <tr>
@@ -2100,7 +2100,7 @@
 <tr>
 <td><a href="https://github.com/XenseRobotics-AI/xense-lerobot-viewer"><code>xense-lerobot-viewer</code></a></td>
 <td>Apache-2.0</td>
-<td>开源的本地可视化工具，在浏览器里查看本地 LeRobot 数据集</td>
+<td>在浏览器中查看本地 LeRobot 数据集</td>
 </tr>
 </tbody>
 </table>

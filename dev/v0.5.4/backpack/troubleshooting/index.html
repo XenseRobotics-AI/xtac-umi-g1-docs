@@ -1981,151 +1981,151 @@
 
 
 <h1 id="故障排查">故障排查<a class="headerlink" href="#故障排查" title="锚点链接">¶</a></h1>
-<p>按症状查原因与解决方法。排查前先留意语音播报、<a href="../gripper/#leds">夹爪灯语</a>与监控页状态点。</p>
+<p>按症状查原因与解决方法。排查前留意语音播报、<a href="../gripper/#leds">夹爪灯语</a>与监控页状态点。</p>
 <div class="admonition danger">
 <p class="admonition-title">异味、冒烟、明显发热、结构破损或线缆破皮</p>
 <p>立即断电并停止使用，记录机身 SN 后联系技术支持。</p>
 </div>
 <h2 id="power">供电与接口<a class="headerlink" href="#power" title="锚点链接">¶</a></h2>
 <details class="failure">
-<summary>头显在使用过程中掉电关机</summary>
-<p><strong>原因</strong>：头显供电不足，或充电宝接入第二台设备后停止了原接口的输出。</p>
-<p><strong>解决</strong>：按<a href="../unbox-connect/#powerbank">充电宝供电</a>选型并接线。采集过程中不要向充电宝接入其他设备。</p>
+<summary>头显使用中掉电关机</summary>
+<p><strong>原因</strong>：头显供电不足，或充电宝接入第二台设备后停止了原接口输出。</p>
+<p><strong>解决</strong>：按<a href="../unbox-connect/#powerbank">充电宝供电</a>选型接线；采集中不要向充电宝接入其他设备。</p>
 </details>
 <details class="failure">
 <summary>DC 供电口、PICO 口或 USB 口接触不良</summary>
-<p><strong>原因</strong>：板卡受力移位，属于硬件问题。</p>
+<p><strong>原因</strong>：板卡受力移位，属硬件问题。</p>
 <p><strong>解决</strong>：不要用力扳动接口。记录机身 SN 后联系技术支持报修。</p>
 </details>
 <details class="failure">
 <summary>夹爪指示灯不亮，或系统日志反复出现 <code>mcu ... disconnected / reconnected</code></summary>
 <p><strong>原因</strong>：夹爪线束接触不良，或未接入 UMI-L / UMI-R 口。一只夹爪掉线时，另一只亮红灯常亮（系统问题）。</p>
-<p><strong>解决</strong>：将 Type-C 线两端插紧，并旋紧锁紧螺钉。如仍频繁断连，记录 SN 与发生时段后反馈技术支持。</p>
+<p><strong>解决</strong>：插紧 Type-C 线两端并旋紧锁紧螺钉。仍频繁断连时，记录 SN 与发生时段反馈技术支持。</p>
 </details>
 <h2 id="tracker">头显与追踪器<a class="headerlink" href="#tracker" title="锚点链接">¶</a></h2>
 <details class="failure">
-<summary>监控页位姿卡的状态点为黄色，旁边显示「tracker 出视野」或「位姿不新鲜」</summary>
+<summary>位姿卡状态点为黄色，显示「tracker 出视野」或「位姿不新鲜」</summary>
 <p><strong>原因</strong>：</p>
 <ul>
-<li><strong>黄点</strong>：头显已连接，但追踪器位姿无效（超出视野、追踪异常，或未开机 / 未配对），期间的位姿不可信。</li>
-<li><strong>显示「Pico 未上线」</strong>：头显未连接到背包。</li>
+<li><strong>黄点</strong>：头显已连接，但追踪器位姿无效（超出视野、追踪异常，或未开机 / 未配对），期间位姿不可信。</li>
+<li><strong>显示「Pico 未上线」</strong>：头显未连接背包。</li>
 </ul>
 <p><strong>解决</strong>：</p>
 <ul>
 <li>将夹爪移回头显视野内。</li>
 <li>确认两只追踪器亮蓝灯、已<a href="../../common/pico4/#pico-tracker-bind">配对到头显</a>，并处于独立追踪模式。</li>
-<li>显示「Pico 未上线」时，检查 XTac UMI XR 是否已连接，见<a href="../../common/pico4/#pico-toolkit-ui">打开 App 后的界面</a>。</li>
+<li>「Pico 未上线」时检查 XTac UMI XR 是否已连接，见<a href="../../common/pico4/#pico-toolkit-ui">打开 App 后的界面</a>。</li>
 </ul>
 </details>
 <details class="failure">
-<summary>位姿显示在线，但 3D 模型不动</summary>
-<p><strong>原因</strong>：头显中的追踪器 App 未真正启动（如当日首次使用且未按追踪器按钮）。</p>
+<summary>位姿在线，但 3D 模型不动</summary>
+<p><strong>原因</strong>：头显中的追踪器 App 未真正启动（如当日首次使用未按追踪器按钮）。</p>
 <p><strong>解决</strong>：长按追踪器电源键重新激活，并重启头显中的 App；开录前移动夹爪确认模型跟随。</p>
 </details>
 <details class="failure">
-<summary>左右夹爪的位姿互换</summary>
-<p><strong>原因</strong>：两只追踪器安装位置互换，或配对时左右对调。SN 规则为左单右双。</p>
-<p><strong>解决</strong>：按<a href="../../common/pico4/#pico-tracker-sn">追踪器序列号</a>核对并换回。录制前单独移动一只夹爪进行确认。</p>
+<summary>左右夹爪位姿互换</summary>
+<p><strong>原因</strong>：两只追踪器装反，或配对时左右对调。SN 规则为左单右双。</p>
+<p><strong>解决</strong>：按<a href="../../common/pico4/#pico-tracker-sn">追踪器序列号</a>核对并换回；录制前单独移动一只夹爪确认。</p>
 </details>
 <h2 id="connect">连接与控制台入口<a class="headerlink" href="#connect" title="锚点链接">¶</a></h2>
 <p><span id="tablet-adb"></span></p>
 <details class="failure">
 <summary>平板连接背包后未自动打开控制台</summary>
-<p><strong>原因</strong>：平板已恢复出厂设置、关闭了 USB 调试，或撤销了调试授权（随箱平板出厂时已授权）。</p>
-<p><strong>解决</strong>：确认线缆接在 <code>HOST1</code> / <code>HOST2</code> 口，且平板已解锁。如仍未打开，按以下步骤重新开启 USB 调试并信任背包（以随箱 REDMI Pad 2 SE 为例）：</p>
+<p><strong>原因</strong>：平板恢复了出厂设置、关闭了 USB 调试，或撤销了调试授权（随箱平板出厂已授权）。</p>
+<p><strong>解决</strong>：确认线缆接在 <code>HOST1</code> / <code>HOST2</code> 口且平板已解锁。仍未打开时，重新开启 USB 调试并信任背包（以随箱 REDMI Pad 2 SE 为例）：</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><input id="__tabbed_1_4" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">1. 打开开发者模式</label><label for="__tabbed_1_2">2. 找到开发者选项</label><label for="__tabbed_1_3">3. 打开 USB 调试</label><label for="__tabbed_1_4">4. 信任背包</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>进入 设置 → 我的设备，连续点击「OS 版本」约 7 次，直至提示已进入开发者模式。</p>
+<p>设置 → 我的设备，连续点击「OS 版本」约 7 次，直至提示已进入开发者模式。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/tablet-adb-1-os-version.webp" data-desc-position="bottom"><img alt="连续点 OS 版本" src="../../assets/backpack/tablet-adb-1-os-version.webp"></a></p>
 </div>
 <div class="tabbed-block">
-<p>进入 设置 → 更多设置 → 开发者选项。</p>
+<p>设置 → 更多设置 → 开发者选项。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/tablet-adb-2-developer-entry.webp" data-desc-position="bottom"><img alt="更多设置里的开发者选项" src="../../assets/backpack/tablet-adb-2-developer-entry.webp"></a></p>
 </div>
 <div class="tabbed-block">
-<p>在「调试」分组中开启「USB 调试」，并按提示确认。</p>
+<p>在「调试」分组开启「USB 调试」并确认。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/tablet-adb-3-usb-debugging.webp" data-desc-position="bottom"><img alt="打开 USB 调试" src="../../assets/backpack/tablet-adb-3-usb-debugging.webp"></a></p>
 </div>
 <div class="tabbed-block">
-<p>将平板连接背包。弹出「允许 USB 调试？」时，勾选「始终允许使用这台计算机进行调试」，点击「允许」。</p>
+<p>平板连接背包，弹出「允许 USB 调试？」时勾选「始终允许使用这台计算机进行调试」，点击「允许」。</p>
 </div>
 </div>
 </div>
-<p>授权后，背包会自动关闭平板的调试授权超时。此后连接背包无需确认，控制台将自动打开。</p>
+<p>授权后背包会关闭平板的调试授权超时，此后连接即自动打开控制台。</p>
 </details>
 <details class="failure">
-<summary>已连接背包热点，但无法打开控制台</summary>
+<summary>已连背包热点，但打不开控制台</summary>
 <p><strong>原因</strong>：</p>
 <ul>
-<li><strong>连接了错误的背包</strong>：多台背包的热点名前缀均为 <code>xense-</code>。</li>
-<li><strong>地址未带 <code>http://</code></strong>：iOS / Safari 会将设备名当作搜索词，看似「无法打开」，实际未发起访问。</li>
+<li><strong>连错背包</strong>：多台背包热点名前缀均为 <code>xense-</code>。</li>
+<li><strong>地址未带 <code>http://</code></strong>：iOS / Safari 会把设备名当作搜索词，实际未发起访问。</li>
 <li><strong>无法解析 <code>.local</code></strong>：部分安卓设备不支持。</li>
 </ul>
 <p><strong>解决</strong>：</p>
 <ul>
-<li>核对热点名与机身标签上 WiFi 一行是否一致（密码也在标签上）。</li>
+<li>核对热点名与机身标签上 WiFi 一行一致（密码也在标签上）。</li>
 <li>输入完整地址 <code>http://192.168.44.1</code>（热点网关固定），或标签最后一行的 <code>http://xense-xxxxxx.local</code>。</li>
-<li>信号较弱时靠近背包；偶发无响应时，将背包重新上电。</li>
+<li>信号弱时靠近背包；偶发无响应时将背包重新上电。</li>
 <li>访问入口见<a href="../network/#softap">网络与控制台入口</a>。</li>
 </ul>
 </details>
 <details class="failure">
-<summary>平板或手机无法搜索到背包热点</summary>
-<p><strong>原因</strong>：热点仅工作在 5GHz，仅支持 2.4GHz 的设备无法搜索到。</p>
-<p><strong>解决</strong>：改用支持 5GHz 的设备，或将背包接入现场网络后通过局域网访问，见<a href="../network/#lan">接入现场 WiFi 与有线</a>。</p>
+<summary>搜索不到背包热点</summary>
+<p><strong>原因</strong>：热点仅工作在 5GHz，仅支持 2.4GHz 的设备搜不到。</p>
+<p><strong>解决</strong>：改用支持 5GHz 的设备，或将背包接入现场网络后经局域网访问，见<a href="../network/#lan">接入现场 WiFi 与有线</a>。</p>
 </details>
 <details class="failure">
-<summary>电脑无法打开 <code>xense-xxxxxx.local</code>，手机可以打开</summary>
+<summary>电脑打不开 <code>xense-xxxxxx.local</code>，手机可以</summary>
 <p><strong>原因</strong>：Windows 的 mDNS 解析不稳定。</p>
-<p><strong>解决</strong>：改用 IP 地址访问。IP 见顶栏<a href="../network/#status">网络下拉</a>，可用平板通过 USB 进入控制台查看。连接热点时使用 <code>http://192.168.44.1</code>。</p>
+<p><strong>解决</strong>：改用 IP 访问。IP 见顶栏<a href="../network/#status">网络下拉</a>，可用平板经 USB 进入控制台查看；连热点时用 <code>http://192.168.44.1</code>。</p>
 </details>
 <details class="failure">
-<summary>采集中控制台断开连接，WiFi 切换到了其他网络</summary>
+<summary>采集中控制台断开，WiFi 切到了其他网络</summary>
 <p><strong>原因</strong>：Windows / 平板自动切换到「信号更好」的已保存网络。</p>
-<p><strong>解决</strong>：关闭其他已保存网络的「自动连接」，或忘记这些网络，仅保留背包热点。</p>
+<p><strong>解决</strong>：关闭其他已保存网络的「自动连接」或忘记这些网络，只保留背包热点。</p>
 </details>
 <details class="failure">
-<summary>背包网络页无法扫描到现场 WiFi</summary>
-<p><strong>原因</strong>：背包仅连接并列出 5GHz WiFi，仅支持 2.4GHz 的路由器不会显示。</p>
-<p><strong>解决</strong>：改用有线连接，或使用背包热点。</p>
+<summary>背包网络页扫描不到现场 WiFi</summary>
+<p><strong>原因</strong>：背包只连接并列出 5GHz WiFi。</p>
+<p><strong>解决</strong>：改用有线，或使用背包热点。</p>
 </details>
 <details class="failure">
 <summary>背包长时间使用后 WiFi 断开、机身发烫</summary>
 <p><strong>原因</strong>：背包过热。</p>
-<p><strong>解决</strong>：重启背包即可恢复。检查出风口是否被遮挡、风扇是否运转。反复出现时请报修。</p>
+<p><strong>解决</strong>：重启背包恢复。检查出风口是否遮挡、风扇是否运转；反复出现时报修。</p>
 </details>
 <details class="failure">
-<summary>3D 视图位置显示「此浏览器无法显示 3D 画面（WebGL 不可用）」</summary>
-<p><strong>原因</strong>：当前浏览器无法使用 WebGL。监控页和回放页的夹爪位姿视图、标定页的模型预览等 3D 画面只显示这条提示；其余功能不受影响，可以照常录制和导出。</p>
-<p><strong>解决</strong>：需要看 3D 画面时，换用能显示 3D 的浏览器或设备打开控制台。<!-- TODO: 是否给出推荐浏览器 / 开启硬件加速的具体说明 --></p>
+<summary>3D 视图显示「此浏览器无法显示 3D 画面（WebGL 不可用）」</summary>
+<p><strong>原因</strong>：浏览器无法使用 WebGL。监控页、回放页的位姿视图和标定页的模型预览只显示此提示，录制和导出不受影响。</p>
+<p><strong>解决</strong>：需要 3D 画面时换用支持 3D 的浏览器或设备。<!-- TODO: 是否给出推荐浏览器 / 开启硬件加速的具体说明 --></p>
 </details>
 <h2 id="record">采集与录制<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
 <details class="failure">
-<summary>录制按钮为灰色，或按夹爪按键开始录制被拒绝（夹爪黄灯常亮）</summary>
+<summary>录制按钮灰色，或夹爪按键开录被拒（夹爪黄灯常亮）</summary>
 <p><strong>原因</strong>：未通过<a href="../monitor-record/#record-gates">开录门槛</a>，弹窗写明是哪一项。</p>
 <p><strong>解决</strong>：</p>
 <ul>
 <li><strong>未选项目 / 任务</strong>：在监控页底部选择<a href="../monitor-record/#project-task">项目与任务</a>。</li>
 <li><strong>「Pico 未就绪」</strong>：等待头显连接、位姿状态点变绿。</li>
-<li><strong>「Tracker 未就绪」</strong>：将夹爪移回头显视野内，并稍加移动。</li>
+<li><strong>「Tracker 未就绪」</strong>：将夹爪移回头显视野并稍加移动。</li>
 <li><strong>无在线的夹爪 MCU</strong>：检查夹爪线，见<a href="#power">供电与接口</a>。</li>
 <li><strong>其他提示</strong>（固件过旧、录满、盘满、坐标系重置失败、左右拿反、初始位姿越界）：见以下各条。</li>
 </ul>
 </details>
 <details class="failure">
 <summary>开录被拒：「…夹爪固件版本 … 过旧，本版本采集端要求 1.2.7 及以上」</summary>
-<p><strong>原因</strong>：夹爪固件过旧。配套要求主、从夹爪固件为 1.3.1 或更高版本，见<a href="../versions/#baseline">版本基线</a>。</p>
-<p><strong>解决</strong>：按<a href="../versions/#gripper-firmware">夹爪固件</a>升级到 1.3.1。主夹爪重新拔插 USB，从夹爪重新拔插 24V 电源（无需拔插 USB）。在设备信息中复查版本后再开录。</p>
+<p><strong>原因</strong>：夹爪固件过旧。配套要求主、从夹爪固件 1.3.1 或更高，见<a href="../versions/#baseline">版本基线</a>。</p>
+<p><strong>解决</strong>：按<a href="../versions/#gripper-firmware">夹爪固件</a>升级到 1.3.1。主夹爪重新拔插 USB，从夹爪重新拔插 24V 电源（无需拔插 USB）。在设备信息复查版本后再开录。</p>
 </details>
 <details class="failure">
 <summary>开录被拒：「任务「…」已达到累计采集目标（N/M）」</summary>
-<p><strong>原因</strong>：目标按<strong>累计采集</strong>计数，<strong>上传与归档均不会释放名额</strong>，口径见<a href="../monitor-record/#project-task">选项目与任务</a>。</p>
-<p><strong>解决</strong>：</p>
+<p><strong>原因</strong>：目标按<strong>累计采集</strong>计数，<strong>上传与归档都不释放名额</strong>，见<a href="../monitor-record/#project-task">选项目与任务</a>。</p>
+<p><strong>解决</strong>（任选其一）：</p>
 <ul>
 <li>提高该任务的目标条数；</li>
-<li>或在项目页删除不应计入的条目（如误触产生的短条目、已判定可疑的条目）；</li>
-<li>或新建任务，从零开始计数。</li>
+<li>在项目页删除不应计入的条目（如误触短条目、可疑条目）；</li>
+<li>新建任务，从零计数。</li>
 </ul>
 </details>
 <details class="failure">
@@ -2134,181 +2134,181 @@
 <p><strong>解决</strong>：</p>
 <ul>
 <li>目视前方，双手回到身体前下方、自然分开，稳定后再开录。</li>
-<li>总是 Z 轴越界（太高或太低）：核对项目的「头显佩戴方式」是否与实际一致，挂脖用戴头的范围会显得双手偏高；佩戴方式建完不能改，选错了只能新建项目。</li>
-<li>头显戴歪、开录时低头或侧身，也会让范围整体偏移。</li>
+<li>总是 Z 轴越界：核对项目的「头显佩戴方式」与实际一致，挂脖却用戴头范围会显得双手偏高；佩戴方式建完不能改，选错需新建项目。</li>
+<li>头显戴歪、开录时低头或侧身也会使范围整体偏移。</li>
 </ul>
 </details>
 <details class="failure">
 <summary>开录被拒：「开录前未能拿到同时有效的头显与 tracker 位姿」</summary>
-<p><strong>原因</strong>：1.5 秒内没有拿到头显与两只 tracker 同时有效的位姿，无法判断双手位置。</p>
-<p><strong>解决</strong>：按<a href="#tracker">头显与追踪器</a>排查：tracker 在头显视野内、亮蓝灯，监控页位姿卡为绿点；轻微移动夹爪唤醒 tracker 后重试。</p>
+<p><strong>原因</strong>：1.5 秒内未拿到头显与两只 tracker 同时有效的位姿。</p>
+<p><strong>解决</strong>：按<a href="#tracker">头显与追踪器</a>排查：tracker 在视野内、亮蓝灯，位姿卡为绿点；轻微移动夹爪唤醒 tracker 后重试。</p>
 </details>
 <details class="failure">
 <summary>开录被拒：「检测到左右 tracker 位置与夹爪绑定相反」或「暂时无法确认左右夹爪位置」</summary>
-<p><strong>原因</strong>：左右拿反、tracker 装错或绑定反了；双手交叉、靠得太近或追踪不稳时分辨不出左右，也会被拒绝。</p>
-<p><strong>解决</strong>：目视前方，双手自然分开、不要交叉，轻微移动唤醒 tracker 后重试。仍提示相反时，核对左右夹爪没有拿反，并按<a href="#tracker">左右夹爪的位姿互换</a>检查 tracker 安装与绑定。</p>
+<p><strong>原因</strong>：左右拿反、tracker 装错或绑定反了；双手交叉、靠得太近或追踪不稳时也分辨不出左右。</p>
+<p><strong>解决</strong>：目视前方，双手自然分开、不交叉，轻微移动唤醒 tracker 后重试。仍提示相反时，核对左右夹爪没拿反，并按<a href="#tracker">左右夹爪位姿互换</a>检查 tracker 安装与绑定。</p>
 </details>
 <details class="failure">
 <summary>开录被拒：「开录前重置 Pico 坐标系失败」</summary>
-<p><strong>原因</strong>：头显断开、XTac UMI XR 未在前台运行，或 XR 版本不支持重置，冒号后写明原因。</p>
-<p><strong>解决</strong>：确认头显已连接、XTac UMI XR 在前台运行并显示「连接成功」，版本符合<a href="../versions/#baseline">版本基线</a>，再重试。</p>
+<p><strong>原因</strong>：头显断开、XTac UMI XR 未在前台运行，或 XR 版本不支持重置；冒号后写明原因。</p>
+<p><strong>解决</strong>：确认头显已连接、XTac UMI XR 在前台并显示「连接成功」、版本符合<a href="../versions/#baseline">版本基线</a>，再重试。</p>
 </details>
 <details class="failure">
 <summary>开录被拒：「录制盘已用 N%，达到 70% 上限」</summary>
-<p><strong>原因</strong>：自 Collector 0.5.0 起，录制盘占用达到 70% 时禁止开始新录制，为后续导出预留空间。</p>
+<p><strong>原因</strong>：自 Collector 0.5.0 起，录制盘占用达 70% 时禁止新录制，为导出预留空间。</p>
 <p><strong>解决</strong>：</p>
 <ul>
-<li><strong>归档</strong>：已采集数据导出（下载或上传）后，执行<a href="../projects-export/#archive">归档</a>。</li>
-<li><strong>删除</strong>：在项目页删除不需要的条目，其 MCAP 与 H264 文件将一并删除，且不可恢复。</li>
-<li><strong>上传不释放空间</strong>：本地文件默认保留，需另外点击「归档」。</li>
+<li><strong>归档</strong>：数据导出（下载或上传）后<a href="../projects-export/#archive">归档</a>。</li>
+<li><strong>删除</strong>：在项目页删除不需要的条目，MCAP 与 H264 文件一并删除，不可恢复。</li>
+<li>上传不释放空间，需另外点「归档」。</li>
 </ul>
 </details>
 <details class="failure">
 <summary>录制中夹爪灯变为黄色常亮</summary>
-<p><strong>原因</strong>：本条录制发生致命问题（如某路相机或必需通道中断），已作废。黄灯将保持至录制结束。</p>
-<p><strong>解决</strong>：停止录制后删除本条并重录，在监控页检查中断那一路的线缆。</p>
+<p><strong>原因</strong>：本条发生致命问题（如某路相机或必需通道中断），已作废；黄灯保持至录制结束。</p>
+<p><strong>解决</strong>：停录后删除本条重录，检查中断那一路的线缆。</p>
 </details>
 <details class="failure">
-<summary>录制中头显断联，本条录制被中断并标记为失败</summary>
-<p><strong>原因</strong>：头显 USB 断开、连接中断，或位姿 / 图像约 3 秒未更新，设备立即停录并判失败，见<a href="../monitor-record/#pico-disconnect">录制中头显断联</a>。</p>
-<p><strong>解决</strong>：检查头显到背包 <code>PICO</code> 口的连线、头显电量，以及 XTac UMI XR 是否在运行；播报「Tracker 连接失败」时检查 Tracker。设备<strong>不会自动续录</strong>，就绪后重新开录。</p>
+<summary>录制中头显断联，本条中断并标为失败</summary>
+<p><strong>原因</strong>：头显 USB 断开、连接中断，或位姿 / 图像约 3 秒未更新，见<a href="../monitor-record/#pico-disconnect">录制中头显断联</a>。</p>
+<p><strong>解决</strong>：检查头显到背包 <code>PICO</code> 口的连线、头显电量和 XTac UMI XR 是否运行；播报「Tracker 连接失败」时检查 Tracker。设备<strong>不自动续录</strong>，就绪后重新开录。</p>
 </details>
 <details class="failure">
-<summary>录制中提示「…断开连接，录制已终止」，本条标记为失败</summary>
-<p><strong>原因</strong>：录制中夹爪或本条用到的腕部鱼眼、视触觉相机 USB 掉线，设备停止整条录制并判为失败，见<a href="../monitor-record/#usb-disconnect">录制中 USB 设备断连</a>。</p>
-<p><strong>解决</strong>：检查提示里那一路的 Type-C 线和接口，等设备重新上线（监控页该路恢复画面或夹爪灯回到待机）后重新开录。反复出现时按<a href="#power">接触不良</a>排查。</p>
+<summary>录制中提示「…断开连接，录制已终止」，本条标为失败</summary>
+<p><strong>原因</strong>：夹爪或本条用到的腕部鱼眼、视触觉相机 USB 掉线，见<a href="../monitor-record/#usb-disconnect">录制中 USB 设备断连</a>。</p>
+<p><strong>解决</strong>：检查该路 Type-C 线和接口，等设备重新上线（画面恢复或夹爪灯回到待机）后重新开录。反复出现时按<a href="#power">接触不良</a>排查。</p>
 </details>
 <details class="failure">
 <summary>录制卡显示「帧率偏低」，或停录后标为可疑</summary>
-<p><strong>原因</strong>：某路相机有效帧率持续低于标称的 90%，多为 USB 线缆、接口或带宽问题；相机本身不报错。</p>
-<p><strong>解决</strong>：停录后检查该路线缆与接口，重插后在监控页确认帧率恢复，再删掉可疑条目重录。</p>
+<p><strong>原因</strong>：某路相机有效帧率持续低于标称的 90%，通常是 USB 线缆、接口或带宽问题；相机本身不报错。</p>
+<p><strong>解决</strong>：停录后重插该路线缆，在监控页确认帧率恢复，再删掉可疑条目重录。</p>
 </details>
 <details class="failure">
 <summary>主夹爪重新上电后约 5 秒内数据中断</summary>
-<p><strong>原因</strong>：已知问题。主夹爪重新上电、首次开始传数据约 0.5 秒后，偶尔会停止应答，采集端会自动重连，约 5 秒恢复。</p>
-<p><strong>解决</strong>：无需处理，等夹爪恢复后再开录。不要在夹爪刚上电时立即开录。</p>
+<p><strong>原因</strong>：已知问题。主夹爪重新上电、开始传数据约 0.5 秒后偶尔停止应答，采集端自动重连，约 5 秒恢复。</p>
+<p><strong>解决</strong>：无需处理；夹爪刚上电时不要立即开录。</p>
 </details>
 <details class="failure">
-<summary>录制显示失败，原因为断电或系统重启</summary>
-<p><strong>原因</strong>：录制中背包断电、系统或采集服务重启，录制未正常收尾。</p>
-<p><strong>解决</strong>：文件可能不完整，确认后删除并重新录制。频繁断电时检查供电与接线，见<a href="#power">供电与接口</a>。</p>
+<summary>录制失败，原因为断电或系统重启</summary>
+<p><strong>原因</strong>：录制中背包断电，或系统、采集服务重启，录制未正常收尾。</p>
+<p><strong>解决</strong>：文件可能不完整，删除后重录。频繁断电时检查供电与接线，见<a href="#power">供电与接口</a>。</p>
 </details>
 <details class="failure">
 <summary>夹爪灯红色常亮</summary>
 <p><strong>原因</strong>：背包检测到系统问题（夹爪掉线、相机掉线或必需通道缺失），红灯持续至问题解除。</p>
 <p><strong>解决</strong>：</p>
 <ul>
-<li>重新插接监控页上离线那一路的线缆。</li>
-<li>在<a href="../system/#device-info">设备信息</a>的相机清单中查看哪台相机标为「离线」，并确认夹爪 MCU 是否均在线。</li>
-<li>如未恢复，将背包重新上电。</li>
+<li>重插监控页上离线那一路的线缆。</li>
+<li>在<a href="../system/#device-info">设备信息</a>的相机清单查看标为「离线」的相机，并确认夹爪 MCU 均在线。</li>
+<li>仍未恢复时将背包重新上电。</li>
 </ul>
 </details>
 <details class="failure">
 <summary>夹爪灯红色爆闪</summary>
-<p><strong>原因</strong>：夹爪 MCU 自检发现自身故障（如传感器故障），此期间不响应背包的灯控指令。</p>
-<p><strong>解决</strong>：重新插拔该夹爪的 Type-C 线，或将背包重新上电。反复出现时，记录夹爪 SN 并联系技术支持。</p>
+<p><strong>原因</strong>：夹爪 MCU 自检发现自身故障（如传感器故障），期间不响应背包的灯控指令。</p>
+<p><strong>解决</strong>：重插该夹爪的 Type-C 线，或将背包重新上电。反复出现时记录夹爪 SN 联系技术支持。</p>
 </details>
 <details class="failure">
-<summary>按键无响应：双击被拒绝（黄灯快闪）、录制中长按无效</summary>
-<p><strong>原因</strong>：这是状态机的设计行为：</p>
+<summary>按键无响应：双击被拒（黄灯快闪）、录制中长按无效</summary>
+<p><strong>原因</strong>：状态机的设计行为：</p>
 <ul>
-<li>录制中，双击与右爪长按会被静默忽略，以防误触；</li>
+<li>录制中，双击与右爪长按被静默忽略，防止误触；</li>
 <li>没有可删除的条目时，双击被拒绝；</li>
 <li>删除后 3 秒冷却期内，双击无效。</li>
 </ul>
-<p><strong>解决</strong>：对照<a href="../gripper/#buttons">按键</a>的手势表操作。当前按键绑定见 系统 → <a href="../system/#capture-settings">采集设置</a>。</p>
+<p><strong>解决</strong>：对照<a href="../gripper/#buttons">按键</a>手势表操作；当前按键绑定见 系统 → <a href="../system/#capture-settings">采集设置</a>。</p>
 </details>
 <details class="failure">
-<summary>设备无声，录制开始 / 结束均无语音播报</summary>
+<summary>录制开始 / 结束无语音播报</summary>
 <p><strong>原因</strong>：通常是已静音或音量为 0。</p>
-<p><strong>解决</strong>：在 系统 → <a href="../system/#voice">采集设置 › 语音播报</a> 检查开关与音量，点每句旁的「试听」逐句验证，页面会显示声音来源及原因。头显应用缺少某句素材时，该句改由背包喇叭播放。</p>
+<p><strong>解决</strong>：在 系统 → <a href="../system/#voice">采集设置 › 语音播报</a> 检查开关与音量，点每句旁的「试听」验证，页面会显示声音来源及原因。头显应用缺少某句素材时，该句改由背包喇叭播放。</p>
 </details>
 <details class="failure">
 <summary>鱼眼画面模糊</summary>
-<p><strong>原因</strong>：对焦旋钮容易被误碰，导致失焦。</p>
-<p><strong>解决</strong>：开始采集前检查两路鱼眼画面。画面模糊时，将对焦旋钮旋回清晰位置。镜头脏污时用无尘布清洁，见<a href="../../common/maintenance/">维护保养</a>。</p>
+<p><strong>原因</strong>：对焦旋钮被误碰。</p>
+<p><strong>解决</strong>：开录前检查两路鱼眼，模糊时将旋钮旋回清晰位置。镜头脏污时用无尘布清洁，见<a href="../../common/maintenance/">维护保养</a>。</p>
 </details>
 <details class="failure">
-<summary>切换项目、夹爪标定、固件升级或系统更新被拒绝，提示「录制进行中」</summary>
-<p><strong>原因</strong>：录制过程中，系统拒绝执行这些操作。</p>
-<p><strong>解决</strong>：先停止录制（点击监控页按钮或长按左爪），再执行操作。</p>
+<summary>切换项目、夹爪标定、固件升级或系统更新被拒，提示「录制进行中」</summary>
+<p><strong>原因</strong>：录制中不允许这些操作。</p>
+<p><strong>解决</strong>：先停止录制（监控页按钮或长按左爪）。</p>
 </details>
 <h2 id="export">回放、导出与数据<a class="headerlink" href="#export" title="锚点链接">¶</a></h2>
 <details class="failure">
-<summary>点击「回放」被拒绝，提示资源被相机预览或导出占用</summary>
-<p><strong>原因</strong>：回放、实时预览和导出共用背包的硬件编解码器。其他标签页或设备开着实时监控，或有导出正在运行时，回放被拒绝；相机断开后最多 15 秒内仍视为占用。反过来，回放进行中发起导出也会被拒绝。</p>
-<p><strong>解决</strong>：在实时监控页点击「关闭推流」，并关闭其他标签页与设备上的监控页；有导出在跑时等它结束。等待几秒后再点击回放。</p>
+<summary>「回放」被拒，提示资源被相机预览或导出占用</summary>
+<p><strong>原因</strong>：回放、实时预览和导出共用硬件编解码器。其他标签页或设备开着实时监控，或有导出在运行时，回放被拒；相机断开后最多 15 秒内仍视为占用。回放中发起导出同样被拒。</p>
+<p><strong>解决</strong>：在实时监控页点「关闭推流」，关闭其他标签页与设备上的监控页；等导出结束。几秒后再点回放。</p>
 </details>
 <details class="failure">
 <summary>归档后的录制无法回放或再次导出</summary>
-<p><strong>原因</strong>：预期行为。<a href="../projects-export/#archive">归档</a>会删除回放与导出所需的原始文件，只保留记录；条目的「回放」按钮置灰，并显示「已归档，本地源已删除」。</p>
-<p><strong>解决</strong>：归档前先导出所需的全部格式。未上传过的条目归档后没有副本，确认框会提示。</p>
+<p><strong>原因</strong>：预期行为。<a href="../projects-export/#archive">归档</a>删除了原始文件，只保留记录；「回放」按钮置灰，显示「已归档，本地源已删除」。</p>
+<p><strong>解决</strong>：归档前导出所需的全部格式。未上传过的条目归档后没有副本，确认框会提示。</p>
 </details>
 <details class="failure">
-<summary>上传完成后，录制盘空间未释放</summary>
+<summary>上传完成后录制盘空间未释放</summary>
 <p><strong>原因</strong>：预期行为，上传后<strong>默认不删除本地文件</strong>。</p>
-<p><strong>解决</strong>：上传前勾选「上传完成后自动归档（删除本地源，只留元数据）」，或上传后在任务导出窗口点「归档」。需要两种格式时，先都导出再归档。</p>
+<p><strong>解决</strong>：上传前勾选「上传完成后自动归档（删除本地源，只留元数据）」，或上传后在任务导出窗口点「归档」。需要两种格式时先都导出再归档。</p>
 </details>
 <details class="failure">
 <summary>NFS / FTP 上传失败，或「检测读写」未通过</summary>
-<p><strong>原因</strong>：目标位置不符合要求，或路径 / 端口填写错误，以页面检测提示为准。</p>
-<p><strong>解决</strong>：在 系统 → <a href="../system/#upload">上传配置</a> 按检测提示逐项检查：</p>
+<p><strong>原因</strong>：目标位置不符合要求，或路径 / 端口填错，以页面检测提示为准。</p>
+<p><strong>解决</strong>：在 系统 → <a href="../system/#upload">上传配置</a> 按提示逐项检查：</p>
 <ul>
-<li><strong>目标目录</strong>：必须已存在（NFS 目标子目录同理），设备不会自动创建。</li>
+<li><strong>目标目录</strong>：须已存在（NFS 目标子目录同理），设备不会自动创建。</li>
 <li><strong>权限</strong>：NAS 或 FTP / FTPS 服务须允许该账户写入、读回、重命名与删除。</li>
 <li><strong>NFS</strong>：检查协议版本与 UID / GID。</li>
-<li><strong>FTPS</strong>：检查服务器地址与证书是否匹配，以及是否需要填写私有 CA。</li>
-<li>修改后保存，再点击「检测读写」。仍未通过时，附上检测提示原文、设备 SN、控制台版本与后端类型，联系技术支持。</li>
+<li><strong>FTPS</strong>：检查服务器地址与证书是否匹配，是否需要填写私有 CA。</li>
+<li>修改后保存，再点「检测读写」。仍未通过时，附检测提示原文、设备 SN、控制台版本与后端类型联系技术支持。</li>
 </ul>
 </details>
 <details class="failure">
-<summary>S3 配置保存失败，提示「虚拟主机寻址需要符合 DNS 命名规则的桶名」</summary>
-<p><strong>原因</strong>：寻址方式选了 Virtual-hosted-style，但桶名含大写字母、下划线等不能放进域名的字符。</p>
-<p><strong>解决</strong>：按存储服务要求核对寻址方式。服务支持 Path-style 时改用 Path-style；必须用 Virtual-hosted-style 时，换用只含小写字母、数字、连字符和点的桶名，见<a href="../system/#upload">上传配置</a>。</p>
+<summary>S3 配置保存失败：「虚拟主机寻址需要符合 DNS 命名规则的桶名」</summary>
+<p><strong>原因</strong>：选了 Virtual-hosted-style，但桶名含大写字母、下划线等不能放进域名的字符。</p>
+<p><strong>解决</strong>：服务支持 Path-style 时改用 Path-style；必须用 Virtual-hosted-style 时，换用只含小写字母、数字、连字符和点的桶名，见<a href="../system/#upload">上传配置</a>。</p>
 </details>
 <details class="failure">
-<summary>COS 上传被拒，提示「未读到出厂 SN」或「出厂 SN … 不能用作 COS 目录名」</summary>
-<p><strong>原因</strong>：这份 COS 配置开启了「按设备分目录（出厂 SN）」，但本机读不到出厂 SN，或 SN 不能用作目录名。设备不会退回到不分设备的目录，以免多台设备的数据混在一起。配置列表里这份配置显示「未读到出厂 SN」。</p>
-<p><strong>解决</strong>：记录机身标签上的 SN，联系技术支持。急需上传时，可在 系统 → <a href="../system/#upload">上传配置</a> 编辑这份配置，取消勾选「按设备分目录」后再上传，数据会进入不分设备的目录。</p>
+<summary>COS 上传被拒：「未读到出厂 SN」或「出厂 SN … 不能用作 COS 目录名」</summary>
+<p><strong>原因</strong>：该 COS 配置开启了「按设备分目录（出厂 SN）」，但本机读不到出厂 SN，或 SN 不能用作目录名。为免多台设备数据混在一起，设备不会退回不分设备的目录。配置列表中该配置显示「未读到出厂 SN」。</p>
+<p><strong>解决</strong>：记录机身标签上的 SN 联系技术支持。急需上传时，在 系统 → <a href="../system/#upload">上传配置</a> 取消勾选「按设备分目录」，数据会进入不分设备的目录。</p>
 </details>
 <details class="failure">
-<summary>COS 上传被拒，提示「旧任务已有上传记录，不能按设备分目录」</summary>
-<p><strong>原因</strong>：这个任务在旧版本上已经上传过，沿用原来的远端目录，不能再加设备这一级。</p>
-<p><strong>解决</strong>：要续传到原目录，编辑这份 COS 配置取消「按设备分目录」；要按设备分目录，新建任务后再上传。</p>
+<summary>COS 上传被拒：「旧任务已有上传记录，不能按设备分目录」</summary>
+<p><strong>原因</strong>：该任务在旧版本已上传过，沿用原远端目录，不能再加设备一级。</p>
+<p><strong>解决</strong>：续传到原目录则取消「按设备分目录」；要按设备分目录则新建任务后上传。</p>
 </details>
 <details class="failure">
 <summary>LeRobot 数据集体积超出预期</summary>
-<p><strong>原因</strong>：导出的 LeRobot 数据集约 0.5GB/小时属于正常，体积主要由项目的「导出质量」决定。</p>
-<p><strong>解决</strong>：按此量级预留空间。对体积敏感的新项目，建项目时把导出质量选为「紧凑」；已有项目不能改。</p>
+<p><strong>原因</strong>：约 0.5GB/小时属正常，体积主要由项目的「导出质量」决定。</p>
+<p><strong>解决</strong>：按此量级预留空间；对体积敏感的新项目把导出质量选为「紧凑」，已有项目不能改。</p>
 </details>
 <details class="failure">
-<summary>升级后，已导出或已上传的数据集显示需要重新导出</summary>
-<p><strong>原因</strong>：这是预期行为。导出规则变化后，旧导出会标为过期：0.4.6 起导出的位姿以每条开录时的头显为原点、左手 TCP 改用镜像约定；0.4.7 起各路相机分别取最近帧、位姿与开合度按帧时刻插值，选帧与数值都有变化。原始录制不受影响。</p>
-<p><strong>解决</strong>：对仍保留原始文件的录制重新导出。已归档的录制无法重新导出，保留旧导出即可；新旧导出不要合进同一个数据集，用 <code>meta/info.json</code> 的 <code>tcp_frame_convention</code> 区分，见<a href="../projects-export/#lerobot">导出格式</a>。</p>
+<summary>升级后已导出或已上传的数据集显示需要重新导出</summary>
+<p><strong>原因</strong>：预期行为。导出规则变化后旧导出标为过期：0.4.6 起位姿以每条开录时的头显为原点、左手 TCP 改用镜像约定；0.4.7 起各路相机分别取最近帧，位姿与开合度按帧时刻插值。原始录制不受影响。</p>
+<p><strong>解决</strong>：对仍保留原始文件的录制重新导出；已归档的保留旧导出。新旧导出不要合进同一个数据集，用 <code>meta/info.json</code> 的 <code>tcp_frame_convention</code> 区分，见<a href="../projects-export/#lerobot">导出格式</a>。</p>
 </details>
 <h2 id="update">升级<a class="headerlink" href="#update" title="锚点链接">¶</a></h2>
 <details class="failure">
-<summary>升级过程中断电 / 应用更新后控制台持续无法连接</summary>
-<p><strong>原因</strong>：应用更新时采集软件会重启，页面最多等待 90 秒；新版本启动失败时会自动回退到上一版本，见<a href="../versions/#rollback">回滚</a>。</p>
+<summary>升级中断电 / 应用更新后控制台持续无法连接</summary>
+<p><strong>原因</strong>：应用更新时采集软件重启，页面最多等待 90 秒；新版本启动失败会自动回退上一版本，见<a href="../versions/#rollback">回滚</a>。</p>
 <p><strong>解决</strong>：</p>
 <ol>
 <li>刷新页面。</li>
-<li>仍无法连接时，将背包重新上电。</li>
-<li>在系统更新页查看当前版本与「上次操作 / 上次错误」；如已回退，重新导入升级包。</li>
+<li>仍无法连接时将背包重新上电。</li>
+<li>在系统更新页查看当前版本与「上次操作 / 上次错误」；已回退时重新导入升级包。</li>
 </ol>
 </details>
 <details class="failure">
-<summary>上传升级包校验失败</summary>
-<p><strong>原因</strong>：文件损坏或未完整上传、版本跨度过大，或版本低于当前版本。</p>
-<p><strong>解决</strong>：查看「上次错误」，重新下载后再上传。跨版本升级时，向技术支持索取中间版本升级包。校验未通过不影响当前版本运行。</p>
+<summary>升级包校验失败</summary>
+<p><strong>原因</strong>：文件损坏或未上传完整、版本跨度过大，或版本低于当前版本。</p>
+<p><strong>解决</strong>：查看「上次错误」，重新下载后上传。跨版本升级时向技术支持索取中间版本升级包。校验失败不影响当前版本运行。</p>
 </details>
 <details class="failure">
-<summary>刷写夹爪固件后夹爪工作不稳定，数据中出现静默丢帧</summary>
-<p><strong>原因</strong>：刷写完成后仅进行软复位，夹爪的 USB 转串口芯片未断电，停留在降级状态。</p>
-<p><strong>解决</strong>：待夹爪重启后，主夹爪重新拔插 USB，从夹爪重新拔插 24V 电源（无需拔插 USB），然后核对固件版本，见<a href="../versions/#gripper-firmware">夹爪固件</a>。</p>
+<summary>刷写夹爪固件后工作不稳定，数据静默丢帧</summary>
+<p><strong>原因</strong>：刷写后仅软复位，USB 转串口芯片未断电，停留在降级状态。</p>
+<p><strong>解决</strong>：夹爪重启后，主夹爪重新拔插 USB，从夹爪重新拔插 24V 电源（无需拔插 USB），再核对固件版本，见<a href="../versions/#gripper-firmware">夹爪固件</a>。</p>
 </details>
 <hr>
-<p>仍未解决时，到 系统 → <a href="../system/#device-info">设备信息</a> 点「导出诊断」，把加密 ZIP 交给技术支持；控制台打不开或下载失败时先提供报错截图。顶栏右上角的田字读数可打开「系统日志」查看错误。反馈渠道与材料清单见<a href="../../common/reference/#support">支持与反馈</a>。</p>
+<p>仍未解决时，在 系统 → <a href="../system/#device-info">设备信息</a> 点「导出诊断」，把加密 ZIP 交给技术支持；控制台打不开或下载失败时先提供报错截图。顶栏右上角的田字读数可打开「系统日志」查看错误。反馈渠道与材料清单见<a href="../../common/reference/#support">支持与反馈</a>。</p>
 
 
 

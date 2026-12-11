@@ -1982,7 +1982,7 @@
 
 <h1 id="api-与示例">API 与示例<a class="headerlink" href="#api-与示例" title="锚点链接">¶</a></h1>
 <p><span id="first-motion"></span><span id="full-chain"></span><span id="basic"></span><span id="impedance"></span><span id="force-position"></span><span id="fault"></span></p>
-<p>安装见<a href="../setup/#install">准备与自检</a>，键盘与程序控制见<a href="../control/">运动控制</a>。示例使用 Python，C++ 接口同名，详见 <code>help(t.FollowerGripper)</code>。</p>
+<p>安装见<a href="../setup/#install">准备与自检</a>，控制示例见<a href="../control/">运动控制</a>。示例为 Python，C++ 接口同名，完整说明见 <code>help(t.FollowerGripper)</code>。</p>
 <h2 id="open">打开从夹爪<a class="headerlink" href="#open" title="锚点链接">¶</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xense.taccap</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">t</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -1992,7 +1992,7 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>          <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">side</span> <span class="o">==</span> <span class="n">t</span><span class="o">.</span><span class="n">Side</span><span class="o">.</span><span class="n">Left</span> <span class="ow">and</span> <span class="n">e</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="n">t</span><span class="o">.</span><span class="n">Role</span><span class="o">.</span><span class="n">Follower</span><span class="p">)</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">g</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">FollowerGripper</span><span class="p">(</span><span class="n">ep</span><span class="o">.</span><span class="n">mcu_device</span><span class="p">)</span>
 </span></code></pre></div>
-<p>从夹爪序列号以 <code>s</code> 结尾，见<a href="../#sn">序列号</a>。扫描会中断其他程序（见<a href="../setup/#discover">找到设备</a>），只在启动时扫一次。</p>
+<p>从夹爪序列号以 <code>s</code> 结尾，见<a href="../#sn">序列号</a>。扫描会中断其他程序（见<a href="../setup/#discover">找到设备</a>），只在启动时扫描一次。</p>
 <h2 id="controllers">控制器<a class="headerlink" href="#controllers" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2029,10 +2029,10 @@
 <li>开度用 0 到 1 表示：<strong>0 = 闭合，1 = 张开</strong>。</li>
 <li>两种都有 <code>start()</code> / <code>stop()</code>（或 <code>with</code>）、<code>snapshot()</code>、<code>reset()</code>。</li>
 <li>顺序：<code>g.motor.clear_fault()</code> → 启动控制器 → <code>g.motor.enable()</code> → <code>set_target()</code> → 停止控制器。</li>
-<li>配置一律用 <code>for_spec(g.motor.get_spec())</code> 生成，只按需要改夹持力。</li>
+<li>配置一律用 <code>for_spec(g.motor.get_spec())</code> 生成，只按需修改夹持力。</li>
 <li>一只夹爪同时只运行一个控制器。</li>
 </ul>
-<p>完整的控制示例见<a href="../control/#basic">在程序里控制</a>。</p>
+<p>完整示例见<a href="../control/#basic">在程序里控制</a>。</p>
 <h2 id="state">读取状态<a class="headerlink" href="#state" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2065,19 +2065,19 @@
 </tr>
 </tbody>
 </table>
-<p>控制中只用 <code>snapshot()</code> 读，另读电机会抢通信。</p>
+<p>控制中只通过 <code>snapshot()</code> 读取，单独读电机会争用通信。</p>
 <h2 id="motor-primitives">电机底层接口<a class="headerlink" href="#motor-primitives" title="锚点链接">¶</a></h2>
 <p><code>g.motor.submit_*</code> 等底层接口绕过控制器保护，<strong>请用控制器</strong>。</p>
 <p>下列接口改写夹爪或电机配置，<strong>须技术支持指导</strong>：
 <code>set_model()</code>、<code>set_startup_limit_torque()</code>、<code>switch_protocol()</code>、<code>set_can_id()</code>、<code>set_private_param()</code>、
 <code>set_zero()</code>、<code>set_gripper_config()</code>、<code>set_envelope()</code>、<code>set_auto_cal_config()</code>、<code>set_motor_fw_version()</code>。</p>
 <h2 id="camera">腕部相机<a class="headerlink" href="#camera" title="锚点链接">¶</a></h2>
-<p>默认关，开法同主夹爪，见<a href="../../sdk/#camera">腕部相机与鱼眼矫正</a>。</p>
+<p>默认关闭，打开方式同主夹爪，见<a href="../../sdk/#camera">腕部相机与鱼眼矫正</a>。</p>
 <h2 id="examples">示例脚本<a class="headerlink" href="#examples" title="锚点链接">¶</a></h2>
-<p>脚本在 <code>python/examples/</code>，从 SDK 源码目录运行（数采仓库 <code>third_party/taccap-gripper</code> 或单独安装的 <code>TacCap-Gripper</code>）；夹爪用 <code>left</code>、<code>right</code> 或完整序列号指定，只接一只可省；参数见 <code>--help</code>。</p>
+<p>脚本位于 <code>python/examples/</code>，在 SDK 源码目录（数采仓库 <code>third_party/taccap-gripper</code> 或单独安装的 <code>TacCap-Gripper</code>）运行。夹爪用 <code>left</code>、<code>right</code> 或完整序列号指定，只接一只可省略；参数见 <code>--help</code>。</p>
 <div class="admonition warning">
 <p class="admonition-title">运行示例前</p>
-<p>首次使用请完成<a href="../setup/">准备与自检</a>，并查看<a href="../control/">运动控制</a>的安全要求。脚本启动时会扫描设备。请先停止运行中的控制或数采程序。</p>
+<p>先完成<a href="../setup/">准备与自检</a>并阅读<a href="../control/">运动控制</a>的安全要求。脚本启动时会扫描设备，先停止运行中的控制或数采程序。</p>
 </div>
 <table>
 <thead>

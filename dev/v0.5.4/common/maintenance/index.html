@@ -1999,59 +1999,59 @@
 <tbody>
 <tr>
 <td>传感器表面检查</td>
-<td>每批次前；接触尖锐物或碰撞后立即查</td>
-<td>看划痕、污渍、永久压痕与图像异常</td>
+<td>每批次前；碰撞或接触尖锐物后</td>
+<td>查划痕、污渍、永久压痕与图像异常</td>
 </tr>
 <tr>
 <td>传感器表面清洁</td>
-<td>发现灰尘或污渍时</td>
-<td>先气吹除浮尘，必要时用干净无绒软布轻拭；无对应硬件批次的官方说明时，不用酒精、溶剂或其它液体清洁剂</td>
+<td>有灰尘或污渍时</td>
+<td>先气吹，必要时用干净无绒软布轻拭；无对应硬件批次的官方说明时，不用酒精、溶剂或其它液体清洁剂</td>
 </tr>
 <tr>
 <td>编码器零点检查 / 复标</td>
-<td>每批次前快速检查；确认漂移时复标</td>
-<td>闭合 <code>gripper.pos</code>≈0、张到底≈1.0，正常时不重标</td>
+<td>每批次前检查；确认漂移时复标</td>
+<td>闭合 <code>gripper.pos</code>≈0、全开≈1.0；正常时不重标</td>
 </tr>
 <tr>
 <td>腕相机镜头与触觉光学面</td>
-<td>每批次前；画面模糊或有污点时清洁</td>
-<td>先气吹，必要时用无绒布（镜头布）轻拭，避免刮花</td>
+<td>每批次前；画面模糊或有污点时</td>
+<td>先气吹，必要时用镜头布轻拭</td>
 </tr>
 <tr>
 <td>线缆与锁紧件检查</td>
-<td>每批次前；机器人运动或运输后重点查</td>
+<td>每批次前；运输或机器人运动后重点查</td>
 <td>无破损、松动、过度弯折和运动干涉</td>
 </tr>
 </tbody>
 </table>
-<p>每批次前的快速自检：背包版看控制台<a href="../../backpack/monitor-record/#checks">「实时监控」页的画面与位姿</a>，PC 版见<a href="../../pc/quickstart/#self-check">一页速通的自检</a>。</p>
+<p>每批次前自检：背包版看控制台<a href="../../backpack/monitor-record/#checks">「实时监控」页的画面与位姿</a>，PC 版见<a href="../../pc/quickstart/#self-check">一页速通的自检</a>。</p>
 <h2 id="sensor">视触觉传感器<a class="headerlink" href="#sensor" title="锚点链接">¶</a></h2>
-<p>成像面是弹性体 / 凝胶类材料，最娇贵，直接决定触觉数据质量。</p>
+<p>成像面为弹性体 / 凝胶材料，最易损坏，直接影响触觉数据质量。</p>
 <ul>
-<li>避免：尖锐物刮擦、指甲抠压、硬物撞击、长时间重压变形、油污与溶剂；采集时正常接触即可，避免异常大力挤压。</li>
-<li>存放：避光、常温；不用时让触觉表面悬空或装上随货保护件，别让硬物压住表面。</li>
+<li>避免尖锐物刮擦、指甲抠压、硬物撞击、长时间重压、油污与溶剂；采集时正常接触即可。</li>
+<li>避光、常温存放；不用时让触觉表面悬空或装上随货保护件。</li>
 </ul>
 <div class="admonition danger">
 <p class="admonition-title">会损坏传感器表面的操作</p>
-<p>不用尖锐物清理表面、不撕扯贴合面、不在未确认时用溶剂擦拭；划伤或凹陷只能更换传感器。</p>
+<p>不用尖锐物清理表面、不撕扯贴合面、未经确认不用溶剂擦拭。划伤或凹陷只能更换传感器。</p>
 </div>
 <h3 id="sensor-removal">拆装步骤<a class="headerlink" href="#sensor-removal" title="锚点链接">¶</a></h3>
-<p>全程注意防静电；断开主夹爪 Type-C 前先停止采集。</p>
+<p>全程防静电；断开主夹爪 Type-C 前先停止采集。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/hardware/sensor-removal.webp" data-desc-position="bottom"><img alt="传感器拆装步骤" src="../../assets/hardware/sensor-removal.webp" width="480"></a></p>
-<p>装回后重新跑触觉与相机预览自检（背包版看<a href="../../backpack/monitor-record/#checks">开录前在控制台确认</a>，PC 版见<a href="../../pc/recording/#preview">开录前预览</a>）；图像明显变差时检查传感器是否压紧、有无污渍或装反，编码器零点标定修不了图像问题。</p>
+<p>装回后检查触觉与相机预览（背包版见<a href="../../backpack/monitor-record/#checks">开录前在控制台确认</a>，PC 版见<a href="../../pc/recording/#preview">开录前预览</a>）。图像明显变差时，检查传感器是否压紧、有无污渍或装反；编码器标定无法修复图像问题。</p>
 <h2 id="encoder">编码器与标定<a class="headerlink" href="#encoder" title="锚点链接">¶</a></h2>
 <ul>
-<li>标定是一次性的：零点与行程上限写在 MCU flash，断电不丢、换主机不用重标。</li>
-<li>需要重标：跌落 / 冲击后机械松动、拆装编码器或机械限位、固件擦除。零点与行程一起重标，限位变则行程上限也变。背包版在控制台 系统 → <a href="../../backpack/system/#gripper">夹爪配置</a>页做，PC 版见<a href="../../pc/calibration/#41">夹爪标定</a>。</li>
+<li>标定一次即可：零点与行程上限写在 MCU flash，断电不丢，换主机无需重标。</li>
+<li>跌落 / 冲击后机械松动、拆装编码器或机械限位、固件擦除后需重标，零点与行程一起标定。背包版在控制台 系统 → <a href="../../backpack/system/#gripper">夹爪配置</a>页操作，PC 版见<a href="../../pc/calibration/#41">夹爪标定</a>。</li>
 </ul>
 <h2 id="cables">线缆与整机<a class="headerlink" href="#cables" title="锚点链接">¶</a></h2>
 <ul>
-<li>USB / 串口线避免反复弯折与拉扯根部；插拔轻柔，锁紧 Type-C 先松螺钉再拔。</li>
-<li>固定走线，避免采集中被牵扯而接触不良 / 掉线。</li>
-<li>避免跌落、进液、极端温湿度；长期不用断电存放，置于干燥避光处。</li>
+<li>线缆避免反复弯折和拉扯根部；锁紧 Type-C 先松螺钉再拔。</li>
+<li>固定走线，防止采集中被牵扯导致接触不良或掉线。</li>
+<li>避免跌落、进液和极端温湿度；长期不用时断电，存放于干燥避光处。</li>
 </ul>
 <h2 id="after-sales">售后<a class="headerlink" href="#after-sales" title="锚点链接">¶</a></h2>
-<p>清洁剂型号、传感器耗材寿命、返修 / 送检方式随硬件批次不同。需用清洁剂、换触觉表面或拆修内部结构时，按随货资料联系交付或售后人员，附设备 SN 与现场照片，见<a href="../reference/#support">支持与反馈</a>。</p>
+<p>清洁剂型号、耗材寿命和返修方式随硬件批次不同。需用清洁剂、更换触觉表面或拆修内部结构时，按随货资料联系交付或售后人员，并附设备 SN 与现场照片，见<a href="../reference/#support">支持与反馈</a>。</p>
 
 
 

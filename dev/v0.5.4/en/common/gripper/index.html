@@ -2037,7 +2037,7 @@
 
 
 <h1 id="gripper-connection-and-serial-numbers">Gripper connection and serial numbers<a class="headerlink" href="#gripper-connection-and-serial-numbers" title="锚点链接">¶</a></h1>
-<p>The gripper is the same on both editions; only where the cable goes and how detection is checked are split into "Backpack Kit / Developer Kit" tabs. Specs: <a href="../../product/specs/#specs">Technical specifications</a>; safety requirements: <a href="../../product/safety/#gripper">Safety and compliance</a>; sensor cleaning and removal: <a href="../maintenance/">Maintenance</a>; Backpack Kit buttons: <a href="../../backpack/gripper/">Gripper buttons, LEDs and voice</a>.</p>
+<p>The gripper is the same on both editions; wiring and detection are in tabs. See also <a href="../../product/specs/#specs">Technical specifications</a>, <a href="../../product/safety/#gripper">Safety and compliance</a>, <a href="../maintenance/">Maintenance</a> and <a href="../../backpack/gripper/">Gripper buttons, LEDs and voice</a> (Backpack Kit).</p>
 <h2 id="install">Leader gripper connection and use<a class="headerlink" href="#install" title="锚点链接">¶</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Left leader gripper</label><label for="__tabbed_1_2">Right leader gripper</label></div>
 <div class="tabbed-content">
@@ -2049,18 +2049,18 @@
 </div>
 </div>
 </div>
-<p>The leader gripper takes power and communication over USB Type-C.</p>
+<p>The leader gripper is powered and communicates over USB Type-C.</p>
 <h3 id="before-connecting">Before connecting<a class="headerlink" href="#before-connecting" title="锚点链接">¶</a></h3>
 <ul>
-<li>Left and right leader grippers, two USB locking cables, and the collection unit (the backpack or the collection PC; for the collection PC see <a href="../../pc/install/#host-spec">Collection PC requirements</a>).</li>
-<li>No 9V/12V fast-charging adapter connected directly to the leader gripper.</li>
-<li>Type-C locking end intact, nothing foreign in the port.</li>
-<li>Visuotactile sensor surfaces free of dirt, scratches, looseness and foreign objects.</li>
+<li>Left and right leader grippers, two USB locking cables, and the collection unit (backpack or collection PC; see <a href="../../pc/install/#host-spec">Collection PC requirements</a>).</li>
+<li>Do not connect a 9V/12V fast-charging adapter directly to the leader gripper.</li>
+<li>Type-C locking end intact, no debris in the port.</li>
+<li>Visuotactile sensor surfaces free of dirt, scratches and looseness.</li>
 </ul>
 <h3 id="connection-steps">Connection steps<a class="headerlink" href="#connection-steps" title="锚点链接">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/hardware/master-connection.webp" data-desc-position="bottom"><img alt="Leader gripper connection diagram" src="../../../assets/hardware/master-connection.webp" width="560"></a></p>
 <ol>
-<li>Plug the USB Type-C communication cable into the leader gripper body's Type-C port and <strong>tighten the locking screws</strong>.</li>
+<li>Plug the Type-C communication cable into the leader gripper body and <strong>tighten the locking screws</strong>.</li>
 <li>Plug the other end into the collection unit: Backpack Kit left gripper to <code>UMI-L</code>, right to <code>UMI-R</code>; Developer Kit to a Type-C or Type-A port on the collection PC.</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/hardware/master-connect.webp" data-desc-position="bottom"><img alt="Leader gripper connected" src="../../../assets/hardware/master-connect.webp" width="480"></a></p>
@@ -2103,27 +2103,27 @@
 </tbody>
 </table>
 <ul>
-<li><strong>Telling sides</strong>: by the serial number's last digit (odd-left / even-right, see <a href="#sn">Serial numbers and side identification</a>); in the picture <code>…0069</code>/<code>…0071</code> are left, <code>…0070</code>/<code>…0072</code> right.</li>
+<li><strong>Telling sides</strong>: by the serial number's last digit (see <a href="#sn">Serial numbers and side identification</a>); in the picture <code>…0069</code>/<code>…0071</code> are left, <code>…0070</code>/<code>…0072</code> right.</li>
 <li><strong>Wrong count</strong>: check cable locking and USB contact; if still wrong, see <a href="../../pc/troubleshooting/#hardware">Hardware faults</a>.</li>
 </ul>
 </div>
 </div>
 </div>
-<p>A leader gripper needs travel calibration for a normalized opening:</p>
+<p>A leader gripper must be travel-calibrated before it outputs a normalized opening:</p>
 <ul>
 <li><strong>Backpack Kit</strong>: console System → Gripper page (write zero closed → write maximum travel fully open).</li>
-<li><strong>Developer Kit</strong>: see <a href="../../pc/calibration/#41">Gripper calibration (zero + travel)</a>; the software refuses to connect to an uncalibrated leader gripper, and both sides of a pair must be calibrated.</li>
+<li><strong>Developer Kit</strong>: see <a href="../../pc/calibration/#41">Gripper calibration (zero + travel)</a>. Uncalibrated grippers are refused; calibrate both sides of a pair.</li>
 <li>Firmware, SDK and repository versions must match; see <a href="../../pc/versions/#required">You must upgrade to the latest versions</a>.</li>
 </ul>
 <h2 id="follower-install">Follower gripper mounting and connection<a class="headerlink" href="#follower-install" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/hardware/follower-gripper.webp" data-desc-position="bottom"><img alt="Follower gripper diagram" src="../../../assets/hardware/follower-gripper.webp" width="360"></a></p>
-<p>The follower gripper mounts on the robot's end effector and is not side-specific; mind flange orientation, cable routing and workspace.</p>
+<p>The follower gripper mounts on the robot's end effector and is not side-specific.</p>
 <h3 id="before-mounting">Before mounting<a class="headerlink" href="#before-mounting" title="锚点链接">¶</a></h3>
 <ul>
 <li>The robot is stopped and in a safe pose.</li>
-<li>Flange size, screw spec, mounting orientation and end-effector payload meet the project requirements.</li>
+<li>Flange, screws, mounting orientation and payload meet the project requirements.</li>
 <li>24V adapter, Type-C communication cable and locking parts intact.</li>
-<li>Cables routed clear of joints, the gripper's range of motion and obstacles, with enough slack that they cannot be pulled, bent or tangled during motion.</li>
+<li>Cables routed clear of joints, the gripper's range of motion and obstacles, with enough slack not to be pulled or tangled during motion.</li>
 </ul>
 <h3 id="flange-mounting">Flange mounting<a class="headerlink" href="#flange-mounting" title="锚点链接">¶</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Flange mounting</label><label for="__tabbed_3_2">Flange dimensions</label></div>
@@ -2143,7 +2143,7 @@
 <li>Connect the 24V power adapter to the gripper body.</li>
 <li>Plug the screw end of the Type-C locking cable into the body and <strong>tighten the locking screws</strong>.</li>
 <li>Plug the other end into the collection unit and confirm communication in the software.</li>
-<li>Before letting it move, run <a href="../../follower/setup/#install">Follower gripper → install and self-check</a>; do the first run at low speed to confirm nothing interferes.</li>
+<li>Before moving, run <a href="../../follower/setup/#install">Follower gripper → install and self-check</a>; run at low speed first to confirm nothing interferes.</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/hardware/follower-connect.webp" data-desc-position="bottom"><img alt="Follower gripper connected" src="../../../assets/hardware/follower-connect.webp" width="480"></a></p>
 <h2 id="power">Power and connection requirements<a class="headerlink" href="#power" title="锚点链接">¶</a></h2>
@@ -2167,21 +2167,21 @@
 <td>Type-C communication cable + 24V power cable</td>
 </tr>
 <tr>
-<td>Connect and lock order</td>
-<td>Connect the gripper end and tighten the locking screws first, then the collection unit</td>
-<td>Connect 24V power first, then Type-C, and tighten the locking screws</td>
+<td>Connect order</td>
+<td>Gripper end first and tighten the screws, then the collection unit</td>
+<td>24V power first, then Type-C, and tighten the screws</td>
 </tr>
 <tr>
 <td>Disconnect order</td>
-<td>Unplug the collection unit end first, then loosen the screws and unplug the gripper end</td>
-<td>Unplug the collection unit end first, then cut 24V, and finally loosen the screws and unplug the gripper-end Type-C</td>
+<td>Collection unit end first, then loosen the screws and unplug the gripper end</td>
+<td>Collection unit end first, then cut 24V, then loosen the screws and unplug the gripper-end Type-C</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li>Before unplugging, stop collection, recording, robot motion and replay.</li>
 <li>Whole-system power order: Backpack Kit <a href="../../backpack/unbox-connect/#order">Connection and disconnection order</a>, Developer Kit <a href="../../pc/quickstart/#power-on">Power-on and power-off order</a>.</li>
-<li>On an unexpected reboot or no detection, stop immediately; see <a href="../../pc/troubleshooting/#hardware">Hardware faults</a>.</li>
+<li>On an unexpected reboot or failed detection, stop immediately; see <a href="../../pc/troubleshooting/#hardware">Hardware faults</a>.</li>
 </ul>
 <h2 id="sn">Serial numbers and side identification<a class="headerlink" href="#sn" title="锚点链接">¶</a></h2>
 <p>Last digit of the serial's running number: <strong>odd = left, even = right</strong>.</p>

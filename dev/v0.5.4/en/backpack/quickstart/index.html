@@ -818,7 +818,7 @@
   <a href="#power-on" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Wiring and power
+        Wiring and power
       
     </span>
   </a>
@@ -829,7 +829,7 @@
   <a href="#console" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Open the console
+        Open the console
       
     </span>
   </a>
@@ -840,7 +840,7 @@
   <a href="#headset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Connect the headset
+        Connect the headset
       
     </span>
   </a>
@@ -851,7 +851,7 @@
   <a href="#project" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Pick a project and task
+        Pick a project and task
       
     </span>
   </a>
@@ -862,7 +862,7 @@
   <a href="#checks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Check before recording
+        Check before recording
       
     </span>
   </a>
@@ -873,7 +873,7 @@
   <a href="#record" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Record with the gripper buttons
+        Record with the gripper buttons
       
     </span>
   </a>
@@ -884,7 +884,7 @@
   <a href="#export" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Export and upload
+        Export and upload
       
     </span>
   </a>
@@ -1992,60 +1992,50 @@
 
 
 <h1 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="锚点链接">¶</a></h1>
-<p>This page takes you from powering on to your first exported dataset; follow the steps in order.</p>
-<div class="admonition note">
-<p class="admonition-title">Before you start</p>
+<p>From power-on to your first exported dataset; follow the steps in order.</p>
+<p>Before you start:</p>
 <ul>
 <li><strong>Headset and trackers</strong>: the Pico system is updated, XTac UMI XR is installed and both trackers are paired; see <a href="../../common/pico4/">Pico4 headset and tracker setup</a>.</li>
 <li><strong>Gripper calibration</strong>: the leader grippers are calibrated; see console → System → <a href="../system/#gripper">Gripper</a>.</li>
 </ul>
-</div>
-<h2 id="power-on">1. Wiring and power<a class="headerlink" href="#power-on" title="锚点链接">¶</a></h2>
+<h2 id="power-on">Wiring and power<a class="headerlink" href="#power-on" title="锚点链接">¶</a></h2>
 <ol>
-<li><strong>Connect the leader grippers</strong>: plug the two leader grippers into the backpack's <code>UMI-L</code> and <code>UMI-R</code> ports.</li>
-<li><strong>Connect the headset</strong>: connect the headset to the backpack's <code>PICO</code> port with the Pico → Pack cable.</li>
-<li><strong>Power the backpack</strong>:<ul>
-<li>Fixed station: use the power adapter.</li>
-<li>Mobile collection: use the power bank.</li>
-</ul>
-</li>
+<li>Plug the two leader grippers into the backpack's <code>UMI-L</code> and <code>UMI-R</code> ports.</li>
+<li>Connect the headset to the backpack's <code>PICO</code> port with the Pico → Pack cable.</li>
+<li>Power the backpack: the power adapter at a fixed station, the power bank for mobile collection.</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/product/backpack-wiring-powerbank-diagram-en.webp" data-desc-position="bottom"><img alt="Power-bank wiring: both leader grippers and the headset to the backpack, the power bank to the backpack's DC port" src="../../../assets/product/backpack-wiring-powerbank-diagram-en.webp"></a></p>
-<h2 id="console">2. Open the console<a class="headerlink" href="#console" title="锚点链接">¶</a></h2>
+<h2 id="console">Open the console<a class="headerlink" href="#console" title="锚点链接">¶</a></h2>
 <ol>
-<li><strong>Join the hotspot</strong>: connect the tablet to the backpack's hotspot; the name and password are on the body label (the hotspot is 5GHz only).</li>
-<li><strong>Open the console</strong>: browse to <code>http://192.168.44.1</code> on the tablet.</li>
+<li>Connect the tablet to the backpack's hotspot (5GHz only); the name and password are on the body label.</li>
+<li>Browse to <code>http://192.168.44.1</code> on the tablet.</li>
 </ol>
 <p>If the hotspot does not show up or the console does not open, see <a href="../troubleshooting/#connect">Troubleshooting</a>.</p>
-<h2 id="headset">3. Connect the headset<a class="headerlink" href="#headset" title="锚点链接">¶</a></h2>
+<h2 id="headset">Connect the headset<a class="headerlink" href="#headset" title="锚点链接">¶</a></h2>
 <ol>
-<li><strong>Put on the headset</strong>, facing the work area.</li>
-<li><strong>Start the app</strong>: open XTac UMI XR; it connects to the backpack automatically, and you are done when Status shows "Connected".</li>
+<li>Put on the headset, facing the work area.</li>
+<li>Open XTac UMI XR; it connects to the backpack automatically. Done when Status shows "Connected".</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/xr-console-xtac-en.webp" data-desc-position="bottom"><img alt="XTac UMI XR console: XTac selected, Connected" src="../../../assets/pico4/xr-console-xtac-en.webp" width="560"></a></p>
-<div class="admonition tip">
-<p class="admonition-title">Face the work area when you start recording</p>
-<p>Each time you press start recording, the headset resets the world frame from that frame's gravity direction, so every recording has its own world frame; restarting the XR app during collection does not affect the data.</p>
-</div>
-<h2 id="project">4. Pick a project and task<a class="headerlink" href="#project" title="锚点链接">¶</a></h2>
+<p>Face the work area when you start recording: each start resets the world frame from the current frame's gravity direction, so every recording has its own world frame. Restarting the XR app during collection does not affect the data.</p>
+<h2 id="project">Pick a project and task<a class="headerlink" href="#project" title="锚点链接">¶</a></h2>
 <ol>
-<li><strong>Pick or create</strong>: at the bottom of the console's Live monitoring page, pick a project and a task; if there are none yet, choose "New project…" or "New task…".</li>
-<li><strong>Fill in the settings</strong>:<ul>
-<li><strong>Capture mode</strong>: New projects default to dual grippers with stereo headset fisheye and XHE recording. Choose V1 to retain Training MCAP or LeRobot. See <a href="../monitor-record/#project-task">project and task settings</a>.</li>
+<li>At the bottom of the console's Live monitoring page, pick a project and a task; if there are none, choose "New project…" or "New task…".</li>
+<li>Fill in the settings:<ul>
+<li><strong>Capture mode</strong>: new projects default to dual grippers with stereo headset fisheye and XHE recording. Choose V1 for projects that need Training MCAP or LeRobot; see <a href="../monitor-record/#project-task">project and task settings</a>.</li>
 <li><strong>Task instruction</strong>: give the new task a clear natural-language instruction.</li>
 </ul>
 </li>
 </ol>
-<h2 id="checks">5. Check before recording<a class="headerlink" href="#checks" title="锚点链接">¶</a></h2>
-<p>Before you hit record, confirm these three:</p>
+<h2 id="checks">Check before recording<a class="headerlink" href="#checks" title="锚点链接">¶</a></h2>
 <ul>
 <li><strong>Camera views</strong>: every camera shows an image and the fisheye views are sharp.</li>
-<li><strong>Pose view</strong>: follows your hands in real time, with left and right not swapped.</li>
+<li><strong>Pose view</strong>: follows your hands in real time, left and right not swapped.</li>
 <li><strong>Gripper opening</strong>: follows the grippers as they open and close.</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/monitor-live-en.webp" data-desc-position="bottom"><img alt="The Live monitoring page" src="../../../assets/backpack/monitor-live-en.webp"></a></p>
 <p>If the record button is unavailable, the page states why; see <a href="../monitor-record/#record-gates">Recording gates</a>.</p>
-<h2 id="record">6. Record with the gripper buttons<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
+<h2 id="record">Record with the gripper buttons<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -2073,16 +2063,12 @@
 </tbody>
 </table>
 <p>All gestures, LED patterns and voice prompts are in <a href="../gripper/">Gripper buttons, LEDs and voice</a>.</p>
-<h2 id="export">7. Export and upload<a class="headerlink" href="#export" title="锚点链接">¶</a></h2>
+<h2 id="export">Export and upload<a class="headerlink" href="#export" title="锚点链接">¶</a></h2>
 <p>On the console's Project page, select a task and click Export:</p>
 <ol>
 <li><strong>Precheck</strong>: data integrity is checked automatically; fix anything it reports.</li>
-<li><strong>Destination</strong>:<ul>
-<li>Download an archive to save locally.</li>
-<li>Upload to a backend configured beforehand (ModelScope, S3, FTP, NFS).</li>
-</ul>
-</li>
-<li><strong>Format</strong>: For XHE projects, download or upload the original <code>.xhe.mcap</code> files by task. For V1 projects, choose LeRobotDataset v3 or Training MCAP.</li>
+<li><strong>Destination</strong>: download an archive, or upload to a configured backend (ModelScope, S3, FTP, NFS).</li>
+<li><strong>Format</strong>: XHE projects export the original <code>.xhe.mcap</code> files by task; V1 projects choose LeRobotDataset v3 or Training MCAP.</li>
 </ol>
 <p>Details are in <a href="../projects-export/">Projects, export and upload</a>.</p>
 

@@ -2009,11 +2009,11 @@
 
 
 <h1 id="host-setup">Host setup<a class="headerlink" href="#host-setup" title="锚点链接">¶</a></h1>
-<p>A gripper that shows up in the device list cannot necessarily be opened. This page covers three one-off settings, how devices are assigned to left and right by serial number, and starting the XenseVR PC Service.</p>
+<p>Three one-time host settings, the left/right assignment rules, and starting the XenseVR PC Service.</p>
 <h2 id="first-use">Required on first use<a class="headerlink" href="#first-use" title="锚点链接">¶</a></h2>
 <div class="admonition danger">
-<p class="admonition-title">Skip any of these three host settings and the gripper may fail to connect</p>
-<p>Before a new collection PC talks to a gripper for the first time (leader, follower or SDK-only use alike), run all three in one go:</p>
+<p class="admonition-title">All three settings are required, or the gripper may fail to connect</p>
+<p>Before a new host first connects a gripper (leader, follower or SDK only), run:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>purge<span class="w"> </span>-y<span class="w"> </span>brltty<span class="w">                     </span><span class="c1"># 1. remove brltty</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>dialout,video<span class="w"> </span><span class="s2">"</span><span class="nv">$USER</span><span class="s2">"</span><span class="w">       </span><span class="c1"># 2. join the dialout / video groups</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/udev/rules.d/99-taccap-ignore-modemmanager.rules<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
@@ -2022,37 +2022,37 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s">EOF</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload-rules<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger<span class="w">   </span><span class="c1"># 3. keep ModemManager off</span>
 </span></code></pre></div>
-<p>Then <strong>log out and back in</strong> (dialout membership only applies to a new session), re-plug the gripper and verify each item as described in the sections below.</p>
+<p>Then <strong>log out and back in</strong> (dialout membership applies to new sessions only), re-plug the gripper and verify each item below.</p>
 </div>
 <h2 id="brltty">Remove brltty<a class="headerlink" href="#brltty" title="锚点链接">¶</a></h2>
-<p><code>brltty</code> is the braille display driver installed by default on Ubuntu. It claims <code>1a86</code> USB serial devices as braille displays, so the gripper's serial port cannot be opened; the udev rule does not stop it, so it has to be removed.</p>
+<p><code>brltty</code> (Ubuntu's default braille display driver) claims <code>1a86</code> USB serial devices, so the gripper port cannot be opened. The udev rule does not stop it; remove it.</p>
 <p>Verify: <code>dpkg -l brltty | grep ^ii</code> prints nothing. Re-plug the gripper afterwards.</p>
 <h2 id="31">Serial permissions (dialout)<a class="headerlink" href="#31" title="锚点链接">¶</a></h2>
-<p>The gripper MCU enumerates as <code>/dev/ttyACM*</code>, owned by group <code>dialout</code>. Outside that group the SDK can list the gripper but cannot open the port, so <code>scan_grippers()</code> reports <code>role=Unknown</code> with an empty <code>firmware_sn</code>:</p>
+<p>The gripper MCU enumerates as <code>/dev/ttyACM*</code>, owned by group <code>dialout</code>. Outside that group the SDK lists the gripper but cannot open the port; <code>scan_grippers()</code> reports <code>role=Unknown</code> with an empty <code>firmware_sn</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>RuntimeError: No leader gripper discovered for the left side.
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a># underneath: IoError: SerialBus: open(/dev/serial/by-id/...): Permission denied
 </span></code></pre></div>
 <div class="admonition warning">
-<p class="admonition-title">Log out and back in after changing groups, or the change has no effect</p>
-<p>The current terminal keeps the old permissions. Log out and back in (or run <code>newgrp dialout</code>), re-plug the gripper, then verify.</p>
+<p class="admonition-title">Log in again after changing groups</p>
+<p>The current terminal keeps the old permissions. Log out and back in (or run <code>newgrp dialout</code>) and re-plug the gripper before verifying.</p>
 </div>
-<p>Verify: run the <a href="../quickstart/#self-check">self-check command</a>; <code>role</code> is <code>Leader</code>/<code>Follower</code> and <code>firmware_sn</code> is non-empty. If <code>firmware_sn</code> stays empty after fixing permissions, it does not tell you the firmware version; see <a href="../troubleshooting/">Troubleshooting</a>.</p>
+<p>Verify: run the <a href="../quickstart/#self-check">self-check command</a>; <code>role</code> is <code>Leader</code>/<code>Follower</code> and <code>firmware_sn</code> is non-empty. If <code>firmware_sn</code> stays empty after fixing permissions, do not infer the firmware version from it; see <a href="../troubleshooting/">Troubleshooting</a>.</p>
 <h2 id="32">Stop ModemManager grabbing the port (udev)<a class="headerlink" href="#32" title="锚点链接">¶</a></h2>
-<p>The gripper MCU is a CH343 USB-serial device (<code>1a86:55d2</code>, CDC-ACM). On every hot-plug, ModemManager (the default cellular-modem service on Ubuntu/GNOME) probes the fresh port with AT commands and holds it for a few seconds, so connecting fails:</p>
+<p>The gripper MCU is a CH343 USB-serial device (<code>1a86:55d2</code>, CDC-ACM). On every hot-plug, ModemManager (the default cellular-modem service on Ubuntu/GNOME) probes the new port and holds it for a few seconds, so connecting fails:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>IoError: SerialBus: open(/dev/serial/by-id/usb-1a86_USB_Dual_Serial_..-if02): Device or resource busy
 </span></code></pre></div>
 <ul>
-<li><strong>Symptom</strong>: the first launch works, but relaunching right after moving to another port fails with <code>Device or resource busy</code>. It is not a tactile, camera or bandwidth problem.</li>
+<li><strong>Symptom</strong>: the first launch works; relaunching right after changing ports reports busy. Unrelated to tactile, camera or bandwidth.</li>
 <li><strong>Stopgap</strong>: wait about 3s after plugging in before launching.</li>
-<li><strong>Permanent fix</strong>: the udev rule <a href="#first-use">above</a>; real modems are unaffected. With the <a href="../install/#docker">Docker image</a>, <code>install_customer.sh</code> has already installed this rule on the host.</li>
-<li><strong>Revert</strong>: delete the rule file and reload; a dedicated collection PC with no cellular module can also <code>sudo systemctl disable --now ModemManager</code>.</li>
+<li><strong>Permanent fix</strong>: the udev rule <a href="#first-use">above</a>; real modems are unaffected. The <a href="../install/#docker">Docker image</a>'s <code>install_customer.sh</code> already installs it.</li>
+<li><strong>Revert</strong>: delete the rule file and reload. A dedicated host without a cellular module can also run <code>sudo systemctl disable --now ModemManager</code>.</li>
 </ul>
 <p>Verify:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>udevadm<span class="w"> </span>info<span class="w"> </span>-q<span class="w"> </span>property<span class="w"> </span>-n<span class="w"> </span>/dev/ttyACM0<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>ID_MM_DEVICE_IGNORE<span class="w">   </span><span class="c1"># -&gt; ID_MM_DEVICE_IGNORE=1</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>mmcli<span class="w"> </span>-L<span class="w">                                                               </span><span class="c1"># gripper no longer listed</span>
 </span></code></pre></div>
 <h2 id="33">Device auto-discovery and the odd-left/even-right rule<a class="headerlink" href="#33" title="锚点链接">¶</a></h2>
-<p>Every device is assigned to <code>left</code>/<code>right</code> by serial number + USB topology. No serials are hand-listed.</p>
+<p>All devices are assigned to <code>left</code>/<code>right</code> automatically by serial number and USB topology; no serials need to be entered.</p>
 <table>
 <thead>
 <tr>
@@ -2079,35 +2079,35 @@
 </tr>
 </tbody>
 </table>
-<p><code>&lt;seq&gt;</code> is 4 digits; its last digit decides the side: odd → left, even → right. This applies to grippers, wrist cameras, and the two fingertip tactile sensors on one gripper. <code>m</code> → leader gripper, <code>s</code> → follower gripper.</p>
+<p><code>&lt;seq&gt;</code> is 4 digits; last digit odd → left, even → right. This applies to grippers, wrist cameras and the two fingertip tactile sensors on one gripper. <code>m</code> → leader gripper, <code>s</code> → follower gripper.</p>
 <ul>
-<li><strong>Tactile</strong>: maps to <code>{side}_tactile_{left,right}</code>. The two GSPS sensors sharing a gripper's USB hub belong to that gripper, whose side comes from its firmware SN (the side in the <code>scan_grippers()</code> output), not the CH343 <code>mcu_serial</code>.</li>
-<li><strong>Tracker</strong>: the Pico4U tracker SN looks like <code>PC2310MLL3200496G</code>; the digit before the trailing <code>G</code> is odd-left / even-right, so this <code>6</code> is on the right. The headset does not show it, see <a href="../../common/pico4/#pico-tracker-sn">Reading a tracker SN</a>.</li>
-<li><strong>Errors</strong>: a non-conforming serial, the wrong count on a side, two fingertip sensors on one side, two grippers claiming one tactile side, or a tactile hub with no gripper all fail outright, naming the hub/serial. Duplicates are reported before gaps; an empty side usually means its device landed on the other side, so first check the side that has two devices.</li>
+<li><strong>Tactile</strong>: maps to <code>{side}_tactile_{left,right}</code>. The two GSPS sensors on a gripper's USB hub belong to that gripper, whose side comes from its firmware SN (the side in <code>scan_grippers()</code> output), not the CH343 <code>mcu_serial</code>.</li>
+<li><strong>Tracker</strong>: the SN looks like <code>PC2310MLL3200496G</code>; the digit before the trailing <code>G</code> is odd-left / even-right, so this <code>6</code> is right. The headset does not show the SN; see <a href="../../common/pico4/#pico-tracker-sn">Reading a tracker SN</a>.</li>
+<li><strong>Errors</strong>: a non-conforming serial, the wrong count on a side, two fingertip sensors on one side, two grippers claiming one tactile side, or a tactile hub with no gripper all fail immediately, naming the hub/serial. Duplicates are reported before gaps; if a side is empty, check the other side for an extra device first.</li>
 </ul>
 <h3 id="usb-budget">USB bandwidth budget<a class="headerlink" href="#usb-budget" title="锚点链接">¶</a></h3>
-<p>When a camera will not open, check bandwidth first. Every open UVC camera reserves its own share of isochronous bandwidth: a USB 2.0 bus has 480 Mbit/s, about 384 Mbit/s of it for isochronous transfers. A bimanual setup has six cameras (four tactile + two wrist cameras), plus the laptop's built-in webcam.</p>
+<p>If a camera will not open, check bandwidth first. Each UVC camera reserves a share of isochronous bandwidth: a USB 2.0 bus has 480 Mbit/s, about 384 Mbit/s of it for isochronous transfers. A bimanual setup has six cameras (four tactile + two wrist cameras), plus the laptop's built-in webcam.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lsusb<span class="w"> </span>-t
 </span></code></pre></div>
 <ul>
-<li><strong>Count cameras</strong>: each <code>480M</code> <code>root_hub</code> line is one budget. Three per bus on two buses is comfortable; six on one bus must be measured, as sensor batches request different amounts.</li>
-<li><strong>USB 3 ports</strong>: the tactile sensors and wrist cameras are USB 2.0 devices, so a blue USB 3 port still lands them on that controller's USB 2.0 bus. Splitting needs a second host controller (a Thunderbolt / USB4 dock brings its own, a plain hub does not).</li>
-<li><strong>Error</strong>: <code>Not enough bandwidth for altsetting N</code> in the kernel log; the full diagnosis is in <a href="../troubleshooting/#usb-bandwidth">Troubleshooting · Not enough USB bandwidth</a>.</li>
+<li><strong>Count cameras</strong>: each <code>480M</code> <code>root_hub</code> is one budget. Three per bus on two buses is comfortable; six on one bus must be tested.</li>
+<li><strong>USB 3 ports</strong>: tactile sensors and wrist cameras are USB 2.0 devices, so a blue USB 3 port still uses that controller's USB 2.0 bus. Splitting requires another host controller (Thunderbolt / USB4 docks have one; plain hubs do not).</li>
+<li><strong>Error</strong>: <code>Not enough bandwidth for altsetting N</code> in the kernel log; diagnosis in <a href="../troubleshooting/#usb-bandwidth">Troubleshooting · Not enough USB bandwidth</a>.</li>
 </ul>
 <h2 id="35">Start the XenseVR PC Service<a class="headerlink" href="#35" title="锚点链接">¶</a></h2>
-<p>Collection reads tracker poses from the XenseVR PC Service (RoboticsService) daemon. Headset and tracker setup, binding and startup alignment are in <a href="../../common/pico4/">Pico4 headset and tracker setup</a>.</p>
+<p>Collection reads tracker poses from the XenseVR PC Service (RoboticsService) daemon. Headset and tracker setup: <a href="../../common/pico4/">Pico4 headset and tracker setup</a>.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>/opt/apps/roboticsservice/runService.sh
 </span></code></pre></div>
 <ul>
-<li><strong>Docker</strong>: the <a href="../install/#docker">Docker image</a> launches the service on start; without the tracker, turn it off with <code>START_XENSEVR_SERVICE=0</code>.</li>
-<li><strong>Naming</strong>: the headset app is <strong>XTac UMI XR</strong>; the service on the collection PC is <strong>XenseVR PC Service</strong>. The package <code>XenseVR-PC-Service_&lt;version&gt;_amd64.deb</code> installs into <code>/opt/apps/roboticsservice/</code>, and the Python package is <code>xensevr_pc_service_sdk</code>.</li>
+<li><strong>Docker</strong>: the <a href="../install/#docker">Docker image</a> starts the service automatically; set <code>START_XENSEVR_SERVICE=0</code> if you do not use trackers.</li>
+<li><strong>Naming</strong>: the headset app is <strong>XTac UMI XR</strong>; the host service is <strong>XenseVR PC Service</strong>. The package <code>XenseVR-PC-Service_&lt;version&gt;_amd64.deb</code> installs into <code>/opt/apps/roboticsservice/</code>, and the Python package is <code>xensevr_pc_service_sdk</code>.</li>
 <li><strong>Single instance</strong>: starting a second one fails or conflicts.</li>
-<li><strong>Data</strong>: the service supplies Head / controllers / hand tracking / full-body mocap / tracker data; collection uses the tracker pose (with an <code>sn</code> per tracker) and the head pose (paired with the <a href="../recording/#56">headset's stereo frames</a>).</li>
-<li><strong>Headset frames</strong>: they share one connection with the trackers, so with the service down neither works; this needs the service at v0.2.0 or later (see <a href="../versions/#required">You must upgrade to the latest versions</a>), while tracker-only use works with any version.</li>
-<li><strong>Demos</strong>: the service directory ships <code>ConsoleDemo</code> / <code>RobotDemoQt</code> to confirm the headset was discovered and tracking data looks right (they need the same runtime environment as the service).</li>
+<li><strong>Data</strong>: collection uses the service's tracker poses (identified by <code>sn</code>) and head pose (paired with the <a href="../recording/#56">headset's stereo frames</a>).</li>
+<li><strong>Headset frames</strong>: they share one connection with the trackers; if the service is down, neither works. Headset frames need service v0.2.0 or later (see <a href="../versions/#required">You must upgrade to the latest versions</a>); tracker-only use works with any version.</li>
+<li><strong>Demos</strong>: <code>ConsoleDemo</code> / <code>RobotDemoQt</code> in the service directory confirm the headset is discovered and tracking data is valid (same runtime environment as the service required).</li>
 </ul>
 <h2 id="36">Power-on sequence<a class="headerlink" href="#36" title="锚点链接">¶</a></h2>
-<p>Follow <a href="../quickstart/#power-on">Quickstart · Power on and connect</a>. On a bimanual setup, read the <a href="#usb-budget">USB bandwidth budget</a> before plugging in the cables.</p>
+<p>Follow <a href="../quickstart/#power-on">Quickstart · Power on and connect</a>. For a bimanual setup, check the <a href="#usb-budget">USB bandwidth budget</a> before plugging in.</p>
 
 
 

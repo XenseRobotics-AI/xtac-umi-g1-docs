@@ -1959,38 +1959,38 @@
 
 
 <h1 id="follower-gripper-troubleshooting">Follower gripper troubleshooting<a class="headerlink" href="#follower-gripper-troubleshooting" title="锚点链接">¶</a></h1>
-<p>Run the <a href="../setup/#self-check">self-check</a> first; most problems can be identified from its output. On this page, <strong>power-cycle</strong> means unplugging the 24V power cable, waiting about 2 seconds and plugging it back in; the USB cable can remain connected.</p>
+<p>Run the <a href="../setup/#self-check">self-check</a> first; its output identifies most problems. Here, <strong>power-cycle</strong> means unplugging the 24V cable for about 2 seconds; leave USB connected.</p>
 <h2 id="connect">Device cannot be found or opened<a class="headerlink" href="#connect" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>A scan does not find the follower gripper</summary>
 <ul>
-<li>Both the USB cable and the 24V supply are connected; <code>lsusb</code> should list <code>1a86:55d2</code>. If it does not, try another cable or USB port.</li>
-<li><a href="../setup/#host">Host setup</a> is done (<code>brltty</code> removed, user in the <code>dialout</code> group and logged in again, the udev rule that keeps ModemManager off installed).</li>
-<li>Close the collection program and any other program using the gripper, then scan again.</li>
+<li>Connect USB and 24V; <code>lsusb</code> should list <code>1a86:55d2</code>. If not, try another cable or USB port.</li>
+<li>Complete <a href="../setup/#host">host setup</a> (remove <code>brltty</code>, join the <code>dialout</code> group and log in again, install the ModemManager udev rule).</li>
+<li>Close collection and other programs using the gripper, then scan again.</li>
 <li>If it still shows <code>Role.Unknown</code> or an empty serial number, contact <a href="../../common/reference/#support">technical support</a>.</li>
 </ul>
 </details>
 <details class="failure">
 <summary>The script reports <code>2 plugged-in grippers report side=Left</code></summary>
-<p><strong>Cause</strong>: a leader and a follower gripper are both connected on the same side.</p>
-<p><strong>Fix</strong>: specify the follower gripper's full serial number instead, e.g. <code>follower_status.py TCGU01A24A0001s</code>.</p>
+<p><strong>Cause</strong>: a leader and a follower are connected on the same side.</p>
+<p><strong>Fix</strong>: use the follower's full serial number, e.g. <code>follower_status.py TCGU01A24A0001s</code>.</p>
 </details>
 <details class="failure">
 <summary>Error <code>从爪固件版本过低,必须升级后才能使用本 SDK</code> (follower firmware too old, must be upgraded to use this SDK)</summary>
-<p><strong>Cause</strong>: the firmware is below the minimum version 1.2.5, so the SDK refuses to open the device.</p>
+<p><strong>Cause</strong>: firmware below the minimum 1.2.5; the SDK refuses to open it.</p>
 <p><strong>Fix</strong>: <a href="../firmware/#mcu-ota">upgrade the gripper firmware</a>, then power-cycle.</p>
 </details>
 <details class="failure">
-<summary>On opening, the warning <code>从爪固件 ... 低于 1.2.11</code> or <code>follower firmware ... is below 1.2.11</code> appears, or during control the gripper suddenly stops responding to commands and the grip force drops</summary>
-<p><strong>Cause</strong>: in firmware earlier than 1.2.11, an occasional overflow on the control serial port makes the gripper stop receiving commands permanently (it still reports data); the grip force drops and the fingers loosen.</p>
+<summary>Warning <code>从爪固件 ... 低于 1.2.11</code> or <code>follower firmware ... is below 1.2.11</code>, or the gripper stops responding and grip force drops during control</summary>
+<p><strong>Cause</strong>: before 1.2.11, an occasional control-port overflow stops command reception for good (data is still reported); grip force drops and the fingers loosen.</p>
 <p><strong>Fix</strong>: <a href="../firmware/#mcu-ota">upgrade the gripper firmware</a> to the version bundled with the SDK, then power-cycle.</p>
 </details>
 <details class="failure">
 <summary><code>hello()</code> shows a version that does not match the follower model (0.5.2 for RS00, 0.5.1 for EL05), or <code>import</code> fails</summary>
-<p><strong>Cause</strong>: the wrong environment is active, the SDK was not rebuilt, or (Developer Kit collection environment) the submodule was not updated.</p>
+<p><strong>Cause</strong>: wrong environment active, SDK not rebuilt, or (Developer Kit collection environment) submodule not updated.</p>
 <p><strong>Fix</strong>:</p>
 <ul>
-<li>Standalone SDK: open a new terminal, run <code>mamba activate taccap</code> and redo the <a href="../setup/#build">build and install</a> in the <code>TacCap-Gripper</code> directory.</li>
+<li>Standalone SDK: in a new terminal run <code>mamba activate taccap</code>, then redo the <a href="../setup/#build">build and install</a> in <code>TacCap-Gripper</code>.</li>
 <li>Developer Kit collection environment: from the data-collection repository root, update the submodules and rerun the install script; see <a href="../../pc/install/#22">Clone the repo and its submodules</a>:</li>
 </ul>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
@@ -2000,8 +2000,8 @@
 <h2 id="self-check">Self-check anomalies<a class="headerlink" href="#self-check" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>Error <code>gripper config is not calibrated</code></summary>
-<p><strong>Cause</strong>: automatic calibration at power-on did not complete, usually because the fingers were obstructed or 24V was not connected.</p>
-<p><strong>Fix</strong>: clear any obstructions around the fingers, connect 24V and power-cycle; wait for the fingers to open and close once, then try again.</p>
+<p><strong>Cause</strong>: power-on calibration did not finish, usually because the fingers were blocked or 24V was not connected.</p>
+<p><strong>Fix</strong>: clear the fingers, connect 24V and power-cycle; retry after they open and close once.</p>
 </details>
 <details class="failure">
 <summary>The data frame rate is well below 100Hz, or <code>OK</code> is not shown</summary>
@@ -2009,50 +2009,50 @@
 </details>
 <details class="failure">
 <summary><code>get_spec()</code> shows a motor model that does not match the nameplate</summary>
-<p><code>get_spec()</code> should show the model on the nameplate: RS00 (current) or EL05 (earlier).</p>
-<p><strong>Fix</strong>: if they differ, stop using the gripper and contact <a href="../../common/reference/#support">technical support</a>.</p>
+<p><code>get_spec()</code> should match the nameplate: RS00 (current) or EL05 (earlier).</p>
+<p><strong>Fix</strong>: if not, stop using the gripper and contact <a href="../../common/reference/#support">technical support</a>.</p>
 </details>
 <details class="failure">
 <summary>An RS00 follower warns about the motor CAN ID on open, or force-position control does not close fully</summary>
-<p><strong>Cause</strong>: the RS00 follower's motor CAN ID must be 17 (left) / 18 (right), not the factory default 127. The EL05 is not affected.</p>
+<p><strong>Cause</strong>: the RS00 follower's motor CAN ID must be 17 (left) / 18 (right), not the factory default 127. The EL05 is unaffected.</p>
 <p><strong>Fix</strong>: contact <a href="../../common/reference/#support">technical support</a> to set it.</p>
 </details>
 <h2 id="start-errors">Errors when starting control<a class="headerlink" href="#start-errors" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>Error <code>ValueError: ... exceeds ...</code> or <code>RuntimeError: ... stored motor startup torque limit ...</code></summary>
-<p><strong>Cause</strong>: a torque value in the controller configuration exceeds the motor's rating.</p>
-<p><strong>Fix</strong>: generate the configuration with <code>for_spec(g.motor.get_spec())</code> and keep the grip force at or below the motor's continuous stall rating (RS00 3.6N·m, EL05 1.1N·m). If the error persists, contact <a href="../../common/reference/#support">technical support</a>.</p>
+<p><strong>Cause</strong>: a configured torque exceeds the motor's rating.</p>
+<p><strong>Fix</strong>: generate the config with <code>for_spec(g.motor.get_spec())</code> and keep the grip force within the continuous stall rating (RS00 3.6N·m, EL05 1.1N·m). If the error persists, contact <a href="../../common/reference/#support">technical support</a>.</p>
 </details>
 <details class="failure">
 <summary>Error <code>SysBusy</code> immediately after power-on, or the motor does not respond</summary>
-<p><strong>Cause</strong>: for about 10 seconds after power-on, the gripper is calibrating itself.</p>
-<p><strong>Fix</strong>: wait for the fingers to open and close once and come to rest before starting control.</p>
+<p><strong>Cause</strong>: the gripper calibrates itself for about 10 seconds after power-on.</p>
+<p><strong>Fix</strong>: start control after it opens, closes once and stops.</p>
 </details>
 <h2 id="fault">Problems during motion<a class="headerlink" href="#fault" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>The controller enters <code>FAULT</code></summary>
 <p>Check <code>c.snapshot().fault_reason</code>:</p>
 <ul>
-<li><code>motor status stream stale</code>: the gripper's data stream was interrupted, usually because USB disconnected or 24V dropped. Check the wiring, then power-cycle.</li>
-<li><code>motor status reports a fault</code>: the motor reported a fault; run <code>print(g.motor.fault_report())</code> for details.</li>
-<li>Any other reason: record the exact message.</li>
+<li><code>motor status stream stale</code>: data stream lost, usually from a USB disconnect or 24V drop. Check wiring, then power-cycle.</li>
+<li><code>motor status reports a fault</code>: motor fault; run <code>print(g.motor.fault_report())</code> for details.</li>
+<li>Other: record the exact message.</li>
 </ul>
-<p>Once resolved, call <code>g.motor.clear_fault()</code> and <code>c.reset()</code> to continue. If the fault recurs, contact <a href="../../common/reference/#support">technical support</a> and include the output of <code>fault_report()</code>.</p>
+<p>Once resolved, call <code>g.motor.clear_fault()</code> and <code>c.reset()</code> to continue. If it recurs, contact <a href="../../common/reference/#support">technical support</a> and include the output of <code>fault_report()</code>.</p>
 </details>
 <details class="failure">
 <summary>While gripping a hard object, the gripper suddenly releases and USB disconnects</summary>
-<p><strong>Cause</strong>: the firmware is outdated, so the motion safety envelope is not in effect, and excessive torque pulled the 24V supply voltage down.</p>
-<p><strong>Fix</strong>: power-cycle, <a href="../firmware/#mcu-ota">upgrade the firmware</a>, then confirm <code>ENFORCED</code> in the <a href="../setup/#motion-check">motion check</a>. Also confirm that the 24V power adapter meets the specification.</p>
+<p><strong>Cause</strong>: outdated firmware, so the motion safety envelope is not in effect; excessive torque pulled down the 24V.</p>
+<p><strong>Fix</strong>: power-cycle, <a href="../firmware/#mcu-ota">upgrade the firmware</a>, then confirm <code>ENFORCED</code> in the <a href="../setup/#motion-check">motion check</a>. Confirm the 24V adapter meets the specification.</p>
 </details>
 <details class="failure">
 <summary>The grip force drops after gripping for a long time</summary>
-<p><strong>Cause</strong>: as the motor heats up, the firmware automatically reduces output. This is a protection mechanism, not a fault.</p>
+<p><strong>Cause</strong>: the firmware reduces output as the motor heats up; this is protection, not a fault.</p>
 <p><strong>Fix</strong>: reduce the grip force or shorten the gripping time; figures are in <a href="../control/#force-position">Motion control</a>.</p>
 </details>
 <details class="failure">
 <summary>Starting another script causes the gripper under control to release</summary>
-<p><strong>Cause</strong>: the script scans for devices at startup, which interrupts the running control program.</p>
-<p><strong>Fix</strong>: while control is running, do not start any other gripper program or example script.</p>
+<p><strong>Cause</strong>: the script scans at startup, interrupting the running control program.</p>
+<p><strong>Fix</strong>: do not start other gripper programs or example scripts during control.</p>
 </details>
 
 

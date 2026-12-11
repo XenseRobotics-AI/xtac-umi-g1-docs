@@ -1970,9 +1970,9 @@
 
 
 <h1 id="coordinate-frames">Coordinate frames<a class="headerlink" href="#coordinate-frames" title="锚点链接">¶</a></h1>
-<p>Both configurations take their poses from the same Pico4U headset and trackers, so the frame definition is identical; only the interface for looking at poses is split into "Backpack Kit" / "Developer Kit" tabs.</p>
+<p>Both kits take their poses from the same Pico4U headset and trackers, so the frame definition is identical; only the pose view is split into tabs.</p>
 <h2 id="world">The world frame<a class="headerlink" href="#world" title="锚点链接">¶</a></h2>
-<p>The world frame is established by the headset. It is right-handed and gravity-aligned:</p>
+<p>The world frame is established by the headset and is a gravity-aligned, right-handed frame:</p>
 <table>
 <thead>
 <tr>
@@ -1983,7 +1983,7 @@
 <tbody>
 <tr>
 <td>Origin</td>
-<td>Where the headset was when the frame was established (or reset)</td>
+<td>The headset's position when the frame was established (or reset)</td>
 </tr>
 <tr>
 <td>X axis (red)</td>
@@ -2000,14 +2000,19 @@
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/world-frame-origin.webp" data-desc-position="bottom"><img alt="The world frame" src="../../../assets/pico4/world-frame-origin.webp" width="420"></a></p>
-<p>When it is established differs by kit; see <a href="../pico4/#pico-frame">Startup and frame alignment</a>:</p>
+<p>For when it is established, see <a href="../pico4/#pico-frame">Startup and frame alignment</a>:</p>
 <ul>
-<li><strong>Backpack Kit</strong>: each time you press start recording, the backpack has the headset reset the world frame from that frame's gravity direction. Every recording has its own world frame, so restarting XTac UMI XR during collection does not affect the data; face straight ahead at the work area when you start recording.</li>
-<li><strong>Developer Kit</strong>: established and frozen the moment XTac UMI XR starts; turning your head or walking around does not carry it along. A restart establishes a new frame, changing both the origin and the orientation, so face the robot's front when you start it and do not restart it while collecting one dataset.</li>
-<li>Every pose in a dataset is referenced to it: the Developer Kit writes the end-effector TCP pose <code>tcp.x/y/z</code> plus the 6-D rotation <code>r1..r6</code> (the first two columns of the rotation matrix, with the convention in <a href="../../pc/recording/#53">What each frame records</a>); Backpack Kit XHE files record the headset and tracker body poses in this world frame (<code>world</code>), with the tracker-to-TCP extrinsics in <code>/tf_static</code>, see <a href="../../backpack/xhe-format/#frames">XHE data format · Frames</a>; the origin of V1 exported data is described in the next section.</li>
+<li><strong>Backpack Kit</strong>: each time recording starts, the headset resets the world frame from gravity. Every recording is independent, so restarting XTac UMI XR during collection does not affect the data. Face straight ahead at the work area when you start recording.</li>
+<li><strong>Developer Kit</strong>: established and fixed the moment XTac UMI XR starts; a restart changes both the origin and the orientation. Face the robot's front at launch and do not restart within one dataset.</li>
+<li><strong>Poses in the data</strong>:<ul>
+<li>The Developer Kit writes the end-effector TCP pose <code>tcp.x/y/z</code> and the 6-D rotation <code>r1..r6</code> (the first two columns of the rotation matrix; see <a href="../../pc/recording/#53">What each frame records</a>).</li>
+<li>Backpack Kit XHE files record the headset and tracker body poses in the world frame (<code>world</code>), with the tracker-to-TCP extrinsics in <code>/tf_static</code>; see <a href="../../backpack/xhe-format/#frames">XHE data format · Frames</a>.</li>
+<li>For the origin of V1 exported data, see the next section.</li>
+</ul>
+</li>
 </ul>
 <h2 id="episode-origin">Origin of exported data (Backpack Kit)<a class="headerlink" href="#episode-origin" title="锚点链接">¶</a></h2>
-<p>From XTac UMI Collector 0.4.6, the poses in state and action in the Backpack Kit's exported LeRobot datasets and training MCAPs no longer use the world frame above directly; instead <strong>each episode is relative to the headset at the moment it started recording</strong>:</p>
+<p>From XTac UMI Collector 0.4.6, the state and action poses in exported LeRobot datasets and training MCAPs are <strong>relative to the headset at the start of each episode</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -2035,34 +2040,34 @@
 </tbody>
 </table>
 <ul>
-<li><strong>Why</strong>: when the headset resets its world frame before every recording, Pico only zeroes the heading and height; the horizontal position can still be off by a few centimetres to tens of centimetres. This gives every episode in a dataset the same starting point, independent of that residual and of restarts of XTac UMI XR.</li>
-<li><strong>The transform</strong>: translate to the frame-0 headset position, then rotate about the vertical axis to the headset's horizontal heading at that moment. Only translation and yaw are removed; the headset's pitch and roll are kept. It is a rigid transform, so the distance and relative orientation between the hands are unchanged.</li>
-<li><strong>Face straight towards the work area when you start</strong>: the headset's horizontal heading at that moment is the episode's X axis. The <a href="../../backpack/monitor-record/#initial-pose">starting-pose check</a> uses the same frame.</li>
-<li><strong>Scope</strong>: only state and action exported from V1 projects. XHE files, raw recordings on the backpack, playback and the live view still use the world frame from recording time; <code>meta/xumi_collection_devices.json</code> stores each episode's anchor (its position, yaw and time in the recording frame), so you can convert back.</li>
-<li><strong>Not applied</strong>: "Dual gripper" mode records no headset pose, so exports skip this transform; the Developer Kit is unaffected and still uses the world frame above.</li>
+<li><strong>Why</strong>: a world-frame reset only zeroes heading and height; the horizontal position can be off by a few centimetres to tens of centimetres. Anchoring on the starting headset gives every episode in a dataset the same starting point, independent of that residual and of XR restarts.</li>
+<li><strong>The transform</strong>: translate to the frame-0 headset position, then rotate about the vertical axis to its horizontal heading. Only translation and yaw are removed; pitch and roll are kept. It is a rigid transform, so the distance and relative orientation between the hands are unchanged.</li>
+<li><strong>Starting heading</strong>: the headset's horizontal heading at the start is the episode's X axis; the <a href="../../backpack/monitor-record/#initial-pose">starting-pose check</a> uses the same frame.</li>
+<li><strong>Scope</strong>: only state and action exported from V1 projects. XHE files, raw recordings, playback and the live view still use the recording-time world frame; <code>meta/xumi_collection_devices.json</code> stores each episode's anchor (position, yaw and time in the recording frame) for converting back.</li>
+<li><strong>Not applied</strong>: "Dual gripper" mode records no headset pose and skips the transform; the Developer Kit still uses the world frame.</li>
 </ul>
 <h2 id="world-view">The pose view during collection<a class="headerlink" href="#world-view" title="锚点链接">¶</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Backpack Kit</label><label for="__tabbed_1_2">Developer Kit</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>The pose view on the console's "Live monitor" page shows the left and right grippers' and the headset's poses live, with the left and right gripper opening angles below it (rad / deg / percentage open). A closed gripper reads about 0.02rad, and a little more force brings it to zero. Before recording, shake each gripper in turn and confirm that the left and right poses each follow it; if one does not move or jumps around, check the <a href="../pico4/#pico-tracker-bind">tracker binding</a> and whether the view is obstructed.</p>
+<p>The pose view on the console's "Live monitor" page shows the gripper and headset poses live, with the gripper opening angles below (rad / deg / percentage open). A closed gripper reads about 0.02rad; a little more force brings it to zero. Before recording, shake each gripper in turn and confirm each pose follows; if one does not move or jumps, check the <a href="../pico4/#pico-tracker-bind">tracker binding</a> and occlusion.</p>
 </div>
 <div class="tabbed-block">
-<p><code>--display_data=true</code> opens a <code>/world</code> 3D view in Rerun: each gripper is drawn as a labeled ellipsoid with a triad at its live <code>tcp.*</code>, trailing a breadcrumb trajectory.</p>
+<p><code>--display_data=true</code> opens a <code>/world</code> 3D view in Rerun: each gripper is drawn as a labeled ellipsoid with a triad at its live <code>tcp.*</code>, with a trajectory.</p>
 <ul>
 <li>The scene is declared <code>FLU</code>, the initial viewpoint faces +X, and the world axes are labeled <code>+X forward / +Y left / +Z up</code>.</li>
-<li>The breadcrumb keeps the most recent 90 samples (about 3 seconds at 30fps), fading with age.</li>
-<li>With the headset camera on, the headset is drawn into the same <code>/world</code> as a smaller amber <code>HEAD</code> marker, without a trajectory.</li>
-<li><code>--show_trajectory</code> is on by default and <code>false</code> turns it off; it is skipped automatically when <code>--robot.enable_tracker=false</code>.</li>
-<li>With the gripper lying flat, the EE marker should sit at the midpoint between the fingers with the triad reading X forward / Y left / Z up; if not, the tracker is mounted incorrectly.</li>
-<li>The <code>tracker pose</code> in the scalar panel is the tracker's raw pose, for inspection only; what is written to disk is <code>tcp.*</code>.</li>
+<li>The trajectory keeps the latest 90 samples (about 3 seconds at 30fps), fading with age.</li>
+<li>With the headset camera on, the headset appears in the same <code>/world</code> as a smaller amber <code>HEAD</code> marker, without a trajectory.</li>
+<li><code>--show_trajectory</code> is on by default; set <code>false</code> to turn it off. It is skipped automatically when <code>--robot.enable_tracker=false</code>.</li>
+<li>With the gripper lying flat, the EE marker should sit midway between the fingers with the triad reading X forward / Y left / Z up; otherwise the tracker is mounted incorrectly.</li>
+<li><code>tracker pose</code> in the scalar panel is the raw tracker pose, for inspection only; <code>tcp.*</code> is what gets written.</li>
 </ul>
 </div>
 </div>
 </div>
 <h2 id="local">Local frames<a class="headerlink" href="#local" title="锚点链接">¶</a></h2>
-<p>The three axes of the headset's own body frame (<code>head</code> in XHE) follow the same convention as the world frame: X forward (along the normal of the front camera mounting face), Y left, Z up, right-handed. Its origin is the headset Head point defined by the PICO SDK, about 6.9cm straight behind the midpoint between the two front RGB cameras and at roughly the same height. Measured on a Pico4 Ultra Enterprise, the two front cameras sit at about (6.9, 3.2, −0.2)cm (left) and (6.9, −3.2, −0.2)cm (right) in this frame; each headset differs slightly, so use the actual <code>head</code> → <code>head_{left,right}_optical</code> values in the XHE recording.</p>
-<p>The gripper's local frames, end-effector (EEF) definition, tracker mounting position and follower flange interface are defined in <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> (URDF / MJCF / USD and a frame specification); the models and key values are summarized in <a href="#gripper-model">Gripper models</a> below. The <code>tcp.*</code> the Developer Kit writes is the gripper tip under that definition; to customize it, see <a href="../../pc/recording/#robotconfig">RobotConfig options</a>.</p>
+<p>The headset body frame (<code>head</code> in XHE) uses the same axis convention as the world frame: X forward (along the normal of the front camera mounting face), Y left, Z up, right-handed. Its origin is the headset Head point defined by the PICO SDK, about 6.9cm straight behind the midpoint between the two front RGB cameras, at roughly the same height. Measured on a Pico4 Ultra Enterprise, the front cameras sit at about (6.9, 3.2, −0.2)cm (left) and (6.9, −3.2, −0.2)cm (right) in this frame; units differ slightly, so use the actual <code>head</code> → <code>head_{left,right}_optical</code> values in the XHE recording.</p>
+<p>The gripper's local frames, end-effector (EEF) definition, tracker mounting position and follower flange interface are defined in <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> (URDF / MJCF / USD and a frame specification); see <a href="#gripper-model">Gripper models</a> below. The Developer Kit's <code>tcp.*</code> is the gripper tip under that definition; to customize it, see <a href="../../pc/recording/#robotconfig">RobotConfig options</a>.</p>
 <h2 id="gripper-model">Gripper models<a class="headerlink" href="#gripper-model" title="锚点链接">¶</a></h2>
 <p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.0</strong> provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the follower gripper. There are two follower models, with the same link and joint names:</p>
 <table>

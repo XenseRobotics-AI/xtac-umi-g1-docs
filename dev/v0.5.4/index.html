@@ -1915,7 +1915,7 @@
 <div class="tc-feature__text">
 <ul>
 <li><strong>视触融合</strong>：指尖三色光视触觉，记录接触位置、夹取稳定性与物体滑移趋势</li>
-<li><strong>贴近人手</strong>：穿戴式主夹爪，抓取、插拔、薄片夹取都能完成</li>
+<li><strong>贴近人手</strong>：穿戴式主夹爪，胜任抓取、插拔与薄片夹取</li>
 <li><strong>精确同步</strong>：多设备时间同步 5ms，空间定位 &lt; 3mm</li>
 <li><strong>开放格式</strong>：输出 LeRobot / MCAP 格式，兼容主流数据生态</li>
 </ul>
@@ -1923,7 +1923,7 @@
 </div>
 </div>
 <h2 id="两种配置按场景选择">两种配置，按场景选择<a class="headerlink" href="#两种配置按场景选择" title="锚点链接">¶</a></h2>
-<p>两种配置使用同一套夹爪与头显，录出的数据定义一致。背包版整机交付、采集软件不开源；PC 版的采集软件与夹爪 SDK 以 Apache-2.0 开源，仓库清单见 <a href="pc/#repos">PC 版开源仓库</a>。</p>
+<p>两种配置使用同一套夹爪与头显，数据定义一致。PC 版采集软件与夹爪 SDK 以 Apache-2.0 开源，见 <a href="pc/#repos">PC 版开源仓库</a>。</p>
 <div class="grid cards xu-cards">
 <ul>
 <li>
@@ -1933,11 +1933,11 @@
 <hr>
 <ul>
 <li>背包完成全部采集计算，无需电脑</li>
-<li>平板浏览器即控制台，夹爪按键开始、停止录制</li>
-<li>单人背负即可作业，适合现场与长时间采集</li>
-<li>一键将数据集上传到 ModelScope，支持 MCAP 与 LeRobotDataset v3 两种格式</li>
+<li>平板浏览器作控制台，夹爪按键启停录制</li>
+<li>单人背负，适合现场与长时间采集</li>
+<li>一键上传 ModelScope，支持 MCAP 与 LeRobotDataset v3</li>
 </ul>
-<p class="xu-card__fit">整机交付、开箱即用，采集软件不开源；适用于规模化数据采集团队与数采工厂</p>
+<p class="xu-card__fit">整机交付，采集软件不开源；适用于规模化采集团队与数采工厂</p>
 <p class="xu-card__actions"><a class="md-button md-button--primary" href="backpack/quickstart/">快速开始</a>
 <a class="md-button" href="backpack/">了解背包</a></p>
 </li>
@@ -1947,12 +1947,12 @@
 <p><strong class="xu-card__title">XTac UMI G1 开发套件（开源）</strong></p>
 <hr>
 <ul>
-<li>夹爪与头显直接连接您的工作站</li>
-<li>基于开源 LeRobot，录制即得到 LeRobotDataset</li>
-<li>采集软件与夹爪 SDK 开源，可自由二次开发</li>
-<li>支持从夹爪，可在机器人上执行与回放动作</li>
+<li>夹爪与头显直连您的工作站</li>
+<li>基于开源 LeRobot，录制直接生成 LeRobotDataset</li>
+<li>采集软件与夹爪 SDK 开源，可二次开发</li>
+<li>支持从夹爪，在机器人上执行与回放动作</li>
 </ul>
-<p class="xu-card__fit">适用于科研与算法团队、自建训练流程</p>
+<p class="xu-card__fit">适用于自建训练流程的科研与算法团队</p>
 <p class="xu-card__actions"><a class="md-button md-button--primary" href="pc/quickstart/">快速开始</a>
 <a class="md-button" href="product/editions/">对比两种配置</a></p>
 </li>
@@ -1977,13 +1977,13 @@
 <div class="tc-feature tc-feature--dataset">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/dataset/tacverse-scenes.webp" data-desc-position="bottom"><img alt="TacVerse 覆盖的三类场景：办公、家庭、工作台" src="assets/dataset/tacverse-scenes.webp"></a></p>
 <div class="tc-feature__text">
-<p>用 XTac UMI G1 双夹爪采集的视触觉操作数据，以 LeRobotDataset v3 格式按 CC BY-SA 4.0 协议开放，分批持续发布，可直接下载训练。</p>
+<p>XTac UMI G1 采集的视触觉操作数据，LeRobotDataset v3 格式，CC BY-SA 4.0 协议，分批持续发布。</p>
 <ul>
 <li><strong>150+ 个任务</strong>：办公、家庭、工作台三类场景，共 20 个任务族</li>
 <li><strong>75,000+ 条人类示范</strong>：共 1,400+ 小时、1.5 亿+ 帧</li>
-<li><strong>双手视触觉</strong>：每帧四路触觉、两路腕部画面与夹爪位姿；部分任务另含头显画面与头部位姿</li>
+<li><strong>双手视触觉</strong>：每帧含四路触觉、两路腕部画面与夹爪位姿；部分任务含头显画面与头部位姿</li>
 </ul>
-<p>下载前在 Hugging Face 提交一次访问申请，自动通过；另有 13 个免申请的<a href="https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7">样例</a>可先预览。</p>
+<p>下载需在 Hugging Face 提交访问申请（自动通过）；13 个<a href="https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7">样例</a>免申请，可先预览。</p>
 <p><a class="md-button md-button--primary" href="https://huggingface.co/datasets/TacVerse/TacVerse">Hugging Face</a>
 <a class="md-button" href="https://modelscope.cn/datasets/XenseRobotics/TacVerse-Opendata">ModelScope</a></p>
 </div>
