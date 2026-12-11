@@ -2095,64 +2095,21 @@
 <td><code>taccap_description.slave</code></td>
 </tr>
 <tr>
-<td>Mass (bare / with adapter)</td>
-<td>0.930 / 0.965kg</td>
-<td>0.750 / 0.785kg</td>
-</tr>
-<tr>
-<td>EEF (from <code>taccap_base_link</code>, m)</td>
-<td><code>[0.03485, 0, 0.2092578]</code></td>
-<td><code>[0.036575, 0, 0.2009217]</code></td>
-</tr>
-<tr>
-<td>Offset from the leader</td>
-<td>See below; teleoperation must compensate</td>
-<td>Within 0.1mm</td>
+<td>Aligned with the leader</td>
+<td>No; teleoperation must compensate</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>RS00 follower mass breakdown: body 199g, motor 397g, each finger 158g, camera 18g, adapter 35g. The adapter uses the material <code>taccap_al6061_t6_anodized</code>.</li>
-<li>RS00 finger hinges, from <code>taccap_base_link</code>: left finger (12.85, +19.925, 56.85) mm, right finger (7.85, −19.925, 56.85) mm.</li>
-<li>With the adapter, the model's root is <code>taccap_mount_link</code>, 12mm below <code>taccap_base_link</code>.</li>
-<li>The leader's <code>&lt;side&gt;_follower_link</code> coincides with the follower's <code>taccap_base_link</code>.</li>
+<li>The leader's <code>&lt;side&gt;_follower_link</code> coincides with the follower's <code>taccap_base_link</code>; models with the adapter are rooted at <code>taccap_mount_link</code>.</li>
+<li><strong>Wrist camera origin</strong>: on every model, the lens optical centre, on the dome-window axis 22.7mm behind the window ring.</li>
+<li>Mass, end effector (EEF), hinge positions and other parameters are in <a href="https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.0/docs/TACCAP_FLANGE_FRAMES.md">Frames, flanges and naming</a>.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">The RS00 follower is not aligned with the leader</p>
-<p>In <code>&lt;side&gt;_follower_link</code> (follower minus leader), the RS00 follower's EEF is offset by (−1.725, 0, +8.336) mm and its wrist camera by (−1.80, 0, +8.35) mm. Teleoperation that retargets leader poses to an RS00 follower must compensate for these offsets. The EL05 follower is aligned with the leader and needs no compensation.</p>
+<p>Teleoperation that retargets leader poses to an RS00 follower must compensate for the position offsets of the end effector and the wrist camera between the two; the values are in the document above. The EL05 follower is aligned with the leader and needs no compensation.</p>
 </div>
-<p><strong>Wrist camera origin</strong>: from v0.4.0, every model puts it at the lens optical centre, on the dome-window axis, 22.7mm behind the window ring (25.7mm behind the lens outer surface).</p>
-<table>
-<thead>
-<tr>
-<th>Model</th>
-<th>Parent</th>
-<th>From v0.4.0 (m)</th>
-<th>Before v0.4.0 (m)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>RS00 follower <code>taccap_camera_link</code></td>
-<td><code>taccap_base_link</code></td>
-<td><code>[-0.02465, 0, 0.06685]</code></td>
-<td>— (new in v0.4.0)</td>
-</tr>
-<tr>
-<td>EL05 follower <code>taccap_camera_link</code></td>
-<td><code>taccap_base_link</code></td>
-<td><code>[-0.02275, 0, 0.0585]</code></td>
-<td><code>[-0.02275, 0, 0.06125]</code></td>
-</tr>
-<tr>
-<td>Leader <code>&lt;side&gt;_camera_link</code></td>
-<td><code>&lt;side&gt;_base_link</code></td>
-<td><code>[-0.02285, 0, 0.047]</code></td>
-<td><code>[-0.02285, 0, 0.04975]</code></td>
-</tr>
-</tbody>
-</table>
-<p>On the EL05 follower and the leader, the camera origin moves 2.75mm along −Z; the optical frames move with it and the axes are unchanged. The old point was a placeholder on the camera PCB. Only the frames in URDF / MJCF / USD moved: the wrist-camera extrinsics in Backpack Kit XHE recordings (<code>{left,right}_tcp</code> → <code>{left,right}_wrist_optical</code>) have always used the lens optical centre, so recorded data needs no correction, and extrinsics calibrated on the real camera are unaffected.</p>
 <p><strong>Installation</strong>. Python only, no ROS needed:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
 </span></code></pre></div>

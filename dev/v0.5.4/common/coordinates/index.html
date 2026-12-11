@@ -2081,7 +2081,7 @@
 </tr>
 <tr>
 <td>左右</td>
-<td>左右分开建模，每个接口都要指定 <code>side</code></td>
+<td>左右分别建模，每个接口都要指定 <code>side</code></td>
 <td>左右共用一个模型</td>
 </tr>
 <tr>
@@ -2095,64 +2095,21 @@
 <td><code>taccap_description.slave</code></td>
 </tr>
 <tr>
-<td>质量（不带 / 带转接件）</td>
-<td>0.930 / 0.965kg</td>
-<td>0.750 / 0.785kg</td>
-</tr>
-<tr>
-<td>EEF（相对 <code>taccap_base_link</code>，米）</td>
-<td><code>[0.03485, 0, 0.2092578]</code></td>
-<td><code>[0.036575, 0, 0.2009217]</code></td>
-</tr>
-<tr>
-<td>与主夹爪的偏差</td>
-<td>见下方，遥操作需要补偿</td>
-<td>0.1mm 以内</td>
+<td>与主夹爪对齐</td>
+<td>不对齐，遥操作需要补偿</td>
+<td>对齐</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>RS00 从夹爪的质量分布：本体 199g、电机 397g、每根手指 158g、相机 18g、转接件 35g。转接件材质为 <code>taccap_al6061_t6_anodized</code>。</li>
-<li>RS00 的两根手指铰链在 <code>taccap_base_link</code> 下的位置：左指 (12.85, +19.925, 56.85) mm，右指 (7.85, −19.925, 56.85) mm。</li>
-<li>带转接件的模型以 <code>taccap_mount_link</code> 为根，它在 <code>taccap_base_link</code> 下方 12mm。</li>
-<li>主夹爪的 <code>&lt;side&gt;_follower_link</code> 与从夹爪的 <code>taccap_base_link</code> 重合。</li>
+<li>主夹爪的 <code>&lt;side&gt;_follower_link</code> 与从夹爪的 <code>taccap_base_link</code> 重合；带转接件的模型以 <code>taccap_mount_link</code> 为根。</li>
+<li><strong>腕部相机原点</strong>：所有型号均为镜头光心，位于球罩窗口轴线上、窗口圈后方 22.7mm。</li>
+<li>质量、末端（EEF）、铰链位置等参数见<a href="https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.0/docs/TACCAP_FLANGE_FRAMES-zh.md">坐标系、法兰与命名说明</a>。</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">RS00 从夹爪与主夹爪不对齐</p>
-<p>在 <code>&lt;side&gt;_follower_link</code> 下（从夹爪减主夹爪），RS00 从夹爪的 EEF 偏 (−1.725, 0, +8.336) mm，腕部相机偏 (−1.80, 0, +8.35) mm。遥操作把主夹爪位姿重定向到 RS00 从夹爪时必须补偿这段偏差。EL05 从夹爪与主夹爪对齐，不需要补偿。</p>
+<p>遥操作把主夹爪位姿重定向到 RS00 从夹爪时，必须补偿两者末端与腕部相机的位置偏差，数值见上面的说明文档。EL05 从夹爪与主夹爪对齐，不需要补偿。</p>
 </div>
-<p><strong>腕部相机原点</strong>：v0.4.0 起所有型号统一为镜头光心，位于球罩窗口轴线上、窗口圈后方 22.7mm（镜头外表面后方 25.7mm）。</p>
-<table>
-<thead>
-<tr>
-<th>型号</th>
-<th>父系</th>
-<th>v0.4.0 起（米）</th>
-<th>v0.4.0 之前（米）</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>RS00 从夹爪 <code>taccap_camera_link</code></td>
-<td><code>taccap_base_link</code></td>
-<td><code>[-0.02465, 0, 0.06685]</code></td>
-<td>—（v0.4.0 新增）</td>
-</tr>
-<tr>
-<td>EL05 从夹爪 <code>taccap_camera_link</code></td>
-<td><code>taccap_base_link</code></td>
-<td><code>[-0.02275, 0, 0.0585]</code></td>
-<td><code>[-0.02275, 0, 0.06125]</code></td>
-</tr>
-<tr>
-<td>主夹爪 <code>&lt;side&gt;_camera_link</code></td>
-<td><code>&lt;side&gt;_base_link</code></td>
-<td><code>[-0.02285, 0, 0.047]</code></td>
-<td><code>[-0.02285, 0, 0.04975]</code></td>
-</tr>
-</tbody>
-</table>
-<p>EL05 从夹爪和主夹爪的相机原点都沿 −Z 移动了 2.75mm，光学系跟着移动，轴向不变。旧位置是相机电路板上的占位点。只有 URDF / MJCF / USD 里的坐标系移动了：背包版 XHE 录制里的腕部相机外参（<code>{left,right}_tcp</code> → <code>{left,right}_wrist_optical</code>）一直使用镜头光心这个点，已录数据不需要修正；在真实相机上标定的外参也不受影响。</p>
 <p><strong>安装</strong>。只用 Python 时不需要 ROS：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
 </span></code></pre></div>
