@@ -2061,7 +2061,7 @@
 </div>
 </div>
 <h2 id="local">局部坐标系<a class="headerlink" href="#local" title="锚点链接">¶</a></h2>
-<p>头显本体坐标系的三轴与世界系同一约定：X 前（前部相机安装面法线方向）、Y 左、Z 上，右手系。<!-- 待补：原点定义 --></p>
+<p>头显本体坐标系（XHE 里的 <code>head</code>）的三轴与世界系同一约定：X 前（前部相机安装面法线方向）、Y 左、Z 上，右手系。原点是 PICO SDK 定义的头显 Head 点，位于两只前置 RGB 相机连线中点的正后方约 6.9cm，与相机大致同高。实测 Pico4 Ultra 企业版的两只前置相机在这个坐标系里约为左 (6.9, 3.2, −0.2)cm、右 (6.9, −3.2, −0.2)cm；每台头显略有差异，以 XHE 录制里 <code>head</code> → <code>head_{left,right}_optical</code> 的实际值为准。</p>
 <p>夹爪的局部坐标系、末端（EEF）定义、追踪器安装位置与从夹爪法兰接口，以 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> 为准（URDF / MJCF / USD 与坐标系说明），型号与要点见下方<a href="#gripper-model">夹爪模型</a>。PC 版落盘的 <code>tcp.*</code> 即该定义下的夹爪末端；需要自定义时见 <a href="../../pc/recording/#robotconfig">RobotConfig 配置项</a>。</p>
 <h2 id="gripper-model">夹爪模型<a class="headerlink" href="#gripper-model" title="锚点链接">¶</a></h2>
 <p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.0</strong> 提供主夹爪（左 / 右）与从夹爪的 URDF、Xacro、MJCF、USD 模型。从夹爪有两款，链接与关节名相同：</p>
