@@ -156,7 +156,7 @@ Before pairing, scan the QR code on the back of the tracker with your phone for 
 
 ## Tracking mode {#pico-tracker}
 
-Once bound, open "PICO Motion Tracker" on the headset → Settings → "Tracking Mode", select "Object Tracking" and tap "Confirm"; the row should read "Object Tracking". The factory default "Full-Body Tracking" follows a human body; "Object Tracking" follows an object the tracker is fixed to.
+Once bound, open "PICO Motion Tracker" on the headset → Settings → "Tracking Mode", select "Object Tracking" and tap "Confirm"; the row should read "Object Tracking". The factory default "Full-Body Tracking" treats the trackers as body parts and fits them to a human body model; "Object Tracking" reports each tracker's own 6-DoF pose. The trackers are mounted on the grippers and the gripper pose is what is needed, so "Object Tracking" is required.
 
 <div class="tc-pair" markdown>
 
