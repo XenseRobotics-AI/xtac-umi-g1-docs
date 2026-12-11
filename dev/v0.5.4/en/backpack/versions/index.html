@@ -2164,18 +2164,18 @@
 </tr>
 <tr>
 <td>Leader gripper firmware</td>
-<td><strong>1.3.1</strong> or later</td>
+<td><strong>1.3.3</strong> or later</td>
 <td>Console System → <a href="../system/#device-info">Device information</a>. See <a href="#gripper-firmware">Gripper firmware</a></td>
 </tr>
 <tr>
 <td>Follower gripper firmware</td>
-<td><strong>1.3.1</strong> or later</td>
+<td><strong>1.3.3</strong> or later</td>
 <td>See <a href="../../follower/firmware/#check-version">Follower firmware</a></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Gripper firmware below 1.3.1: upgrade first as in <a href="#gripper-firmware">Gripper firmware</a>.</li>
+<li>Gripper firmware below 1.3.3: upgrade first as in <a href="#gripper-firmware">Gripper firmware</a>.</li>
 <li>1920×1080 wrist capture needs fisheye calibration at that resolution.</li>
 <li>Collector and backpack system versions are managed separately. For the Developer Kit, see <a href="../../pc/versions/#required">its own requirements</a>.</li>
 </ul>
@@ -2255,11 +2255,12 @@
 <p>You can click "Abort" while flashing; if flashing fails, flash again. The gripper will not be damaged.</p>
 <div class="admonition danger">
 <p class="admonition-title">Select firmware by role, and do not cut power while flashing</p>
-<p>The leader gripper (SN ending in <code>m</code>) uses <code>tc-gu-01-master-&lt;version&gt;.bin</code> (such as <code>tc-gu-01-master-1.3.1.bin</code>) and the follower (SN ending in <code>s</code>) uses <code>tc-gu-01-slave-&lt;version&gt;.bin</code>, regardless of left or right. Wrong firmware leaves the gripper unable to start and requires factory repair; cutting power or unplugging during writing also corrupts the firmware.</p>
+<p>The leader gripper (SN ending in <code>m</code>) uses <code>tc-gu-01-master-&lt;version&gt;.bin</code> (such as <code>tc-gu-01-master-1.3.3.bin</code>) and the follower (SN ending in <code>s</code>) uses <code>tc-gu-01-slave-&lt;version&gt;.bin</code>, regardless of left or right. Wrong firmware leaves the gripper unable to start and requires factory repair; cutting power or unplugging during writing also corrupts the firmware.</p>
 </div>
 <h2 id="history">Version highlights<a class="headerlink" href="#history" title="锚点链接">¶</a></h2>
 <p>Only recent versions are listed; changes in earlier versions are shown on the device the first time you open the console after upgrading.</p>
 <h3 id="v054">0.5.4 (2026-12-10)<a class="headerlink" href="#v054" title="锚点链接">¶</a></h3>
+<p><strong>Firmware requirements</strong>: leader and follower grippers require firmware <strong>1.3.3 or later</strong>; flash it before upgrading Collector. See the <a href="#baseline">version baseline</a>.</p>
 <p>Changes since 0.5.3:</p>
 <ol>
 <li><strong>XHE 0.3 and file names</strong>: recordings use XHE 0.3. On the device the file name is <code>&lt;episode ID&gt;.g1.xhe.mcap</code> (with the product label); downloads and uploads still use <code>&lt;episode ID&gt;.xhe.mcap</code>. Older recordings can still be played back and exported. Downstream tools need to support 0.3; see <a href="../xhe-format/">XHE data format</a>.</li>
