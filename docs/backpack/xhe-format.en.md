@@ -1,6 +1,6 @@
 # XHE data format {#xhe}
 
-XHE (Xense Human-Experience) is the default recording format from Collector 0.5.0: each recording is one `.xhe.mcap` file holding only the raw layer, the data as the devices gave it, with no alignment and nothing derived. This page defines the raw layer for XTac UMI G1 (the UMI grippers) per XHE spec 0.3, as written by Collector 0.5.4. For how it differs from V1 export formats, see [Projects, playback and export](projects-export.md).
+XHE (Xense Human-Experience) is the default recording format from Collector 0.5.0: each recording is one `.xhe.mcap` file holding only the raw layer (raw device data, no alignment, nothing derived). This page defines the raw layer for XTac UMI G1 (the UMI grippers) per XHE spec 0.3, as written by Collector 0.5.4. For how it differs from V1 export formats, see [Projects, playback and export](projects-export.md).
 
 - **Getting the files**: download a ZIP or upload to a remote backend from [task export](projects-export.md#export).
 - **Scope**: TCP pose, gripper opening, 30Hz alignment and other derived values are not in the file; compute them as in [Common conversions](#derive).
@@ -27,9 +27,9 @@ The `profile` in the `xhe.schema` metadata record names the devices used and det
 
 | Console capture mode | `profile` | Contents |
 |---|---|---|
-| Two grippers | `umi` | 2 grippers, each with 1 wrist fisheye + 2 visuotactile sensors + encoder + IMU; trackers located by the headset, no headset cameras recorded, headset pose optional |
-| Two grippers + headset stereo | `umi.pico-stereo` | `umi` + headset stereo cameras (1280×960 per eye) + headset pose |
-| Two grippers + headset right mono | `umi.pico-mono` | `umi` + headset right camera (1920×1440) + headset pose |
+| Dual gripper | `umi` | 2 grippers, each with 1 wrist fisheye + 2 visuotactile sensors + encoder + IMU; trackers located by the headset, no headset cameras recorded, headset pose optional |
+| Dual gripper + stereo headset | `umi.pico-stereo` | `umi` + headset stereo cameras (1280×960 per eye) + headset pose |
+| Dual gripper + headset right eye | `umi.pico-mono` | `umi` + headset right camera (1920×1440) + headset pose |
 
 ## Topics {#topics}
 
@@ -61,7 +61,7 @@ Topics are named `/<modality>/<position>/<part>/<stream>`. `{left,right}` means 
 | `/acceleration/head` | `xhe.Accel` | Optional | Optional | Optional | native | headset acceleration |
 | `/tf_static` | `foxglove.FrameTransforms` | Required | Required | Required | 1 per episode | all fixed extrinsics, see [Static transforms](#tf) |
 
-Velocities and accelerations are written as the headset SDK reports them: unreported components are left unset (an all-zero vector counts as unreported, never zero-filled); a sample with neither component has no message, and the device's `unavailable` lists the quantity (`velocity.linear`, `velocity.angular`, `acceleration.linear`, `acceleration.angular`). These topics are optional because a headset app without SDK motion data produces none of them.
+Velocities and accelerations are written as the headset SDK reports them: unreported components are left unset (an all-zero vector counts as unreported, never zero-filled); a sample with neither component has no message, and the device's `unavailable` lists the quantity (`velocity.linear`, `velocity.angular`, `acceleration.linear`, `acceleration.angular`). A headset app without SDK motion data produces none of these topics.
 
 **Grippers**
 
@@ -262,7 +262,7 @@ MCAP metadata records hold strings only; structured values are JSON strings (mar
 | `started_at_ns`, `duration_ns` | yes | start time (Unix nanoseconds) and duration |
 | `task_name`, `prompt` | no | task name and instruction, when set |
 
-The collector writes only these keys; UMI does not write the spec's other optional keys (`operator_id`, `scene_id`, `success`, `primary_hand`, `quality_score`, `contact_frac_*` and so on).
+UMI does not write the spec's other optional keys (`operator_id`, `scene_id`, `success`, `primary_hand`, `quality_score`, `contact_frac_*` and so on).
 
 `xhe.capture`
 
@@ -288,7 +288,7 @@ Fields of each entry: `device_id` (required, serial number; channel metadata `de
 
 - **`model` is a model code, never the serial number**: the wrist fisheye is `IMX385` (named after the image sensor when the USB device is a Sunplus bridge with a serial starting `XC`), a visuotactile sensor is the model code its serial starts with (such as `GSPS01`), a gripper `xtac-umi-g1`, the headset `pico4u`, a tracker `left-tracker` / `right-tracker` from its serial number's parity, and the host the board model from the device tree (such as `Xense-3588Q`). Values that cannot be read go into `unavailable`, never as empty strings.
 - **Every UMI recording lists**: 1 host, 2 grippers, 2 wrist cameras, 4 visuotactile sensors, 1 headset and 2 trackers.
-- **Firmware**: host `system_image`, `bsp`; gripper `gripper` (such as `1.3.1.0`); cameras and visuotactile sensors `usb_release` (the USB descriptor's `bcdDevice`, 4 hex digits without `0x`, such as `0394`); headset `system`, `pui`; trackers have no firmware requirement and an empty `firmware`.
+- **Firmware**: host `system_image`, `bsp`; gripper `gripper` (such as `1.3.3.0`); cameras and visuotactile sensors `usb_release` (the USB descriptor's `bcdDevice`, 4 hex digits without `0x`, such as `0394`); headset `system`, `pui`; trackers have no firmware requirement and an empty `firmware`.
 - **Software**: host `collector`, `collector_commit`, `taccap_core`, `os`, `kernel`, `rockchip_mpp`, `rga`; headset `capture_app`.
 - **`unavailable`** may list: `model`, `serial_number`, `firmware.<name>`, `software.<name>`, `calibration.<reason>` (no intrinsics for this stream, such as `calibration.1920x1080`), `exposure` (the camera reports no per-frame exposure), `velocity.linear` and so on (motion the SDK does not report).
 
@@ -337,9 +337,9 @@ Fields of each entry: `device_id` (required, serial number; channel metadata `de
 - **No mapping record for a one-way gripper clock**: when a gripper falls back to the one-way mapping (firmware without two-way clock sync, or no exchange mode), `/time/mapping/mcu_<side>` is not written and its samples have `time_source` `device_one_way`; recordings on the two-way sync carry the record.
 - **Two gripper calibration keys missing**: `xhe.calibration.grippers` carries only `side`, `gripper_open_rad` and `source`; the spec's `gripper_closed_rad` and `calibrated_at` are not written.
 - **Three gripper IMU channel keys missing**: `accel_range`, `gyro_range` and `factory_calibration_applied` are not written. `rate_hz` is the requested rate (200 or 100); the data shows the actual rate.
-- **No per-frame exposure on the wrist fisheye** (device limit): unless the exposure is fixed and manual, `exposure_us` is not written and the camera's `unavailable` lists `exposure`; the exposure mode and value at record start are in `xhe.capture.camera_controls`. Timestamps stand for the exposure midpoint (`exposure_reference: midpoint`), fitted from the UVC timestamps.
+- **No per-frame exposure on the wrist fisheye** (device limit): unless the exposure is fixed and manual, `exposure_us` is not written and the camera's `unavailable` lists `exposure`; the exposure mode and value at record start are in `xhe.capture.camera_controls`.
 
-Optional in the spec and not written by 0.5.4: `/time/clock/<domain>` (the one-way comparison is the `receive_time` and `device_time` in each companion topic, and the result of the two-way sync is `/time/mapping/<domain>`), `/imu/head` and `/imu/{left,right}/tracker` (marked not integrated in the spec), `/pose/head_<source>`, `/audio/head`, every stream's `…/image`, and the `xhe.episode` keys not listed under [Metadata records](#metadata).
+Optional in the spec and not written by 0.5.4: `/time/clock/<domain>` (use the companion topics' `receive_time` and `device_time` and `/time/mapping/<domain>` instead), `/imu/head` and `/imu/{left,right}/tracker` (marked not integrated in the spec), `/pose/head_<source>`, `/audio/head`, every stream's `…/image`, and the `xhe.episode` keys not listed under [Metadata records](#metadata).
 
 !!! warning "Remove device details and handle faces before sharing"
     `xhe.devices` and the channel metadata carry device serial numbers, and the wrist and headset images are not face-masked. Remove or replace this information and process the images before sharing files with third parties or publishing them.

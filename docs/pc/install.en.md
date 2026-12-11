@@ -1,9 +1,6 @@
 # Installation
 
-Install `xense-taccap-lerobot` and the three hardware SDKs; the install is done when `lerobot-info` runs. Then complete [Host setup](host-setup.md), or the grippers will not open.
-
-- **Verified**: Ubuntu 22.04.5 / 24.04.4 LTS (amd64), kernel 6.8 / 6.14 / 7.0 series, Python `3.12.13` (≥ 3.12 required), environment name `xense-taccap`.
-- Package versions follow [Versions and upgrades](versions.md).
+Install `xense-taccap-lerobot` and the three hardware SDKs, then complete [Host setup](host-setup.md). Verified on Ubuntu 22.04.5 / 24.04.4 LTS (amd64) with Python `3.12.13` (≥ 3.12 required); versions are in [Versions and upgrades](versions.md).
 
 ## Collection PC requirements {#host-spec}
 
@@ -19,15 +16,14 @@ An underpowered PC drops frames silently (33.3ms per frame at 30fps).
 | USB | **One gripper** (3 cameras) can share a single USB 2.0 bus | **Bimanual** (6 cameras) split across **two USB 2.0 buses** (two independent host controllers) |
 | OS | Ubuntu 22.04 / 24.04 LTS, **amd64** | Ubuntu 24.04 LTS |
 
-- **CPU**: a 12th-gen i7 is the lowest verified to sustain 30fps.
-- **GPU**: `--dataset.vcodec=auto` encodes H.264 on the GPU; without one, see [Recording on a collection PC with no NVIDIA GPU](recording.md#no-gpu). Check the driver: `nvidia-smi --query-gpu=driver_version,name --format=csv,noheader`.
+- **GPU**: without an NVIDIA GPU, see [Recording on a collection PC with no NVIDIA GPU](recording.md#no-gpu). Check the driver: `nvidia-smi --query-gpu=driver_version,name --format=csv,noheader`.
 - **Memory**: use 32GB with `--display_data` or when processing data while collecting.
 - **Disk**: do not record to a spinning disk or a USB external drive; see [Planning and estimating disk usage](dataset.md#storage-planning).
 - **USB**: see [USB bandwidth budget](host-setup.md#usb-budget).
 
 ## Choosing an install path {#choose}
 
-Both paths produce the same environment and need internet access; later pages use Mamba commands.
+Both paths need internet access; later pages use Mamba commands.
 
 | | **Mamba (from source)** (default) | **Docker image** |
 |---|---|---|
@@ -48,12 +44,10 @@ Both paths produce the same environment and need internet access; later pages us
     sudo apt install -y v4l-utils     # not needed to record, but this is how you debug a camera
     ```
 
-    - `setup_env.sh` stops if build tools are missing; a missing `libusb-dev` or `v4l-utils` only warns.
-    - `v4l2-ctl --list-formats-ext` is for debugging [a camera that will not open](troubleshooting.md#usb-bandwidth).
-    - System `ffmpeg` and `libudev-dev` are not needed.
+    `v4l2-ctl --list-formats-ext` is for debugging [a camera that will not open](troubleshooting.md#usb-bandwidth).
 
     !!! warning "Install `libusb-dev` and update it with the kernel"
-        With a missing or stale libusb, cameras fail at `connect()` and the error does not mention libusb (the camera stack loads `libusb-0.1.so.4`). After a kernel upgrade, run this and reboot:
+        Otherwise cameras fail at `connect()` and the error does not mention libusb. After a kernel upgrade, run this and reboot:
 
         ```bash
         sudo apt update && sudo apt install -y --only-upgrade libusb-dev libusb-1.0-0
@@ -69,13 +63,11 @@ Both paths produce the same environment and need internet access; later pages us
     ### Clone the repo and its submodules {#22}
 
     !!! warning "Without a GitHub SSH key, run this before cloning"
-        The submodule uses an SSH URL; switch to HTTPS:
+
 
         ```bash
         git config --global url."https://github.com/".insteadOf "git@github.com:"
         ```
-
-    Clone recursively at the tag:
 
     ```bash
     git clone \
@@ -85,17 +77,17 @@ Both paths produce the same environment and need internet access; later pages us
     cd xense-taccap-lerobot
     ```
 
-    Missing submodules: `git submodule update --init --recursive --progress`. Rebuild `xense.taccap` after every submodule update, see [Updating the repo and submodules](versions.md#repo-update).
+    Missing submodules: `git submodule update --init --recursive --progress`. v0.1.6 pins SDK v0.5.1; after installing, move it to v0.5.2 as in [Updating the repo and submodules](versions.md#repo-update).
 
     | Package | Source |
     |---|---|
     | `xense.taccap` (tactile gripper SDK) | The only submodule, [`third_party/taccap-gripper`](https://github.com/XenseRobotics-AI/taccap-gripper) |
     | `xensesdk` (visuotactile sensor SDK) | Installed automatically by `setup_env.sh --install` |
-    | `xensevr_pc_service_sdk` (Pico4U) | Python bindings in the main repo; the C SDK (`PXREARobotSDK.h` + `libPXREARobotSDK.so`) comes from the [XenseVR PC Service `.deb`](#24) and is updated only with the `.deb` |
+    | `xensevr_pc_service_sdk` (Pico4 Ultra) | Python bindings in the main repo; the C SDK (`PXREARobotSDK.h` + `libPXREARobotSDK.so`) comes from the [XenseVR PC Service `.deb`](#24) and is updated only with the `.deb` |
 
     ### Create and activate the environment
 
-    The default name is `xense-taccap`; append a custom name after `--mamba`:
+    Append a custom environment name after `--mamba` if needed:
 
     ```bash
     ./setup_env.sh --mamba
@@ -108,15 +100,11 @@ Both paths produce the same environment and need internet access; later pages us
     ./setup_env.sh --install
     ```
 
-    Updates the environment from `conda_environment.yaml`, installs the main package, `xensesdk` and XenseVR PC Service, then builds `xensevr_pc_service_sdk` and `xense.taccap`. PC Service `.deb`:
-
-    - **Download**: from the [v0.2.1 release](https://github.com/XenseRobotics-AI/xensevr-pc-service/releases/tag/v0.2.1) (about 110MB); `$XENSEVR_DEB_URL` overrides the URL, and a failed download stops the install. Offline, point `$XENSEVR_DEB` at a local file.
-    - **Install**: `sudo dpkg -i` into `/opt/apps/roboticsservice`; skipped if the same version is installed.
-    - **Version**: the [headset stereo view and head pose](recording.md#56) need PC Service ≥ v0.2.0; v0.2.0 builds the bindings against the old C SDK, so install v0.2.1.
+    Installs all dependencies and builds the SDKs. XenseVR PC Service is downloaded from the [v0.2.1 release](https://github.com/XenseRobotics-AI/xensevr-pc-service/releases/tag/v0.2.1) (about 110MB) and installed into `/opt/apps/roboticsservice`; offline, point `$XENSEVR_DEB` at a local `.deb`. The [headset stereo view and head pose](recording.md#56) need PC Service ≥ v0.2.0.
 
     ### Verify the install {#25}
 
-    Success when all three packages import:
+    Success when all three packages import; then confirm the devices are discovered:
 
     ```bash
     python -c 'import xensevr_pc_service_sdk; print("xensevr_pc_service_sdk OK ->", xensevr_pc_service_sdk.__file__)'
@@ -124,20 +112,18 @@ Both paths produce the same environment and need internet access; later pages us
     python -c 'import xense.taccap; print("xense.taccap OK ->", xense.taccap.__file__)'
     ```
 
-    Confirm the devices are discovered:
-
     ```bash
     lerobot-find-cameras
     lerobot-info
     ```
 
-    With the [head camera](recording.md#56), check one more item; `False` means an outdated version, so re-run `./setup_env.sh --install`:
+    With the [head camera](recording.md#56), check one more item; on `False`, re-run `./setup_env.sh --install`:
 
     ```bash
     python -c 'import xensevr_pc_service_sdk as xrt; print("pico camera API:", hasattr(xrt, "has_pico_camera_frame"))'
     ```
 
-    Optional: confirm the codec dependencies (PyAV is pinned to `15.1.0`):
+    Optional: confirm the codec dependencies:
 
     ```bash
     python -c 'import torchcodec; print("torchcodec OK ->", torchcodec.__version__)'
@@ -148,9 +134,9 @@ Both paths produce the same environment and need internet access; later pages us
 
     ### Image contents and host requirements {#docker}
 
-    - **Contents**: the full `xense-taccap` environment, the CUDA user-space libraries, the collection program and the three hardware SDKs (XenseSDK, TacCap-Gripper, the Pico4 bindings); XenseVR PC Service starts on launch.
-    - **Privileges**: the container runs in **privileged mode** and shares the host's network and IPC; use it only on a trusted host.
-    - **Host**: Ubuntu 22.04 / 24.04 **amd64**, **NVIDIA driver ≥ 570.144** (check with `nvidia-smi --query-gpu=driver_version --format=csv,noheader`); the script does not install drivers.
+    - **Contents**: the full collection environment and the three hardware SDKs; XenseVR PC Service starts on launch.
+    - **Privileges**: the container runs in **privileged mode**; use it only on a trusted host.
+    - **Host**: Ubuntu 22.04 / 24.04 **amd64**, **NVIDIA driver ≥ 570.144**; the script does not install drivers.
 
     ### One-shot image install {#ghcr}
 
@@ -168,7 +154,7 @@ Both paths produce the same environment and need internet access; later pages us
     ./docker/install_customer.sh
     ```
 
-    The script, in order: checks the system and driver → installs Docker and the NVIDIA Container Toolkit as needed (and registers the NVIDIA runtime) → installs the [ModemManager blocking rule](host-setup.md#32) → pulls the image → runs a smoke test. [Remove `brltty`](host-setup.md#brltty) manually.
+    The script installs Docker, the NVIDIA Container Toolkit and the [ModemManager blocking rule](host-setup.md#32), and pulls the image; [remove `brltty`](host-setup.md#brltty) manually.
 
     ```bash
     # Behind a proxy
@@ -181,13 +167,13 @@ Both paths produce the same environment and need internet access; later pages us
 
     ### Pin a version before you record {#docker-pin}
 
-    The default `latest` changes with each release. Before real collection, pin the tag in `.env` at the repo root:
+    Before real collection, pin the tag in `.env` at the repo root (the default `latest` changes):
 
     ```dotenv
     LEROBOT_IMAGE_TAG=0.1.6
     ```
 
-    Check the resolved tag, then pull:
+    Check the tag, then pull:
 
     ```bash
     docker compose config --images
@@ -205,8 +191,8 @@ Both paths produce the same environment and need internet access; later pages us
     xhost +si:localuser:root         # needed to show Rerun and other windows from the container
     ```
 
-    - Without `newgrp docker` you get `permission denied`; logging out and back in also works.
-    - `docker` group membership is close to root; add only collection users. Revoke when done: `xhost -si:localuser:root`.
+    - Without `newgrp docker` you get `permission denied`.
+    - `docker` group membership is close to root; add only collection users. Revoke the grant when done: `xhost -si:localuser:root`.
 
     ### Enter the container and verify
 
@@ -236,7 +222,7 @@ Both paths produce the same environment and need internet access; later pages us
     ```
 
     !!! warning "If the two versions differ, do not record with this image"
-        Tracker data may be wrong. Switch to another tag and `docker compose pull` again, or contact Xense or your distributor.
+        Switch to another tag and `docker compose pull` again, or contact Xense or your distributor.
 
     Confirm the devices are discovered:
 
@@ -247,7 +233,7 @@ Both paths produce the same environment and need internet access; later pages us
 
     ### Where the data lives, and why removing the container does not lose it {#docker-data}
 
-    Four directories live on volumes and survive container removal:
+    These directories live on volumes and survive container removal:
 
     | Path in container | Volume | Contents |
     |---|---|---|
@@ -256,16 +242,16 @@ Both paths produce the same environment and need internet access; later pages us
     | `/root/.cache/huggingface` | `huggingface-cache` | Hugging Face cache |
     | `/root/.cache/torch` | `torch-cache` | Torch cache |
 
-    The host path `/var/lib/docker/volumes/xense-taccap-lerobot_<volume>/_data` is root-owned; view it through the container:
+    The host path is `/var/lib/docker/volumes/xense-taccap-lerobot_<volume>/_data` (root-owned); you can also view it through the container:
 
     ```bash
     docker compose run --rm xense-taccap bash -lc 'ls -la /data/lerobot'
     ```
 
     !!! danger "Do not run `docker volume prune`"
-        With `--rm` containers, the data volume is normally unused and will be deleted permanently. Clean up with `docker image prune` and `docker builder prune`.
+        It deletes the data volume permanently. Clean up with `docker image prune` and `docker builder prune`.
 
-    Export to the host:
+    Export to the host (every part of the command is required):
 
     ```bash
     mkdir -p export
@@ -276,21 +262,14 @@ Both paths produce the same environment and need internet access; later pages us
         -lc "cp -a /data/lerobot /export/ && chown -R $(id -u):$(id -g) /export"
     ```
 
-    All three parts are required:
-
-    - `--entrypoint /bin/bash`: skips the startup script's `chmod 0700`.
-    - `chown` in the same command: otherwise exported files are root-owned.
-    - `mkdir -p export` first: otherwise the mount point is root-owned.
-
-    Data recorded by `0.0.5` and earlier exports as `0600`; to make it readable for other users, append:
+    To make data recorded by `0.0.5` and earlier readable for other users, append:
 
     ```bash
         && chmod -R u+rwX,go+rX /export
     ```
 
-    !!! warning "Do not use `--user` to copy as yourself"
-        - `docker compose run --user ...` still runs the startup script and fails with `chmod: changing permissions of '/tmp/xdg-runtime': Operation not permitted`.
-        - Videos recorded by `0.0.5` and earlier are `-rw------- root`, so every `.mp4` reports `Permission denied`; from `0.0.6` on they are written as `0644`, and existing files are unchanged.
+    !!! warning "Do not use `--user` to copy"
+        It fails with `chmod: changing permissions of '/tmp/xdg-runtime': Operation not permitted`, and `.mp4` files from older recordings also report `Permission denied`.
 
     ### Writing data straight to a host directory {#docker-data-dir}
 
@@ -300,10 +279,10 @@ Both paths produce the same environment and need internet access; later pages us
     LEROBOT_DATA_DIR=/home/<user>/.cache/huggingface/docker_data
     ```
 
-    A value with `/` is a bind mount, otherwise a named volume; the default is `lerobot-data`. Confirm with `docker compose config` before recording; data goes to `<that directory>/lerobot/`.
+    Confirm with `docker compose config` before recording; data goes to `<that directory>/lerobot/`.
 
     !!! warning "A bind mount does not change file ownership"
-        Recording runs as root, so files are root-owned. Hand them back with the command below or `sudo chown -R "$(id -u):$(id -g)" ~/.cache/huggingface/docker_data`:
+        Recording runs as root; hand ownership back with the command below:
 
         ```bash
         docker compose run --rm --no-deps --entrypoint /bin/bash --user 0:0 \
@@ -311,9 +290,9 @@ Both paths produce the same environment and need internet access; later pages us
         ls -ln ~/.cache/huggingface/docker_data/lerobot
         ```
 
-    Compose passes the host's `/dev` and `/run/udev` through for [device auto-discovery](host-setup.md#33).
+    Compose passes the host's `/dev` through for [device auto-discovery](host-setup.md#33).
 
-    To [push to the Hub](dataset.md#64) from the container, put the token in `.env` instead of running `hf auth login`:
+    Before you [push to the Hub](dataset.md#64) from the container, put the token in `.env`:
 
     ```dotenv
     HF_TOKEN=hf_xxxxxxxxxxxxxxxx
@@ -321,12 +300,12 @@ Both paths produce the same environment and need internet access; later pages us
 
     ### Graphics inside the container {#docker-gui}
 
-    The default is `WGPU_BACKEND=vulkan`. If no Rerun window appears, complete the [`xhost` authorization](#docker-host), then confirm the GPU is visible in the container with `vulkaninfo --summary`.
+    If no Rerun window appears, complete the [`xhost` authorization](#docker-host), then confirm the GPU is visible in the container with `vulkaninfo --summary`.
 
     !!! warning "Do not change `runtime: nvidia` in `compose.yaml` to `gpus: all`"
-        `gpus: all` does not inject the Vulkan ICD, so Rerun fails with `WGPU error: Failed to create surface for any enabled backend`. `runtime: nvidia` needs the NVIDIA runtime registered; otherwise see [Troubleshooting · Docker image](troubleshooting.md#docker).
+        Otherwise Rerun fails with `WGPU error: Failed to create surface for any enabled backend`. For other issues, see [Troubleshooting · Docker image](troubleshooting.md#docker).
 
-    Without a Pico4U you can skip XenseVR PC Service (log: `/tmp/xensevr-service.log`):
+    Without a Pico4 Ultra you can skip XenseVR PC Service:
 
     ```bash
     START_XENSEVR_SERVICE=0 docker compose run --rm xense-taccap

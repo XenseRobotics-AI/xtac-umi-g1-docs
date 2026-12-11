@@ -1,6 +1,6 @@
 # Projects, playback and export
 
-Manage recordings on the console's Project page: XHE projects support [playback](#playback) after finalization and export or upload of original XHE MCAP files by task; V1 projects export LeRobot datasets and Training MCAP.
+Use the console's Project page to [play back](#playback), export and delete recordings.
 
 ## The Project page {#projects}
 
@@ -19,24 +19,23 @@ The fields for new projects and tasks are in [Picking a project and task](monito
 
 ## Playback {#playback}
 
-Open the console's Project page on a tablet or computer and click Playback at the end of a recording's row. Playback reads the source file on the device; no download or export is needed.
+On a tablet or computer, click Playback at the end of a recording's row; no download or export is needed. The phone layout has no playback entry.
 
-- For XHE projects, wait until the recording passes the [finalization checks](monitor-record.md#record-stop).
-- Archived recordings cannot be played back; use a copy you saved elsewhere.
-- The phone layout has no playback entry.
+- XHE recordings must first pass the [finalization checks](monitor-record.md#record-stop).
+- Archived recordings cannot be played back.
 
-1. Click "Stream playback". Camera views, poses and gripper opening play in sync; drag the progress bar to seek.
-2. Click "Recording information" to view duration, frame count, data size and channel details.
-3. Click "Back to projects" to return to the Project page.
+1. "Stream playback": camera views, poses and gripper opening play in sync; drag the progress bar to seek.
+2. "Recording information": duration, frame count, data size and channel details.
+3. "Back to projects": return to the Project page.
 
 ![Earlier console playback screen with the progress bar and recording information control at the bottom](../assets/backpack/playback-live-en.webp)
 
 !!! warning "Playback cannot run alongside preview or export"
-    All three share the backpack's hardware codec. Playback is refused, naming the current user, while live preview or an export is running (a camera counts as busy for up to 15 seconds after it disconnects); starting an export during playback is refused too. Click "Stop streaming" on the Live monitoring page or wait for the export to finish, then retry.
+    All three share the hardware codec; a request is refused while another holds it, naming the current user (a camera counts as busy for up to 15 seconds after it disconnects). Click "Stop streaming" on the Live monitoring page or wait for the export to finish, then retry.
 
 ### Quality flags {#quality}
 
-XHE projects check each camera for skipped frames when recording stops, see [finalization checks after recording](monitor-record.md#record-stop). The Quality column sums up each recording:
+The Quality column sums up each recording's checks (for XHE projects, see [finalization checks after recording](monitor-record.md#record-stop)):
 
 | Shows | Meaning |
 |---|---|
@@ -63,34 +62,32 @@ Click Export on a task row to open "Export task data":
 
 </div>
 
-1. **Precheck**: on success it says the export can go ahead; otherwise it lists the blockers. Fix them and click "Export again".
-2. **Pick recordings**: tick the recordings to process (the header checkbox selects all). With nothing ticked, download, upload, archive and delete are unavailable.
+1. **Precheck**: on success it says the export can go ahead; otherwise fix the listed blockers and click "Export again".
+2. **Pick recordings**: tick recordings (the header checkbox selects all) to enable download, upload, archive and delete.
 3. **Pick the destination**: "Download to device" or "Upload to remote".
-4. **Pick the format**: XHE projects can use original XHE. If downstream needs LeRobot or Training MCAP, select V1 when creating the project. MCAP upload file names follow the format.
-5. **Start**: click "Download …" or "Upload …". Progress runs precheck → transcode → build → pack / upload → done and continues in the background if you close the dialog.
-6. **Export notice**: if some episodes started with a hand outside the [starting range](monitor-record.md#initial-pose), the result says "N recordings start with a hand outside the configured range" and lists them; the export still completes.
+4. **Pick the format**: XHE projects use original XHE; for LeRobot or Training MCAP, select V1 when creating the project. MCAP file names follow the format.
+5. **Start**: click "Download …" or "Upload …". Progress runs precheck → transcode → build → pack / upload → done, and continues if you close the dialog.
+6. **Export notice**: episodes that started with a hand outside the [starting range](monitor-record.md#initial-pose) are listed under "N recordings start with a hand outside the configured range"; the export still completes.
 
 ### Download to device {#download}
 
-The browser downloads the archive when it is ready. For XHE projects, select recordings by task or from earlier projects to download a ZIP of the original `.xhe.mcap` files.
-
-On the device the file is named `<episode ID>.g1.xhe.mcap`; downloads and uploads use `<episode ID>.xhe.mcap`, with identical content.
+The browser downloads a ZIP. For XHE projects, select recordings by task or from earlier projects; the ZIP holds the original `.xhe.mcap` files: `<episode ID>.g1.xhe.mcap` on the device is named `<episode ID>.xhe.mcap` for download and upload, with identical content.
 
 Tick "Delete data from the backpack after the download completes" to free space, and pick one "What to delete" option:
 
 - **Recordings and export package** (default): delete the original files and this package.
 - **Recordings only**: keep the package for later downloads.
 
-Files are deleted only after the package has fully reached your computer; an interrupted download deletes nothing. Deletion works like [archiving](#archive): the records stay, but the recordings can no longer be played back or exported.
+Files are deleted only after the package has fully downloaded. Deletion works like [archiving](#archive).
 
 ### Upload to remote {#upload}
 
-Pick an [upload backend](system.md#upload) (or choose "+ New upload backend…" in the list), and optionally tick "Automatically archive after upload (delete local source files; keep metadata only)". With no backend configured, the upload uses the global credentials saved on the device.
+Pick an [upload backend](system.md#upload) (or "+ New upload backend…"), and optionally tick "Automatically archive after upload (delete local source files; keep metadata only)". With no backend configured, the upload uses the global credentials saved on the device.
 
 - **What is uploaded**: XHE projects upload one `<episode ID>.xhe.mcap` per recording; V1 projects upload a LeRobot dataset or one `.train.mcap` per recording, depending on the format.
-- **Remote folders**: `project name / prefix-task name-date /`; recordings from the same day are appended to the same folder. Tencent Cloud COS can add a path inside the bucket in front; with "Separate directory per device" on, a factory SN level follows the project name. Tasks with earlier upload records keep their original folder.
-- **Confirm the file list**: after packing, "Confirm files to upload" lists the file count, total size and files; transfer starts when you click "Confirm upload". Reopening a closed dialog still lets you confirm.
-- **Progress**: shows the current group and file number, bytes sent, speed, the current group's time remaining and retry attempts. Recordings are exported and uploaded concurrently, failures retry automatically, and S3 transfers resume. LeRobot metadata is committed last, so a failed upload leaves the remote at the previous complete batch.
+- **Remote folders**: `project name / prefix-task name-date /`; the same day appends to the same folder. Tencent Cloud COS can prefix a path inside the bucket; "Separate directory per device" adds a factory SN level after the project name. Tasks with earlier upload records keep their original folder.
+- **Confirm the file list**: after packing, check the file count, total size and list in "Confirm files to upload", then click "Confirm upload".
+- **Progress**: shows the current group and file number, bytes sent, speed, the current group's time remaining and retry attempts. Failures retry automatically and S3 transfers resume; a failed upload leaves a remote LeRobot dataset at the previous complete batch.
 - **Appending to the same dataset**: the video codec must match the remote data.
 
 | Backend | Formats |
@@ -103,15 +100,15 @@ Pick an [upload backend](system.md#upload) (or choose "+ New upload backend…" 
 
 "MCAP" means the raw `.xhe.mcap` for XHE projects (their only upload format) and `.train.mcap` for V1 projects.
 
-**Publishing to ModelScope** means uploading with the ModelScope backend; there is no separate Publish button. Private or public applies only when the repo is first created. A public release cannot be withdrawn from the device; use the ModelScope web console.
+**Publishing to ModelScope** means uploading with the ModelScope backend. Private or public applies only when the repo is first created; a public repo can only be withdrawn in the ModelScope web console.
 
 ## Export formats {#formats}
 
 V1 projects export LeRobot or Training MCAP. XHE projects write `.xhe.mcap` (XHE 0.3) directly and do not generate `.train.mcap` by default.
 
-- XHE keeps native camera and sensor rates and all readings (tactile 60fps; gripper IMU 200Hz with leader firmware 1.3.0 or later).
-- Gripper, headset pose and camera data are recorded by actual arrival time, along with camera imaging settings (such as exposure and white balance), device-to-host clock mappings, device and version information, and camera intrinsics for undistortion.
-- Files open directly in Foxglove. Readers must support 0.3; older recordings can still be played back and exported.
+- Native rates and all readings are kept (tactile 60fps; gripper IMU 200Hz with leader firmware 1.3.0 or later), recorded by actual arrival time.
+- Includes camera imaging settings (such as exposure and white balance), device-to-host clock mappings, device and version information, and camera intrinsics.
+- Opens directly in Foxglove; readers must support 0.3. Older recordings can still be played back and exported.
 
 ### LeRobot dataset {#lerobot}
 
@@ -128,7 +125,7 @@ Also included: `meta/taccap_extrinsics.json` (tracker extrinsics) and `meta/xumi
 - **Pose origin**: headset and left / right TCP poses in state and action are relative to the headset at the start of each episode (the recording-time world frame in Dual gripper mode), see [Coordinate frames · Origin of exported data](../common/coordinates.md#episode-origin).
 - **6-D rotation `r1..r6`**: as on the PC Edition, the first two columns of the rotation matrix R (world ← body): `r1..r3` is the body X axis, `r4..r6` the body Y axis, and the third column is their cross product, see [What each frame records](../pc/recording.md#53).
 - **Dataset-level declarations**: `meta/info.json` states `tcp_frame_convention` (currently `mirrored-v1`: the left-hand TCP is the right-hand convention rotated 180° about its own X axis, so compared with the same-axes convention `r4..r6` flip sign and `r1..r3` stay the same) and `headset_mount` (`head` / `neck`). A dataset can have only one mount; exporting a mix is an error.
-- **Tracker confidence `observation.tracker_confidence`**: 2 values per frame (`left_tracker.confidence`, `right_tracker.confidence`) from the tracker sample used for that frame's pose; not part of state or action. The export does not rewrite or drop trajectories; masking unreliable frames is up to training.
+- **Tracker confidence `observation.tracker_confidence`**: 2 values per frame (`left_tracker.confidence`, `right_tracker.confidence`) from the tracker sample used for that frame's pose; not part of state or action. The export drops no trajectories; masking unreliable frames is up to training.
 
     | Value | Meaning |
     |---|---|
@@ -138,17 +135,17 @@ Also included: `meta/taccap_extrinsics.json` (tracker extrinsics) and `meta/xumi
     | 3, 4 | The device reports a tracking fault |
     | `-1` | Unknown: the headset app did not report confidence during recording |
 
-- **Do not mix with exports from 0.4.3 or earlier**: the pose origin and left-hand TCP convention changed; use the two fields above to tell old and new data apart before merging.
+- **Do not mix with exports from 0.4.3 or earlier**: the pose origin and left-hand TCP convention changed; use the two fields above to tell them apart.
 
 ### MCAP {#mcap}
 
-For V1 projects, choose "V1 training MCAP" in the export dialog (or set it as the default export format when creating the project). Each recording is exported on the training timeline, referenced to the left wrist camera, as one `<episode ID>.train.mcap`. It carries the same data as the [LeRobot dataset](#lerobot) and opens directly in Foxglove. For XHE projects, see [XHE data format](xhe-format.md).
+For V1 projects, choose "V1 training MCAP" (or make it the default when creating the project). Each recording becomes one `<episode ID>.train.mcap`, aligned to the training timeline referenced to the left wrist camera. It carries the same data as the [LeRobot dataset](#lerobot) and opens in Foxglove.
 
 #### Timeline {#mcap-timeline}
 
 - **Training grid**: the real time of every left wrist fisheye frame (nominally 30fps, not strictly evenly spaced), limited to the span all streams cover, with the first frame dropped.
 - **Training rows and images**: one per grid point; `log_time` and `publish_time` both equal the grid time.
-- **Sensors**: gripper encoders, IMU, headset and tracker poses and so on are copied at native rates with original timestamps, without resampling.
+- **Sensors**: gripper encoders, IMU, headset and tracker poses and so on keep native rates and original timestamps.
 - **Grid → source frames**: the source frame each grid point picked from each stream (including the original frame number) is recorded in the `episode` metadata under `training_alignment_v1` and `training_alignment_selection_v1`.
 
 #### Topics {#mcap-topics}
@@ -168,8 +165,8 @@ For V1 projects, choose "V1 training MCAP" in the export dialog (or set it as th
 | `/events/device_status`, `/events/device_connection` | — | JSON | Device status and connection events |
 | `/events/operator_tag`, `/events/subtask_state` | — | JSON | Button tags and subtask events |
 
-- `<codec>` is `h264`, `h265` or `mjpeg`, set by the project's export video codec; video reuses the transcoded stream without re-encoding.
-- Camera counts match LeRobot: 6 in Dual gripper, 8 in Dual gripper + stereo headset, 7 in Dual gripper + headset right eye.
+- `<codec>` is `h264`, `h265` or `mjpeg`, set by the project's export video codec; no re-encoding.
+- Camera counts match LeRobot (6 / 8 / 7).
 - Each state and action message carries both a per-part nested form (`left_tcp{x,y,z,r1..r6}`, `left_gripper.pos`, `right_tcp`, `right_gripper.pos`, plus `head{…}` in headset modes) and the flat array `values[]` (same order as LeRobot). Pose conventions follow the [LeRobot dataset](#lerobot).
 - The file is uncompressed, with no `/tf_static` and no attachments.
 
@@ -192,26 +189,28 @@ For V1 projects, choose "V1 training MCAP" in the export dialog (or set it as th
 
 #### ZIP layout {#mcap-zip}
 
-The downloaded ZIP is stored without compression, with paths `<project name>/<prefix>-<task name>-<YYMMDD>/<episode ID>.train.mcap`. The prefix is `taccap-g1` for Dual gripper and `xtac-umi-g1` for both headset modes. The date is the recording start date in Beijing time; a task spanning several days is split into several folders.
+The ZIP is uncompressed, with paths `<project name>/<prefix>-<task name>-<YYMMDD>/<episode ID>.train.mcap`. Prefix: `taccap-g1` for Dual gripper, `xtac-umi-g1` for headset modes. The date is the recording start date in Beijing time; a task spanning several days uses several folders.
 
 ## Downloading raw recordings {#raw-mcap}
 
-XHE projects download or upload original `.xhe.mcap` files through [task export](#export); see [XHE data format](xhe-format.md) for their content. The engineering-mode steps below download individual legacy V1 source recordings for technical support or data analysis.
+Original XHE files come from [task export](#export); see [XHE data format](xhe-format.md). The steps below download individual legacy V1 source recordings for technical support or data analysis.
 
-1. Enable engineering mode with guidance from technical support (the entry is hidden in normal mode).
-2. On the Project page, find the recording and click "Export raw MCAP"; the browser downloads its `.mcap` file directly (desktop or mobile).
+1. Enable engineering mode with guidance from technical support.
+2. On the Project page, click "Export raw MCAP" on the recording; the browser downloads its `.mcap` file (desktop or mobile).
 
-- Only recordings that are ready, or uploaded with the local source file retained, can be downloaded. Archived ones cannot; download before [archiving](#archive).
+- Only recordings that are ready, or uploaded with the local source retained; download before [archiving](#archive).
 - The download is the original file on the device, with no transcoding, rectification or 30Hz resampling.
 
 ## Archive {#archive}
 
-Archiving **deletes the raw files on the device and keeps only the record**, to free space. Archived recordings can no longer be played back, re-exported or downloaded as raw MCAP.
+Archiving **deletes the raw files on the device and keeps only the record**; archived recordings can no longer be played back, re-exported or downloaded as raw MCAP.
 
-Tick recordings in the export dialog and click Archive, or tick "Automatically archive after upload (delete local source files; keep metadata only)" when uploading. The confirmation groups recordings by whether they were uploaded or downloaded; recordings never uploaded or downloaded need an extra confirmation.
+Tick recordings in the export dialog and click Archive, or tick "Automatically archive after upload (delete local source files; keep metadata only)" when uploading. Recordings never uploaded or downloaded need an extra confirmation.
 
 ## Delete {#delete}
 
-- **One recording**: click Delete on its row; the files are deleted and cannot be recovered.
-- **Several**: tick them in the export dialog and click "Delete permanently". Unlike archiving, the record is deleted too; remote copies are unaffected.
+Deletion cannot be undone and removes the record too; remote copies are unaffected.
+
+- **One recording**: click Delete on its row.
+- **Several**: tick them in the export dialog and click "Delete permanently".
 - **A whole project or task**: "Delete permanently" in its Edit menu; type the name to confirm.

@@ -1,11 +1,9 @@
 # Quickstart
 
-From power-on to your first exported dataset; follow the steps in order.
+From power-on to your first exported dataset. Before you start, confirm:
 
-Before you start:
-
-- **Headset and trackers**: the Pico system is updated, XTac UMI XR is installed and both trackers are paired; see [Pico4 headset and tracker setup](../common/pico4.md).
-- **Gripper calibration**: the leader grippers are calibrated; see console → System → [Gripper](system.md#gripper).
+- The headset system is updated, XTac UMI XR is installed and both trackers are paired; see [Pico4 headset and tracker setup](../common/pico4.md).
+- The leader grippers are calibrated; see System → [Gripper](system.md#gripper).
 
 ## Wiring and power {#power-on}
 
@@ -18,31 +16,30 @@ Before you start:
 ## Open the console {#console}
 
 1. Connect the tablet to the backpack's hotspot (5GHz only); the name and password are on the body label.
-2. Browse to `http://192.168.44.1` on the tablet.
+2. Browse to `http://192.168.44.1`.
 
-If the hotspot does not show up or the console does not open, see [Troubleshooting](troubleshooting.md#connect).
+If it does not connect, see [Troubleshooting](troubleshooting.md#connect).
 
 ## Connect the headset {#headset}
 
 1. Put on the headset, facing the work area.
-2. Open XTac UMI XR; it connects to the backpack automatically. Done when Status shows "Connected".
+2. Open XTac UMI XR; it connects to the backpack automatically and Status shows "Connected".
 
 ![XTac UMI XR console: XTac selected, Connected](../assets/pico4/xr-console-xtac-en.webp){ width="560" }
 
-Face the work area when you start recording: each start resets the world frame from the current frame's gravity direction, so every recording has its own world frame. Restarting the XR app during collection does not affect the data.
+The headset resets the world frame at every recording start, so face the work area when you start; restarting XR during collection does not affect the data.
 
 ## Pick a project and task {#project}
 
-1. At the bottom of the console's Live monitoring page, pick a project and a task; if there are none, choose "New project…" or "New task…".
-2. Fill in the settings:
-    - **Capture mode**: new projects default to dual grippers with stereo headset fisheye and XHE recording. Choose V1 for projects that need Training MCAP or LeRobot; see [project and task settings](monitor-record.md#project-task).
-    - **Task instruction**: give the new task a clear natural-language instruction.
+1. At the bottom of the Live monitoring page, pick a project and task, or choose "New project…" / "New task…".
+2. New projects default to dual grippers, stereo headset fisheye and XHE; choose V1 if you need Training MCAP or LeRobot; see [project and task settings](monitor-record.md#project-task).
+3. Give a new task a clear natural-language instruction.
 
 ## Check before recording {#checks}
 
-- **Camera views**: every camera shows an image and the fisheye views are sharp.
-- **Pose view**: follows your hands in real time, left and right not swapped.
-- **Gripper opening**: follows the grippers as they open and close.
+- **Camera views**: every camera shows an image; fisheye views are sharp.
+- **Pose view**: follows your hands; left and right not swapped.
+- **Gripper opening**: follows the actual opening.
 
 ![The Live monitoring page](../assets/backpack/monitor-live-en.webp)
 
@@ -62,8 +59,8 @@ All gestures, LED patterns and voice prompts are in [Gripper buttons, LEDs and v
 
 On the console's Project page, select a task and click Export:
 
-1. **Precheck**: data integrity is checked automatically; fix anything it reports.
+1. **Precheck**: integrity is checked automatically; fix anything it reports.
 2. **Destination**: download an archive, or upload to a configured backend (ModelScope, S3, FTP, NFS).
-3. **Format**: XHE projects export the original `.xhe.mcap` files by task; V1 projects choose LeRobotDataset v3 or Training MCAP.
+3. **Format**: XHE projects export the original `.xhe.mcap`; V1 projects choose LeRobotDataset v3 or Training MCAP.
 
 Details are in [Projects, export and upload](projects-export.md).

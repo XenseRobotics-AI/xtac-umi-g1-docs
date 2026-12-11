@@ -2,7 +2,7 @@
 
 <span id="first-motion"></span><span id="full-chain"></span><span id="basic"></span><span id="impedance"></span><span id="force-position"></span><span id="fault"></span>
 
-安装见[准备与自检](setup.md#install)，控制示例见[运动控制](control.md)。示例为 Python，C++ 接口同名，完整说明见 `help(t.FollowerGripper)`。
+安装见[准备与自检](setup.md#install)，控制示例见[在程序里控制](control.md#basic)。C++ 接口与 Python 同名，完整说明见 `help(t.FollowerGripper)`。
 
 ## 打开从夹爪 {#open}
 
@@ -16,7 +16,7 @@ ep = next(e for e in t.scan_grippers()                     # 多只按左右与�
 g = t.FollowerGripper(ep.mcu_device)
 ```
 
-从夹爪序列号以 `s` 结尾，见[序列号](index.md#sn)。扫描会中断其他程序（见[找到设备](setup.md#discover)），只在启动时扫描一次。
+扫描会中断其他程序（见[找到设备](setup.md#discover)），只在启动时扫描一次。序列号规则见[序列号](index.md#sn)。
 
 ## 控制器 {#controllers}
 
@@ -24,16 +24,13 @@ g = t.FollowerGripper(ep.mcu_device)
 |---|---|---|
 | 控制器 | `ImpedanceController` | `ForcePositionController` |
 | 配置 | `ImpedanceConfig.for_spec(g.motor.get_spec())` | `ForcePositionConfig.for_spec(g.motor.get_spec())` |
-| 可调 | 一般不调 | `grasp_torque_nm`（夹持力，≤ 1.1N·m） |
+| 可调 | 一般不调 | `grasp_torque_nm`（夹持力，≤ 3.6N·m） |
 | 常用 | `set_target(开度)` | `set_target(开度)`、`release()`、`hold_position()` |
 
-- 开度用 0 到 1 表示：**0 = 闭合，1 = 张开**。
 - 两种都有 `start()` / `stop()`（或 `with`）、`snapshot()`、`reset()`。
 - 顺序：`g.motor.clear_fault()` → 启动控制器 → `g.motor.enable()` → `set_target()` → 停止控制器。
-- 配置一律用 `for_spec(g.motor.get_spec())` 生成，只按需修改夹持力。
+- 配置一律用 `for_spec(g.motor.get_spec())` 生成。
 - 一只夹爪同时只运行一个控制器。
-
-完整示例见[在程序里控制](control.md#basic)。
 
 ## 读取状态 {#state}
 
@@ -48,9 +45,7 @@ g = t.FollowerGripper(ep.mcu_device)
 
 ## 电机底层接口 {#motor-primitives}
 
-`g.motor.submit_*` 等底层接口绕过控制器保护，**请用控制器**。
-
-下列接口改写夹爪或电机配置，**须技术支持指导**：
+`g.motor.submit_*` 等底层接口绕过控制器保护，**请用控制器**。下列接口改写夹爪或电机配置，**须技术支持指导**：
 `set_model()`、`set_startup_limit_torque()`、`switch_protocol()`、`set_can_id()`、`set_private_param()`、
 `set_zero()`、`set_gripper_config()`、`set_envelope()`、`set_auto_cal_config()`、`set_motor_fw_version()`。
 
@@ -60,7 +55,7 @@ g = t.FollowerGripper(ep.mcu_device)
 
 ## 示例脚本 {#examples}
 
-脚本位于 `python/examples/`，在 SDK 源码目录（数采仓库 `third_party/taccap-gripper` 或单独安装的 `TacCap-Gripper`）运行。夹爪用 `left`、`right` 或完整序列号指定，只接一只可省略；参数见 `--help`。
+脚本位于 SDK 源码目录的 `python/examples/`，夹爪用 `left`、`right` 或完整序列号指定，参数见 `--help`。
 
 !!! warning "运行示例前"
     先完成[准备与自检](setup.md)并阅读[运动控制](control.md)的安全要求。脚本启动时会扫描设备，先停止运行中的控制或数采程序。
@@ -68,7 +63,7 @@ g = t.FollowerGripper(ep.mcu_device)
 | 脚本 | 用途 | 影响 |
 |---|---|---|
 | `follower_status.py` | [自检](setup.md#self-check) | 只读 |
-| `gripper_console.py` | 键盘控制；`--rerun` 为[全链路检查](control.md#full-chain)（SDK 0.4.4 起） | **动电机** |
+| `gripper_console.py` | 键盘控制；`--rerun` 为[全链路检查](control.md#full-chain) | **动电机** |
 | `impedance_control.py` | 阻抗测试；查看 / 写运动安全包络 | **动电机**；`--set-envelope` 改写夹爪 |
 | `force_position_control.py` | 力位夹持测试，如 `--grasp-torque 0.6` | **动电机** |
 | `control_and_read.py` | 边控制边读状态 | **动电机** |

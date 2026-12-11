@@ -7,8 +7,6 @@ Complete [Setup and self-check](setup.md), including the [motion check](setup.md
 
 ## Keyboard control {#first-motion}
 
-Use the keyboard console for the first motion.
-
 ```bash
 python python/examples/gripper_console.py left
 ```
@@ -22,11 +20,11 @@ python python/examples/gripper_console.py left
 | `f` | Clear fault |
 | `q` or `Esc` | Quit |
 
-The default is impedance control. To grasp with a set force, add `--mode force-position --grasp-torque 0.6` (grip force in N·m, no more than 1.1).
+The default is impedance control. To grasp with a set force, add `--mode force-position --grasp-torque 0.6` (N·m, no more than 3.6).
 
 ### Full-chain check {#full-chain}
 
-From SDK 0.4.4, add `--rerun` to view all of this follower gripper's data live in [Rerun](https://rerun.io) while you open and close it from the keyboard:
+Add `--rerun` to view all of this follower gripper's data live in [Rerun](https://rerun.io):
 
 ```bash
 python python/examples/gripper_console.py left --mode force-position --rerun
@@ -36,20 +34,20 @@ python python/examples/gripper_console.py left --mode force-position --rerun
 |---|---|
 | Opening and target opening | Follows the target with no load; stops short of it when grasping |
 | Measured and commanded torque | Rise to the set grip force when grasping |
-| Controller state | Text log: `HOLDING_FORCE` while grasping, `FAULT` on a fault |
+| Controller state | `HOLDING_FORCE` while grasping, `FAULT` on a fault |
 | Wrist camera | Steady at 30Hz |
 | Visuotactile image, marker flow, resultant force | Respond when grasping, fall back after release |
 
-Before service or collection, grasp an object and check each item. The cameras and viewer open before the motor is enabled; **do not touch the gel at startup**. Other options (`--no-wrist`, `--save` and so on) match `rerun_viewer.py`; see [SDK examples → Full-chain check](../sdk/index.md#full-chain).
+Before putting the gripper into service, grasp an object and check each item. **Do not touch the gel at startup**. Other options match `rerun_viewer.py`; see [SDK examples → Full-chain check](../sdk/index.md#full-chain).
 
 ## Two control modes {#choose}
 
 | | Impedance control (default) | Force-position control |
 |---|---|---|
 | Suited to | Following an opening: teleoperation, following the leader gripper, running a policy | Grasping with a set force |
-| When blocked by an object | Presses with 1.1N·m | Presses with the set grip force and reports that it is holding |
+| When blocked by an object | Presses with 3.6N·m | Presses with the set grip force and reports that it is holding |
 
-The opening is expressed from 0 to 1: **0 = closed, 1 = open**.
+Opening: **0 = closed, 1 = open**.
 
 ## Control from a program {#basic}
 
@@ -74,17 +72,15 @@ with t.ImpedanceController(g, cfg) as c:   # stops and releases the motor automa
     time.sleep(2)
 ```
 
-For teleoperation or a policy, call `c.set_target(opening)` once per control cycle; no waiting is needed.
+For teleoperation or a policy, call `c.set_target(opening)` once per control cycle.
 
 <span id="force-position"></span>
 
 **Force-position control**
 
-Only the config and controller differ:
-
 ```python
 cfg = t.ForcePositionConfig.for_spec(g.motor.get_spec())
-cfg.grasp_torque_nm = 0.6                   # grip force, no more than 1.1 N·m
+cfg.grasp_torque_nm = 0.6                   # grip force, no more than 3.6 N·m
 
 g.motor.clear_fault()
 with t.ForcePositionController(g, cfg) as c:
@@ -96,16 +92,14 @@ with t.ForcePositionController(g, cfg) as c:
     time.sleep(2)
 ```
 
-From SDK 0.5.0: `c.set_target(opening, grip=True)` marks the target opening as the expected contact position, for grasping thin objects; start and braking acceleration are configurable for smoother motion at the endpoints.
+For thin objects, use `c.set_target(opening, grip=True)` to mark the target opening as the expected contact position.
 
 !!! danger "The gripper releases when control stops or the link drops"
-    When the controller stops (leaving the `with` block, program exit), when you press `d` / `q` in the console, or when USB disconnects, the gripper releases and **drops whatever it is holding**. Put the object somewhere safe before stopping control.
+    Leaving the `with` block, program exit, pressing `d` / `q` in the console or a USB disconnect **drops whatever the gripper is holding**. Put the object somewhere safe before stopping control.
 
 !!! warning "Holding for a long time reduces the grip force"
     The firmware reduces output as the motor heats up. For continuous holds of tens of minutes, lower the grip force to about 0.6N·m.
 
-For method signatures and state fields, see [API and examples](api.md).
-
 ## Faults and recovery {#fault}
 
-On an anomaly the controller stops and releases torque; `c.snapshot().state` becomes `FAULT` and the reason is in `c.snapshot().fault_reason`. After fixing the cause, call `g.motor.clear_fault()` then `c.reset()` to continue; if that fails, power-cycle the gripper. Common causes are in [Troubleshooting](troubleshooting.md#fault).
+On an anomaly the controller stops and releases torque; `c.snapshot().state` becomes `FAULT` and the reason is in `c.snapshot().fault_reason`. After fixing the cause, call `g.motor.clear_fault()` then `c.reset()`; if that fails, power-cycle. Common causes are in [Troubleshooting](troubleshooting.md#fault); interface details in [API and examples](api.md).

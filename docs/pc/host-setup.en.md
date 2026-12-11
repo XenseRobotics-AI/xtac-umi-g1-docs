@@ -1,11 +1,9 @@
 # Host setup
 
-Three one-time host settings, the left/right assignment rules, and starting the XenseVR PC Service.
-
 ## Required on first use {#first-use}
 
 !!! danger "All three settings are required, or the gripper may fail to connect"
-    Before a new host first connects a gripper (leader, follower or SDK only), run:
+    Before a new host first connects a gripper, run:
 
     ```bash
     sudo apt purge -y brltty                     # 1. remove brltty
@@ -17,17 +15,15 @@ Three one-time host settings, the left/right assignment rules, and starting the 
     sudo udevadm control --reload-rules && sudo udevadm trigger   # 3. keep ModemManager off
     ```
 
-    Then **log out and back in** (dialout membership applies to new sessions only), re-plug the gripper and verify each item below.
+    Then **log out and back in**, re-plug the gripper and verify each item below.
 
 ## Remove brltty {#brltty}
 
-`brltty` (Ubuntu's default braille display driver) claims `1a86` USB serial devices, so the gripper port cannot be opened. The udev rule does not stop it; remove it.
-
-Verify: `dpkg -l brltty | grep ^ii` prints nothing. Re-plug the gripper afterwards.
+Ubuntu's default braille driver `brltty` grabs the gripper serial port and must be removed. Verify: `dpkg -l brltty | grep ^ii` prints nothing.
 
 ## Serial permissions (dialout) {#31}
 
-The gripper MCU enumerates as `/dev/ttyACM*`, owned by group `dialout`. Outside that group the SDK lists the gripper but cannot open the port; `scan_grippers()` reports `role=Unknown` with an empty `firmware_sn`:
+The gripper port `/dev/ttyACM*` belongs to group `dialout`. Outside that group, `scan_grippers()` reports `role=Unknown` with an empty `firmware_sn`:
 
 ```text
 RuntimeError: No leader gripper discovered for the left side.
@@ -35,22 +31,22 @@ RuntimeError: No leader gripper discovered for the left side.
 ```
 
 !!! warning "Log in again after changing groups"
-    The current terminal keeps the old permissions. Log out and back in (or run `newgrp dialout`) and re-plug the gripper before verifying.
+    Log out and back in (or run `newgrp dialout`) and re-plug the gripper before verifying.
 
-Verify: run the [self-check command](quickstart.md#self-check); `role` is `Leader`/`Follower` and `firmware_sn` is non-empty. If `firmware_sn` stays empty after fixing permissions, do not infer the firmware version from it; see [Troubleshooting](troubleshooting.md).
+Verify: run the [self-check command](quickstart.md#self-check); `role` is `Leader`/`Follower` and `firmware_sn` is non-empty. If it stays empty, see [Troubleshooting](troubleshooting.md).
 
 ## Stop ModemManager grabbing the port (udev) {#32}
 
-The gripper MCU is a CH343 USB-serial device (`1a86:55d2`, CDC-ACM). On every hot-plug, ModemManager (the default cellular-modem service on Ubuntu/GNOME) probes the new port and holds it for a few seconds, so connecting fails:
+On every hot-plug, ModemManager holds the gripper port for a few seconds, so connecting fails:
 
 ```text
 IoError: SerialBus: open(/dev/serial/by-id/usb-1a86_USB_Dual_Serial_..-if02): Device or resource busy
 ```
 
-- **Symptom**: the first launch works; relaunching right after changing ports reports busy. Unrelated to tactile, camera or bandwidth.
+- **Symptom**: the first launch works; relaunching right after changing ports reports busy.
 - **Stopgap**: wait about 3s after plugging in before launching.
-- **Permanent fix**: the udev rule [above](#first-use); real modems are unaffected. The [Docker image](install.md#docker)'s `install_customer.sh` already installs it.
-- **Revert**: delete the rule file and reload. A dedicated host without a cellular module can also run `sudo systemctl disable --now ModemManager`.
+- **Permanent fix**: the udev rule [above](#first-use) (already installed by `install_customer.sh` in the [Docker image](install.md#docker)).
+- **Revert**: delete the rule file and reload. A host without a cellular module can also run `sudo systemctl disable --now ModemManager`.
 
 Verify:
 
@@ -61,7 +57,7 @@ mmcli -L                                                               # gripper
 
 ## Device auto-discovery and the odd-left/even-right rule {#33}
 
-All devices are assigned to `left`/`right` automatically by serial number and USB topology; no serials need to be entered.
+Devices are assigned to `left`/`right` automatically by serial number and USB topology.
 
 | Device | Grammar | Example |
 |---|---|---|
@@ -69,39 +65,38 @@ All devices are assigned to `left`/`right` automatically by serial number and US
 | Tactile | `GSPS01<batch><line><seq>` | `GSPS01A25Z0011` |
 | Camera | `XC<batch><line><seq><m\|s>` | `XCA24Z0007m` |
 
-`<seq>` is 4 digits; last digit odd → left, even → right. This applies to grippers, wrist cameras and the two fingertip tactile sensors on one gripper. `m` → leader gripper, `s` → follower gripper.
+`<seq>` last digit odd → left, even → right; `m` → leader gripper, `s` → follower gripper.
 
-- **Tactile**: maps to `{side}_tactile_{left,right}`. The two GSPS sensors on a gripper's USB hub belong to that gripper, whose side comes from its firmware SN (the side in `scan_grippers()` output), not the CH343 `mcu_serial`.
-- **Tracker**: the SN looks like `PC2310MLL3200496G`; the digit before the trailing `G` is odd-left / even-right, so this `6` is right. The headset does not show the SN; see [Reading a tracker SN](../common/pico4.md#pico-tracker-sn).
-- **Errors**: a non-conforming serial, the wrong count on a side, two fingertip sensors on one side, two grippers claiming one tactile side, or a tactile hub with no gripper all fail immediately, naming the hub/serial. Duplicates are reported before gaps; if a side is empty, check the other side for an extra device first.
+- **Tactile**: maps to `{side}_tactile_{left,right}` and belongs to the gripper on the same USB hub, taking its side.
+- **Tracker**: odd/even by the digit before the trailing `G`, so `PC2310MLL3200496G` is right. [Reading a tracker SN](../common/pico4.md#pico-tracker-sn).
+- **Errors**: a non-conforming serial, the wrong count on a side, or a tactile ownership conflict fails immediately, naming the hub/serial. If a side is empty, check whether the other side has an extra device.
 
 ### USB bandwidth budget {#usb-budget}
 
-If a camera will not open, check bandwidth first. Each UVC camera reserves a share of isochronous bandwidth: a USB 2.0 bus has 480 Mbit/s, about 384 Mbit/s of it for isochronous transfers. A bimanual setup has six cameras (four tactile + two wrist cameras), plus the laptop's built-in webcam.
+If a camera will not open, check bandwidth first. A bimanual setup has six USB 2.0 cameras (four tactile + two wrist), and each USB 2.0 bus has about 384 Mbit/s available.
 
 ```bash
 lsusb -t
 ```
 
-- **Count cameras**: each `480M` `root_hub` is one budget. Three per bus on two buses is comfortable; six on one bus must be tested.
-- **USB 3 ports**: tactile sensors and wrist cameras are USB 2.0 devices, so a blue USB 3 port still uses that controller's USB 2.0 bus. Splitting requires another host controller (Thunderbolt / USB4 docks have one; plain hubs do not).
-- **Error**: `Not enough bandwidth for altsetting N` in the kernel log; diagnosis in [Troubleshooting · Not enough USB bandwidth](troubleshooting.md#usb-bandwidth).
+- **Allocation**: each `480M` `root_hub` is one bus. Three per bus on two buses is comfortable; six on one bus must be tested.
+- **USB 3 ports**: add no bandwidth. Splitting requires another host controller (e.g. a Thunderbolt / USB4 dock; a plain hub does not help).
+- **Error**: `Not enough bandwidth for altsetting N` in the kernel log; see [Troubleshooting · Not enough USB bandwidth](troubleshooting.md#usb-bandwidth).
 
 ## Start the XenseVR PC Service {#35}
 
-Collection reads tracker poses from the XenseVR PC Service (RoboticsService) daemon. Headset and tracker setup: [Pico4 headset and tracker setup](../common/pico4.md).
+Collection reads tracker poses from the XenseVR PC Service; start it before each session. Headset setup: [Pico4 headset and tracker setup](../common/pico4.md).
 
 ```bash
 /opt/apps/roboticsservice/runService.sh
 ```
 
 - **Docker**: the [Docker image](install.md#docker) starts the service automatically; set `START_XENSEVR_SERVICE=0` if you do not use trackers.
-- **Naming**: the headset app is **XTac UMI XR**; the host service is **XenseVR PC Service**. The package `XenseVR-PC-Service_<version>_amd64.deb` installs into `/opt/apps/roboticsservice/`, and the Python package is `xensevr_pc_service_sdk`.
-- **Single instance**: starting a second one fails or conflicts.
-- **Data**: collection uses the service's tracker poses (identified by `sn`) and head pose (paired with the [headset's stereo frames](recording.md#56)).
-- **Headset frames**: they share one connection with the trackers; if the service is down, neither works. Headset frames need service v0.2.0 or later (see [You must upgrade to the latest versions](versions.md#required)); tracker-only use works with any version.
-- **Demos**: `ConsoleDemo` / `RobotDemoQt` in the service directory confirm the headset is discovered and tracking data is valid (same runtime environment as the service required).
+- **Install**: `XenseVR-PC-Service_<version>_amd64.deb` installs into `/opt/apps/roboticsservice/`.
+- **Single instance**: run only one.
+- **[Headset frames](recording.md#56)**: share this service with the trackers and need service v0.2.0 or later (see [You must upgrade to the latest versions](versions.md#required)).
+- **Diagnostics**: `ConsoleDemo` / `RobotDemoQt` in the service directory confirm the headset and tracking data are working.
 
 ## Power-on sequence {#36}
 
-Follow [Quickstart · Power on and connect](quickstart.md#power-on). For a bimanual setup, check the [USB bandwidth budget](#usb-budget) before plugging in.
+Follow [Quickstart · Power on and connect](quickstart.md#power-on). For a bimanual setup, check the [USB bandwidth budget](#usb-budget) first.

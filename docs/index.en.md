@@ -68,10 +68,10 @@ hide:
 
 <div class="tc-feature__text" markdown>
 
-- **Visuotactile fusion**: tri-color fingertip sensors capture contact location, grasp stability and slip
-- **Close to the hand**: the wearable leader handles grasping, insertion and thin-part picking
+- **Visuotactile fusion**: contact location, grasp stability and slip
+- **Close to the hand**: grasping, insertion and thin-part picking
 - **Precise sync**: 5ms multi-device time sync, < 3mm positioning
-- **Open formats**: LeRobot / MCAP output, compatible with mainstream data ecosystems
+- **Open formats**: LeRobot / MCAP, compatible with mainstream data ecosystems
 
 [More highlights](product/g1.md#highlights){ .md-button .md-button--primary }
 
@@ -81,7 +81,7 @@ hide:
 
 ## Two editions for different settings
 
-Both editions use the same grippers and headset and produce the same data. The Developer Kit's collection software and gripper SDK are open source under Apache-2.0; see [Developer Kit open-source repositories](pc/index.md#repos).
+Same hardware, same data. The Developer Kit is open source under Apache-2.0; see [Developer Kit open-source repositories](pc/index.md#repos).
 
 <div class="grid cards xu-cards" markdown>
 
@@ -93,7 +93,7 @@ Both editions use the same grippers and headset and produce the same data. The D
 
     ---
 
-    - The backpack runs all collection; no computer needed
+    - No computer needed
     - A tablet browser is the console; gripper buttons start and stop recording
     - Worn by one person; suited to field work and long sessions
     - One-click upload to ModelScope, as MCAP or LeRobotDataset v3
@@ -115,7 +115,7 @@ Both editions use the same grippers and headset and produce the same data. The D
 
     - Grippers and headset connect directly to your workstation
     - Built on open-source LeRobot; recording produces a LeRobotDataset
-    - Open-source collection software and gripper SDK, open to customization
+    - Open-source collection software and gripper SDK
     - Supports the follower gripper for executing and replaying motions on a robot
 
     For research and algorithm teams with their own training pipelines
@@ -160,7 +160,7 @@ Visuotactile manipulation data collected with XTac UMI G1, in LeRobotDataset v3 
 
 - **150+ tasks** in 20 task families across office, home and workbench scenes
 - **75,000+ demonstrations**: 1,400+ hours, 150M+ frames
-- **Two-handed touch**: four tactile streams, two wrist views and gripper poses per frame; a subset adds the headset stereo views and head pose
+- **Two-handed touch**: four tactile streams, two wrist views and gripper poses; some tasks add headset views and head pose
 
 Downloads require an access request on Hugging Face (approved automatically); 13 [samples](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7) need no request and are available for preview.
 

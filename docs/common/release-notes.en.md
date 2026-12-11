@@ -4,24 +4,28 @@ Matching software and main changes for each documentation version. Software chan
 
 ## v0.1.5 (2026-12-11) {#v015}
 
-Matching: Collector 0.5.4, XR 0.4.9, SDK 0.5.1 (EL05 follower, firmware 1.3.1) / 0.5.2 (RS00 follower, firmware 1.3.3), collection v0.1.6.
+Matching: Collector 0.5.4, XR 0.4.9, SDK 0.5.2 (firmware 1.3.3), collection v0.1.6.
 
-- Backpack Kit updated to Collector 0.5.4, with [highlights for 0.5.1–0.5.4](../backpack/versions.md#history); XHE recordings use format 0.3, named `.g1.xhe.mcap` on the device and `.xhe.mcap` when downloaded or uploaded.
+- Backpack Kit updated to Collector 0.5.4 ([0.5.1–0.5.4 highlights](../backpack/versions.md#history)); XHE recordings use format 0.3: `.g1.xhe.mcap` on the device, `.xhe.mcap` when downloaded or uploaded.
 - Upload configuration covers the S3 addressing style and per-device COS directories; the diagnostics package includes logs from the two previous boots.
 - The Backpack Kit records the gripper IMU at 200Hz (leader firmware 1.3.0 or later); XHE projects can record H.264 encoded by the headset (needs XTac UMI XR 0.4.9).
-- The FAQ's xhe undistortion notes and OpenCV script follow the XHE 0.3 storage layout; the script also reads 0.1 and 0.2 recordings.
+- The FAQ's xhe undistortion script follows the XHE 0.3 storage layout and also reads 0.1 and 0.2 recordings.
 - Troubleshooting adds entries on unavailable WebGL, the COS factory SN and S3 bucket names.
-- Gripper models follow XTac-UMI-Description v0.4.0: new RS00 follower (separate left and right models; teleoperation must compensate its offset from the leader), with EL05 still supported as the earlier model; the follower pages give the matching versions per model; wrist camera origin (lens optical centre) documented; see [Gripper models](coordinates.md#gripper-model).
+- Gripper models follow XTac-UMI-Description v0.4.0: RS00 follower (separate left and right models; its offset from the leader is compensated in teleoperation); wrist camera origin (lens optical centre) documented; see [Gripper models](coordinates.md#gripper-model).
+- Backpack Kit gripper firmware baseline moves to 1.3.3; Developer Kit moves to SDK 0.5.2 / firmware 1.3.3, with submodule upgrade steps added.
+- Native tactile frame rate unified at 60Hz.
+- Recommended backpack access changed to hotspot first.
+- Text trimmed across the site.
 
 ## v0.1.4 (2026-11-30) {#v014}
 
 Matching: Collector 0.5.0, XR 0.4.6, SDK 0.5.1 (firmware 1.3.1), collection v0.1.6.
 
 - New: [XHE data format](../backpack/xhe-format.md) and [FAQ](../product/faq.md).
-- Backpack Kit updated to Collector 0.5.0: XHE recording by default, 1080p wrist images, finalization checks, automatic upload; no rollback to 0.4.7. Instructions checked against 0.5.0; export, upload and the V1 training MCAP format added.
+- Backpack Kit updated to Collector 0.5.0: XHE recording by default, 1080p wrist images, finalization checks, automatic upload; no rollback to 0.4.7. Export, upload and the V1 training MCAP format added.
 - Gripper firmware requirement unified at 1.3.1 or later; Pico OS must be 5.15.8 or later and XTac UMI XR 0.4.6 or later.
 - SDK 0.5.0 / 0.5.1 migration notes; Developer Kit visuotactile images no longer mirrored; the follower gripper chapter split into four pages.
-- Pages checked against XHE spec 0.2: visuotactile images are the 700×400 rectified on the device, and XHE poses are recorded in the recording-time world frame; glossary adds XHE and V1; the live view documents left / right gripper colors.
+- Checked against XHE spec 0.2: visuotactile images are the 700×400 rectified on the device, and XHE poses are recorded in the recording-time world frame; glossary adds XHE and V1; the live view documents left / right gripper colors.
 - TacVerse figures updated; visuotactile rate (60Hz) and follower IMU corrected.
 
 ## v0.1.3 (2026-11-10) {#v013}

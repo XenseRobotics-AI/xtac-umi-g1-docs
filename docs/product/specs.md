@@ -1,6 +1,6 @@
 # 技术参数
 
-接线见[夹爪连接与序列号](../common/gripper.md)，配置选择见[产品线与配置对比](editions.md)。
+接线见[夹爪连接与序列号](../common/gripper.md)，配置对比见[产品线与配置对比](editions.md)。
 
 ## 主夹爪 {#specs}
 
@@ -13,14 +13,14 @@
 | 开合行程 | 0–150mm（每台以标定结果为准） |
 | 视触觉传感器 | 2 个（左右指各一），见[视触觉传感器](#sensor) |
 | 腕部鱼眼相机 | 视场角 190°，支持 640×480 和 1920×1080，均为 30fps |
-| IMU | 9 轴：加速度与角速度（6 轴）最高 1125Hz，磁力计 100Hz（固件 1.3.1），见 [SDK](../sdk/index.md#migrate)；背包版录制 200Hz（主夹爪固件 1.3.0 及以上，更低版本 100Hz） |
+| IMU | 9 轴：加速度与角速度最高 1125Hz、磁力计 100Hz（固件 1.3.1 起，经 [SDK](../sdk/index.md#migrate)）；背包版录制 200Hz（固件 1.3.0 起） |
 | 开合编码器 | 100Hz |
 | 接口与供电 | USB Type-C（锁紧接头），DC 5V / 500mA 总线供电，无内置电池 |
 | 工作温度 | 0–50°C |
 
 ### 视触觉传感器 {#sensor}
 
-指尖为千觉 GS-PS 视触觉传感器，见[产品页](https://www.xenserobotics.com/product/367/detail/23)。
+千觉 GS-PS 视触觉传感器，见[产品页](https://www.xenserobotics.com/product/367/detail/23)。
 
 | 参数 | 规格 |
 |---|---|
@@ -34,26 +34,22 @@
 | 变形场精度 | 0.1mm |
 | 感知模态 | 三维形貌、六维合力、三维分布力、滑移检测 |
 
-录制帧率：背包版 XHE 记录采集端矫正、校色后的 700×400 图像，60fps；PC 版默认 30fps。
+背包版 XHE 录制矫正、校色后的 700×400 图像，60fps；对齐后的 LeRobot 数据集为 30fps。
 
 ## 从夹爪 {#follower}
 
-从夹爪有 **RS00**（当前款）和 **EL05**（早期款，继续支持）两款，区别在指部电机及配套 SDK 与固件。
-
-| 参数 | RS00 从夹爪（当前款） | EL05 从夹爪（早期款） |
-|---|---|---|
-| 结构 | 二指夹爪，装在机器人末端 | 同左 |
-| 外形尺寸 | 比 EL05 款略长，见[夹爪模型](../common/coordinates.md#gripper-model) | 200 × 157 × 111mm（长 × 宽 × 高），见下图 |
-| 电机 | RobStride RS00 | RobStride EL05 |
-| 持续堵转力矩 | 3.6N·m | 1.1N·m |
-| 左右 | 左右两只是不同型号（齿轮镜像安装） | 左右通用 |
-| 开合角度 | 0–70° | 同左 |
-| 控制方式 | 阻抗控制（默认）、力位控制 | 同左 |
-| 接口与供电 | USB Type-C 通信 + 24V 电源适配器（24V 2.5A） | 同左 |
-| 配套 SDK 与夹爪固件 | TacCap-Gripper SDK 0.5.2，固件 1.3.3 | TacCap-Gripper SDK 0.5.1，固件 1.3.1 |
-| 工作温度 | 0–50°C | 同左 |
-
-![EL05 从夹爪外形尺寸（mm）](../assets/product/follower-dimensions.webp){ width="760" }
+| 参数 | 规格 |
+|---|---|
+| 结构 | 二指夹爪，装在机器人末端 |
+| 外形尺寸 | 见[夹爪模型](../common/coordinates.md#gripper-model) |
+| 电机 | RobStride RS00 |
+| 持续堵转力矩 | 3.6N·m |
+| 左右 | 左右为不同型号（齿轮镜像安装） |
+| 开合角度 | 0–70° |
+| 控制方式 | 阻抗控制（默认）、力位控制 |
+| 接口与供电 | USB Type-C 通信 + 24V 电源适配器（24V 2.5A） |
+| 配套 SDK 与夹爪固件 | TacCap-Gripper SDK 0.5.2，固件 1.3.3 |
+| 工作温度 | 0–50°C |
 
 使用见[从夹爪](../follower/index.md)；法兰接口、坐标系与三维模型见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)。
 
@@ -62,7 +58,7 @@
 | 参数 | 规格 |
 |---|---|
 | 位姿来源 | Pico4 Ultra 企业版头显 + 运动追踪器，6-DoF |
-| 位姿上报 | [XTac UMI XR](../common/pico4.md#pico-app)（0.4.6 及以上）向采集单元发送头显与追踪器位姿 |
+| 位姿上报 | [XTac UMI XR](../common/pico4.md#pico-app)（0.4.6 及以上） |
 | 头显图像规格（自 Collector 0.5.0 起） | 双目（每眼）：1280×960 @ 30fps<br>右眼单目：1920×1440 @ 30fps |
 | 空间定位精度 | < 3mm |
 | 多设备时间同步 | 5ms |
@@ -75,15 +71,15 @@
 | 参数 | 规格 |
 |---|---|
 | 处理器 | RK3588 |
-| 存储 | eMMC 系统盘 + 1TB NVMe 数据盘，录制与导出都存在数据盘 |
-| 满盘规则 | 自 Collector 0.5.0 起，录制盘占用达到 70% 时禁止新录制 |
-| 导出数据量 | 导出的 LeRobot 数据集约 0.5GB/小时 |
+| 存储 | eMMC 系统盘 + 1TB NVMe 数据盘（录制与导出） |
+| 满盘规则 | 数据盘占用达 70% 时禁止新录制 |
+| 导出数据量 | LeRobot 数据集约 0.5GB/小时 |
 | 供电 | 12V 3A 电源适配器，或 20000mAh 充电宝经 12V PD 电源线供电 |
 | 功耗 | 约 20W |
 | 充电宝续航 | 约 3–3.5 小时 |
 | 网络 | 有线网口；WiFi（5GHz）；自带 5GHz 热点 |
-| 接口 | `UMI-L` / `UMI-R` 接主夹爪，`PICO` 接头显，`DC IN` 供电，`HOST1` / `HOST2` USB 主机口，另有网口、TF 卡槽、`HDMI`、耳机口，见[接口说明](../backpack/unbox-connect.md#ports) |
+| 接口 | `UMI-L` / `UMI-R`（主夹爪）、`PICO`（头显）、`DC IN`、`HOST1` / `HOST2`（USB）、网口、TF 卡槽、`HDMI`、耳机口，见[接口说明](../backpack/unbox-connect.md#ports) |
 | 工作温度 | 0–40°C |
-| 使用环境 | 室内使用；无防水设计，避免淋雨、溅水与多尘环境 |
+| 使用环境 | 室内；不防水，避免淋雨、溅水与多尘 |
 
-机身标签（序列号、热点名与密码）见[认机看标签](../backpack/network.md#label)。
+标签说明见[认机看标签](../backpack/network.md#label)。

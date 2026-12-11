@@ -51,7 +51,7 @@ hide:
 
 **5ms 同步** 定位精度 < 3mm
 
-**MCAP · LeRobot v3** 原始与训练格式
+**MCAP · LeRobotDataset v3** 原始与训练格式
 
 </div>
 
@@ -67,10 +67,10 @@ hide:
 
 <div class="tc-feature__text" markdown>
 
-- **视触融合**：指尖三色光视触觉，记录接触位置、夹取稳定性与物体滑移趋势
-- **贴近人手**：穿戴式主夹爪，胜任抓取、插拔与薄片夹取
+- **视触融合**：记录接触位置、夹取稳定性与滑移趋势
+- **贴近人手**：胜任抓取、插拔与薄片夹取
 - **精确同步**：多设备时间同步 5ms，空间定位 < 3mm
-- **开放格式**：输出 LeRobot / MCAP 格式，兼容主流数据生态
+- **开放格式**：LeRobot / MCAP，兼容主流数据生态
 
 [了解产品亮点](product/g1.md#highlights){ .md-button .md-button--primary }
 
@@ -80,7 +80,7 @@ hide:
 
 ## 两种配置，按场景选择
 
-两种配置使用同一套夹爪与头显，数据定义一致。PC 版采集软件与夹爪 SDK 以 Apache-2.0 开源，见 [PC 版开源仓库](pc/index.md#repos)。
+两种配置硬件相同、数据一致。PC 版以 Apache-2.0 开源，见 [PC 版开源仓库](pc/index.md#repos)。
 
 <div class="grid cards xu-cards" markdown>
 
@@ -92,7 +92,7 @@ hide:
 
     ---
 
-    - 背包完成全部采集计算，无需电脑
+    - 无需电脑
     - 平板浏览器作控制台，夹爪按键启停录制
     - 单人背负，适合现场与长时间采集
     - 一键上传 ModelScope，支持 MCAP 与 LeRobotDataset v3
@@ -114,7 +114,7 @@ hide:
 
     - 夹爪与头显直连您的工作站
     - 基于开源 LeRobot，录制直接生成 LeRobotDataset
-    - 采集软件与夹爪 SDK 开源，可二次开发
+    - 采集软件与夹爪 SDK 开源
     - 支持从夹爪，在机器人上执行与回放动作
 
     适用于自建训练流程的科研与算法团队
@@ -159,7 +159,7 @@ XTac UMI G1 采集的视触觉操作数据，LeRobotDataset v3 格式，CC BY-SA
 
 - **150+ 个任务**：办公、家庭、工作台三类场景，共 20 个任务族
 - **75,000+ 条人类示范**：共 1,400+ 小时、1.5 亿+ 帧
-- **双手视触觉**：每帧含四路触觉、两路腕部画面与夹爪位姿；部分任务含头显画面与头部位姿
+- **双手视触觉**：四路触觉、两路腕部画面与夹爪位姿；部分任务含头显画面与头部位姿
 
 下载需在 Hugging Face 提交访问申请（自动通过）；13 个[样例](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)免申请，可先预览。
 

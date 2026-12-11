@@ -4,21 +4,20 @@
 
 ## 版本基线 {#baseline}
 
-按 XTac UMI Collector 0.5.4 配套。升级任一组件后对照此表核对。
+按 XTac UMI Collector 0.5.4 配套，升级任一组件后对照核对。
 
 | 组件 | 版本与兼容要求 | 在哪看 / 怎么升 |
 |---|---|---|
-| 平板 OS（REDMI Pad 2 SE） | 建议 3.0.303 及以上 | 平板 设置 → 我的设备；随系统更新 |
+| 平板 OS（REDMI Pad 2 SE） | 建议 3.0.303 及以上 | 平板 设置 → 我的设备 |
 | 数采背包 OS 固件 | RK3588 V1.2.3 | 出厂预装，见[系统镜像](#system-image) |
-| XTac UMI Collector（采集单元） | 0.5.4 | 控制台 系统 → [设备信息](system.md#device-info)；升级见[导入升级包](#bundle) |
+| XTac UMI Collector（采集单元） | 0.5.4 | 控制台 系统 → [设备信息](system.md#device-info)；见[导入升级包](#bundle) |
 | Pico OS | **5.15.8** 及以上（必须） | 头显 设置 → 通用 → 关于；见 [Pico4 头显与追踪器](../common/pico4.md#pico-system) |
-| XTac UMI XR（头显应用） | **0.4.6** 及以上（自 Collector 0.5.0 起的头显功能需要）；XHE 项目的头显直出 H.264 需 **0.4.9** 及以上 | 头显应用库；见[安装或升级 XTac UMI XR](../common/pico4.md#pico-app) |
+| XTac UMI XR（头显应用） | **0.4.6** 及以上；XHE 项目头显直出 H.264 需 **0.4.9** 及以上 | 头显应用库；见[安装或升级 XTac UMI XR](../common/pico4.md#pico-app) |
 | 主夹爪固件 | **1.3.3** 及以上 | 控制台 系统 → [设备信息](system.md#device-info)；见[夹爪固件](#gripper-firmware) |
 | 从夹爪固件 | **1.3.3** 及以上 | 见[从夹爪固件](../follower/firmware.md#check-version) |
 
-- 夹爪固件低于 1.3.3 时，先按[夹爪固件](#gripper-firmware)升级。
 - 1920×1080 腕部采集需要对应分辨率的鱼眼标定。
-- Collector 与背包系统版本分别管理。PC 版见[配套要求](../pc/versions.md#required)。
+- PC 版见[配套要求](../pc/versions.md#required)。
 
 ## 升级 {#upgrade}
 
@@ -27,179 +26,163 @@
 | 更新对象 | 文件 | 操作入口 |
 |---|---|---|
 | Collector 应用（采集软件与控制台） | `.tar.zst` 升级包 | 系统 → 系统更新，见[导入升级包](#bundle) |
-| 数采背包系统 | `.img` 系统镜像 | 联系技术支持，在指导下刷写，见[系统镜像](#system-image) |
+| 数采背包系统 | `.img` 系统镜像 | 联系技术支持，见[系统镜像](#system-image) |
 | 夹爪固件 | `.bin` 固件 | 系统 → 夹爪配置，见[夹爪固件](#gripper-firmware) |
 
 ![系统更新页](../assets/backpack/update.webp)
 
 ### 升级顺序 {#order}
 
-1. 停止录制，按[导入升级包](#bundle)的要求上传或导出全部录制并检查副本。
-2. 对照[版本基线](#baseline)核对夹爪固件，低于要求时先[升级](#gripper-firmware)，断电重启后复查版本。采用 1080p 腕部采集前核对 1920×1080 标定。
-3. [导入 Collector 0.5.4 OTA 包](#bundle)。纳管模式需同步升级 Core，先向技术支持确认配套版本。直接调用设备 API 的下游在升级前检查[接口变更](#api-compatibility)。
+1. 停止录制，上传或导出全部录制并检查副本。
+2. 对照[版本基线](#baseline)核对夹爪固件，低于要求时先[升级](#gripper-firmware)。
+3. [导入 Collector 0.5.4 OTA 包](#bundle)。纳管模式需同步升级 Core，先向技术支持确认版本；直接调用设备 API 的下游先检查[接口变更](#api-compatibility)。
 
 旧客户端传入的 `v2` 格式名称映射为 XHE。
 
 ### 导入升级包 {#bundle}
 
 !!! danger "升级前务必上传或导出全部录制数据"
-    将数据保存到设备外，确认副本可读且覆盖全部录制。升级至 0.5.4 后不支持降级，旧版本无法读取新版生成的数据与缓存。从 0.4.7 及更早版本升级时，导出缓存会在首次导出时重新生成。
+    将数据保存到设备外并确认副本可读。升级至 0.5.4 后不能降级，旧版本无法读取新版数据。
 
 <!-- TODO: 0.5.4 OTA 包文件名、大小、SHA256 与发布日期 -->
-向[技术支持](../common/reference.md#support)获取 aarch64 OTA 包。
-
-此 OTA 仅更新 Collector 应用，RK3588 系统保持 V1.2.3，无需刷写整机镜像。现有项目保留原设置；新项目默认 XHE，需要 Training MCAP 或 LeRobot 时在[新建项目](monitor-record.md#project-task)时选 V1。
+向[技术支持](../common/reference.md#support)获取 aarch64 OTA 包。此包仅更新 Collector 应用，RK3588 系统保持 V1.2.3。新项目默认 XHE，需要 Training MCAP 或 LeRobot 时[新建项目](monitor-record.md#project-task)选 V1。
 
 1. 停止录制并完成备份。
-2. 控制台 系统 → 系统更新，点击「上传固件包」，选择 `.tar.zst` 文件，点击「上传并校验」。
-3. 校验通过后，在「待应用版本」卡核对版本为 0.5.4。
-4. 点击「应用更新并重启」并确认。服务重启后提示「更新已应用」即完成；等待超时则刷新页面。
-5. 在[设备信息](system.md#device-info)确认版本和构建时间，用短样本检查录制、回放及所需的导出流程。
+2. 系统 → 系统更新，点击「上传固件包」，选择 `.tar.zst` 文件，点击「上传并校验」。
+3. 在「待应用版本」卡核对版本为 0.5.4。
+4. 点击「应用更新并重启」并确认，提示「更新已应用」即完成；超时则刷新页面。
+5. 在[设备信息](system.md#device-info)确认版本，用短样本检查录制、回放和导出。
 
-校验未通过时，设备拒绝该包，在「上次错误」中说明原因，继续运行当前版本。检查文件完整性、版本及升级路径。
+校验未通过时设备拒绝该包，原因见「上次错误」，当前版本照常运行。
 
 ### 回滚 {#rollback}
 
-- Collector OTA 安装失败时，应用自动回滚到升级前的可运行版本。自动回滚仅适用于应用 OTA。持续无法访问时见[升级故障排查](troubleshooting.md#update)。
-- 成功升级到 0.5.4 后不支持主动降级：0.4.7 起无手动回滚入口，低于当前版本的升级包会被拒绝。0.4.6 及更早版本的历史入口只能回退一个版本，未升级过的出厂设备没有上一版本。
+- OTA 安装失败时应用自动回滚到升级前版本。持续无法访问见[升级故障排查](troubleshooting.md#update)。
+- 无手动回滚入口，低于当前版本的升级包会被拒绝。
 
 ### 背包系统镜像 {#system-image}
 
-背包系统保持 **V1.2.3**。随 Collector 0.4.7 交付的 V1.2.3 镜像用于 XENSE-3588Q 整机刷写（含启动与系统分区）。升级 Collector 0.5.4 使用[应用 OTA](#bundle)。
+背包系统保持 **V1.2.3**，升级 Collector 用[应用 OTA](#bundle)，无需刷镜像。整机镜像（`.img`，适用 XENSE-3588Q）向技术支持获取并在指导下刷写。
 
-- 镜像为 `.img` 文件，向技术支持获取并在指导下刷写。控制台「上传固件包」只接受 `.tar.zst`，**不要在该入口上传 `.img`**。
-- 刷写前将需保留的录制与导出数据下载或上传到设备外并确认可用，与技术支持确认配置备份与恢复安排；应用升级的数据保留与自动回退不适用于镜像刷写。
+- 控制台「上传固件包」只接受 `.tar.zst`，**不要在该入口上传 `.img`**。
+- 刷写前将数据备份到设备外；镜像刷写不保留数据，也不能自动回退。
 
 ### 夹爪固件 {#gripper-firmware}
 
-在 系统 → [夹爪配置](system.md#gripper) 页下方「夹爪固件升级」中刷写，无需电脑。固件文件及是否需要升级见 PC 版[固件 OTA 升级](../pc/versions.md#ota)。
+在 系统 → [夹爪配置](system.md#gripper) 页下方「夹爪固件升级」中刷写，无需电脑。固件文件见 PC 版[固件 OTA 升级](../pc/versions.md#ota)。
 
 1. 停止录制，确认没有进行中的开合标定。
 2. 选择目标夹爪（左 / 右）和 `.bin` 文件，点击「上传并刷写」并确认。
 3. 提示「固件已刷写完成，设备正在重启」后，待夹爪重启，**重新拔插主夹爪 USB 线**，否则可能丢失数据。
-4. 在[设备信息](system.md#device-info)核对固件版本；标定卡显示「未标定」时在[夹爪配置](system.md#gripper)重新标定。
+4. 在[设备信息](system.md#device-info)核对版本；显示「未标定」时在[夹爪配置](system.md#gripper)重新标定。
 
 从夹爪按[独立升级流程](../follower/firmware.md#mcu-ota)操作，刷写后重新拔插 24V 电源线，无需拔插 USB。
 
-主夹爪固件 1.3.0 及以上时，背包记录的夹爪 IMU 为 200Hz（更低版本为 100Hz）；1.3.2 起同时输出芯片原始计数，快速转动时角速度不再假跳变。见[技术参数](../product/specs.md#specs)。
-
-刷写中可点击「中止」；刷写失败可重新刷写，不会损坏夹爪。
+主夹爪固件 1.3.0 起 IMU 为 200Hz（此前 100Hz），见[技术参数](../product/specs.md#specs)。刷写可「中止」，失败可重刷，不会损坏夹爪。
 
 !!! danger "按主从角色选择固件，刷写中不要断电"
     主夹爪（SN 末位为 `m`）用 `tc-gu-01-master-<版本>.bin`（如 `tc-gu-01-master-1.3.3.bin`），从夹爪（SN 末位为 `s`）用 `tc-gu-01-slave-<版本>.bin`，与左右无关。选错固件会导致夹爪无法启动，需返厂恢复；写入中断电或拔线也会损坏固件。
 
 ## 各版本要点 {#history}
 
-此处只列近期版本；更早版本的更新内容会在升级后首次进入控制台时显示。
+只列近期版本；更早版本的内容在升级后首次进入控制台时显示。
 
 ### 0.5.4（2026-12-10） {#v054}
 
 **固件要求**：主、从夹爪固件须为 **1.3.3 或更高版本**，升级 Collector 前先刷好，见[版本基线](#baseline)。
 
-相对 0.5.3 的变化：
-
-1. **XHE 0.3 与文件名**：录制改用 XHE 0.3。设备上的文件名为 `<录制编号>.g1.xhe.mcap`（带产品标签），下载或上传时仍为 `<录制编号>.xhe.mcap`。旧录制仍可回放和导出。下游工具需支持 0.3，见 [XHE 数据格式](xhe-format.md)。
-2. **时间戳更准**：夹爪、头显位姿和相机数据按实际到达时间记录，并记录各设备时钟到主机时钟的换算关系；USB 相机帧间隔抖动基本消除。腕部和视触觉相机时间戳统一为曝光中点，与头显相机一致。
-3. **录制内容**：记录每路相机的成像参数，如曝光与白平衡。
-4. **头显直出**：XHE 项目的头显画面可由头显编码为 H.264 并原样保存；需要 XTac UMI XR 0.4.9 及以上，先升级背包再升级头显应用；0.5.4 只开放 H.264，不开放头显 H.265；旧版头显应用及 V1 项目仍由背包编码。
-5. **预览与丢帧**：修复录制和上传时相机预览同时卡顿的问题；此前该卡顿还会导致录制丢帧且停录时不提示。
-6. **3D 显示**：浏览器不支持 WebGL 时，3D 视图只显示提示，其余功能照常；此前整页空白。
-7. **COS 按设备分目录**：腾讯云 COS 上传可按设备分目录，路径为 `桶 / 路径（可留空）/ 项目名 / 出厂 SN / 模式前缀-任务名-日期 /`。新建配置默认开启，升级前已有的配置保持原目录。读不到出厂 SN 的设备拒绝上传。见[上传配置](system.md#upload)。
+1. **XHE 0.3**：设备上文件名为 `<录制编号>.g1.xhe.mcap`，下载或上传时为 `<录制编号>.xhe.mcap`。下游工具需支持 0.3，见 [XHE 数据格式](xhe-format.md)。
+2. **时间戳更准**：按实际到达时间记录并保存设备时钟换算；腕部与视触觉时间戳统一为曝光中点。
+3. **录制内容**：记录每路相机的曝光、白平衡等参数。
+4. **头显直出**：XHE 项目的头显画面可由头显编码 H.264 原样保存，需 XTac UMI XR 0.4.9 及以上（先升级背包）；不开放头显 H.265。
+5. **预览与丢帧**：修复录制和上传时预览卡顿及其导致的丢帧。
+6. **3D 显示**：浏览器不支持 WebGL 时只有 3D 视图显示提示。
+7. **COS 按设备分目录**：路径为 `桶 / 路径（可留空）/ 项目名 / 出厂 SN / 模式前缀-任务名-日期 /`，新建配置默认开启；读不到出厂 SN 时拒绝上传。见[上传配置](system.md#upload)。
 
 ### 0.5.3（2026-12-02） {#v053}
 
-相对 0.5.2 的变化：
-
-1. **XHE 0.2**：`.xhe.mcap` 改用 XHE 0.2，与数据平台新版规范一致。旧录制仍可回放和导出；下游工具需支持 0.2，见 [XHE 数据格式](xhe-format.md)。
-2. **头显去畸变内参**：头显使用去畸变画面时，录制中的相机内参改为正确顺序；此前在 Foxglove / Rerun 中显示为方形且偏移。
-3. **流式编码锁定导出编码**：开启「流式编码」的项目，导出视频编码固定为项目默认视频编码，其他编码置灰并注明原因；导出格式不受影响。
-4. **DEB 手动安装**：用 DEB 安装包手动升级时总会替换为新程序；此前在系统刚切换槽位的试运行期间可能不生效。
+1. **XHE 0.2**：`.xhe.mcap` 改用 XHE 0.2，下游工具需支持，见 [XHE 数据格式](xhe-format.md)。
+2. **头显去畸变内参**：修正录制中的相机内参顺序。
+3. **流式编码锁定导出编码**：开启「流式编码」的项目，导出视频编码固定为项目默认。
+4. **DEB 手动安装**：手动升级总会替换为新程序。
 
 ### 0.5.2（2026-12-01） {#v052}
 
-相对 0.5.1 的变化：
-
-1. **夹爪 IMU 对时**：夹爪 MCU 改为双向对时，IMU 相对头显追踪器的偏差从 16–28ms 降到约 3ms；主夹爪固件 1.3.0 及以上时采样率升到 200Hz。主夹爪固件 1.3.2 起支持 IMU V3，提供芯片原始计数，消除快速转动时的角速度假跳变。旧固件照常可用。
-2. **诊断包**：加入前两次启动的系统与采集服务日志，便于追查异常重启。见[设备信息](system.md#device-info)。
-3. **单条录制上传接口**：新增 `POST /api/episodes/{id}/upload`，请求体 `{"upload_backend_id": "..."}`，把单条录制的 `.xhe.mcap` 原件上传到指定上传配置。返回成功只表示文件已上传或远端已有同一文件，不改动任务的上传进度、归档状态和本地原件，因此可重复上传或换后端上传。仅 standalone 模式可用。
+1. **夹爪 IMU 对时**：双向对时，IMU 相对追踪器偏差从 16–28ms 降到约 3ms；主夹爪固件 1.3.0 起 200Hz，1.3.2 起支持 IMU V3（原始计数）。
+2. **诊断包**：加入前两次启动的日志，见[设备信息](system.md#device-info)。
+3. **单条录制上传接口**：`POST /api/episodes/{id}/upload`，请求体 `{"upload_backend_id": "..."}`，上传单条 `.xhe.mcap` 原件，不改变任务上传进度与归档状态。仅 standalone 模式。
 
 ### 0.5.1（2026-11-27） {#v051}
 
-相对 0.5.0 的变化：
-
-1. **S3 寻址方式**：系统 → 上传配置 → S3 对象存储 中可选 Path-style 或 Virtual-hosted-style；存储服务要求桶名放在域名中时选 Virtual-hosted-style。连接验证、上传与续传使用同一寻址方式；升级前保存的配置继续使用 Path-style。见[上传配置](system.md#upload)。
+1. **S3 寻址方式**：可选 Path-style 或 Virtual-hosted-style；已有配置保持 Path-style。见[上传配置](system.md#upload)。
 
 ### 0.5.0（2026-11-25） {#v050}
 
 <span id="api-compatibility"></span>
 
 !!! danger "升级前请确认"
-    1. **破坏性更新**：升级后**无法回退到 0.4.7**，旧版无法读取新版生成的数据和缓存。升级前的导出缓存会在首次导出时重新生成。
-    2. **API / 纳管对接团队**：设备 HTTP API 有破坏性改动：删除 `GET /api/episodes/{id}/export/training-mcap`，新增 `/api/auto-upload`，项目配置新增录制格式、流式编码、腕部相机规格、默认视频编码等字段。直接调用设备接口的脚本和工具需同步调整；纳管模式下管理端需同步升级 Core。
+    1. **破坏性更新**：升级后**无法回退到 0.4.7**，旧版无法读取新版数据和缓存。
+    2. **API / 纳管**：删除 `GET /api/episodes/{id}/export/training-mcap`，新增 `/api/auto-upload`，项目配置新增录制格式、流式编码、腕部相机规格、默认视频编码等字段。直接调用接口的脚本需同步调整；纳管模式需同步升级 Core。
 
-    升级前将全部录制上传或导出到设备外并确认副本可读，见[导入升级包](#bundle)。
+    升级前将全部录制备份到设备外，见[导入升级包](#bundle)。
 
 **固件要求**：主、从夹爪固件须为 **1.3.1 或更高版本**，升级 Collector 前先刷好，见[版本基线](#baseline)。
 
-- **录制和回放**：新项目默认 XHE、双夹爪与头显双目鱼眼，导出质量默认 High。XHE 录制时将 H.264 视频写入 `.xhe.mcap`。封存后可在「项目」页直接回放，也可按任务批量下载或上传原始 XHE 文件。已有项目沿用原设置。见[回放和导出](projects-export.md#playback)。
-- **训练数据交付**：需要 LeRobot 或 Training MCAP 时新建 V1 项目。V1 导出可选 H.265 或 MJPEG，流式编码默认关闭、可在高级设置中开启。LeRobot 批量导出效率更高、资源占用更低，改善了 NFSv4.1 兼容性。Training MCAP 记录每帧对应的原始帧号，并优化了数据组织和存储。见[导出格式](projects-export.md#formats)。
-- **自动上传和网络**：配置自动上传并连接网线后，设备空闲时上传，失败自动重试。S3 支持断点续传，多条录制可边导出边上传。WiFi 断开后自动重连；首次配网时默认开启热点，改进了热点信道管理。见[上传配置](system.md#upload)。
-- **相机选择**：新项目可用 640×480 或 1920×1080 腕部画面，1080p 需对应鱼眼标定。连接腕部相机时检查参数并恢复预设。头显分辨率按新项目的采集模式设置，需配套新版头显应用。见[项目采集配置](monitor-record.md#project-task)。
-- **采集检查**：实时监控区分左右夹爪。录头显画面的项目开录前检查头显采集帧率，低于 **28fps** 拒绝开录。XHE 停录后逐路检查相机，每路跳帧率均不超过 **2%** 才通过封存检查，超限时提示对应相机及帧数。录制盘占用达到 70% 时阻止新录制，为导出预留空间。见[开录条件](monitor-record.md#record-gates)与[停录后的封存检查](monitor-record.md#record-stop)。
-- **数据内容**：通过配套新版头显应用记录头显 PUI 版本。优化了左手末端位姿换算和触觉画面色彩校正。
+- **录制和回放**：新项目默认 XHE、双夹爪与头显双目鱼眼、High 导出质量；封存后可在「项目」页回放，按任务下载或上传原始文件。见[回放和导出](projects-export.md#playback)。
+- **训练数据交付**：LeRobot 或 Training MCAP 需新建 V1 项目，可选 H.265 或 MJPEG。见[导出格式](projects-export.md#formats)。
+- **自动上传和网络**：连接网线后空闲自动上传，失败重试；S3 断点续传；WiFi 自动重连。见[上传配置](system.md#upload)。
+- **相机选择**：腕部 640×480 或 1920×1080（1080p 需对应标定）；头显分辨率按采集模式设置。见[项目采集配置](monitor-record.md#project-task)。
+- **采集检查**：头显采集帧率低于 **28fps** 拒绝开录；XHE 每路跳帧不超过 **2%** 才通过封存检查；录制盘达 70% 阻止新录制。见[开录条件](monitor-record.md#record-gates)与[封存检查](monitor-record.md#record-stop)。
+- **数据内容**：记录头显 PUI 版本；优化左手末端位姿换算与触觉色彩校正。
 
 ### 0.4.7（2026-11-05） {#v047}
 
-相对 0.4.6 的变化：
-
-1. **夹爪固件须先升到 1.2.7**：主夹爪固件低于 1.2.7 拒绝开录。升级包不含夹爪固件，**先在 0.4.6 上刷好固件，再导入 0.4.7 升级包**，见[升级顺序](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/update/#order)。
-2. **录制中 USB 设备断连即停录**：夹爪或本条用到的腕部鱼眼、视触觉相机掉线时，自动停录并判为失败，设备恢复后需重新开录，见[录制中 USB 设备断连](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#usb-disconnect)。
-3. **相机帧率偏低提示**：录制卡实时提示「帧率偏低」；某路偏低时长超过本条 5% 时，停录后标为「数据可疑」，见[停止后](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#record-stop)。
-4. **语音播报**：可选播报位置（Pico / 背包）；新增「夹爪左右放反」「左夹爪断开连接」「右夹爪断开连接」「夹爪开录位置超出有效范围」四句，见[语音播报](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/gripper/#voice-cues)。
-5. **开录初始位置**：位姿视图可显示开录包围盒；越界提示写明哪只手往哪个方向超出多少厘米，见[开录初始位姿检查](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#initial-pose)。
-6. **Tracker 电量**：位姿视图显示左右 Tracker 电量。
-7. **清理残留数据**：系统 → 设备信息可扫描并勾选清理残留文件，见[设备信息](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/system/#device-info)。
-8. **项目与任务**：按项目、任务名称搜索并高亮；禁止重名的项目及同一项目下重名的任务。关闭实时预览后，相机卡片中央以大号数字显示帧率。
-9. **导出时间对齐**：训练数据导出时各路相机分别取最近帧，位姿与开合度按帧时刻插值。**升级后已有导出显示需重新导出**；原始录制格式不变。
-10. **不再提供手动回滚**：升级包默认不带「回滚到上一版本」入口；升级失败自动回退上一版本的保护保留，见[回滚](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/update/#rollback)。
-11. **配套头显应用**：XTac UMI XR 升到 0.3.9（Tracker 电量由头显应用上报）。
-12. **原始 MCAP 下载**：工程模式下可按单条下载设备上保留的原始 MCAP，供技术支持与数据分析；电脑、手机端均有入口，见[下载原始录制](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/projects-export/#raw-mcap)。
+1. **夹爪固件须先升到 1.2.7**：先在 0.4.6 上刷固件，再导入 0.4.7，见[升级顺序](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/update/#order)。
+2. **USB 设备断连即停录**，见[录制中 USB 设备断连](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#usb-disconnect)。
+3. **帧率偏低提示**，见[停止后](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#record-stop)。
+4. **语音播报**：可选播报位置；新增四句，见[语音播报](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/gripper/#voice-cues)。
+5. **开录包围盒**与越界方向提示，见[开录初始位姿检查](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#initial-pose)。
+6. **Tracker 电量**显示。
+7. **清理残留数据**，见[设备信息](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/system/#device-info)。
+8. **项目与任务**：名称搜索；禁止重名。
+9. **导出时间对齐**：升级后已有导出需重新导出。
+10. **取消手动回滚**，保留失败自动回退，见[回滚](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/update/#rollback)。
+11. **配套头显应用**：XTac UMI XR 0.3.9。
+12. **原始 MCAP 下载**（工程模式），见[下载原始录制](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/projects-export/#raw-mcap)。
 
 ### 0.4.6（2026-10-27） {#v046}
 
-相对 0.4.3 的变化：
-
-1. **开录初始位姿检查**：录头显画面的模式开录前检查双手是否在身体前下方的初始范围内，不在则拒绝开录；范围按项目的头显佩戴方式选用，见[开录初始位姿检查](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#initial-pose)。
-2. **开录前自动重置坐标系**：每次开录前让头显重置世界坐标系，并核对左右 tracker 没有拿反。
-3. **新建项目新增两项**：「头显佩戴方式」（戴头 / 挂脖，仅录头显画面的模式）与「导出质量」（高质量 / 标准 / 紧凑），建完固定，见[选项目与任务](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#project-task)。
-4. **导出位姿以每条开录时的头显为原点**：第 0 帧头显位置为原点、朝向为 X 轴，Z 轴仍朝上，见[坐标系 · 导出数据的原点](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/common/coordinates/#episode-origin)。位姿改为插值对齐，相机帧时刻更准；左手 TCP 改用镜像约定（`tcp_frame_convention = mirrored-v1`）。
-5. **升级后需重新导出**：位姿数值整体变化，升级前已导出或已上传的数据集显示需重新导出；新旧导出不要混在同一数据集。原始录制不受影响。
-6. **导出与上传**：下载、上传、归档、删除前都需勾选录制；上传前列出文件清单，确认后开始；上传时显示速度和当前组预计剩余时间；新增腾讯云 COS 上传后端。删除录制时一并清理其导出产物。
-7. **诊断包**：系统 → 设备信息可一键下载加密诊断包（运行日志、内核日志与版本信息），报修时交给技术支持。
-8. **其他**：界面语言切换移到系统页侧栏；位姿视图增加约 1.5 秒的末端轨迹拖尾。
-9. **配套头显应用**：XTac UMI XR 升到 0.3.6，开录前坐标系重置依赖此版本；头显画面推流更稳定。
+1. **开录初始位姿检查**，见[开录初始位姿检查](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#initial-pose)。
+2. **开录前自动重置坐标系**并核对左右 tracker。
+3. **新建项目新增**「头显佩戴方式」与「导出质量」，见[选项目与任务](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/monitor-record/#project-task)。
+4. **导出位姿以每条开录时的头显为原点**，见[坐标系 · 导出数据的原点](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/common/coordinates/#episode-origin)；左手 TCP 改用镜像约定（`tcp_frame_convention = mirrored-v1`）。
+5. **升级后需重新导出**，新旧导出不要混用。
+6. **导出与上传**：操作前勾选录制；上传前确认清单；新增腾讯云 COS 后端。
+7. **诊断包**一键下载。
+8. **其他**：语言切换移到系统页侧栏；位姿视图增加轨迹拖尾。
+9. **配套头显应用**：XTac UMI XR 0.3.6。
 
 ### 0.4.3（2026-09-29） {#v043}
 
-1. 控制台支持中英文界面，默认跟随浏览器语言，可在系统页切换；语音播报语言随界面切换，也可单独设置。
-2. 录制结束时确保数据写入磁盘；断电或重启导致的录制失败注明具体原因。
-3. 电脑与手机界面直接显示录制失败原因。
-4. 质量统计区分「未发现异常」「统计中」「未完成统计」「暂无统计」，缺失的统计不再计为 0。
-5. 项目、任务占用不再计入已归档录制，归档数据量单独显示。
-6. 顶栏磁盘读数改为实测百分比，悬停显示已用、总量与可用空间。
+1. 控制台支持中英文界面。
+2. 录制结束时确保写盘；失败注明原因。
+3. 电脑与手机端显示失败原因。
+4. 质量统计区分四种状态。
+5. 项目、任务占用不计已归档录制。
+6. 顶栏磁盘读数改为实测百分比。
 
 ### 0.4.2（2026-09-28） {#v042}
 
-1. 录制中头显断开，或位姿 / 图像约 3 秒未更新时，本条判为失败并停录；已录数据保留供排查，不计入成功条数，不参与导出上传。头显恢复后需重新开录。
-2. 语音播报可选中文或英文，区分 Tracker 掉线与头显掉线。
-3. 监控页分别显示「Pico 未就绪」「Tracker 未就绪」及原因。
-4. 回放去掉触觉画面的差分叠加，已有录制与导出数据不受影响。
-5. 任务录制条数多时页面操作更流畅。
-6. 数据格式（MCAP、LeRobot）不变。
+1. 录制中头显断开或数据约 3 秒未更新时停录并判为失败。
+2. 语音播报可选中英文，区分 Tracker 与头显掉线。
+3. 分别显示「Pico 未就绪」「Tracker 未就绪」。
+4. 回放去掉触觉差分叠加。
+5. 条数多时页面更流畅。
+6. 数据格式不变。
 
 ### 0.4.1（2026-09-22） {#v041}
 
-1. 选中项目或头显重连后，自动同步头显的单目 / 双目、分辨率与图像源；开录前再核对一次，未确认则不开录。
+1. 自动同步头显的单目 / 双目、分辨率与图像源，开录前再核对。
 2. 新建项目可选头显鱼眼原图或去畸变画面。
 
-升级步骤与回滚见[升级与 OTA](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/update/)；升级遇到问题联系[支持](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/common/reference/#support)。
+旧版升级说明见[升级与 OTA](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/backpack/update/)，遇到问题联系[支持](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/v0.4.7/common/reference/#support)。

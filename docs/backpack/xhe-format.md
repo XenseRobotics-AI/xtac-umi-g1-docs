@@ -1,6 +1,6 @@
 # XHE 数据格式 {#xhe}
 
-XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：每条录制一个 `.xhe.mcap` 文件，只含原始层，即设备给出的原始数据，不对齐、不推算。本页定义 XTac UMI G1（UMI 夹爪）的原始层，依据 XHE 规格 0.3，对应 Collector 0.5.4。与 V1 项目导出格式的区别见[项目、回放与导出](projects-export.md)。
+XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：每条录制一个 `.xhe.mcap` 文件，只含原始层（设备原始数据，不对齐、不推算）。本页定义 XTac UMI G1（UMI 夹爪）的原始层，依据 XHE 规格 0.3，对应 Collector 0.5.4。与 V1 项目导出格式的区别见[项目、回放与导出](projects-export.md)。
 
 - **获取**：在[任务导出](projects-export.md#export)中下载 ZIP 或上传到远端。
 - **范围**：TCP 位姿、开合度、30Hz 对齐等派生量不在文件中，按[常用换算](#derive)自行计算。
@@ -61,7 +61,7 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | `/acceleration/head` | `xhe.Accel` | 可选 | 可选 | 可选 | 原生 | 头显加速度 |
 | `/tf_static` | `foxglove.FrameTransforms` | 必有 | 必有 | 必有 | 每集 1 条 | 全部固定外参，见[静态变换](#tf) |
 
-速度与加速度按头显 SDK 读数写：SDK 不报的分量不写（零向量视为未报，不补零）；整条缺失则不发消息，并在该设备的 `unavailable` 中列出（`velocity.linear`、`velocity.angular`、`acceleration.linear`、`acceleration.angular`）。头显 App 不带 SDK 运动数据时没有这些话题，因此为可选。
+速度与加速度按头显 SDK 读数写：SDK 不报的分量不写（零向量视为未报，不补零）；整条缺失则不发消息，并在该设备的 `unavailable` 中列出（`velocity.linear`、`velocity.angular`、`acceleration.linear`、`acceleration.angular`）。头显 App 不带 SDK 运动数据时无这些话题。
 
 **夹爪**
 
@@ -262,7 +262,7 @@ MCAP Metadata 记录只存字符串，结构化值存为 JSON 字符串（下表
 | `started_at_ns`、`duration_ns` | 是 | 开始时刻（Unix 纳秒）与时长 |
 | `task_name`、`prompt` | 否 | 任务名与指令，有值时写 |
 
-采集端只写以上键；规格中 `operator_id`、`scene_id`、`success`、`primary_hand`、`quality_score`、`contact_frac_*` 等可选项 UMI 不写。
+UMI 不写规格中的 `operator_id`、`scene_id`、`success`、`primary_hand`、`quality_score`、`contact_frac_*` 等可选键。
 
 `xhe.capture`
 
@@ -288,7 +288,7 @@ MCAP Metadata 记录只存字符串，结构化值存为 JSON 字符串（下表
 
 - **`model` 写型号代码，不写序列号**：腕部鱼眼为 `IMX385`（USB 桥为 Sunplus、序列号以 `XC` 开头时按图像传感器写），视触觉为序列号开头的型号代码（如 `GSPS01`），夹爪 `xtac-umi-g1`，头显 `pico4u`，追踪器按序列号奇偶为 `left-tracker` / `right-tracker`，主机为设备树中的板卡型号（如 `Xense-3588Q`）。读不到时记入 `unavailable`，不写空字符串。
 - **UMI 每条录制必须列出**：主机 1、夹爪 2、腕部相机 2、视触觉 4、头显 1、追踪器 2。
-- **固件**：主机 `system_image`、`bsp`；夹爪 `gripper`（如 `1.3.1.0`）；相机与视触觉 `usb_release`（USB 描述符的 `bcdDevice`，4 位十六进制不带 `0x`，如 `0394`）；头显 `system`、`pui`；追踪器没有固件要求，`firmware` 为空。
+- **固件**：主机 `system_image`、`bsp`；夹爪 `gripper`（如 `1.3.3.0`）；相机与视触觉 `usb_release`（USB 描述符的 `bcdDevice`，4 位十六进制不带 `0x`，如 `0394`）；头显 `system`、`pui`；追踪器没有固件要求，`firmware` 为空。
 - **软件**：主机 `collector`、`collector_commit`、`taccap_core`、`os`、`kernel`、`rockchip_mpp`、`rga`；头显 `capture_app`。
 - **`unavailable`** 可能的项：`model`、`serial_number`、`firmware.<名称>`、`software.<名称>`、`calibration.<原因>`（该路没有内参，如 `calibration.1920x1080`）、`exposure`（相机报不出逐帧曝光）、`velocity.linear` 等（SDK 不报的运动量）。
 
@@ -337,9 +337,9 @@ MCAP Metadata 记录只存字符串，结构化值存为 JSON 字符串（下表
 - **夹爪单向对时无换算记录**：夹爪退回单向换算（固件不支持双向对时或未进入交换模式）时不写 `/time/mapping/mcu_<side>`，样本 `time_source` 为 `device_one_way`；双向对时的录制有此记录。
 - **夹爪标定少两个键**：`xhe.calibration.grippers` 只写 `side`、`gripper_open_rad`、`source`，不写规格中的 `gripper_closed_rad`、`calibrated_at`。
 - **夹爪 IMU 通道元数据少三个键**：不写 `accel_range`、`gyro_range`、`factory_calibration_applied`。`rate_hz` 为请求的采样率（200 或 100），实际频率以数据为准。
-- **腕部鱼眼无逐帧曝光**（设备限制）：非固定手动曝光时不写 `exposure_us`，相机 `unavailable` 中列 `exposure`；开录时的曝光模式和值见 `xhe.capture.camera_controls`。时间戳为曝光中点（`exposure_reference: midpoint`），由 UVC 时间戳拟合。
+- **腕部鱼眼无逐帧曝光**（设备限制）：非固定手动曝光时不写 `exposure_us`，相机 `unavailable` 中列 `exposure`；开录时的曝光模式和值见 `xhe.capture.camera_controls`。
 
-规格中可选、0.5.4 不写的内容：`/time/clock/<domain>`（单向对照即各伴随话题中的 `receive_time` 与 `device_time`，双向对时结果见 `/time/mapping/<domain>`）、`/imu/head` 与 `/imu/{left,right}/tracker`（规格中标为未接入）、`/pose/head_<source>`、`/audio/head`、每路的 `…/image`，以及 `xhe.episode` 中[元数据记录](#metadata)未列出的键。
+规格中可选、0.5.4 不写的内容：`/time/clock/<domain>`（用伴随话题的 `receive_time`、`device_time` 与 `/time/mapping/<domain>` 代替）、`/imu/head` 与 `/imu/{left,right}/tracker`（规格中标为未接入）、`/pose/head_<source>`、`/audio/head`、每路的 `…/image`，以及 `xhe.episode` 中[元数据记录](#metadata)未列出的键。
 
 !!! warning "对外分享前去掉设备信息、处理人脸"
     `xhe.devices` 与通道元数据含设备序列号，腕部与头显画面未做人脸打码。提供给第三方或公开发布前，删除或替换这些信息并处理画面。
