@@ -1989,15 +1989,15 @@
 <tbody>
 <tr>
 <td>1.3.3</td>
-<td>随 SDK 0.5.2 附带，用于 <strong>RS00 从夹爪</strong>，命令集 V2.12。修复 1125Hz IMU 采样丢点、失能后电机偶发重新使能。</td>
+<td>当前版本，随 SDK 0.5.2 附带，命令集 V2.12</td>
 </tr>
 <tr>
 <td>1.3.1</td>
-<td>随 SDK 0.5.0 / 0.5.1 附带，用于 <strong>EL05 从夹爪</strong>，命令集 V2.11。640×480 与 1920×1080 分别存储鱼眼标定；支持 IMU 校准与磁力计采集，优化初始化和回零。</td>
+<td>随 SDK 0.5.0 / 0.5.1 附带</td>
 </tr>
 <tr>
 <td>1.2.17</td>
-<td>随 SDK 0.4.5 / 0.4.6 附带，须升级到 1.3.1；设备时间戳为 1MHz 时基，主机须 SDK 0.4.5 及以上</td>
+<td>随 SDK 0.4.5 / 0.4.6 附带，须升级到 1.3.3</td>
 </tr>
 <tr>
 <td>1.2.16</td>
@@ -2009,7 +2009,7 @@
 </tr>
 <tr>
 <td>1.2.5 – 1.2.10</td>
-<td>能打开但 SDK 提示升级；控制串口偶发溢出后收不到命令、夹持力下降，<strong>必须升级</strong></td>
+<td>SDK 提示升级；夹爪可能收不到命令、夹持力下降，<strong>必须升级</strong></td>
 </tr>
 <tr>
 <td>低于 1.2.5</td>
@@ -2022,6 +2022,7 @@
 <p class="admonition-title">刷错固件会让夹爪无法启动</p>
 <p>从夹爪只能刷 <code>slave</code> 固件，主夹爪只能刷 <code>master</code> 固件，刷错只能返厂。<strong>刷之前确认序列号最后一个字母是 <code>s</code>。</strong></p>
 </div>
+<p>用 SDK 0.5.2 刷写（刷入 1.3.3）：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. 确认序列号以 s 结尾</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from xense.taccap import scan_grippers</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="s2">for g in scan_grippers(): print(g.side, g.role, g.firmware_sn)"</span>
@@ -2035,48 +2036,26 @@
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>python<span class="w"> </span>python/examples/follower_status.py<span class="w"> </span>left
 </span></code></pre></div>
 <ul>
-<li>接多只从夹爪时，在角色后加左右只刷一只：<code>python python/examples/ota_update.py slave left</code>（SDK 0.5.0 起）。</li>
-<li>按型号选 SDK：RS00 用 SDK 0.5.2（刷入 1.3.3），EL05 用 SDK 0.5.1（刷入 1.3.1）。</li>
-<li>刷写约 1 秒，之后夹爪自动重启。</li>
-<li>升级至 1.3.1 及以上保留电机参数、电机型号、夹爪配置和原有 640×480 标定；旧设备的 1920×1080 标定槽为空，使用前须完成该分辨率标定。</li>
-<li>固件与夹爪角色不符时脚本拒绝刷写，<strong>不要加 <code>--force</code> 强制</strong>。</li>
-<li>刷写中断不会损坏夹爪，原固件继续运行，重刷即可。</li>
+<li>接多只从夹爪时，在角色后加左右只刷一只：<code>python python/examples/ota_update.py slave left</code>。</li>
+<li>刷写约 1 秒，之后夹爪自动重启。电机参数、夹爪配置和 640×480 标定会保留；1920×1080 标定槽为空的设备，使用该分辨率前须完成标定。</li>
+<li>脚本拒绝刷写时，<strong>不要加 <code>--force</code> 强制</strong>。</li>
+<li>刷写中断不会损坏夹爪，重刷即可。</li>
 </ul>
 <h3 id="power-cycle">刷完必须断电重启<a class="headerlink" href="#power-cycle" title="锚点链接">¶</a></h3>
-<p><strong>拔下 24V 电源线，等约 2 秒再插回，USB 线不用拔。</strong> 主控板和电机都由 24V 供电，只拔 USB 不会重启。不断电重启时夹爪看似正常，但会丢数据。</p>
+<p><strong>拔下 24V 电源线，等约 2 秒再插回，USB 线不用拔。</strong> 只拔 USB 不会重启；不断电重启时夹爪看似正常，但会丢数据。</p>
 <h2 id="motor-ota">升级电机固件<a class="headerlink" href="#motor-ota" title="锚点链接">¶</a></h2>
-<p>需要夹爪固件 1.2.8 或以上，无需拆下电机。</p>
+<p>需要夹爪固件 1.2.8 或以上，无需拆下电机。RS00 电机固件不随 SDK 附带，向<a href="../../common/reference/#support">技术支持</a>获取。</p>
+<p>一次升级要把<strong>同一条命令运行两遍</strong>，每遍之后都断电重启：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>python/examples/motor_ota_update.py<span class="w"> </span>rs00-0.0.3.32.bin<span class="w"> </span>left
+</span></code></pre></div>
 <ol>
-<li>
-<p>把电机切换到升级模式：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="s2">g.motor.switch_protocol(t.MotorProtocol.Private)"</span>
-</span></code></pre></div>
-</li>
-<li>
-<p>断电重启（拔插 24V）。</p>
-</li>
-<li>
-<p>刷写技术支持提供的固件文件：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>python/examples/motor_ota_update.py<span class="w"> </span>el05-1.0.5.0.4.bin<span class="w"> </span>left<span class="w"> </span>--model<span class="w"> </span>EL05
-</span></code></pre></div>
-<p>以上为 EL05 示例；RS00 电机使用技术支持提供的 RS00 固件文件。按提示输入 <code>yes</code> 开始；提示 <code>confirm the nameplate</code> 时，确认电机铭牌与型号一致。</p>
-</li>
-<li>
-<p>断电重启。上电后夹爪自动开合一次即升级成功。夹爪固件 1.2.14 及以上时，脚本会把新电机固件版本记入夹爪，之后可随时<a href="#motor-version">查看</a>。</p>
-</li>
-<li>
-<p>脚本提示电机仍在升级模式，或断电重启后夹爪不自动开合时，运行下列命令切回并断电重启，否则从夹爪无法控制：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s2">g.motor.switch_protocol(t.MotorProtocol.Mit)"</span>
-</span></code></pre></div>
-</li>
-<li>
-<p>脚本报 <code>no reply</code> 时，断电重启后重新刷写。</p>
-</li>
+<li>第一遍：脚本把电机切到私有协议后退出。输入 <code>yes</code> 确认，然后断电重启，等约 10 秒。</li>
+<li>第二遍：脚本刷写、校验并把新版本记入夹爪，RS00 自动回到 MIT 协议。输入 <code>yes</code> 确认，完成后断电重启。</li>
+<li>上电后夹爪自动开合一次即升级成功。</li>
 </ol>
+<p>保持镜像原文件名，脚本据此核对电机型号和版本。若某一遍中途停止、电机仍在私有协议，从夹爪将无法控制，用下列命令切回 MIT 并断电重启：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>python/examples/motor_ota_update.py<span class="w"> </span>--to-mit<span class="w"> </span>left
+</span></code></pre></div>
 <h2 id="motor-version">电机固件版本<a class="headerlink" href="#motor-version" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2092,20 +2071,14 @@
 <td>0.0.3.32</td>
 <td>运动抖动</td>
 </tr>
-<tr>
-<td>EL05</td>
-<td>1.0.5.0.4（随 SDK 附带）</td>
-<td>速度反馈异常</td>
-</tr>
 </tbody>
 </table>
-<p>SDK 附带 EL05 电机固件 <strong>1.0.5.0.4</strong>，不附带 RS00 电机固件。需要时向<a href="../../common/reference/#support">技术支持</a>获取。</p>
 <p>查看版本（需夹爪固件 1.2.14 及以上；不要在控制运行时执行，读取可能让电机停下）：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="s2">print(g.motor.motor_version())"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s2">print(g.motor.motor_version())"</span>
 </span></code></pre></div>
-<p>输出形如 <code>MotorVersion(1.0.5.0.4, flash: ...)</code>，<code>flash</code> 表示读取的是夹爪中保存的记录。显示 <code>invalid</code> 表示夹爪中尚无记录，请联系技术支持。</p>
+<p>输出形如 <code>MotorVersion(0.0.3.32, flash: ...)</code>，<code>flash</code> 表示读取的是夹爪中保存的记录。显示 <code>invalid</code> 表示尚无记录，请联系技术支持。</p>
 
 
 

@@ -1959,11 +1959,7 @@
 
 
 <h1 id="产品线与配置对比">产品线与配置对比<a class="headerlink" href="#产品线与配置对比" title="锚点链接">¶</a></h1>
-<p>两种配置使用同一套 XTac UMI G1 夹爪与 Pico4 Ultra 企业版头显，数据定义一致：</p>
-<ul>
-<li><strong>背包版</strong>：数采背包完成全部采集，平板浏览器作控制台，开箱即用，适合规模化现场采集。</li>
-<li><strong>PC 版（开源）</strong>：夹爪与头显直连您的工作站，基于开源 LeRobot 录制，适合需要二次开发的科研与算法团队。</li>
-</ul>
+<p>两种配置使用同一套夹爪与头显，数据定义一致。背包版开箱即用，适合规模化现场采集；PC 版开源，适合需要二次开发的科研与算法团队。</p>
 <h2 id="两种配置的差别">两种配置的差别<a class="headerlink" href="#两种配置的差别" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -1976,22 +1972,22 @@
 <tbody>
 <tr>
 <td>计算</td>
-<td>随机附带的数采背包</td>
+<td>数采背包</td>
 <td>自备 x86 工作站，建议配 NVIDIA 显卡</td>
 </tr>
 <tr>
 <td>操作界面</td>
-<td>浏览器控制台，平板即可</td>
-<td>终端命令 + Rerun 预览窗口</td>
+<td>浏览器控制台（平板）</td>
+<td>终端 + Rerun 预览</td>
 </tr>
 <tr>
 <td>头显连接</td>
-<td>Type-C 线接背包，只能有线</td>
-<td>Type-C 线接工作站，默认有线</td>
+<td>Type-C 接背包，仅有线</td>
+<td>Type-C 接工作站，默认有线</td>
 </tr>
 <tr>
 <td>录制控制</td>
-<td>夹爪按键为主，控制台也可操作</td>
+<td>夹爪按键或控制台</td>
 <td><code>lerobot-record</code> 命令行</td>
 </tr>
 <tr>
@@ -2001,13 +1997,13 @@
 </tr>
 <tr>
 <td>落盘格式</td>
-<td>每条人类示范一个 MCAP 原始记录</td>
-<td>直接写 LeRobotDataset v3</td>
+<td>每条示范一个 MCAP</td>
+<td>LeRobotDataset v3</td>
 </tr>
 <tr>
 <td>导出与上传</td>
-<td>按任务导出 LeRobot v3 / MCAP，下载或上传到 ModelScope、S3、FTP、NFS 等</td>
-<td>推送到 Hugging Face Hub</td>
+<td>按任务导出 LeRobot v3 / MCAP，下载或上传 ModelScope、S3、FTP、NFS 等</td>
+<td>推送 Hugging Face Hub</td>
 </tr>
 <tr>
 <td>升级</td>
@@ -2016,13 +2012,13 @@
 </tr>
 <tr>
 <td>二次开发</td>
-<td>不开源；基于导出数据定制</td>
+<td>不开源</td>
 <td>开源（Apache-2.0），可改代码、接自定义机器人</td>
 </tr>
 <tr>
 <td>适合谁</td>
-<td>规模化数采工厂与现场采集团队</td>
-<td>科研与算法团队、自建训练流程</td>
+<td>数采工厂与现场采集团队</td>
+<td>科研与算法团队</td>
 </tr>
 </tbody>
 </table>
@@ -2047,12 +2043,12 @@
 <tr>
 <td>主夹爪连接线</td>
 <td>2</td>
-<td>双 Type-C，1.5m，左右各一；夹爪端为锁紧接头，另一端接背包 <code>UMI-L</code> / <code>UMI-R</code></td>
+<td>双 Type-C，1.5m；夹爪端锁紧，另一端接背包 <code>UMI-L</code> / <code>UMI-R</code></td>
 </tr>
 <tr>
 <td>Pico4 Ultra 企业版头显</td>
 <td>1</td>
-<td>含手柄与运动追踪器，追踪器装在两只主夹爪顶部</td>
+<td>含手柄与追踪器（装在主夹爪顶部）</td>
 </tr>
 <tr>
 <td>追踪器充电底座</td>
@@ -2136,12 +2132,12 @@
 <tr>
 <td>主夹爪连接线</td>
 <td>2</td>
-<td>Type-C 转 Type-A，USB 2.0，3m；夹爪端为锁紧接头</td>
+<td>Type-C 转 Type-A，USB 2.0，3m；夹爪端锁紧</td>
 </tr>
 <tr>
 <td>Pico4 Ultra 企业版头显</td>
 <td>1</td>
-<td>含手柄与运动追踪器，追踪器装在两只主夹爪顶部</td>
+<td>含手柄与追踪器（装在主夹爪顶部）</td>
 </tr>
 <tr>
 <td>追踪器充电底座</td>
@@ -2182,10 +2178,10 @@
 </tr>
 </tbody>
 </table>
-<p>主机自备，见<a href="../../pc/install/#host-spec">采集主机配置要求</a>。共 3 条线：</p>
+<p>主机自备，见<a href="../../pc/install/#host-spec">采集主机配置要求</a>。接线：</p>
 <ul>
-<li><strong>主夹爪 × 2</strong>：Type-C 转 USB-A 线接主机 USB-A 口；两只夹爪分挂两条 USB 总线，见 <a href="../../pc/host-setup/#usb-budget">USB 带宽预算</a>。</li>
-<li><strong>头显 × 1</strong>：双头 Type-C 线接主机（有线共享网络），见<a href="../../common/pico4/#pico-network">网络连接</a>。</li>
+<li><strong>主夹爪 × 2</strong>：分接两条 USB 总线，见 <a href="../../pc/host-setup/#usb-budget">USB 带宽预算</a>。</li>
+<li><strong>头显 × 1</strong>：Type-C 接主机，见<a href="../../common/pico4/#pico-network">网络连接</a>。</li>
 </ul>
 <p>上电顺序与首次采集见 <a href="../../pc/quickstart/#power-on">PC 版一页速通</a>。</p>
 </div>
@@ -2194,32 +2190,32 @@
 <h2 id="常见问题">常见问题<a class="headerlink" href="#常见问题" title="锚点链接">¶</a></h2>
 <details class="question">
 <summary>两种配置的数据能混合训练吗</summary>
-<p>可以，两者均为 LeRobotDataset v3。相机键名与字段布局略有不同，合并前对照各自的 <code>meta/info.json</code>。</p>
+<p>可以，均为 LeRobotDataset v3；合并前对照各自的 <code>meta/info.json</code>。</p>
 </details>
 <details class="question">
 <summary>背包版能二次开发吗</summary>
-<p>仅限基于导出数据、上传配置与采集设置的轻量定制。要改采集逻辑或接自己的机器人，选 PC 版。</p>
+<p>仅限轻量定制（导出数据、上传配置、采集设置）。要改采集逻辑或接自己的机器人，选 PC 版。</p>
 </details>
 <details class="question">
 <summary>PC 版一定要 NVIDIA 显卡吗</summary>
-<p>正式采集建议配，见<a href="../../pc/install/#host-spec">主机配置要求</a>。无显卡也能录，但存盘慢、易掉帧，见<a href="../../pc/recording/#no-gpu">没有 NVIDIA GPU 的主机怎么录</a>。</p>
+<p>建议配。无显卡也能录，但存盘慢、易掉帧，见<a href="../../pc/install/#host-spec">主机配置要求</a>与<a href="../../pc/recording/#no-gpu">没有 NVIDIA GPU 的主机怎么录</a>。</p>
 </details>
 <details class="question">
 <summary>头显是必需的吗</summary>
-<p>背包版必需，所有采集模式都依赖头显和追踪器提供位姿。PC 版只录夹爪数据（触觉、腕部画面、开合度）时可不用。</p>
+<p>背包版必需。PC 版只录夹爪数据时可不用。</p>
 </details>
 <details class="question">
 <summary>手机能当背包版的控制台吗</summary>
-<p>可以，任何设备用浏览器即可打开控制台，见<a href="../../backpack/network/">网络与控制台入口</a>。</p>
+<p>可以，浏览器即可打开，见<a href="../../backpack/network/">网络与控制台入口</a>。</p>
 </details>
 <details class="question">
 <summary>背包版需要联网吗</summary>
-<p>采集不需要，背包自带热点。上传 ModelScope、S3 需要外网；上传局域网内的 FTP / NFS 只需接入同一局域网。</p>
+<p>采集不需要。上传 ModelScope、S3 需外网；FTP / NFS 只需同一局域网。</p>
 </details>
 <h2 id="售后">售后<a class="headerlink" href="#售后" title="锚点链接">¶</a></h2>
 <ul>
 <li><strong>缺件或配件损坏</strong>：联系售后补发，勿用其他线缆或电源替代。</li>
-<li><strong>使用中遇到问题</strong>：先查对应版本的故障排查；仍未解决，按<a href="../../common/reference/#support">支持与反馈</a>附设备序列号与日志联系售后。</li>
+<li><strong>使用中遇到问题</strong>：先查故障排查，仍未解决按<a href="../../common/reference/#support">支持与反馈</a>联系售后。</li>
 </ul>
 
 

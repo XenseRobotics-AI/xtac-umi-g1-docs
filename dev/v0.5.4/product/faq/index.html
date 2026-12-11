@@ -1970,7 +1970,7 @@
 
 
 <h1 id="常见问题">常见问题<a class="headerlink" href="#常见问题" title="锚点链接">¶</a></h1>
-<p>按坐标系、内外参、精度验证、导出上传、回放分类，每条给结论与出处。<a href="../../backpack/">背包版</a>与 <a href="../../pc/">PC 版</a>不同之处分开写。</p>
+<p>每条给结论与出处；<a href="../../backpack/">背包版</a>与 <a href="../../pc/">PC 版</a>不同之处分开写。</p>
 <h2 id="frames">坐标系<a class="headerlink" href="#frames" title="锚点链接">¶</a></h2>
 <details class="question">
 <summary>世界坐标系如何定义？</summary>
@@ -2002,46 +2002,45 @@
 </tbody>
 </table>
 <ul>
-<li><strong>背包版</strong>：每次开录时重新建立，每条录制各有独立世界系，重启 XR 不影响数据。</li>
-<li><strong>PC 版</strong>：XR 启动时建立并冻结，<strong>重启 XR 会重新建系</strong>，同一数据集采集期间不要重启。</li>
+<li><strong>背包版</strong>：每次开录重新建立，重启 XR 不影响数据。</li>
+<li><strong>PC 版</strong>：XR 启动时建立，<strong>重启 XR 会重新建系</strong>，采集同一数据集期间不要重启。</li>
 </ul>
-<p>详见<a href="../../common/coordinates/#world">世界坐标系</a>。</p>
+<p>见<a href="../../common/coordinates/#world">世界坐标系</a>。</p>
 </details>
 <details class="question">
 <summary>两条录制的位姿数值为何对不上？</summary>
 <ul>
-<li><strong>背包版</strong>：导出时以每条录制第 0 帧的头显位置为原点、该帧水平朝向为 X 轴，去掉平移与偏航（保留俯仰、侧倾），使同一数据集起点一致；Pico 复位只归零朝向和高度，水平位置会残留几厘米到几十厘米。「双爪」模式不录头显位姿，不做此变换。见<a href="../../common/coordinates/#episode-origin">导出数据的原点</a>。</li>
-<li><strong>PC 版</strong>：直接用世界系，<strong>不</strong>逐集归零；中途重启过 XR，前后两集会整体错开，只能作为新数据集。</li>
+<li><strong>背包版</strong>：导出时逐条归零，以第 0 帧头显位置为原点、水平朝向为 X 轴（保留俯仰、侧倾）。「双爪」模式不做此变换。见<a href="../../common/coordinates/#episode-origin">导出数据的原点</a>。</li>
+<li><strong>PC 版</strong>：<strong>不</strong>逐集归零；中途重启过 XR 的前后两集会整体错开，只能作为新数据集。</li>
 </ul>
 </details>
 <details class="question">
 <summary>位姿的 6D 旋转 <code>r1..r6</code> 是什么？</summary>
-<p>旋转矩阵 R（世界 ← 本体）的<strong>前两列</strong>：<code>r1..r3</code> 为本体 X 轴、<code>r4..r6</code> 为本体 Y 轴在世界系下的方向，第三列由两者叉积算回。<code>tcp.*</code> 与 <code>head.*</code> 取法相同。</p>
-<p>背包版导出的左手 TCP 在 <code>mirrored-v1</code> 下绕自身 X 轴转 180°，相比同轴约定 <strong><code>r4..r6</code> 反号、<code>r1..r3</code> 不变</strong>。见<a href="../../pc/recording/#53">每帧记录内容</a>与<a href="../../backpack/projects-export/#lerobot">导出格式</a>。</p>
+<p>旋转矩阵 R（世界 ← 本体）的<strong>前两列</strong>：<code>r1..r3</code> 为本体 X 轴、<code>r4..r6</code> 为本体 Y 轴，第三列为两者叉积。<code>tcp.*</code> 与 <code>head.*</code> 相同。</p>
+<p>背包版左手 TCP 在 <code>mirrored-v1</code> 下绕自身 X 轴转 180°，即 <strong><code>r4..r6</code> 反号、<code>r1..r3</code> 不变</strong>。见<a href="../../pc/recording/#53">每帧记录内容</a>与<a href="../../backpack/projects-export/#lerobot">导出格式</a>。</p>
 </details>
 <details class="question">
 <summary><code>tcp.*</code> 和 <code>head.*</code> 是什么？是否在同一世界系？</summary>
 <ul>
-<li><strong><code>tcp.*</code></strong>：夹爪末端（两指中点）位姿，由追踪器位姿经内置追踪器→末端变换得到。PC 版数据集不存追踪器原始位姿（Rerun 中的 <code>tracker pose</code> 仅供查看）；背包版原始 MCAP 存头显与追踪器位姿，导出时换算为 <code>tcp.*</code>。本体坐标系、末端定义与追踪器安装位置以 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> 的 URDF / MJCF 为准；修改换算见 <a href="../../pc/recording/#robotconfig">RobotConfig</a>。</li>
-<li><strong><code>head.*</code></strong>：头显位姿，经同一套 Pico→world 变换进入同一世界系，布局相同。它既是观测也是动作，策略可像命令夹爪一样命令头部朝向。</li>
+<li><strong><code>tcp.*</code></strong>：夹爪末端（两指中点）位姿，由追踪器位姿经内置变换得到；数据集不含追踪器原始位姿。末端与追踪器安装位置以 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> 的 URDF / MJCF 为准；修改换算见 <a href="../../pc/recording/#robotconfig">RobotConfig</a>。</li>
+<li><strong><code>head.*</code></strong>：头显位姿，与 <code>tcp.*</code> 在同一世界系、布局相同，既是观测也是动作。</li>
 </ul>
 </details>
 <h2 id="calibration">内外参<a class="headerlink" href="#calibration" title="锚点链接">¶</a></h2>
 <details class="question">
 <summary>腕部鱼眼内参在哪？未标定能用吗？</summary>
-<p>内参存在<strong>每只夹爪的 flash</strong> 中。未标定时 SDK 回退到内置参考内参并告警，矫正照常进行，但只适合看画面；要在矫正图上做像素测量，须先写入本台标定。</p>
+<p>存在<strong>每只夹爪的 flash</strong> 中。未标定时 SDK 回退到参考内参并告警，只适合看画面；需要像素级测量须先写入本台标定。</p>
 <ul>
 <li>读：<code>g.calibration.resolve_fisheye()</code> 返回 <code>(cal, is_reference, reason)</code>；<code>read_intrinsics.py</code> 只读导出。</li>
 <li>写：<code>fisheye_cal.py set-fisheye right --from-npz cam.npz</code>（从夹爪加 <code>--follower</code>）。</li>
-<li>PC 版录制加 <code>--robot.wrist_undistort=true</code> 时用本夹爪内参在写入前矫正；回退参考内参会告警并记入 <code>meta/hardware.json</code>。见<a href="../../pc/recording/#57">鱼眼矫正</a>。</li>
+<li>PC 版录制加 <code>--robot.wrist_undistort=true</code> 在写入前矫正；回退参考内参会记入 <code>meta/hardware.json</code>。见<a href="../../pc/recording/#57">鱼眼矫正</a>。</li>
 </ul>
-<p>存储方式与 OpenCV 重建见下面两条。</p>
 </details>
 <details class="question">
 <summary>去畸变参数在 <code>.xhe.mcap</code> 中如何存储？</summary>
-<p>XHE 0.2 起（Collector 0.5.3 起；0.5.4 写 0.3）分两处存：</p>
+<p>XHE 0.2 起（Collector 0.5.3 起；0.5.4 写 0.3）分两处：</p>
 <ul>
-<li><strong>内参</strong>：每侧一条 <code>/camera/{left|right}/wrist/calibration</code>（<code>foxglove.CameraCalibration</code>），开录时写入。<code>distortion_model</code> 为 <code>fisheye62</code>，<code>D</code> = k1、k2、k3、k4、p1、p2：k1–k4 为夹爪中的 OpenCV 鱼眼系数原值，p1 = p2 = 0。通道元数据 <code>source</code> 为 <code>per_unit</code>（本台标定）或 <code>model_default</code>（机型级参考内参）。缺该分辨率标定的一侧无此通道，原因记在 <code>xhe.devices</code> 的 <code>unavailable</code>。见 <a href="../../backpack/xhe-format/#calibration">XHE 数据格式 → 相机内参</a>。</li>
+<li><strong>内参</strong>：每侧一条 <code>/camera/{left|right}/wrist/calibration</code>（<code>foxglove.CameraCalibration</code>），<code>distortion_model</code> 为 <code>fisheye62</code>，<code>D</code> = k1、k2、k3、k4、p1、p2（p1 = p2 = 0）。<code>source</code> 为 <code>per_unit</code>（本台标定）或 <code>model_default</code>（参考内参）。缺该分辨率标定的一侧无此通道，原因见 <code>xhe.devices</code> 的 <code>unavailable</code>。见 <a href="../../backpack/xhe-format/#calibration">XHE 数据格式 → 相机内参</a>。</li>
 <li><strong>去畸变配方</strong>：文件级 metadata <code>xhe.capture</code> → 键 <code>settings</code> → <code>fisheye_rectify</code>，例如 <code>{"enabled": false, "balance": 0.0, "edge_compression": 0.0}</code>。</li>
 </ul>
 <table>
@@ -2062,11 +2061,11 @@
 </tr>
 <tr>
 <td><code>D</code> 前 4 项</td>
-<td>Kannala-Brandt 径向畸变系数 k1–k4，作用于入射角 θ，<strong>与分辨率无关</strong>，不参与缩放</td>
+<td>Kannala-Brandt 径向畸变系数 k1–k4，<strong>与分辨率无关</strong>，不参与缩放</td>
 </tr>
 <tr>
 <td><code>enabled</code></td>
-<td>项目设置中的去畸变开关；XHE 录制的腕部画面始终为原始鱼眼图</td>
+<td>去畸变开关；XHE 腕部画面始终为原始鱼眼图</td>
 </tr>
 <tr>
 <td><code>balance</code></td>
@@ -2074,12 +2073,12 @@
 </tr>
 <tr>
 <td><code>edge_compression</code></td>
-<td>边缘压缩 0–1：0 = 标准直线投影；1 = 边缘渐进压缩，视野更大、拉伸更少</td>
+<td>边缘压缩 0–1：0 = 标准直线投影；1 = 边缘渐进压缩</td>
 </tr>
 </tbody>
 </table>
-<p>Collector 0.5.0–0.5.2 写的 XHE 0.1 将以上内容统一放在 <code>xhe.capture</code> → <code>taccap.recording</code> → <code>xumi.camera_calibration.v1</code>，按 topic <code>/camera/{left|right}/fisheye/h264</code> 分相机（字段 <code>source_size</code>、<code>rectify_config</code>、<code>projection</code>）。下一条的脚本兼容两种格式。</p>
-<p>8 个内参由产测工具写入夹爪 flash，xhe 记录开录时读到的值与标定分辨率，因此无设备也能重建同一映射。设备使用 OpenCV 鱼眼（Kannala-Brandt）模型：</p>
+<p>XHE 0.1（Collector 0.5.0–0.5.2）将以上内容放在 <code>xhe.capture</code> → <code>taccap.recording</code> → <code>xumi.camera_calibration.v1</code>，按 topic <code>/camera/{left|right}/fisheye/h264</code> 分相机（字段 <code>source_size</code>、<code>rectify_config</code>、<code>projection</code>）。</p>
+<p>设备使用 OpenCV 鱼眼（Kannala-Brandt）模型：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>f' = f × (1 − 0.30 · balance)          # balance 0 → 自然焦距；1 → 0.70 宽视野
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>α  = 1 − 0.50 · edge_compression       # 0 → 标准直线投影；1 → atan 的边缘压缩
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>r  = |((u − cx)/f'x, (v − cy)/f'y)|    # 去畸变图上的像素 (u, v)
@@ -2088,15 +2087,15 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>x  = cx + fx · (u − cx)/f'x · θd/r     # y 同理
 </span></code></pre></div>
 <ul>
-<li><strong>有效像素</strong>：源坐标在画幅内，且在以光心为圆心、半径 <code>0.99 × min(cx, W−1−cx, cy, H−1−cy)</code> 的圆内。成像圆基本内切于画幅高度，整幅去畸变会在四周留黑边。</li>
+<li><strong>有效像素</strong>：源坐标在画幅内，且在以光心为圆心、半径 <code>0.99 × min(cx, W−1−cx, cy, H−1−cy)</code> 的圆内。</li>
 <li><strong>裁边</strong>：<code>balance = 0</code> 取最大居中全有效矩形，<code>balance = 1</code> 用整幅（留黑边），中间线性插值；裁完缩回 <code>source_size</code>。</li>
-<li><strong>两档内参不能互换</strong>：640×480 与 1920×1080 取景不同，<code>fx</code> / <code>cx</code> 不能按轴分别缩放。4:3 采集可缩放复用 640×480 内参，16:9 必须用 1080p 槽；否则记录标记尺寸不匹配，开矫正时拒绝开录。</li>
-<li><strong>Foxglove / Rerun</strong>：可直接用 <code>/camera/{side}/wrist/calibration</code> 通道（<code>foxglove.CameraCalibration</code>，模型 <code>fisheye62</code>）显示去畸变画面。</li>
+<li><strong>两档内参不能互换</strong>：640×480 与 1920×1080 取景不同。4:3 采集可缩放复用 640×480 内参，16:9 必须用 1080p 槽，否则开矫正时拒绝开录。</li>
+<li><strong>Foxglove / Rerun</strong>：可直接用 calibration 通道显示去畸变画面。</li>
 </ul>
 </details>
 <details class="question">
 <summary>如何用 OpenCV 矫正腕部鱼眼并裁边保存？</summary>
-<p>读取标定与腕部视频，按设备配方去畸变、裁边后保存。已在 Collector 0.5.0–0.5.4 写的 <code>.xhe.mcap</code>（XHE 0.1、0.2、0.3，1920×1080，左右两侧）上验证。</p>
+<p>按设备配方去畸变、裁边后保存，兼容 Collector 0.5.0–0.5.4 写的 <code>.xhe.mcap</code>（XHE 0.1–0.3）。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>opencv-python-headless<span class="w"> </span>mcap
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>xhe_fisheye.py<span class="w"> </span>EP-xxxx.xhe.mcap<span class="w"> </span>--side<span class="w"> </span>left<span class="w"> </span>--frame<span class="w"> </span><span class="m">300</span><span class="w"> </span>-o<span class="w"> </span>left.png<span class="w">            </span><span class="c1"># 单帧</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>python<span class="w"> </span>xhe_fisheye.py<span class="w"> </span>EP-xxxx.xhe.mcap<span class="w"> </span>--side<span class="w"> </span>left<span class="w"> </span>--frame<span class="w"> </span><span class="m">0</span><span class="w"> </span>--count<span class="w"> </span><span class="m">90</span><span class="w"> </span>-o<span class="w"> </span>left.mp4<span class="w">  </span><span class="c1"># 连续 90 帧存 mp4</span>
@@ -2330,40 +2329,40 @@
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>saved: left.png output shape: (1080, 1920, 3)
 </span></code></pre></div>
 <ul>
-<li>输出与原始帧同尺寸（裁完缩回）；只看裁边效果时，把 <code>return</code> 中的 <code>cv2.resize</code> 去掉、直接返回裁剪结果。</li>
-<li>已有单帧图片时删掉 <code>read_frame</code>，改用 <code>cv2.imread</code>。</li>
+<li>输出与原始帧同尺寸（裁完缩回）；只看裁边效果加 <code>--no-resize</code>。</li>
+<li>已有单帧图片时，用 <code>cv2.imread</code> 读入后直接调用 <code>process(frame, m, True)</code>，不经 <code>iter_frames</code>。</li>
 <li><code>rectified: true</code> 的文件不要再处理；不要为居中画面而改 <code>cx</code>。</li>
-<li>脚本会把整条码流写入临时文件（大小与录制相当），只看开头几帧可在循环中提前 <code>break</code>。</li>
+<li>脚本会把整条码流写入临时文件（大小与录制相当）。</li>
 </ul>
 </details>
 <details class="question">
 <summary>触觉矫正参数从哪来？</summary>
-<p>由传感器型号决定，无需现场标定。参考图为每个 episode 第一帧 <code>rectify</code> 流；录制保存原始画面，导出时按项目所选方向做几何矫正（默认 700×400，可逆时针 90° 得 400×700）。见<a href="../../backpack/system/#undistort">腕部鱼眼矫正</a>与<a href="../../backpack/projects-export/#lerobot">导出格式</a>。</p>
+<p>由传感器型号决定，无需标定。录制保存原始画面，导出时按项目所选方向矫正（默认 700×400，可选 400×700）。见<a href="../../backpack/monitor-record/#project-task">选项目与任务</a>与<a href="../../backpack/projects-export/#lerobot">导出格式</a>。</p>
 </details>
 <details class="question">
 <summary>追踪器到夹爪末端的外参需要自己标定吗？</summary>
-<p>不需要，左右各有一套内置变换。自检：</p>
+<p>不需要，已内置。自检：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-m<span class="w"> </span>lerobot.robots.taccap_gripper.check_tracker<span class="w"> </span>--side<span class="w"> </span>right
 </span></code></pre></div>
-<p>以 10Hz 打印 <code>raw</code>（追踪器位姿）与 <code>ee</code>（末端位姿）。<strong>支点检查</strong>：两指中点抵住固定点转动握柄，<code>ee xyz</code> 应基本不动、<code>raw xyz</code> 大幅变化，否则追踪器装错。见<a href="../../pc/calibration/">追踪器自检</a>。</p>
+<p>转动握柄时两指中点抵住固定点，<code>ee xyz</code> 应基本不动、<code>raw xyz</code> 大幅变化，否则追踪器装错。见<a href="../../pc/calibration/">追踪器自检</a>。</p>
 </details>
 <details class="question">
 <summary>导出数据包含哪些外参？</summary>
-<p>背包版 LeRobot 数据集附 <code>meta/taccap_extrinsics.json</code>，<strong>逐集</strong>记录：</p>
+<p>背包版 LeRobot 数据集的 <code>meta/taccap_extrinsics.json</code> <strong>逐集</strong>记录：</p>
 <ul>
 <li><code>tracker_bindings</code>：追踪器与左右侧的绑定</li>
-<li><code>tracker_to_ee</code>：当集使用的追踪器→末端变换（含版本号）</li>
-<li><code>gripper_open_rad</code>：开录时每只夹爪的满开行程，用于归一化编码器读数</li>
+<li><code>tracker_to_ee</code>：追踪器→末端变换（含版本号）</li>
+<li><code>gripper_open_rad</code>：满开行程，用于归一化编码器读数</li>
 </ul>
-<p>旧规则导出的数据另有 <code>legacy_extrinsics</code> / <code>legacy_world_pose</code> 标记。<code>meta/xumi_collection_devices.json</code> 记录每条数据的导出设备与版本。见<a href="../../backpack/projects-export/#lerobot">导出格式</a>。</p>
+<p><code>meta/xumi_collection_devices.json</code> 记录导出设备与版本。见<a href="../../backpack/projects-export/#lerobot">导出格式</a>。</p>
 </details>
 <details class="question">
 <summary>如何获取头显双目相机的内外参？</summary>
 <p>由 XTac UMI XR 随画面下发，参考系为<strong>头显本体（head pose）</strong>：</p>
 <ul>
-<li>外参：<code>cameraExtrinsics</code> 已是 head pose 外参（<code>cameraExtrinsicsReferenceFrame=native_pico_head_pose</code>），<strong>接收端不要再乘 <code>T_H_I</code></strong>；SDK 原值在 <code>cameraExtrinsicsSdk</code>。</li>
-<li>内参：每次重开捕获时按单眼宽高与 FOV 计算。</li>
-<li>分辨率仅 <code>640x480</code>（默认）、<code>1024x768</code>、<code>1280x960</code> 三档（4:3）；其他值或首帧尺寸不符直接报错。</li>
+<li>外参：<code>cameraExtrinsics</code> 已是 head pose 外参，<strong>接收端不要再乘 <code>T_H_I</code></strong>；SDK 原值在 <code>cameraExtrinsicsSdk</code>。</li>
+<li>内参：按单眼宽高与 FOV 计算。</li>
+<li>分辨率仅 <code>640x480</code>（默认）、<code>1024x768</code>、<code>1280x960</code>；其他值报错。</li>
 </ul>
 <p>PC 版参数见<a href="../../pc/recording/#56">可选：头显相机</a>。</p>
 </details>
@@ -2392,93 +2391,91 @@
 </tr>
 <tr>
 <td>头显位姿上报</td>
-<td>由 <a href="../../common/pico4/#pico-app">XTac UMI XR</a> 发送至采集单元</td>
+<td><a href="../../common/pico4/#pico-app">XTac UMI XR</a></td>
 </tr>
 <tr>
 <td>触觉与夹爪 IMU</td>
-<td>XHE 记录触觉 60fps、夹爪 IMU 200Hz（主夹爪固件 1.3.0 及以上，更低版本 100Hz）；固件 1.3.1 经 SDK 可将加速度与角速度提到最高 1125Hz，磁力计最高 100Hz</td>
+<td>触觉 60fps；IMU 200Hz（固件 1.3.0 起），经 SDK 最高 1125Hz（固件 1.3.1 起）</td>
 </tr>
 </tbody>
 </table>
-<p>以上为系统规格，非逐台出厂报告；实际精度受追踪器视野、安装与现场光照影响。验证步骤：</p>
+<p>以上为系统规格，实际精度受追踪器视野、安装与光照影响。验证：</p>
 <ol>
-<li><strong>静止漂移</strong>：夹爪静置桌面，位姿应在毫米级波动、不持续漂移。</li>
-<li><strong>支点检查</strong>：两指中点抵住固定点转动，<code>ee xyz</code> 应基本不动；可同时排查装错、绑反和变换错误。</li>
-<li><strong>轨迹复核</strong>：<code>--display_data=true</code> 下夹爪以三轴画在 <code>tcp.*</code> 处并拖尾；平放时应为 X 前 / Y 左 / Z 上。见<a href="../../common/coordinates/#world-view">采集时的位姿视图</a>。</li>
+<li><strong>静止漂移</strong>：夹爪静置，位姿应只有毫米级波动。</li>
+<li><strong>支点检查</strong>：两指中点抵住固定点转动，<code>ee xyz</code> 应基本不动。</li>
+<li><strong>轨迹复核</strong>：<code>--display_data=true</code> 下平放夹爪，三轴应为 X 前 / Y 左 / Z 上。见<a href="../../common/coordinates/#world-view">采集时的位姿视图</a>。</li>
 </ol>
 <p>出处：<a href="../specs/#tracking">技术参数</a>。</p>
 </details>
 <details class="question">
 <summary>如何验证数据集完整性？</summary>
 <ul>
-<li><strong>PC 版</strong>：上传或共享前运行 <code>lerobot-check-dataset --repo-id &lt;org&gt;/&lt;name&gt;</code>，检查 <code>meta/</code> 齐全、集数一致、parquet 行数与索引连续、无 NaN、视频帧数严格相等。见<a href="../../pc/dataset/#62">数据校验</a>。</li>
-<li><strong>PC 版可视化</strong>：<a href="https://github.com/XenseRobotics-AI/xense-lerobot-viewer"><code>xense-lerobot-viewer</code></a> 的 Doctor 面板做 13 项只读检查，可用 3D URDF 回放对照。</li>
-<li><strong>背包版</strong>：停录后自动质检，命中即标「数据可疑」（时长过短、某路零帧、追踪失效超 20%、触觉配方缺失、帧率偏低超 5%）；导出前另有<a href="../../backpack/projects-export/#export">预检</a>。见<a href="../../backpack/monitor-record/#record-stop">停止后</a>。</li>
+<li><strong>PC 版</strong>：上传前运行 <code>lerobot-check-dataset --repo-id &lt;org&gt;/&lt;name&gt;</code>，见<a href="../../pc/dataset/#62">数据校验</a>；可视化检查用 <a href="https://github.com/XenseRobotics-AI/xense-lerobot-viewer"><code>xense-lerobot-viewer</code></a> 的 Doctor 面板。</li>
+<li><strong>背包版</strong>：停录后自动质检，异常标「数据可疑」；导出前另有<a href="../../backpack/projects-export/#export">预检</a>。见<a href="../../backpack/monitor-record/#record-stop">停止后</a>。</li>
 </ul>
 </details>
 <details class="question">
 <summary>如何检查夹爪开度读数？</summary>
-<p>闭合时 <code>gripper.pos</code> 约为 0，全开为 1.0。全开明显达不到 1.0 说明需重新标定；PC 版未标定的夹爪拒绝连接。见<a href="../../pc/calibration/#413">确认标定生效</a>。</p>
-<p>这是<strong>开合行程标定</strong>，与鱼眼内参无关：鱼眼未标定会回退参考内参照常采集，开合未标定则读数不可信或拒绝连接。</p>
+<p>闭合约 0，全开 1.0。全开明显达不到 1.0 须重新标定；PC 版未标定的夹爪拒绝连接。见<a href="../../pc/calibration/#413">确认标定生效</a>。</p>
 </details>
 <details class="question">
 <summary>触觉数据对训练有多大价值？空抓有影响吗？</summary>
-<p>触觉是核心模态。空抓时触觉图无接触形变，几乎不提供信息；采集时通过预览确认有真实接触，见<a href="../../pc/recording/#practice">采集规范</a>。触觉原始 640×480、60Hz，导出时按项目设置矫正。</p>
+<p>触觉是核心模态；空抓无接触形变，几乎无信息。采集时通过预览确认真实接触，见<a href="../../pc/recording/#practice">采集规范</a>。</p>
 </details>
 <h2 id="export">导出与上传<a class="headerlink" href="#export" title="锚点链接">¶</a></h2>
 <details class="question">
 <summary>背包版能导出哪些格式、上传到哪里？</summary>
 <ul>
-<li><strong>格式</strong>：XHE 项目按任务下载 ZIP 或上传原始 <code>.xhe.mcap</code>；V1 项目导出 <strong>LeRobotDataset v3.0</strong>（<code>meta/</code> + <code>data/</code> + <code>videos/</code>，30fps）或 <strong>Training MCAP</strong>（<code>.train.mcap</code>，30Hz 对齐）。新建项目默认 XHE；下游需要 LeRobot 或 Training MCAP 时，建项目选 V1。见<a href="../../backpack/projects-export/#formats">导出格式</a>。</li>
-<li><strong>去向</strong>：下载压缩包到平板 / 电脑，或上传到 ModelScope、S3、腾讯云 COS、FTP / FTPS、NFS（STS 仅 MCAP）。上传前列出文件清单，确认后开始。见<a href="../../backpack/projects-export/#upload">上传到远端</a>。</li>
+<li><strong>格式</strong>：XHE 项目下载 ZIP 或上传原始 <code>.xhe.mcap</code>；V1 项目导出 <strong>LeRobotDataset v3.0</strong>（30fps）或 <strong>Training MCAP</strong>（<code>.train.mcap</code>，30Hz）。需要 LeRobot 时建项目选 V1。见<a href="../../backpack/projects-export/#formats">导出格式</a>。</li>
+<li><strong>去向</strong>：下载，或上传到 ModelScope、S3、腾讯云 COS、FTP / FTPS、NFS（STS 仅 MCAP），见<a href="../../backpack/projects-export/#upload">上传到远端</a>。</li>
 </ul>
 </details>
 <details class="question">
 <summary>上传后磁盘为何没有释放？</summary>
-<p>默认保留本地文件。释放空间需<strong>归档</strong>（上传时勾选「上传完成后自动归档」，或事后手动归档）；归档会删除原始文件，之后不能回放、重新导出或下载原始 MCAP。见<a href="../../backpack/projects-export/#archive">归档</a>。</p>
+<p>本地文件默认保留，需<strong>归档</strong>才释放（可勾选「上传完成后自动归档」）。归档后不能回放、重新导出或下载原始 MCAP。见<a href="../../backpack/projects-export/#archive">归档</a>。</p>
 </details>
 <details class="question">
 <summary>升级后为何提示重新导出？</summary>
-<p>升级到 0.5.0 后首次导出会重建旧缓存。此前的变化：0.4.6 修改位姿原点与左手约定，0.4.7 改为各路相机取最近帧、位姿与开合度按帧时刻插值。保留原始文件的录制可按<a href="../../backpack/troubleshooting/#export">导出版本说明</a>重新导出。</p>
+<p>升级到 0.5.0 后首次导出会重建旧缓存。保留原始文件的录制可按<a href="../../backpack/troubleshooting/#export">导出版本说明</a>重新导出。</p>
 </details>
 <details class="question">
 <summary>背包版和 PC 版的数据能合并训练吗？</summary>
-<p>能，两者都是 LeRobotDataset v3。相机键名与字段布局不同，合并前对照各自的 <code>meta/info.json</code>；背包版需用 <code>tcp_frame_convention</code>（当前 <code>mirrored-v1</code>）区分左右手约定。见<a href="../editions/">两种配置的差别</a>。</p>
+<p>能。合并前对照各自的 <code>meta/info.json</code>；背包版用 <code>tcp_frame_convention</code>（当前 <code>mirrored-v1</code>）区分左右手约定。见<a href="../editions/">两种配置的差别</a>。</p>
 </details>
 <details class="question">
 <summary>一份数据集有多大？</summary>
-<p>背包版 LeRobot 数据集约 <strong>0.5GB / 小时</strong>，主要取决于「导出质量」（高质量 / 标准 / 紧凑，建项目时选定，不可更改）。见<a href="../../backpack/troubleshooting/#export">LeRobot 数据集体积</a>。PC 版见<a href="../../pc/dataset/#storage-planning">存储规划</a>。</p>
+<p>背包版约 <strong>0.5GB / 小时</strong>，取决于建项目时选定的「导出质量」，见<a href="../../backpack/troubleshooting/#export">LeRobot 数据集体积</a>。PC 版见<a href="../../pc/dataset/#storage-planning">存储规划</a>。</p>
 </details>
 <details class="question">
 <summary>PC 版如何交付数据？</summary>
-<p>数据录在 <code>$HF_LEROBOT_HOME</code> 下，上传即异地备份：</p>
+<p>上传到 Hugging Face Hub：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>lerobot-push-dataset-to-hub<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--repo-id<span class="w"> </span>&lt;your_org&gt;/&lt;your_dataset&gt;<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>--dataset-path<span class="w"> </span>~/.cache/huggingface/lerobot/&lt;your_org&gt;/&lt;your_dataset&gt;
 </span></code></pre></div>
-<p>可选 <code>--private</code>、<code>--upload-large-folder</code>、<code>--no-videos</code>；上传前执行 <code>hf auth login</code> 并运行 <code>lerobot-check-dataset</code>。见<a href="../../pc/dataset/#64">上传与备份</a>。</p>
+<p>可选 <code>--private</code>、<code>--upload-large-folder</code>、<code>--no-videos</code>；先 <code>hf auth login</code> 并运行 <code>lerobot-check-dataset</code>。见<a href="../../pc/dataset/#64">上传与备份</a>。</p>
 </details>
 <details class="question">
 <summary>原始录制和导出的 MCAP 有何区别？</summary>
-<p>XHE 直接写 <code>.xhe.mcap</code>，保留原生采集频率与传感器读数，可用 Foxglove 打开；V1 导出的 <code>.train.mcap</code> 按 30Hz 对齐、图像按项目设置矫正。旧版 V1 的工程模式可下载单条原始录制用于分析。见<a href="../../backpack/projects-export/#mcap">MCAP</a>。</p>
+<p><code>.xhe.mcap</code> 保留原生频率与传感器读数，可用 Foxglove 打开；V1 导出的 <code>.train.mcap</code> 按 30Hz 对齐、图像已矫正。见<a href="../../backpack/projects-export/#mcap">MCAP</a>。</p>
 </details>
 <h2 id="replay">回放<a class="headerlink" href="#replay" title="锚点链接">¶</a></h2>
 <details class="question">
 <summary>录完如何查看？</summary>
 <ul>
-<li><strong>背包版</strong>：XHE 录制封存后，在控制台「项目」页点条目「回放」；已归档的不能回放。回放与实时预览、导出互斥，见<a href="../../backpack/projects-export/#playback">回放</a>。</li>
-<li><strong>PC 版录制中</strong>：<code>--display_data=true</code> 打开 Rerun，实时查看画面、标量和 <code>/world</code> 3D 轨迹（拖尾约 3 秒）。</li>
-<li><strong>PC 版录制后</strong>：用 <code>xense-lerobot-viewer</code> 本地打开，视频与遥测时间轴同步，3D URDF 回放默认把位姿视为末端 TCP；也可上传后用 LeRobot Dataset Visualizer 在线查看。见<a href="../../pc/dataset/#replay">回放与可视化</a>。</li>
+<li><strong>背包版</strong>：控制台「项目」页点条目「回放」；已归档的不能回放，回放时不能预览或导出。见<a href="../../backpack/projects-export/#playback">回放</a>。</li>
+<li><strong>PC 版录制中</strong>：<code>--display_data=true</code> 打开 Rerun。</li>
+<li><strong>PC 版录制后</strong>：<code>xense-lerobot-viewer</code> 本地回放，或上传后用 LeRobot Dataset Visualizer 在线查看。见<a href="../../pc/dataset/#replay">回放与可视化</a>。</li>
 </ul>
 </details>
 <details class="question">
 <summary>能用 <code>lerobot-replay</code> 在真机上回放录制的动作吗？</summary>
-<p><strong>XTac UMI 的夹爪类型不行</strong>：<code>taccap_gripper</code> / <code>bi_taccap_gripper</code> / <code>xtac_umi_g1</code> 的 <code>send_action()</code> 是空实现，因为数采夹爪是被动示范设备，开合由人手带动。回放这些数据集既不驱动夹爪，也不报错。</p>
-<p>要在真机上执行，须在<strong>你自己的机器人</strong>上实现 <code>send_action()</code>，再让 <code>lerobot-replay</code> 指向该机器人类型。</p>
+<p><strong>XTac UMI 夹爪不行</strong>：<code>taccap_gripper</code> / <code>bi_taccap_gripper</code> / <code>xtac_umi_g1</code> 的 <code>send_action()</code> 是空实现，回放既不驱动夹爪也不报错。</p>
+<p>要在真机上执行，须在<strong>你自己的机器人</strong>上实现 <code>send_action()</code>。</p>
 </details>
 <details class="question">
 <summary>回放的 3D 轨迹和视频对不上？</summary>
-<p>先确认是同一集（viewer 中按集切换），再确认数据集未经编辑（<code>lerobot-edit-dataset</code> 会重新编码视频）。位姿跳变通常是追踪器丢失（PC 版也可能是采集中重启过 XR），见<a href="../../backpack/troubleshooting/#tracker">监控页位姿异常</a>。</p>
+<p>确认是同一集，且数据集未经 <code>lerobot-edit-dataset</code> 编辑（会重新编码视频）。位姿跳变通常是追踪器丢失或 PC 版中途重启过 XR，见<a href="../../backpack/troubleshooting/#tracker">监控页位姿异常</a>。</p>
 </details>
 
 

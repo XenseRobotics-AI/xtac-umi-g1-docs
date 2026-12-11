@@ -1981,7 +1981,7 @@
 
 
 <h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="锚点链接">¶</a></h1>
-<p>Find the cause and fix by symptom. Before troubleshooting, note the voice announcement, the <a href="../gripper/#leds">gripper LEDs</a> and the Live monitoring page's status dots.</p>
+<p>Find the cause and fix by symptom, using the voice announcement, the <a href="../gripper/#leds">gripper LEDs</a> and the Live monitoring page's status dots.</p>
 <div class="admonition danger">
 <p class="admonition-title">Odor, smoke, obvious overheating, structural damage or damaged cable insulation</p>
 <p>Cut the power and stop using the device immediately. Note the serial number on the body and contact technical support.</p>
@@ -1989,54 +1989,50 @@
 <h2 id="power">Power and connectors<a class="headerlink" href="#power" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>The headset loses power during use</summary>
-<p><strong>Cause:</strong> the headset is underpowered, or the power bank stopped output on the original port when a second device was connected.</p>
-<p><strong>Fix:</strong> choose and wire the power bank as in <a href="../unbox-connect/#powerbank">Power-bank power</a>; do not connect other devices to it during collection.</p>
+<p><strong>Cause:</strong> underpowered, or the power bank stopped output on the original port when a second device was connected.</p>
+<p><strong>Fix:</strong> choose and wire the power bank as in <a href="../unbox-connect/#powerbank">Power-bank power</a>; connect nothing else to it during collection.</p>
 </details>
 <details class="failure">
 <summary>Poor contact in the DC, PICO or USB port</summary>
 <p><strong>Cause:</strong> the board has shifted under load (a hardware fault).</p>
-<p><strong>Fix:</strong> do not force the connector. Note the body SN and contact technical support for repair.</p>
+<p><strong>Fix:</strong> do not force the connector; note the body SN and contact technical support for repair.</p>
 </details>
 <details class="failure">
-<summary>A gripper's LED is dark, or the system log repeatedly shows <code>mcu ... disconnected / reconnected</code></summary>
-<p><strong>Cause:</strong> the gripper cable has poor contact or is not in UMI-L / UMI-R. When one gripper drops out, the other shows solid red (a system problem).</p>
-<p><strong>Fix:</strong> seat both ends of the Type-C cable and tighten the locking screws. If disconnections continue, report the SN and time period to technical support.</p>
+<summary>A gripper LED is dark, or the log repeatedly shows <code>mcu ... disconnected / reconnected</code></summary>
+<p><strong>Cause:</strong> poor cable contact, or not plugged into UMI-L / UMI-R. When one gripper drops out, the other shows solid red.</p>
+<p><strong>Fix:</strong> seat the Type-C cable and tighten the locking screws; if it continues, report the SN and time to technical support.</p>
 </details>
 <h2 id="tracker">Headset and trackers<a class="headerlink" href="#tracker" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>The pose card's status dot is yellow, with “Tracker out of view” or “Pose stale”</summary>
-<p><strong>Cause:</strong></p>
-<ul>
-<li><strong>Yellow dot</strong>: the headset is connected, but the tracker pose is invalid (out of view, tracking fault, or not powered on / not paired); poses during that time are unreliable.</li>
-<li><strong>"Pico offline"</strong>: the headset is not connected to the backpack.</li>
-</ul>
+<p><strong>Cause:</strong> the tracker pose is invalid (out of view, tracking fault, not powered on or not paired). "Pico offline" means the headset is not connected to the backpack.</p>
 <p><strong>Fix:</strong></p>
 <ul>
-<li>Move the grippers back into the headset's field of view.</li>
-<li>Confirm both trackers show blue, are <a href="../../common/pico4/#pico-tracker-bind">paired to the headset</a> and are in independent tracking mode.</li>
-<li>For "Pico offline", check that XTac UMI XR is connected; see <a href="../../common/pico4/#pico-toolkit-ui">The app's screen</a>.</li>
+<li>Move the grippers back into the headset's view.</li>
+<li>Confirm the trackers show blue, are <a href="../../common/pico4/#pico-tracker-bind">paired to the headset</a> and are in independent tracking mode.</li>
+<li>For "Pico offline", check the XTac UMI XR connection; see <a href="../../common/pico4/#pico-toolkit-ui">The app's screen</a>.</li>
 </ul>
 </details>
 <details class="failure">
 <summary>The pose is online, but the 3D model does not move</summary>
-<p><strong>Cause:</strong> the tracker app in the headset has not fully started (for example, first use of the day without pressing the tracker button).</p>
-<p><strong>Fix:</strong> hold the tracker's power button to reactivate it and restart the app in the headset; before recording, move a gripper and confirm the model follows.</p>
+<p><strong>Cause:</strong> the tracker app in the headset has not fully started.</p>
+<p><strong>Fix:</strong> hold the tracker's power button to reactivate it and restart the app in the headset.</p>
 </details>
 <details class="failure">
 <summary>Left and right gripper poses are swapped</summary>
-<p><strong>Cause:</strong> the trackers were fitted or paired on the wrong sides. The SN rule is odd for left, even for right.</p>
-<p><strong>Fix:</strong> check against <a href="../../common/pico4/#pico-tracker-sn">Reading a tracker SN</a> and swap them back; before recording, move one gripper alone to confirm.</p>
+<p><strong>Cause:</strong> trackers fitted or paired on the wrong sides (odd left, even right).</p>
+<p><strong>Fix:</strong> check against <a href="../../common/pico4/#pico-tracker-sn">Reading a tracker SN</a> and swap them back.</p>
 </details>
 <h2 id="connect">Connecting and reaching the console<a class="headerlink" href="#connect" title="锚点链接">¶</a></h2>
 <p><span id="tablet-adb"></span></p>
 <details class="failure">
-<summary>The tablet does not open the console when connected to the backpack</summary>
-<p><strong>Cause:</strong> the tablet was factory reset, USB debugging was turned off, or debugging authorizations were revoked (the bundled tablet ships authorized).</p>
-<p><strong>Fix:</strong> confirm the cable is in <code>HOST1</code> / <code>HOST2</code> and the tablet is unlocked. If the console still does not open, re-enable USB debugging and trust the backpack (bundled REDMI Pad 2 SE shown):</p>
+<summary>The tablet does not open the console when connected to the backpack over USB</summary>
+<p><strong>Cause:</strong> the tablet was factory reset, USB debugging was turned off, or debugging authorizations were revoked.</p>
+<p><strong>Fix:</strong> for daily use, connect through the <a href="../network/#softap">backpack hotspot</a> instead. If you need USB, confirm the cable is in <code>HOST1</code> / <code>HOST2</code>, the tablet is unlocked, and re-enable USB debugging (bundled REDMI Pad 2 SE shown):</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><input id="__tabbed_1_4" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">1. Developer mode</label><label for="__tabbed_1_2">2. Developer options</label><label for="__tabbed_1_3">3. USB debugging</label><label for="__tabbed_1_4">4. Trust the backpack</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Settings → My device, tap "OS version" about 7 times until developer mode is enabled.</p>
+<p>Settings → My device, tap "OS version" about 7 times.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/tablet-adb-1-os-version.webp" data-desc-position="bottom"><img alt="Tap OS version" src="../../../assets/backpack/tablet-adb-1-os-version.webp"></a></p>
 </div>
 <div class="tabbed-block">
@@ -2044,61 +2040,54 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/tablet-adb-2-developer-entry.webp" data-desc-position="bottom"><img alt="Developer options under Additional settings" src="../../../assets/backpack/tablet-adb-2-developer-entry.webp"></a></p>
 </div>
 <div class="tabbed-block">
-<p>In the Debugging group, turn on "USB debugging" and confirm.</p>
+<p>In the Debugging group, turn on "USB debugging".</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/tablet-adb-3-usb-debugging.webp" data-desc-position="bottom"><img alt="Turn on USB debugging" src="../../../assets/backpack/tablet-adb-3-usb-debugging.webp"></a></p>
 </div>
 <div class="tabbed-block">
-<p>Connect the tablet to the backpack. At "Allow USB debugging?", select "Always allow from this computer" and tap Allow.</p>
+<p>Connect to the backpack. At "Allow USB debugging?", select "Always allow from this computer" and tap Allow.</p>
 </div>
 </div>
 </div>
-<p>After authorization the backpack disables the tablet's debugging-authorization timeout, and later connections open the console automatically.</p>
 </details>
 <details class="failure">
 <summary>Connected to the backpack hotspot, but the console does not open</summary>
-<p><strong>Cause:</strong></p>
-<ul>
-<li><strong>Wrong backpack</strong>: every backpack hotspot name starts with <code>xense-</code>.</li>
-<li><strong>Missing <code>http://</code></strong>: iOS / Safari treats the device name as a search term, so no request is sent.</li>
-<li><strong><code>.local</code> cannot be resolved</strong>: some Android devices do not support it.</li>
-</ul>
+<p><strong>Cause:</strong> wrong backpack (every hotspot name starts with <code>xense-</code>), the address lacks <code>http://</code> (iOS / Safari treats it as a search), or the device cannot resolve <code>.local</code>.</p>
 <p><strong>Fix:</strong></p>
 <ul>
-<li>Check the hotspot name matches the Wi-Fi line on the body label (the password is also on the label).</li>
-<li>Enter the full address <code>http://192.168.44.1</code> (the hotspot gateway is fixed), or the <code>http://xense-xxxxxx.local</code> address on the label's last line.</li>
-<li>With a weak signal, move closer; if the backpack is occasionally unresponsive, power-cycle it.</li>
-<li>Access methods: <a href="../network/#softap">The backpack hotspot</a>.</li>
+<li>Check the hotspot name matches the body label (the password is on the label too).</li>
+<li>Enter the full address <code>http://192.168.44.1</code>, or the <code>http://xense-xxxxxx.local</code> address on the label.</li>
+<li>If occasionally unresponsive, power-cycle the backpack. Access details: <a href="../network/#softap">The backpack hotspot</a>.</li>
 </ul>
 </details>
 <details class="failure">
 <summary>Cannot find the backpack hotspot</summary>
-<p><strong>Cause:</strong> the hotspot is 5GHz only; 2.4GHz-only devices cannot see it.</p>
-<p><strong>Fix:</strong> use a 5GHz-capable device, or connect the backpack to the site network and access it over the LAN; see <a href="../network/#lan">Joining a site network</a>.</p>
+<p><strong>Cause:</strong> the hotspot is 5GHz only.</p>
+<p><strong>Fix:</strong> use a 5GHz-capable device, or go through the site network; see <a href="../network/#lan">Joining a site network</a>.</p>
 </details>
 <details class="failure">
 <summary>A PC cannot open <code>xense-xxxxxx.local</code>, but a phone can</summary>
 <p><strong>Cause:</strong> mDNS resolution on Windows is unreliable.</p>
-<p><strong>Fix:</strong> use the IP address, shown in the top-bar <a href="../network/#status">network dropdown</a> (viewable from the tablet over USB). On the hotspot, use <code>http://192.168.44.1</code>.</p>
+<p><strong>Fix:</strong> use the IP address from the top-bar <a href="../network/#status">network dropdown</a>; on the hotspot, use <code>http://192.168.44.1</code>.</p>
 </details>
 <details class="failure">
 <summary>The console disconnects during collection; Wi-Fi switched to another network</summary>
-<p><strong>Cause:</strong> Windows / the tablet switched automatically to a saved network with a "better signal".</p>
-<p><strong>Fix:</strong> turn off "auto-connect" for other saved networks, or forget them, keeping only the backpack hotspot.</p>
+<p><strong>Cause:</strong> the system switched to another saved network.</p>
+<p><strong>Fix:</strong> turn off "auto-connect" for other networks, or forget them.</p>
 </details>
 <details class="failure">
 <summary>The backpack's network page cannot find the site Wi-Fi</summary>
-<p><strong>Cause:</strong> the backpack joins and lists 5GHz Wi-Fi only.</p>
+<p><strong>Cause:</strong> the backpack joins 5GHz Wi-Fi only.</p>
 <p><strong>Fix:</strong> use a wired connection or the backpack hotspot.</p>
 </details>
 <details class="failure">
 <summary>After extended use, the Wi-Fi disconnects and the body is hot</summary>
-<p><strong>Cause:</strong> the backpack is overheating.</p>
-<p><strong>Fix:</strong> restart the backpack. Check the vent is not blocked and the fan is running; if it recurs, report it for repair.</p>
+<p><strong>Cause:</strong> overheating.</p>
+<p><strong>Fix:</strong> restart the backpack; check the vent and fan, and report it if it recurs.</p>
 </details>
 <details class="failure">
 <summary>3D views show “3D view unavailable in this browser (WebGL not supported)”</summary>
-<p><strong>Cause:</strong> the browser cannot use WebGL. The pose views on the monitor and playback pages and the calibration model preview show only this notice; recording and export are unaffected.</p>
-<p><strong>Fix:</strong> to see 3D views, use a browser or device that supports 3D.<!-- TODO: 是否给出推荐浏览器 / 开启硬件加速的具体说明 --></p>
+<p><strong>Cause:</strong> the browser cannot use WebGL; recording and export are unaffected.</p>
+<p><strong>Fix:</strong> use a browser or device that supports 3D.<!-- TODO: 是否给出推荐浏览器 / 开启硬件加速的具体说明 --></p>
 </details>
 <h2 id="record">Collection and recording<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
 <details class="failure">
@@ -2108,207 +2097,185 @@
 <ul>
 <li><strong>No project / task</strong>: select a <a href="../monitor-record/#project-task">project and task</a> at the bottom of the Live monitoring page.</li>
 <li><strong>"Pico not ready"</strong>: wait for the headset to connect and the pose dot to turn green.</li>
-<li><strong>"Tracker not ready"</strong>: move the grippers back into the headset's view and move them slightly.</li>
+<li><strong>"Tracker not ready"</strong>: move the grippers back into view and move them slightly.</li>
 <li><strong>No gripper MCU online</strong>: check the gripper cables, see <a href="#power">Power and connectors</a>.</li>
-<li><strong>Other messages</strong> (firmware too old, target reached, disk full, coordinate reset failed, trackers swapped, starting pose out of range): see the entries below.</li>
+<li><strong>Other messages</strong>: see the entries below.</li>
 </ul>
 </details>
 <details class="failure">
 <summary>Recording refused: “… gripper firmware version … is too old; this Collector version requires … or later”</summary>
-<p><strong>Cause:</strong> the gripper firmware is too old. Leader and follower grippers need firmware 1.3.3 or later, see the <a href="../versions/#baseline">version baseline</a>.</p>
-<p><strong>Fix:</strong> upgrade to 1.3.3 as in <a href="../versions/#gripper-firmware">Gripper firmware</a>. Reconnect USB for a leader; reconnect 24V power for a follower, leaving USB connected. Check the version in Device information before recording.</p>
+<p><strong>Cause:</strong> gripper firmware below 1.3.3; see the <a href="../versions/#baseline">version baseline</a>.</p>
+<p><strong>Fix:</strong> upgrade to 1.3.3 as in <a href="../versions/#gripper-firmware">Gripper firmware</a>. Reconnect USB for a leader; reconnect 24V power for a follower, leaving USB connected. Check the version before recording.</p>
 </details>
 <details class="failure">
 <summary>Recording refused: “Task '…' has reached its cumulative collection target (N/M)”</summary>
-<p><strong>Cause:</strong> the target counts <strong>cumulatively</strong>, and <strong>neither uploading nor archiving frees capacity</strong>; see <a href="../monitor-record/#project-task">Picking a project and task</a>.</p>
-<p><strong>Fix</strong> (any of):</p>
-<ul>
-<li>raise the task's target count;</li>
-<li>delete episodes that should not count on the Project page (such as accidental short or suspect episodes);</li>
-<li>create a new task to count from zero.</li>
-</ul>
+<p><strong>Cause:</strong> the target counts cumulatively, and <strong>neither uploading nor archiving frees capacity</strong>; see <a href="../monitor-record/#project-task">Picking a project and task</a>.</p>
+<p><strong>Fix:</strong> raise the target, delete episodes that should not count, or create a new task.</p>
 </details>
 <details class="failure">
 <summary>Recording refused: “Your hands are outside the starting pose range, so recording was blocked”</summary>
-<p><strong>Cause:</strong> headset modes require both hands to be in the <a href="../monitor-record/#initial-pose">starting range</a> in front of and below the body at record start; the message names each hand, the direction and the distance in centimetres.</p>
+<p><strong>Cause:</strong> the hands are outside the <a href="../monitor-record/#initial-pose">starting range</a>; the message gives direction and distance.</p>
 <p><strong>Fix:</strong></p>
 <ul>
-<li>Look forward, bring both hands back in front of and below the body, naturally apart, hold still and start again.</li>
-<li>Always out of range on Z: check the project's "Headset mount" matches how the headset is worn; worn around the neck with On head selected, the hands look too high. The mount cannot be changed after creation, so a wrong one requires a new project.</li>
-<li>A crooked headset, or looking down or turning sideways at the start, also shifts the range.</li>
+<li>Look forward, bring both hands in front of and below the body, naturally apart, hold still and retry.</li>
+<li>Always out of range on Z: check the project's "Headset mount" matches how the headset is worn; a wrong mount requires a new project.</li>
 </ul>
 </details>
 <details class="failure">
 <summary>Recording refused: “Could not get valid headset and tracker poses at the same time”</summary>
-<p><strong>Cause:</strong> within 1.5 seconds the device did not get valid poses from the headset and both trackers at the same time.</p>
-<p><strong>Fix:</strong> work through <a href="#tracker">Headset and trackers</a>: trackers in view with a blue LED, pose card showing a green dot; move the grippers slightly to wake the trackers, then retry.</p>
+<p><strong>Cause:</strong> no simultaneous valid poses from the headset and both trackers within 1.5 seconds.</p>
+<p><strong>Fix:</strong> work through <a href="#tracker">Headset and trackers</a>; move the grippers slightly to wake the trackers and retry.</p>
 </details>
 <details class="failure">
 <summary>Recording refused: “The tracker positions are opposite to their left/right gripper bindings” or “Unable to confirm the left/right gripper positions”</summary>
-<p><strong>Cause:</strong> swapped grippers, wrongly fitted trackers or swapped bindings; left and right also cannot be told apart when the hands are crossed, too close or tracking is unstable.</p>
-<p><strong>Fix:</strong> look forward, hold your hands apart without crossing, move slightly to wake the trackers and retry. If it still says opposite, check the grippers are in the correct hands, and check tracker fitting and binding as in <a href="#tracker">Left and right gripper poses are swapped</a>.</p>
+<p><strong>Cause:</strong> swapped grippers, trackers or bindings, or hands crossed or too close to tell apart.</p>
+<p><strong>Fix:</strong> hold your hands apart and retry; if it still says opposite, check as in <a href="#tracker">Left and right gripper poses are swapped</a>.</p>
 </details>
 <details class="failure">
 <summary>Recording refused: “Failed to reset Pico coordinates before recording”</summary>
-<p><strong>Cause:</strong> the headset is disconnected, XTac UMI XR is not in the foreground, or the XR version does not support the reset; the reason follows the colon.</p>
-<p><strong>Fix:</strong> make sure the headset is connected, XTac UMI XR is in the foreground showing "Connected", and its version matches the <a href="../versions/#baseline">version baseline</a>, then retry.</p>
+<p><strong>Cause:</strong> the headset is disconnected, XTac UMI XR is not in the foreground, or the XR version does not support the reset.</p>
+<p><strong>Fix:</strong> make sure XTac UMI XR is in the foreground showing "Connected" and its version matches the <a href="../versions/#baseline">version baseline</a>, then retry.</p>
 </details>
 <details class="failure">
 <summary>Recording refused: “Recording disk is N% used, at the 70% limit”</summary>
-<p><strong>Cause:</strong> from Collector 0.5.0, new recordings are blocked at 70% recording-disk usage to leave space for exports.</p>
-<p><strong>Fix:</strong></p>
-<ul>
-<li><strong>Archive</strong>: after exporting (download or upload), <a href="../projects-export/#archive">archive</a> the data.</li>
-<li><strong>Delete</strong>: delete unneeded episodes on the Project page; their MCAP and H264 files go too, and this cannot be undone.</li>
-<li>Uploading does not free space; click "Archive" as well.</li>
-</ul>
+<p><strong>Cause:</strong> new recordings are blocked at 70% recording-disk usage to leave space for exports.</p>
+<p><strong>Fix:</strong> <a href="../projects-export/#archive">archive</a> exported data, or delete unneeded episodes (cannot be undone). Uploading alone frees no space.</p>
 </details>
 <details class="failure">
 <summary>The gripper LED turns solid yellow during recording</summary>
-<p><strong>Cause:</strong> a fatal problem occurred in this episode (for example a camera or required channel dropped), so it is invalid; the LED stays yellow until recording ends.</p>
-<p><strong>Fix:</strong> stop, delete the episode and record again; check the cable of the feed that dropped.</p>
+<p><strong>Cause:</strong> a camera or required channel dropped; the episode is invalid.</p>
+<p><strong>Fix:</strong> stop, delete and re-record; check the cable of the feed that dropped.</p>
 </details>
 <details class="failure">
 <summary>The headset disconnected during recording; the episode was interrupted and marked failed</summary>
-<p><strong>Cause:</strong> the headset's USB link or connection dropped, or pose / images stopped updating for about 3 seconds; see <a href="../monitor-record/#pico-disconnect">Headset disconnects while recording</a>.</p>
-<p><strong>Fix:</strong> check the cable from the headset to the backpack's <code>PICO</code> port, the headset battery, and that XTac UMI XR is running; for "Tracker connection failed", check the tracker. Recording <strong>does not resume automatically</strong>; start a new one when ready.</p>
+<p><strong>Cause:</strong> see <a href="../monitor-record/#pico-disconnect">Headset disconnects while recording</a>.</p>
+<p><strong>Fix:</strong> check the cable to the <code>PICO</code> port, the headset battery and XTac UMI XR; for "Tracker connection failed", check the tracker. Start a new recording when ready.</p>
 </details>
 <details class="failure">
 <summary>While recording: “… disconnected, recording terminated”, and the episode is marked failed</summary>
-<p><strong>Cause:</strong> a gripper, or a wrist fisheye or tactile camera used by this episode, dropped off USB; see <a href="../monitor-record/#usb-disconnect">USB device disconnects while recording</a>.</p>
-<p><strong>Fix:</strong> check that device's Type-C cable and port, wait for it to come back (its view returns or the gripper LED returns to standby), then start a new recording. If it keeps happening, work through <a href="#power">loose contacts</a>.</p>
+<p><strong>Cause:</strong> a gripper or camera dropped off USB; see <a href="../monitor-record/#usb-disconnect">USB device disconnects while recording</a>.</p>
+<p><strong>Fix:</strong> check that Type-C cable and port and record again once the device is back; if it keeps happening, work through <a href="#power">loose contacts</a>.</p>
 </details>
 <details class="failure">
 <summary>The recording card shows “Low FPS”, or the episode is marked suspect after stopping</summary>
-<p><strong>Cause:</strong> a camera's good-frame rate stayed below 90% of nominal, usually a USB cable, port or bandwidth issue; the camera itself reports no error.</p>
-<p><strong>Fix:</strong> after stopping, replug that camera's cable, confirm on the monitor page that the frame rate is back, then delete the suspect episode and record again.</p>
+<p><strong>Cause:</strong> usually a USB cable, port or bandwidth issue.</p>
+<p><strong>Fix:</strong> replug the cable, confirm the frame rate is back, then delete the episode and re-record.</p>
 </details>
 <details class="failure">
 <summary>About 5 seconds of lost data after a leader gripper is powered up again</summary>
-<p><strong>Cause:</strong> known issue. About 0.5 seconds after a leader gripper is powered up and starts streaming, it occasionally stops answering; the Collector reconnects automatically and it recovers in about 5 seconds.</p>
-<p><strong>Fix:</strong> nothing to do; do not start recording the instant a gripper powers up.</p>
+<p><strong>Cause:</strong> known issue; the Collector reconnects automatically.</p>
+<p><strong>Fix:</strong> wait about 5 seconds after power-up before recording.</p>
 </details>
 <details class="failure">
 <summary>A recording failed, with power loss or a system restart as the reason</summary>
-<p><strong>Cause:</strong> the backpack lost power, or the system or capture service restarted, during recording, so the episode was not finalized.</p>
-<p><strong>Fix:</strong> the files may be incomplete; delete and record again. If power losses recur, check the power supply and cabling; see <a href="#power">Power and ports</a>.</p>
+<p><strong>Cause:</strong> power loss or a service restart during recording; the episode was not finalized.</p>
+<p><strong>Fix:</strong> delete and re-record; if power losses recur, check <a href="#power">Power and ports</a>.</p>
 </details>
 <details class="failure">
 <summary>The gripper LED is solid red</summary>
-<p><strong>Cause:</strong> the backpack reports a system problem (a gripper or camera dropped out, or a required channel is missing); the LED stays red until it clears.</p>
-<p><strong>Fix:</strong></p>
-<ul>
-<li>Reconnect the cable of the feed shown as offline on the Live monitoring page.</li>
-<li>In <a href="../system/#device-info">Device information</a>, check which camera is marked "(Offline)" and that both gripper MCUs are present.</li>
-<li>If it persists, power-cycle the backpack.</li>
-</ul>
+<p><strong>Cause:</strong> a gripper or camera dropped out, or a required channel is missing.</p>
+<p><strong>Fix:</strong> reconnect the offline feed's cable and check "(Offline)" devices in <a href="../system/#device-info">Device information</a>; if it persists, power-cycle the backpack.</p>
 </details>
 <details class="failure">
 <summary>The gripper LED flashes red rapidly</summary>
-<p><strong>Cause:</strong> the gripper's MCU self-check reports an internal fault (for example a sensor fault); meanwhile it ignores the backpack's LED commands.</p>
-<p><strong>Fix:</strong> reconnect that gripper's Type-C cable or power-cycle the backpack. If it recurs, note the gripper SN and contact technical support.</p>
+<p><strong>Cause:</strong> the gripper MCU self-check found a fault.</p>
+<p><strong>Fix:</strong> reconnect the gripper's Type-C cable or power-cycle; if it recurs, note the SN and contact technical support.</p>
 </details>
 <details class="failure">
 <summary>Buttons do not respond: double-click refused (fast yellow flash), or long press ignored during recording</summary>
-<p><strong>Cause:</strong> designed state-machine behavior:</p>
-<ul>
-<li>during recording, a double-click and a right-gripper long press are silently ignored to prevent accidental input;</li>
-<li>a double-click is refused when there is nothing to delete;</li>
-<li>a double-click has no effect during the 3-second cooldown after a deletion.</li>
-</ul>
-<p><strong>Fix:</strong> use the gesture table in <a href="../gripper/#buttons">Buttons</a>; current bindings are at System → <a href="../system/#capture-settings">Capture settings</a>.</p>
+<p><strong>Cause:</strong> designed behavior: during recording, double-click and right long press are ignored; double-click is refused with nothing to delete, and ignored for 3 seconds after a deletion.</p>
+<p><strong>Fix:</strong> see the gesture table in <a href="../gripper/#buttons">Buttons</a>; bindings are at System → <a href="../system/#capture-settings">Capture settings</a>.</p>
 </details>
 <details class="failure">
 <summary>No voice announcement when recording starts or stops</summary>
-<p><strong>Cause:</strong> usually muted or volume 0.</p>
-<p><strong>Fix:</strong> at System → <a href="../system/#voice">Capture settings › Voice prompts</a>, check the switch and volume and click "Preview" next to each line; the page shows which device played the sound and why. If the headset app lacks the audio for a line, it plays through the backpack's speaker.</p>
+<p><strong>Cause:</strong> muted or volume 0.</p>
+<p><strong>Fix:</strong> check the switch and volume at System → <a href="../system/#voice">Capture settings › Voice prompts</a> and click "Preview".</p>
 </details>
 <details class="failure">
 <summary>The fisheye view is blurred</summary>
 <p><strong>Cause:</strong> the focus ring was knocked.</p>
-<p><strong>Fix:</strong> check both fisheye views before collecting; turn the focus ring back until sharp. Clean a dirty lens with a lint-free cloth; see <a href="../../common/maintenance/">Maintenance</a>.</p>
+<p><strong>Fix:</strong> turn it back until sharp; for a dirty lens see <a href="../../common/maintenance/">Maintenance</a>.</p>
 </details>
 <details class="failure">
 <summary>Switching project, gripper calibration, a firmware upgrade or a system update is refused with “Recording in progress”</summary>
-<p><strong>Cause:</strong> these operations are not allowed while recording.</p>
-<p><strong>Fix:</strong> stop recording first (Live monitoring page button or a long press on the left gripper).</p>
+<p><strong>Cause:</strong> not allowed while recording.</p>
+<p><strong>Fix:</strong> stop recording first.</p>
 </details>
 <h2 id="export">Replay, export and data<a class="headerlink" href="#export" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>Playback refused because live preview or an export is using the device</summary>
-<p><strong>Cause:</strong> playback, live preview and export share the hardware codec. Playback is refused while Live monitoring is open in another tab or device, or an export is running; a camera counts as busy for up to 15 seconds after disconnecting. Starting an export during playback is also refused.</p>
-<p><strong>Fix:</strong> click "Stop streaming" on the Live monitoring page and close the monitor page in other tabs and devices; wait for any export to finish. Click Playback again after a few seconds.</p>
+<p><strong>Cause:</strong> playback, live preview and export share the hardware codec and exclude each other.</p>
+<p><strong>Fix:</strong> click "Stop streaming" on the Live monitoring page, close the monitor page on other devices, wait for exports to finish, and retry after a few seconds.</p>
 </details>
 <details class="failure">
 <summary>Archived recordings cannot be played back or exported again</summary>
-<p><strong>Cause:</strong> expected. <a href="../projects-export/#archive">Archiving</a> deletes the raw files and keeps only the record; "Playback" is grayed out with "Archived; local source files deleted".</p>
-<p><strong>Fix:</strong> export every required format before archiving. Recordings never uploaded have no copy once archived; the confirmation warns you.</p>
+<p><strong>Cause:</strong> expected; <a href="../projects-export/#archive">archiving</a> deletes the raw files.</p>
+<p><strong>Fix:</strong> export every required format before archiving.</p>
 </details>
 <details class="failure">
 <summary>The upload finished, but no disk space was freed</summary>
-<p><strong>Cause:</strong> expected; uploads <strong>keep local files by default</strong>.</p>
-<p><strong>Fix:</strong> before uploading, select "Automatically archive after upload (delete local source files; keep metadata only)", or click "Archive" in the task's export dialog afterwards. If both formats are needed, export both first.</p>
+<p><strong>Cause:</strong> uploads <strong>keep local files by default</strong>.</p>
+<p><strong>Fix:</strong> before uploading, select "Automatically archive after upload (delete local source files; keep metadata only)", or click "Archive" afterwards.</p>
 </details>
 <details class="failure">
 <summary>An NFS / FTP upload fails, or “Test read/write” does not pass</summary>
-<p><strong>Cause:</strong> the target does not meet the requirements, or the path / port is wrong; go by the check's messages.</p>
-<p><strong>Fix:</strong> at System → <a href="../system/#upload">Upload configurations</a>, check each item:</p>
+<p><strong>Cause:</strong> the target does not meet the requirements, or the path / port is wrong.</p>
+<p><strong>Fix:</strong> at System → <a href="../system/#upload">Upload configurations</a>, follow the check's messages:</p>
 <ul>
-<li><strong>Target directory</strong>: must already exist (likewise the NFS target subdirectory); the device does not create it.</li>
-<li><strong>Permissions</strong>: the NAS or FTP / FTPS service must let the account write, read back, rename and delete.</li>
-<li><strong>NFS</strong>: check the protocol version and UID / GID.</li>
-<li><strong>FTPS</strong>: check the server address matches the certificate, and whether a private CA is required.</li>
-<li>Save and click "Test read/write" again. If it still fails, contact technical support with the exact check message, device SN, console version and backend type.</li>
+<li>The target directory must already exist; the device does not create it.</li>
+<li>The account needs write, read, rename and delete permission.</li>
+<li>NFS: check protocol version and UID / GID. FTPS: check the certificate and whether a private CA is needed.</li>
+<li>If it still fails, contact technical support with the check message, device SN, console version and backend type.</li>
 </ul>
 </details>
 <details class="failure">
 <summary>Saving an S3 configuration fails: “Virtual-hosted addressing requires a DNS-compatible bucket name”</summary>
-<p><strong>Cause:</strong> Virtual-hosted-style is selected, but the bucket name has characters not allowed in a host name, such as capitals or underscores.</p>
-<p><strong>Fix:</strong> if the service supports Path-style, switch to it; if it requires Virtual-hosted-style, use a bucket name with only lowercase letters, digits, hyphens and dots. See <a href="../system/#upload">Upload configuration</a>.</p>
+<p><strong>Cause:</strong> Virtual-hosted-style is selected, but the bucket name has capitals, underscores or similar.</p>
+<p><strong>Fix:</strong> switch to Path-style, or use a bucket name with only lowercase letters, digits, hyphens and dots; see <a href="../system/#upload">Upload configuration</a>.</p>
 </details>
 <details class="failure">
 <summary>A COS upload is refused: “factory SN could not be read” or “Factory SN … cannot be used as a COS directory name”</summary>
-<p><strong>Cause:</strong> this COS configuration has "Separate directory per device (factory SN)" on, but the device cannot read its factory SN, or the SN is not a valid directory name. To keep devices' data separate, it does not fall back to the shared directory. The configuration list shows "factory SN unavailable".</p>
-<p><strong>Fix:</strong> note the SN on the body label and contact technical support. To upload urgently, untick "Separate directory per device" under System → <a href="../system/#upload">Upload configuration</a>; data then goes into the shared directory.</p>
+<p><strong>Cause:</strong> "Separate directory per device (factory SN)" is on, but the factory SN is unusable.</p>
+<p><strong>Fix:</strong> note the body SN and contact technical support. To upload urgently, untick "Separate directory per device" under System → <a href="../system/#upload">Upload configuration</a>.</p>
 </details>
 <details class="failure">
 <summary>A COS upload is refused: “This legacy task already has uploads and cannot be split by device”</summary>
-<p><strong>Cause:</strong> the task was uploaded on an earlier version and keeps its original remote directory, which cannot gain a device level.</p>
-<p><strong>Fix:</strong> to continue into the original directory, untick "Separate directory per device"; to split by device, create a new task and upload from it.</p>
+<p><strong>Cause:</strong> the task was uploaded on an earlier version and keeps its original directory.</p>
+<p><strong>Fix:</strong> untick "Separate directory per device" to continue, or create a new task.</p>
 </details>
 <details class="failure">
 <summary>The LeRobot dataset is larger than expected</summary>
-<p><strong>Cause:</strong> about 0.5GB per hour is normal; size is mostly set by the project's "Export quality".</p>
-<p><strong>Fix:</strong> plan capacity at this scale; for size-sensitive new projects choose "Compact". Existing projects cannot be changed.</p>
+<p><strong>Cause:</strong> about 0.5GB per hour is normal; size is set by "Export quality".</p>
+<p><strong>Fix:</strong> plan capacity accordingly; choose "Compact" for size-sensitive new projects.</p>
 </details>
 <details class="failure">
 <summary>After upgrading, exported or uploaded datasets need re-export</summary>
-<p><strong>Cause:</strong> expected. Old exports are marked stale when export rules change: from 0.4.6, poses are relative to the headset at each episode start and the left-hand TCP uses the mirrored convention; from 0.4.7, each camera takes its own nearest frame and pose and gripper opening are interpolated at the frame time. Raw recordings are unaffected.</p>
-<p><strong>Fix:</strong> re-export recordings whose raw files remain; keep old exports of archived ones. Do not merge old and new exports into one dataset; tell them apart by <code>tcp_frame_convention</code> in <code>meta/info.json</code>, see <a href="../projects-export/#lerobot">Export formats</a>.</p>
+<p><strong>Cause:</strong> export rules changed (pose origin and left-hand TCP convention from 0.4.6, time alignment from 0.4.7), so old exports are marked stale.</p>
+<p><strong>Fix:</strong> re-export recordings whose raw files remain. Do not mix old and new exports in one dataset; tell them apart by <code>tcp_frame_convention</code> in <code>meta/info.json</code>, see <a href="../projects-export/#lerobot">Export formats</a>.</p>
 </details>
 <h2 id="update">Upgrades<a class="headerlink" href="#update" title="锚点链接">¶</a></h2>
 <details class="failure">
 <summary>Power lost during an upgrade / console unreachable after an update</summary>
-<p><strong>Cause:</strong> the collection software restarts on update and the page waits up to 90 seconds; if the new version fails to start, the device falls back to the previous one, see <a href="../versions/#rollback">Rollback</a>.</p>
+<p><strong>Cause:</strong> the software restarts on update and the page waits up to 90 seconds; a failed start <a href="../versions/#rollback">rolls back</a> automatically.</p>
 <p><strong>Fix:</strong></p>
 <ol>
 <li>Refresh the page.</li>
 <li>If still unreachable, power-cycle the backpack.</li>
-<li>On the System update page, check the current version and "Last operation / Last error"; if it fell back, import the bundle again.</li>
+<li>Check "Last operation / Last error" on the System update page; if it rolled back, import the bundle again.</li>
 </ol>
 </details>
 <details class="failure">
 <summary>The upgrade bundle fails verification</summary>
-<p><strong>Cause:</strong> the file is corrupt or incompletely uploaded, the version gap is too large, or the version is older than the current one.</p>
-<p><strong>Fix:</strong> read "Last error", then download and upload again. For version-skipping upgrades, request intermediate bundles from technical support. A failed verification does not affect the running version.</p>
+<p><strong>Cause:</strong> corrupt file, too large a version gap, or older than the current version.</p>
+<p><strong>Fix:</strong> read "Last error" and upload a fresh download; for version-skipping upgrades, ask technical support for intermediate bundles. The running version is unaffected.</p>
 </details>
 <details class="failure">
 <summary>After flashing gripper firmware, the gripper is unstable and frames are silently dropped</summary>
-<p><strong>Cause:</strong> flashing ends with a soft reset only, so the USB-to-serial chip is not power-cycled and stays degraded.</p>
-<p><strong>Fix:</strong> after the gripper restarts, reconnect USB for a leader; reconnect 24V power for a follower, leaving USB connected. Then check the firmware version. See <a href="../versions/#gripper-firmware">Gripper firmware</a>.</p>
+<p><strong>Cause:</strong> flashing ends with a soft reset, so the USB-to-serial chip is not power-cycled.</p>
+<p><strong>Fix:</strong> reconnect USB for a leader; reconnect 24V power for a follower, leaving USB connected. Then check the version; see <a href="../versions/#gripper-firmware">Gripper firmware</a>.</p>
 </details>
 <hr>
-<p>If the problem persists, open System → <a href="../system/#device-info">Device information</a>, click "Export diagnostics" and send the encrypted ZIP to technical support; if the console is unreachable or the download fails, send error screenshots first. The block of readings at the top right opens "System logs". For contact channels and what to include, see <a href="../../common/reference/#support">Support and feedback</a>.</p>
+<p>If the problem persists, click "Export diagnostics" in System → <a href="../system/#device-info">Device information</a> and send the encrypted ZIP to technical support; if the console is unreachable, send error screenshots. Contact channels: <a href="../../common/reference/#support">Support and feedback</a>.</p>
 
 
 

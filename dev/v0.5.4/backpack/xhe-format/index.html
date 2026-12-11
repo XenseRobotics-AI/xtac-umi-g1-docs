@@ -2053,7 +2053,7 @@
 
 
 <h1 id="xhe">XHE 数据格式<a class="headerlink" href="#xhe" title="锚点链接">¶</a></h1>
-<p>XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：每条录制一个 <code>.xhe.mcap</code> 文件，只含原始层，即设备给出的原始数据，不对齐、不推算。本页定义 XTac UMI G1（UMI 夹爪）的原始层，依据 XHE 规格 0.3，对应 Collector 0.5.4。与 V1 项目导出格式的区别见<a href="../projects-export/">项目、回放与导出</a>。</p>
+<p>XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：每条录制一个 <code>.xhe.mcap</code> 文件，只含原始层（设备原始数据，不对齐、不推算）。本页定义 XTac UMI G1（UMI 夹爪）的原始层，依据 XHE 规格 0.3，对应 Collector 0.5.4。与 V1 项目导出格式的区别见<a href="../projects-export/">项目、回放与导出</a>。</p>
 <ul>
 <li><strong>获取</strong>：在<a href="../projects-export/#export">任务导出</a>中下载 ZIP 或上传到远端。</li>
 <li><strong>范围</strong>：TCP 位姿、开合度、30Hz 对齐等派生量不在文件中，按<a href="#derive">常用换算</a>自行计算。</li>
@@ -2313,7 +2313,7 @@
 </tr>
 </tbody>
 </table>
-<p>速度与加速度按头显 SDK 读数写：SDK 不报的分量不写（零向量视为未报，不补零）；整条缺失则不发消息，并在该设备的 <code>unavailable</code> 中列出（<code>velocity.linear</code>、<code>velocity.angular</code>、<code>acceleration.linear</code>、<code>acceleration.angular</code>）。头显 App 不带 SDK 运动数据时没有这些话题，因此为可选。</p>
+<p>速度与加速度按头显 SDK 读数写：SDK 不报的分量不写（零向量视为未报，不补零）；整条缺失则不发消息，并在该设备的 <code>unavailable</code> 中列出（<code>velocity.linear</code>、<code>velocity.angular</code>、<code>acceleration.linear</code>、<code>acceleration.angular</code>）。头显 App 不带 SDK 运动数据时无这些话题。</p>
 <p><strong>夹爪</strong></p>
 <table>
 <thead>
@@ -3053,7 +3053,7 @@
 </tr>
 </tbody>
 </table>
-<p>采集端只写以上键；规格中 <code>operator_id</code>、<code>scene_id</code>、<code>success</code>、<code>primary_hand</code>、<code>quality_score</code>、<code>contact_frac_*</code> 等可选项 UMI 不写。</p>
+<p>UMI 不写规格中的 <code>operator_id</code>、<code>scene_id</code>、<code>success</code>、<code>primary_hand</code>、<code>quality_score</code>、<code>contact_frac_*</code> 等可选键。</p>
 <p><code>xhe.capture</code></p>
 <table>
 <thead>
@@ -3132,7 +3132,7 @@
 <ul>
 <li><strong><code>model</code> 写型号代码，不写序列号</strong>：腕部鱼眼为 <code>IMX385</code>（USB 桥为 Sunplus、序列号以 <code>XC</code> 开头时按图像传感器写），视触觉为序列号开头的型号代码（如 <code>GSPS01</code>），夹爪 <code>xtac-umi-g1</code>，头显 <code>pico4u</code>，追踪器按序列号奇偶为 <code>left-tracker</code> / <code>right-tracker</code>，主机为设备树中的板卡型号（如 <code>Xense-3588Q</code>）。读不到时记入 <code>unavailable</code>，不写空字符串。</li>
 <li><strong>UMI 每条录制必须列出</strong>：主机 1、夹爪 2、腕部相机 2、视触觉 4、头显 1、追踪器 2。</li>
-<li><strong>固件</strong>：主机 <code>system_image</code>、<code>bsp</code>；夹爪 <code>gripper</code>（如 <code>1.3.1.0</code>）；相机与视触觉 <code>usb_release</code>（USB 描述符的 <code>bcdDevice</code>，4 位十六进制不带 <code>0x</code>，如 <code>0394</code>）；头显 <code>system</code>、<code>pui</code>；追踪器没有固件要求，<code>firmware</code> 为空。</li>
+<li><strong>固件</strong>：主机 <code>system_image</code>、<code>bsp</code>；夹爪 <code>gripper</code>（如 <code>1.3.3.0</code>）；相机与视触觉 <code>usb_release</code>（USB 描述符的 <code>bcdDevice</code>，4 位十六进制不带 <code>0x</code>，如 <code>0394</code>）；头显 <code>system</code>、<code>pui</code>；追踪器没有固件要求，<code>firmware</code> 为空。</li>
 <li><strong>软件</strong>：主机 <code>collector</code>、<code>collector_commit</code>、<code>taccap_core</code>、<code>os</code>、<code>kernel</code>、<code>rockchip_mpp</code>、<code>rga</code>；头显 <code>capture_app</code>。</li>
 <li><strong><code>unavailable</code></strong> 可能的项：<code>model</code>、<code>serial_number</code>、<code>firmware.&lt;名称&gt;</code>、<code>software.&lt;名称&gt;</code>、<code>calibration.&lt;原因&gt;</code>（该路没有内参，如 <code>calibration.1920x1080</code>）、<code>exposure</code>（相机报不出逐帧曝光）、<code>velocity.linear</code> 等（SDK 不报的运动量）。</li>
 </ul>
@@ -3259,9 +3259,9 @@
 <li><strong>夹爪单向对时无换算记录</strong>：夹爪退回单向换算（固件不支持双向对时或未进入交换模式）时不写 <code>/time/mapping/mcu_&lt;side&gt;</code>，样本 <code>time_source</code> 为 <code>device_one_way</code>；双向对时的录制有此记录。</li>
 <li><strong>夹爪标定少两个键</strong>：<code>xhe.calibration.grippers</code> 只写 <code>side</code>、<code>gripper_open_rad</code>、<code>source</code>，不写规格中的 <code>gripper_closed_rad</code>、<code>calibrated_at</code>。</li>
 <li><strong>夹爪 IMU 通道元数据少三个键</strong>：不写 <code>accel_range</code>、<code>gyro_range</code>、<code>factory_calibration_applied</code>。<code>rate_hz</code> 为请求的采样率（200 或 100），实际频率以数据为准。</li>
-<li><strong>腕部鱼眼无逐帧曝光</strong>（设备限制）：非固定手动曝光时不写 <code>exposure_us</code>，相机 <code>unavailable</code> 中列 <code>exposure</code>；开录时的曝光模式和值见 <code>xhe.capture.camera_controls</code>。时间戳为曝光中点（<code>exposure_reference: midpoint</code>），由 UVC 时间戳拟合。</li>
+<li><strong>腕部鱼眼无逐帧曝光</strong>（设备限制）：非固定手动曝光时不写 <code>exposure_us</code>，相机 <code>unavailable</code> 中列 <code>exposure</code>；开录时的曝光模式和值见 <code>xhe.capture.camera_controls</code>。</li>
 </ul>
-<p>规格中可选、0.5.4 不写的内容：<code>/time/clock/&lt;domain&gt;</code>（单向对照即各伴随话题中的 <code>receive_time</code> 与 <code>device_time</code>，双向对时结果见 <code>/time/mapping/&lt;domain&gt;</code>）、<code>/imu/head</code> 与 <code>/imu/{left,right}/tracker</code>（规格中标为未接入）、<code>/pose/head_&lt;source&gt;</code>、<code>/audio/head</code>、每路的 <code>…/image</code>，以及 <code>xhe.episode</code> 中<a href="#metadata">元数据记录</a>未列出的键。</p>
+<p>规格中可选、0.5.4 不写的内容：<code>/time/clock/&lt;domain&gt;</code>（用伴随话题的 <code>receive_time</code>、<code>device_time</code> 与 <code>/time/mapping/&lt;domain&gt;</code> 代替）、<code>/imu/head</code> 与 <code>/imu/{left,right}/tracker</code>（规格中标为未接入）、<code>/pose/head_&lt;source&gt;</code>、<code>/audio/head</code>、每路的 <code>…/image</code>，以及 <code>xhe.episode</code> 中<a href="#metadata">元数据记录</a>未列出的键。</p>
 <div class="admonition warning">
 <p class="admonition-title">对外分享前去掉设备信息、处理人脸</p>
 <p><code>xhe.devices</code> 与通道元数据含设备序列号，腕部与头显画面未做人脸打码。提供给第三方或公开发布前，删除或替换这些信息并处理画面。</p>

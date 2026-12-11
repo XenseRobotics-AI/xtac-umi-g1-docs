@@ -1959,11 +1959,7 @@
 
 
 <h1 id="product-line-and-configuration-comparison">Product line and configuration comparison<a class="headerlink" href="#product-line-and-configuration-comparison" title="锚点链接">¶</a></h1>
-<p>Both editions use the same XTac UMI G1 grippers and Pico4 Ultra Enterprise headset and produce the same data:</p>
-<ul>
-<li><strong>Backpack Kit</strong>: the backpack runs all collection and a tablet browser is the console; turnkey, for large-scale field collection.</li>
-<li><strong>Developer Kit (open source)</strong>: grippers and headset connect directly to your workstation and record with open-source LeRobot; for research and algorithm teams that need to customize.</li>
-</ul>
+<p>Both editions use the same grippers and headset and produce the same data. The Backpack Kit is turnkey, for large-scale field collection; the Developer Kit is open source, for research and algorithm teams that need to customize.</p>
 <h2 id="how-the-two-differ">How the two differ<a class="headerlink" href="#how-the-two-differ" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -1976,22 +1972,22 @@
 <tbody>
 <tr>
 <td>Compute</td>
-<td>The backpack in the box</td>
-<td>Your own x86 collection PC, NVIDIA GPU recommended</td>
+<td>The backpack</td>
+<td>Your own x86 workstation, NVIDIA GPU recommended</td>
 </tr>
 <tr>
 <td>Interface</td>
-<td>Browser console; a tablet is enough</td>
-<td>Terminal + Rerun preview window</td>
+<td>Browser console (tablet)</td>
+<td>Terminal + Rerun preview</td>
 </tr>
 <tr>
 <td>Headset link</td>
 <td>Type-C to the backpack, wired only</td>
-<td>Type-C to the collection PC, wired by default</td>
+<td>Type-C to the workstation, wired by default</td>
 </tr>
 <tr>
 <td>Recording control</td>
-<td>Mainly the gripper buttons; the console works too</td>
+<td>Gripper buttons or console</td>
 <td><code>lerobot-record</code> command line</td>
 </tr>
 <tr>
@@ -2001,12 +1997,12 @@
 </tr>
 <tr>
 <td>On disk</td>
-<td>One MCAP raw recording per episode</td>
-<td>LeRobotDataset v3 directly</td>
+<td>One MCAP per episode</td>
+<td>LeRobotDataset v3</td>
 </tr>
 <tr>
 <td>Export and upload</td>
-<td>Export per task as LeRobotDataset v3 / MCAP; download, or upload to ModelScope, S3, FTP, NFS and more</td>
+<td>Export per task as LeRobotDataset v3 / MCAP; download or upload to ModelScope, S3, FTP, NFS and more</td>
 <td>Push to the Hugging Face Hub</td>
 </tr>
 <tr>
@@ -2016,13 +2012,13 @@
 </tr>
 <tr>
 <td>Customization</td>
-<td>Not open source; build on the exported data</td>
-<td>Open source (Apache-2.0); change the code, hook up your own robot</td>
+<td>Not open source</td>
+<td>Open source (Apache-2.0); change the code, connect your own robot</td>
 </tr>
 <tr>
 <td>For</td>
-<td>Large-scale data factories and field collection teams</td>
-<td>Research and algorithm teams with their own training pipelines</td>
+<td>Data factories and field collection teams</td>
+<td>Research and algorithm teams</td>
 </tr>
 </tbody>
 </table>
@@ -2047,12 +2043,12 @@
 <tr>
 <td>Leader gripper cable</td>
 <td>2</td>
-<td>Type-C to Type-C, 1.5m, one per side; locking connector at the gripper end, the other end into the backpack's <code>UMI-L</code> / <code>UMI-R</code></td>
+<td>Type-C to Type-C, 1.5m; locking at the gripper end, other end to the backpack's <code>UMI-L</code> / <code>UMI-R</code></td>
 </tr>
 <tr>
 <td>Pico4 Ultra Enterprise headset</td>
 <td>1</td>
-<td>With controllers and trackers; the trackers mount on top of the two leader grippers</td>
+<td>With controllers and trackers (mounted on the leader grippers)</td>
 </tr>
 <tr>
 <td>Tracker charging dock</td>
@@ -2136,12 +2132,12 @@
 <tr>
 <td>Leader gripper cable</td>
 <td>2</td>
-<td>Type-C to Type-A, USB 2.0, 3m; locking connector at the gripper end</td>
+<td>Type-C to Type-A, USB 2.0, 3m; locking at the gripper end</td>
 </tr>
 <tr>
 <td>Pico4 Ultra Enterprise headset</td>
 <td>1</td>
-<td>With controllers and trackers; the trackers mount on top of the two leader grippers</td>
+<td>With controllers and trackers (mounted on the leader grippers)</td>
 </tr>
 <tr>
 <td>Tracker charging dock</td>
@@ -2182,10 +2178,10 @@
 </tr>
 </tbody>
 </table>
-<p>You supply the collection PC; see <a href="../../pc/install/#host-spec">Collection PC requirements</a>. Three cables in total:</p>
+<p>You supply the collection PC; see <a href="../../pc/install/#host-spec">Collection PC requirements</a>. Wiring:</p>
 <ul>
-<li><strong>Leader grippers × 2</strong>: Type-C to USB-A, into USB-A ports on the PC; put the two grippers on separate USB buses, see <a href="../../pc/host-setup/#usb-budget">USB bandwidth budget</a>.</li>
-<li><strong>Headset × 1</strong>: Type-C to Type-C to the PC (wired network sharing), see <a href="../../common/pico4/#pico-network">Network connection</a>.</li>
+<li><strong>Leader grippers × 2</strong>: on separate USB buses, see <a href="../../pc/host-setup/#usb-budget">USB bandwidth budget</a>.</li>
+<li><strong>Headset × 1</strong>: Type-C to the PC, see <a href="../../common/pico4/#pico-network">Network connection</a>.</li>
 </ul>
 <p>Power-up order and first collection: <a href="../../pc/quickstart/#power-on">Developer Kit quickstart</a>.</p>
 </div>
@@ -2194,32 +2190,32 @@
 <h2 id="common-questions">Common questions<a class="headerlink" href="#common-questions" title="锚点链接">¶</a></h2>
 <details class="question">
 <summary>Can data from both editions be trained together?</summary>
-<p>Yes; both are LeRobotDataset v3. Camera keys and field layout differ slightly, so compare each <code>meta/info.json</code> before merging.</p>
+<p>Yes, both are LeRobotDataset v3; compare each <code>meta/info.json</code> before merging.</p>
 </details>
 <details class="question">
 <summary>Can the Backpack Kit be customized?</summary>
-<p>Only lightly, through the exported data, upload configuration and capture settings. To change the collection logic or connect your own robot, choose the Developer Kit.</p>
+<p>Only lightly (exported data, upload configuration, capture settings). To change the collection logic or connect your own robot, choose the Developer Kit.</p>
 </details>
 <details class="question">
 <summary>Does the Developer Kit need an NVIDIA GPU?</summary>
-<p>Recommended for production collection; see <a href="../../pc/install/#host-spec">Collection PC requirements</a>. It records without one, but saving is slower and frames drop more easily; see <a href="../../pc/recording/#no-gpu">Recording on a collection PC with no NVIDIA GPU</a>.</p>
+<p>Recommended. Without one it still records, but saving is slower and frames drop more easily; see <a href="../../pc/install/#host-spec">Collection PC requirements</a> and <a href="../../pc/recording/#no-gpu">Recording on a collection PC with no NVIDIA GPU</a>.</p>
 </details>
 <details class="question">
 <summary>Is the headset required?</summary>
-<p>On the Backpack Kit, yes: every capture mode relies on the headset and trackers for poses. On the Developer Kit it is optional when recording gripper data only (tactile, wrist views, opening).</p>
+<p>On the Backpack Kit, yes. On the Developer Kit it is optional when recording gripper data only.</p>
 </details>
 <details class="question">
 <summary>Can a phone be the Backpack Kit console?</summary>
-<p>Yes. Any device with a browser can open the console; see <a href="../../backpack/network/">Network and console access</a>.</p>
+<p>Yes, any browser works; see <a href="../../backpack/network/">Network and console access</a>.</p>
 </details>
 <details class="question">
 <summary>Does the Backpack Kit need internet access?</summary>
-<p>Not for collection; the backpack has its own hotspot. Uploading to ModelScope or S3 needs internet access; FTP / NFS on your LAN only needs the same LAN.</p>
+<p>Not for collection. Uploading to ModelScope or S3 needs internet; FTP / NFS only needs the same LAN.</p>
 </details>
 <h2 id="after-sales-support">After-sales support<a class="headerlink" href="#after-sales-support" title="锚点链接">¶</a></h2>
 <ul>
 <li><strong>Missing or damaged items</strong>: contact after-sales for a replacement; do not substitute other cables or power supplies.</li>
-<li><strong>Problems in use</strong>: check your edition's troubleshooting page first; if unresolved, contact after-sales with the device serial numbers and logs described in <a href="../../common/reference/#support">Support and feedback</a>.</li>
+<li><strong>Problems in use</strong>: check troubleshooting first; if unresolved, contact after-sales via <a href="../../common/reference/#support">Support and feedback</a>.</li>
 </ul>
 
 

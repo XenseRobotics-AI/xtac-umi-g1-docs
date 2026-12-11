@@ -2042,15 +2042,15 @@
 
 
 <h1 id="live-monitoring-and-recording">Live monitoring and recording<a class="headerlink" href="#live-monitoring-and-recording" title="锚点链接">¶</a></h1>
-<p>This page covers the console's "Live monitoring" page. Button gestures, LED patterns and voice prompts are in <a href="../gripper/">Gripper buttons, LEDs and voice</a>.</p>
+<p>Button gestures, LED patterns and voice prompts are in <a href="../gripper/">Gripper buttons, LEDs and voice</a>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/monitor-live-en.webp" data-desc-position="bottom"><img alt="Earlier Live monitoring screen. From Collector 0.5.0, the left and right grippers are shown separately" src="../../../assets/backpack/monitor-live-en.webp"></a></p>
 <ul>
 <li><strong>Top bar</strong>: device status (bandwidth, CPU, memory, disk, cameras, live time, recording time, system).</li>
-<li><strong>Middle</strong>: the side columns hold each gripper's fisheye view and left-finger / right-finger visuotactile feeds; the center column holds the headset stereo pair, the "Arm / headset pose" 3D view (about 1.5 seconds of end-effector trail, left gripper teal, right magenta; "Reset view" turns to the wearer's current heading) and the left and right opening-angle cards.</li>
-<li><strong>Bottom</strong>: from the left, the "Current task episodes" card, the project / task selectors with the record button, and the "Live monitoring" connection card ("Stop streaming", "Refresh devices").</li>
+<li><strong>Middle</strong>: the side columns show each gripper's fisheye and visuotactile feeds; the center column shows the headset images, the "Arm / headset pose" 3D view (left gripper teal, right magenta) and the opening cards.</li>
+<li><strong>Bottom</strong>: the "Current task episodes" card, project / task selectors with the record button, and the connection card ("Stop streaming", "Refresh devices").</li>
 </ul>
 <h2 id="checks">Confirm in the console before recording<a class="headerlink" href="#checks" title="锚点链接">¶</a></h2>
-<p>Check each item; do not start recording if any is wrong:</p>
+<p>Do not start recording if any item is wrong:</p>
 <table>
 <thead>
 <tr>
@@ -2062,48 +2062,45 @@
 <tbody>
 <tr>
 <td>Every view</td>
-<td>"Cameras" matches the capture mode (6 / 6 for "Dual gripper", 8 / 8 for "Dual gripper + stereo headset", 7 / 7 for "Dual gripper + headset right eye"); fisheye views sharp; visuotactile feed rectified with no difference overlay, contact area changes when pressed</td>
-<td>Blurred fisheye: turn the focus ring until sharp. Wrong count: check <a href="../system/#capture-mode">System → Capture settings</a>. Click "Refresh devices" only if a feed stays black for long</td>
+<td>"Cameras" matches the capture mode (6 / 6 for "Dual gripper", 8 / 8 for "Dual gripper + stereo headset", 7 / 7 for "Dual gripper + headset right eye"); fisheye sharp; visuotactile contact area changes when pressed</td>
+<td>Blurred fisheye: turn the focus ring. Wrong count: check <a href="../system/#capture-mode">System → Capture settings</a>. A feed black for long: click "Refresh devices"</td>
 </tr>
 <tr>
 <td>Headset pose and tracker state</td>
-<td>The 3D model follows the grippers and headset; the pose card's indicator is green; both trackers have enough battery</td>
-<td>Model still but "Pose online": hold the tracker's power button to reactivate it and restart the app on the Pico. Yellow: a tracker is out of view (orientation only, no position); bring it back. Check left / right, odd left and even right, see <a href="../../common/pico4/#pico-tracker-sn">Reading a tracker SN</a></td>
+<td>The 3D model follows; the pose card is green; trackers have enough battery</td>
+<td>Model still: hold the tracker's power button to reactivate it and restart the app on the Pico. Yellow: tracker out of view, bring it back. Check left / right, odd left and even right, see <a href="../../common/pico4/#pico-tracker-sn">Reading a tracker SN</a></td>
 </tr>
 <tr>
 <td>Both grippers' opening</td>
-<td>About 100% fully open, about 0% closed (about 0.02rad; a little force reaches 0)</td>
+<td>About 100% fully open, about 0% closed (about 0.02rad)</td>
 <td>Recalibrate at <a href="../system/#gripper">System → Gripper configuration</a></td>
 </tr>
 <tr>
 <td>Free disk space</td>
-<td>"Disk" usage below 70% (recording disk, measured); hover for details</td>
+<td>"Disk" below 70%</td>
 <td>At 70% recording is refused; <a href="../projects-export/#archive">export and archive</a> or delete recordings</td>
 </tr>
 <tr>
 <td>Recording state</td>
-<td>The status line reads "Standby" with the capture-mode badge; "Start recording" is clickable</td>
-<td>When the button is gray, the reason is shown below the status line: "Pico not ready", "Tracker not ready" (both can appear) and the cause, such as a connection timeout, pose / left-eye / right-eye video / clock sync missing or timed out, the tracker out of view or still for over 5 seconds, or no project / task selected</td>
+<td>"Standby"; "Start recording" clickable</td>
+<td>If gray, the reason is shown below the status line ("Pico not ready", "Tracker not ready" or no project / task); fix it first</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li>Preview and recording use separate paths; for encoding see <a href="#project-task">Picking a project and task</a>.</li>
-<li>On a weak tablet network, only the dropped feed shows "Network unstable; waiting to recover" and reconnects automatically; no need to refresh.</li>
-</ul>
+<p>On a weak tablet network, the dropped feed shows "Network unstable; waiting to recover" and reconnects automatically; no need to refresh.</p>
 <h2 id="project-task">Picking a project and task<a class="headerlink" href="#project-task" title="锚点链接">¶</a></h2>
-<p>Recordings are organized as "project → task". Pick them in the drop-downs at the bottom of the page, or create one on the spot with "New project…" / "New task…"; you can also create them on the <a href="../projects-export/">Project page</a> and set a task as the current target.</p>
-<p>A project's <strong>capture config</strong> is set at creation and <strong>frozen</strong>; for different settings, create a new project (an empty project can be deleted and recreated). The System page shows it <a href="../system/#capture-mode">read-only</a>. Project names must not duplicate an unarchived project, and task names must be unique within a project.</p>
+<p>Recordings are organized as "project → task". Pick them in the drop-downs at the bottom of the page, or create one with "New project…" / "New task…"; you can also create them on the <a href="../projects-export/">Project page</a> and set a task as the current target.</p>
+<p>A project's <strong>capture config is frozen at creation</strong>; for different settings, create a new project. The System page shows it <a href="../system/#capture-mode">read-only</a>. Project names, and task names within a project, must be unique.</p>
 <ul>
-<li><strong>Recording format and streaming encoding</strong>: Default XHE, writing video to <code>.xhe.mcap</code>; the backpack encodes wrist and visuotactile video as H.264, and the headset encodes its own H.264 with a <a href="../../common/pico4/#pico-app">compatible newer headset app</a> (otherwise the backpack does). XHE exports only the original MCAP; LeRobot or Training MCAP needs a V1 project. Streaming encoding applies only to V1, is off by default and is enabled in advanced settings. Existing projects keep their settings.</li>
-<li><strong>Capture mode</strong>: Dual gripper, Dual gripper + stereo headset, or Dual gripper + headset right eye. Default: dual grippers with stereo headset fisheye.</li>
-<li><strong>PICO resolution</strong>: Set by capture mode, 1280×960 per eye for stereo, 1920×1440 for right eye only, both at 30fps; existing projects unchanged. Requires a <a href="../../common/pico4/#pico-app">compatible newer headset app</a>.</li>
+<li><strong>Recording format</strong>: Default XHE, writing video to <code>.xhe.mcap</code> and exporting only the original MCAP; choose V1 for LeRobot or Training MCAP. With a <a href="../../common/pico4/#pico-app">compatible newer headset app</a>, the headset encodes its own H.264. Streaming encoding applies only to V1 and is off by default.</li>
+<li><strong>Capture mode</strong>: Dual gripper, Dual gripper + stereo headset, or Dual gripper + headset right eye; default dual grippers with stereo headset fisheye.</li>
+<li><strong>PICO resolution</strong>: set by capture mode, 1280×960 per eye for stereo, 1920×1440 for right eye only, both at 30fps.</li>
 <li><strong>PICO image source</strong>: fisheye or undistorted images.</li>
-<li><strong>Headset mount</strong>: In headset modes, On head (default) or Around neck. Around neck records the chest-level pose, and the <a href="#initial-pose">starting-pose check</a> uses the neck range. One mount per dataset.</li>
-<li><strong>Export quality and video encoding</strong>: Default High; Standard and Compact are also available. V1 projects choose the codec under advanced options (H.264, H.265 or MJPEG; default H.264). XHE does not transcode.</li>
-<li><strong>Tactile rectified image export orientation</strong>: 700 × 400 landscape by default, or a further 90° counterclockwise for 400 × 700.</li>
-<li><strong>Wrist fisheye</strong>: V1 projects can choose whether to rectify distortion on export. See <a href="../system/#undistort">Wrist fisheye rectification</a>.</li>
-<li><strong>Upload backend and default export format</strong>: bind one from <a href="../system/#upload">System → Upload configurations</a>, or pick at upload time.</li>
+<li><strong>Headset mount</strong>: On head (default) or Around neck; sets the range for the <a href="#initial-pose">starting-pose check</a>. One mount per dataset.</li>
+<li><strong>Export quality and video encoding</strong>: Default High; Standard and Compact available. V1 offers H.264 (default), H.265 or MJPEG; XHE does not transcode.</li>
+<li><strong>Tactile rectified image export orientation</strong>: 700 × 400 by default, or 400 × 700.</li>
+<li><strong>Wrist images</strong>: 640×480 or 1920×1080; 1080p needs matching fisheye calibration. V1 can <a href="../system/#undistort">rectify distortion</a> on export.</li>
+<li><strong>Upload backend</strong>: bind one from <a href="../system/#upload">System → Upload configurations</a>, or pick at upload time.</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/new-project-en.webp" data-desc-position="bottom"><img alt="Creating a project" src="../../../assets/backpack/new-project-en.webp" width="360"></a></p>
 <p>The fields for a new task:</p>
@@ -2117,11 +2114,11 @@
 <tbody>
 <tr>
 <td>Task name</td>
-<td>A short label using lowercase letters, digits and hyphens only, for example <code>pick-chips</code></td>
+<td>Lowercase letters, digits and hyphens only, for example <code>pick-chips</code></td>
 </tr>
 <tr>
 <td>Task instruction / prompt (required)</td>
-<td>The LeRobot language instruction, written as complete natural language, for example <em>open the lid of the container on the table, take out the chips, place them into the box, and close the lid</em></td>
+<td>A complete natural-language instruction, for example <em>open the lid of the container on the table, take out the chips, place them into the box, and close the lid</em></td>
 </tr>
 <tr>
 <td>Target episode count</td>
@@ -2135,53 +2132,36 @@
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/new-task-live-en.webp" data-desc-position="bottom"><img alt="Creating a task" src="../../../assets/backpack/new-task-live-en.webp"></a></p>
 <ul>
-<li>With no target, only the count collected so far is shown, without progress.</li>
-<li><strong>The target count is a hard gate</strong>: once met, both the console button and the gripper buttons refuse to record.</li>
-<li><strong>Counted cumulatively</strong>: "Ready" and "Uploaded" both count, and <strong>neither uploading nor archiving frees up room</strong> (archiving does not change the state). Deleted episodes do not count; "Delete last episode and record again" leaves the net count unchanged.</li>
-<li><strong>To keep collecting once met</strong>: raise the target count, or delete recordings that should not count.</li>
-<li><strong>The "Current task episodes" card</strong>: bottom left, showing count, duration and progress on the same basis, in sync with the Project page.</li>
+<li><strong>The target count is a hard gate</strong>: once met, buttons and console both refuse to record.</li>
+<li><strong>Counted cumulatively</strong>: uploaded episodes count too, and <strong>neither uploading nor archiving frees up room</strong>; deleted episodes do not count.</li>
+<li><strong>To keep collecting once met</strong>: raise the target, or delete recordings that should not count.</li>
+<li>The "Current task episodes" card at the bottom left shows count, duration and progress.</li>
 </ul>
-<p>Camera parameters and rectification:</p>
-<ul>
-<li><strong>Wrist cameras and tactile sensors</strong>: Choose 640×480 or 1920×1080 wrist capture when creating a project; 1080p requires matching fisheye calibration. XHE records the tactile image rectified and color-corrected on the device, 700×400 at 60fps, see <a href="../xhe-format/#topics">XHE data format</a>.</li>
-<li><strong>V1 export rectification</strong>: Tactile images are geometrically rectified in the chosen orientation; with wrist fisheye rectification on, export uses the calibration saved at record start.</li>
-<li><strong>V1 LeRobot export</strong>: Fixed at 30fps. With streaming encoding on, video is encoded at native frame rate during recording, at High quality; export reuses it, the export codec is fixed to the project default, and other codecs are greyed out with the reason.</li>
-</ul>
+<p>XHE records the tactile image rectified on the device, 700×400 at 60Hz, see <a href="../xhe-format/#topics">XHE data format</a>. V1 LeRobot export is fixed at 30fps.</p>
 <h2 id="record">Recording<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
 <ul>
-<li><strong>Gripper buttons (day to day)</strong>: long-press the right gripper to start and the left to stop, no browser needed, see <a href="../gripper/#buttons">Buttons</a>.</li>
-<li><strong>Console buttons</strong>: "Start recording / Stop recording", for someone not holding a gripper; you can also bind a <a href="../system/#keybinding">recording shortcut</a>.</li>
-<li><strong>On-site feedback</strong>: away from the tablet, watch the <a href="../gripper/#leds">LEDs</a> and listen for the <a href="../gripper/#voice-cues">voice prompts</a>.</li>
+<li><strong>Gripper buttons (day to day)</strong>: long-press right to start, left to stop, no browser needed, see <a href="../gripper/#buttons">Buttons</a>.</li>
+<li><strong>Console buttons</strong>: "Start recording / Stop recording"; you can also bind a <a href="../system/#keybinding">recording shortcut</a>.</li>
+<li><strong>On-site feedback</strong>: watch the <a href="../gripper/#leds">LEDs</a> and listen for the <a href="../gripper/#voice-cues">voice prompts</a>.</li>
 </ul>
 <h3 id="record-gates">Recording gates<a class="headerlink" href="#record-gates" title="锚点链接">¶</a></h3>
-<p>From a gripper button or the console, the device checks these in order and stops at the first failure:</p>
+<p>Checked in order at record start; the first failure refuses recording, with an "Unable to start recording" dialog stating the reason:</p>
 <ol>
 <li>Disk usage below 70%.</li>
-<li>A project and task are selected, and the task's cumulative count is below its target.</li>
-<li>Gripper MCU online, with leader and follower firmware 1.3.1 or later (see the <a href="../versions/#baseline">version baseline</a>); a 1080p wrist project also needs matching fisheye calibration.</li>
-<li>Pico ready: headset connected, pose and clock sync working; in headset modes the selected eye's video works and the capture rate is at least <strong>28fps</strong>.</li>
-<li>Tracker ready: connected, "tracking normally within the field of view", and not still for more than 5 seconds. Brief stillness during recording does not interrupt it or count against quality.</li>
-<li>Headset video parameters match the project: re-read (mono / stereo, resolution, image source) when a project is selected or the headset reconnects, and checked again before recording. <strong>No confirmation, a timeout, a disconnect or a parameter change refuses recording</strong>, and the message says which.</li>
-<li>Headset video clock is sane: an eye's video time more than 1 second ahead of its receive time gives "headset … eye video time sync abnormal". The fault is in the headset app's clocks, not the backpack.</li>
-<li>The headset resets its world frame; on failure: "Failed to reset Pico coordinates before recording".</li>
-<li>Trackers not swapped, and left and right can be told apart.</li>
-<li>
-<p>Hands in the starting range (headset modes), see <a href="#initial-pose">Starting-pose check</a>.</p>
-</li>
-<li>
-<p><strong>When refused</strong>: an "Unable to start recording" dialog states the reason (also for button starts), with voice and LED feedback.</p>
-</li>
-<li><strong>Message when the target is met</strong>: "Task '…' has reached its cumulative collection target (N/M); recording refused. To keep collecting, raise the task's target count or delete recordings that should not count towards the target."</li>
+<li>A <a href="#project-task">project and task</a> are selected and the target is not met.</li>
+<li>Gripper MCU online, with leader and follower firmware 1.3.3 or later (see the <a href="../versions/#baseline">version baseline</a>); 1080p wrist projects need matching fisheye calibration.</li>
+<li>Headset connected with pose and clock sync working; in headset modes, the selected eye's video works at <strong>28fps</strong> or more.</li>
+<li>Trackers tracking normally in view and not still for more than 5 seconds.</li>
+<li>Headset video parameters (mono / stereo, resolution, image source) match the project.</li>
+<li>Headset video time not more than 1 second ahead of receive time; otherwise "headset … eye video time sync abnormal" (a headset app issue).</li>
+<li>The headset resets its world frame; otherwise "Failed to reset Pico coordinates before recording".</li>
+<li>Trackers not swapped.</li>
+<li>Hands in the starting range (headset modes), see below.</li>
 </ol>
+<p>When the target is met: "Task '…' has reached its cumulative collection target (N/M); recording refused. To keep collecting, raise the task's target count or delete recordings that should not count towards the target."</p>
 <h3 id="initial-pose">Starting-pose check<a class="headerlink" href="#initial-pose" title="锚点链接">¶</a></h3>
-<p>In headset modes, the device checks before recording that both hands are <strong>in the starting range in front of and below the body</strong>, so every episode in a dataset starts from the same posture. The console button, gripper buttons and "Delete last and re-record" all go through this check.</p>
-<ul>
-<li><strong>Reference frame</strong>: origin at the headset when recording starts; X forward (the headset's heading, horizontal only), Y left, Z up, in metres; the same as the <a href="../../common/coordinates/#episode-origin">origin of exported data</a>.</li>
-<li><strong>What is checked</strong>: each gripper's TCP position against its own box; the right hand's box mirrors the left's.</li>
-<li><strong>How it decides</strong>: waits up to 1.5 seconds for several consecutive samples inside the box (about 3 frames, 100ms).</li>
-<li><strong>Around neck</strong>: the origin is at the chest and the hands sit about 5–20cm higher, so the vertical range is wider.</li>
-</ul>
-<p>Current reference ranges (metres); later versions may fine-tune them, so go by the device's messages:</p>
+<p>In headset modes, both hands must be <strong>in the starting range in front of and below the body</strong> at record start, so episodes start from the same posture. "Delete last and re-record" is checked too.</p>
+<p>The range is relative to the headset at record start, X forward, Y left, Z up, in metres (as the <a href="../../common/coordinates/#episode-origin">origin of exported data</a>); each gripper's TCP is checked, the right hand mirroring the left. The device waits up to 1.5 seconds. Reference ranges (go by the device's messages):</p>
 <table>
 <thead>
 <tr>
@@ -2206,53 +2186,41 @@
 </tr>
 </tbody>
 </table>
-<p>The head range corresponds to arms hanging naturally, forearms forward, hands apart.</p>
-<p>The pose view's "Start box" toggle shows this range: green inside, orange out of range, gray when that hand has no pose. The box and toggle are hidden while recording.</p>
+<p>That is: arms hanging naturally, forearms forward, hands apart. The pose view's "Start box" toggle shows the range: green inside, orange out, gray no pose.</p>
 <p>The two refusal messages:</p>
 <ul>
-<li><strong>Out of range</strong>: "Your hands are outside the starting pose range, so recording was blocked: left hand 5 cm too high, right hand 2 cm too far left. Adjust as indicated, hold still, and retry." The device also announces "Gripper start position outside the valid range". Move the opposite way.</li>
-<li><strong>No pose</strong>: "Could not get valid headset and tracker poses at the same time, so the starting hand pose cannot be confirmed. Recording was blocked." Check headset and tracker tracking first.</li>
+<li><strong>Out of range</strong>: "Your hands are outside the starting pose range, so recording was blocked: left hand 5 cm too high, right hand 2 cm too far left. Adjust as indicated, hold still, and retry." The device also announces "Gripper start position outside the valid range".</li>
+<li><strong>No pose</strong>: "Could not get valid headset and tracker poses at the same time, so the starting hand pose cannot be confirmed. Recording was blocked." Check headset and tracker tracking.</li>
 </ul>
-<p>Only the moment of record start is checked; movement afterwards is not limited. Export re-checks each episode's first 3 frames and lists out-of-range episodes by number; the export still completes.</p>
+<p>Movement after record start is not limited.</p>
 <h3 id="record-live">While recording<a class="headerlink" href="#record-live" title="锚点链接">¶</a></h3>
 <ul>
-<li><strong>Status line</strong>: shows "Recording" with a timer, and the capture-mode badge stays; the top bar's "Rec. time" runs in step.</li>
-<li><strong>Red counters</strong>: "Bad frames N" (delivered but incomplete), "Disconnects N" (device disconnected, frames never arrived) and "Tracker out of view X s" (×N when repeated). With every camera green, out-of-view is the only clue; consider re-recording.</li>
-<li><strong>Low FPS</strong>: shown with the camera's name when its good-frame rate stays below 90% of nominal for 3 seconds; if it persists, stop, check the cable and re-record.</li>
-<li>With live preview off, each camera card shows its frame rate as a large number.</li>
-<li>You cannot delete episodes or change the task while recording; the capture mode can never be switched.</li>
+<li>The status line shows "Recording" with a timer.</li>
+<li>The recording card counts "Bad frames N", "Disconnects N" and "Tracker out of view X s" in red. With every camera green, out-of-view is the only clue; consider re-recording.</li>
+<li>"Low FPS" appears when a camera stays below 90% of nominal for 3 seconds; if it persists, stop, check the cable and re-record.</li>
+<li>You cannot delete episodes or change the task while recording.</li>
 </ul>
 <h3 id="usb-disconnect">USB device disconnects while recording<a class="headerlink" href="#usb-disconnect" title="锚点链接">¶</a></h3>
+<p>When a gripper, or a wrist or tactile camera used by the episode, drops off USB:</p>
 <ul>
-<li><strong>Trigger</strong>: a gripper, or a wrist fisheye or tactile camera used by this episode, drops off USB while recording.</li>
-<li><strong>What the device does</strong>: stops at once, finalizes and marks it failed, showing "… disconnected, recording terminated".</li>
-<li><strong>Voice and LED</strong>: a gripper dropout plays "Left gripper disconnected" or "Right gripper disconnected"; a camera dropout plays "Recording failed."; the gripper LED turns yellow as for a failed recording.</li>
-<li><strong>The failed recording</strong>: not counted, not exported or uploaded.</li>
-<li><strong>No resume</strong>: the device reconnects in the background; start a new recording after recovery.</li>
+<li>Recording stops and is marked failed: "… disconnected, recording terminated".</li>
+<li>A gripper plays "Left gripper disconnected" or "Right gripper disconnected", a camera "Recording failed."; the gripper LED turns yellow.</li>
+<li>The failed recording is not counted, exported or uploaded.</li>
+<li>No resume: start a new recording after the device reconnects.</li>
 </ul>
 <h3 id="pico-disconnect">Headset disconnects while recording<a class="headerlink" href="#pico-disconnect" title="锚点链接">¶</a></h3>
+<p>When the PICO-port cable is loose, the headset disconnects, or pose / headset video stops updating for about 3 seconds:</p>
 <ul>
-<li><strong>Trigger</strong>: the cable in the PICO port is pulled or loose, the headset disconnects, or the pose or required headset video has not updated for about 3 seconds.</li>
-<li><strong>What the device does</strong>: stops at once, finalizes and marks it failed.</li>
-<li><strong>Console notice</strong>: "Pico issue: recording interrupted" with the kind of disconnect (for example "Pico disconnected", "Pico tracker disconnected", "Pico pose data has not updated for 3 seconds"), shown once per incident; also on mobile.</li>
-<li><strong>Voice and LED</strong>: "Pico connection failed." or "Tracker connection failed.", and the gripper LED turns yellow as for a failed recording.</li>
-<li><strong>The failed recording</strong>: kept for diagnosis, not counted, not exported or uploaded.</li>
-<li><strong>No resume</strong>: after recovery the yellow LED clears with "Pico has recovered. You can start a new recording when the device is ready."; start a new recording.</li>
+<li>Recording stops and is marked failed, with "Pico issue: recording interrupted" and the kind (for example "Pico disconnected", "Pico tracker disconnected", "Pico pose data has not updated for 3 seconds").</li>
+<li>"Pico connection failed." or "Tracker connection failed." plays, and the gripper LED turns yellow.</li>
+<li>The failed recording is kept for diagnosis, not counted, exported or uploaded.</li>
+<li>No resume: after recovery you see "Pico has recovered. You can start a new recording when the device is ready."; start a new recording.</li>
 </ul>
 <h3 id="record-stop">After stopping<a class="headerlink" href="#record-stop" title="锚点链接">¶</a></h3>
-<p>Long-press the left gripper or click "Stop recording": the episode is saved to the current task, and the LED flashes white once and returns to standby. Numbering is in the <a href="../projects-export/#projects">Project page</a>.</p>
-<p><strong>XHE finalization check (from Collector 0.5.0)</strong>: passes if no camera skipped more than <strong>2%</strong> of the frames it captured; otherwise the system reports that camera's captured, written and skipped counts. Finalized recordings can be <a href="../projects-export/#playback">played back</a> from the Project page.</p>
-<p>Earlier versions marked an episode "data suspect" when:</p>
-<ul>
-<li>The recording is shorter than 1s (almost always a misfire);</li>
-<li>Any camera channel recorded no frames, or the whole episode received no video frames;</li>
-<li>Tracking was lost for more than 20% of the episode (suspected out of view);</li>
-<li>A missing tactile rectification recipe prevents LeRobot export (V1 projects only);</li>
-<li>Any camera ran at low FPS for more than 5% of the episode in total.</li>
-</ul>
-<p><a href="#record-delete">Delete</a> a questionable episode on the spot and record it again.</p>
+<p>Long-press left or click "Stop recording": the episode is saved to the current task and the LED flashes white once. Numbering: <a href="../projects-export/#projects">Project page</a>.</p>
+<p><strong>XHE finalization check</strong>: passes if each camera skipped no more than <strong>2%</strong> of captured frames; otherwise the camera's frame counts are shown. Finalized recordings can be <a href="../projects-export/#playback">played back</a> from the Project page.</p>
+<p><a href="#record-delete">Delete</a> a questionable episode on the spot and re-record.</p>
 <h3 id="episode-state">Episode states<a class="headerlink" href="#episode-state" title="锚点链接">¶</a></h3>
-<p>Project page rows and mobile cards show four states:</p>
 <table>
 <thead>
 <tr>
@@ -2264,35 +2232,32 @@
 <tbody>
 <tr>
 <td>Ready</td>
-<td>Just recorded; the raw file is on the device and has not been uploaded</td>
-<td>Play back, export or upload in a format the project supports, archive, delete</td>
+<td>Raw file on the device, not uploaded</td>
+<td>Play back, export, upload, archive, delete</td>
 </tr>
 <tr>
 <td>Uploaded</td>
-<td>Uploaded in at least one format; the raw file is still on the device</td>
-<td>The same. V1 projects can also export the other format</td>
+<td>Uploaded; raw file still on the device</td>
+<td>The same</td>
 </tr>
 <tr>
 <td>Archived</td>
-<td>The raw file was cleared at archive time; only the catalog record remains</td>
-<td>Delete only; replay is grayed out and nothing can be exported</td>
+<td>Raw file deleted; only the record remains</td>
+<td>Delete only</td>
 </tr>
 <tr>
 <td>Discarded</td>
-<td>Failed part-way (for example a <a href="#pico-disconnect">headset disconnect</a>, a gripper dropout, power loss / system restart); the reason is shown, kept for diagnosis</td>
+<td>Failed part-way (for example a <a href="#pico-disconnect">headset disconnect</a>, gripper dropout or power loss); kept for diagnosis</td>
 <td>Delete</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li>"Uploaded" (remote copy exists) and "archived" (local file gone) are separate columns.</li>
-<li>Uploads <strong>keep local files by default</strong>; to delete, tick auto-archive before uploading, or <a href="../projects-export/#archive">archive</a> later.</li>
-</ul>
+<p>Uploads <strong>keep local files by default</strong>; to delete, tick auto-archive before uploading, or <a href="../projects-export/#archive">archive</a> later.</p>
 <h3 id="record-delete">Deleting the previous episode<a class="headerlink" href="#record-delete" title="锚点链接">¶</a></h3>
 <ul>
 <li><strong>Buttons</strong>: double-click the left gripper to enter delete confirmation, then double-click again to delete, see <a href="../gripper/#buttons">Buttons</a>.</li>
-<li><strong>Console</strong>: "Delete last episode and record again" deletes the current task's latest episode and starts recording immediately, with no second confirmation; unavailable while recording.</li>
-<li><strong>Earlier episodes</strong>: click "Delete" on the row in the <a href="../projects-export/">Project page</a>. The confirmation lists the number, duration and size; the MCAP and H264 export files are deleted with it. This cannot be undone.</li>
+<li><strong>Console</strong>: "Delete last episode and record again" deletes the latest episode and starts recording at once, with no confirmation.</li>
+<li><strong>Earlier episodes</strong>: click "Delete" on the row in the <a href="../projects-export/">Project page</a>; MCAP and H264 export files go too. This cannot be undone.</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/delete-select-en.webp" data-desc-position="bottom"><img alt="Selecting an episode to delete on the Project page" src="../../../assets/backpack/delete-select-en.webp"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/delete-confirm-en.webp" data-desc-position="bottom"><img alt="The delete confirmation" src="../../../assets/backpack/delete-confirm-en.webp"></a></p>

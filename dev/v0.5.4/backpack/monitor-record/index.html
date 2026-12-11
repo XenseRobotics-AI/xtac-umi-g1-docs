@@ -2042,15 +2042,15 @@
 
 
 <h1 id="实时监控与录制">实时监控与录制<a class="headerlink" href="#实时监控与录制" title="锚点链接">¶</a></h1>
-<p>本页介绍控制台的「实时监控」页。按键手势、灯语与语音见<a href="../gripper/">夹爪按键、指示灯与语音</a>。</p>
+<p>按键手势、灯语与语音见<a href="../gripper/">夹爪按键、指示灯与语音</a>。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/monitor-live.webp" data-desc-position="bottom"><img alt="旧版实时监控页；自 Collector 0.5.0 起按左右夹爪区分显示" src="../../assets/backpack/monitor-live.webp"></a></p>
 <ul>
 <li><strong>顶栏</strong>：设备状态（视频带宽、CPU、内存、硬盘、相机路数、监控时长、录制时长、系统）。</li>
-<li><strong>中间</strong>：两侧为左右夹爪的鱼眼与左 / 右指视触觉；中列为头显双目、「双臂 / 头部位姿」3D 视图（约 1.5 秒末端轨迹，左爪青绿、右爪品红；「复位视角」转到佩戴者当前朝向）和左右爪开合角度卡。</li>
-<li><strong>底部</strong>：左起「当前任务条数」卡、项目 / 任务选择与录制按钮、实时监控连接卡（「关闭推流」「刷新设备」）。</li>
+<li><strong>中间</strong>：两侧为左右夹爪的鱼眼与视触觉；中列为头显画面、「双臂 / 头部位姿」3D 视图（左爪青绿、右爪品红）和开合角度卡。</li>
+<li><strong>底部</strong>：「当前任务条数」卡、项目 / 任务选择与录制按钮、连接卡（「关闭推流」「刷新设备」）。</li>
 </ul>
 <h2 id="checks">开录前在控制台确认<a class="headerlink" href="#checks" title="锚点链接">¶</a></h2>
-<p>逐项确认，任一项不对都不要开录：</p>
+<p>任一项不对都不要开录：</p>
 <table>
 <thead>
 <tr>
@@ -2062,48 +2062,45 @@
 <tbody>
 <tr>
 <td>各路画面</td>
-<td>「相机路数」与采集模式一致（「双爪」6 / 6，「双爪 + 头显双目」8 / 8，「双爪 + 头显右单目」7 / 7）；鱼眼清晰；视触觉为矫正后画面、无差分叠加，按压时接触区变化</td>
-<td>鱼眼模糊：拧对焦旋钮至清晰；路数不对：核对<a href="../system/#capture-mode">系统 → 采集模式</a>；某路长时间黑屏才点「刷新设备」</td>
+<td>「相机路数」与采集模式一致（「双爪」6 / 6，「双爪 + 头显双目」8 / 8，「双爪 + 头显右单目」7 / 7）；鱼眼清晰；按压时视触觉接触区变化</td>
+<td>鱼眼模糊：拧对焦旋钮；路数不对：核对<a href="../system/#capture-mode">系统 → 采集模式</a>；某路长时间黑屏：点「刷新设备」</td>
 </tr>
 <tr>
 <td>位姿追踪</td>
-<td>3D 模型跟随夹爪与头显移动；位姿卡右上角绿灯；左右 Tracker 电量充足</td>
-<td>模型不动但「位姿在线」：长按追踪器电源键重新激活，并重启 Pico 内 APP；黄灯：追踪器出视野（只有方向、无位置），移回视野；左右按左单右双核对，见 <a href="../../common/pico4/#pico-tracker-sn">Pico4 追踪器序列号</a></td>
+<td>3D 模型跟随移动；位姿卡绿灯；Tracker 电量充足</td>
+<td>模型不动：长按追踪器电源键重新激活，重启 Pico 内 APP；黄灯：追踪器出视野，移回；左右按左单右双核对，见 <a href="../../common/pico4/#pico-tracker-sn">Pico4 追踪器序列号</a></td>
 </tr>
 <tr>
 <td>两爪开合度</td>
-<td>张到底约 100%，闭合约 0%（约 0.02rad，加力可到 0）</td>
+<td>张到底约 100%，闭合约 0%（约 0.02rad）</td>
 <td>到<a href="../system/#gripper">系统 → 夹爪配置</a>重标</td>
 </tr>
 <tr>
 <td>磁盘余量</td>
-<td>「硬盘」占用低于 70%（录制盘实测），悬停看详情</td>
+<td>「硬盘」低于 70%</td>
 <td>达到 70% 拒绝开录；<a href="../projects-export/#archive">导出后归档</a>或删除录制</td>
 </tr>
 <tr>
 <td>录制状态</td>
-<td>状态行显示「待机」及采集模式徽章；「开始录制」可点</td>
-<td>按钮置灰时，状态行下写明原因：「Pico 未就绪」「Tracker 未就绪」（可同时出现）及具体原因，如连接超时、位姿 / 左眼 / 右眼视频 / 时钟同步缺失或超时、Tracker 不在视野内或静止超过 5 秒，或未选项目 / 任务</td>
+<td>「待机」；「开始录制」可点</td>
+<td>按钮置灰时，状态行下写明原因（「Pico 未就绪」「Tracker 未就绪」或未选项目 / 任务），先处理</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li>预览与录制使用独立链路，编码方式见<a href="#project-task">选项目与任务</a>。</li>
-<li>平板弱网时只有断开的那路显示「网络抖动，等待恢复」并自动重连，无需刷新页面。</li>
-</ul>
+<p>平板弱网时断开的那路显示「网络抖动，等待恢复」并自动重连，无需刷新。</p>
 <h2 id="project-task">选项目与任务<a class="headerlink" href="#project-task" title="锚点链接">¶</a></h2>
-<p>录制按「项目 → 任务」两级归档。在监控页底部下拉框选择，或用末项「新建项目...」「新建任务...」就地新建；也可在<a href="../projects-export/">项目页</a>新建并「设为当前目标」。</p>
-<p>新建项目时确定<strong>采集配置</strong>，<strong>建完冻结</strong>；换参数需新建项目（空项目可删掉重建）。系统页<a href="../system/#capture-mode">只读展示</a>。项目名不能与未归档项目重名，同一项目下任务不能重名。</p>
+<p>录制按「项目 → 任务」归档。在监控页底部下拉框选择，或用「新建项目...」「新建任务...」就地新建；也可在<a href="../projects-export/">项目页</a>新建并「设为当前目标」。</p>
+<p>项目的<strong>采集配置建完冻结</strong>，换参数需新建项目；系统页<a href="../system/#capture-mode">只读展示</a>。项目名、同一项目下的任务名不能重复。</p>
 <ul>
-<li><strong>录制格式与流式编码</strong>：默认 XHE，视频写入 <code>.xhe.mcap</code>；腕部与视触觉由背包编 H.264，头显画面在<a href="../../common/pico4/#pico-app">配套新版头显应用</a>下由头显编 H.264，否则由背包编码。XHE 只导出原始 MCAP；LeRobot 或 Training MCAP 需用 V1 项目。流式编码仅对 V1 生效，默认关闭，在高级设置中开启。已有项目沿用原配置。</li>
-<li><strong>采集模式</strong>：「双爪」「双爪 + 头显双目」「双爪 + 头显右单目」三选一，默认双爪 + 头显双目鱼眼。</li>
-<li><strong>PICO 分辨率</strong>：按采集模式自动设置，双目每眼 1280×960，右眼单目 1920×1440，均为 30fps；已有项目不变。需要<a href="../../common/pico4/#pico-app">配套新版头显应用</a>。</li>
+<li><strong>录制格式</strong>：默认 XHE，视频写入 <code>.xhe.mcap</code>，只能导出原始 MCAP；需要 LeRobot 或 Training MCAP 时选 V1。头显画面在<a href="../../common/pico4/#pico-app">配套新版头显应用</a>下由头显编码 H.264。流式编码仅对 V1 生效，默认关闭。</li>
+<li><strong>采集模式</strong>：「双爪」「双爪 + 头显双目」「双爪 + 头显右单目」，默认双爪 + 头显双目鱼眼。</li>
+<li><strong>PICO 分辨率</strong>：按采集模式自动设置，双目每眼 1280×960，右眼单目 1920×1440，均为 30fps。</li>
 <li><strong>PICO 图像源</strong>：鱼眼图像 / 去畸变图像。</li>
-<li><strong>头显佩戴方式</strong>：录头显画面的模式可选戴头（默认）或挂脖。挂脖记录胸前位姿，<a href="#initial-pose">开录初始位姿检查</a>用挂脖范围。一个数据集只用一种。</li>
-<li><strong>导出质量与视频编码</strong>：默认 High（高质量），可选标准或紧凑。V1 项目在高级选项中选视频编码（H.264、H.265 或 MJPEG，默认 H.264）；XHE 不转码。</li>
-<li><strong>触觉矫正图导出方向</strong>：默认 700 × 400 横图，可再逆时针 90° 得 400 × 700。</li>
-<li><strong>腕部鱼眼</strong>：V1 项目可设置导出时是否矫正畸变，见<a href="../system/#undistort">腕部鱼眼矫正</a>。</li>
-<li><strong>上传后端与默认导出格式</strong>：可绑定<a href="../system/#upload">系统 → 上传配置</a>中的一项，不绑定则上传时选。</li>
+<li><strong>头显佩戴方式</strong>：戴头（默认）或挂脖，决定<a href="#initial-pose">开录初始位姿检查</a>的范围。一个数据集只用一种。</li>
+<li><strong>导出质量与视频编码</strong>：默认 High，可选标准或紧凑。V1 可选 H.264（默认）、H.265 或 MJPEG；XHE 不转码。</li>
+<li><strong>触觉矫正图导出方向</strong>：默认 700 × 400，可选 400 × 700。</li>
+<li><strong>腕部图像</strong>：640×480 或 1920×1080，1080p 需对应鱼眼标定；V1 可设置导出时<a href="../system/#undistort">矫正畸变</a>。</li>
+<li><strong>上传后端</strong>：可绑定<a href="../system/#upload">系统 → 上传配置</a>中的一项，不绑定则上传时选。</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/new-project.webp" data-desc-position="bottom"><img alt="新建项目" src="../../assets/backpack/new-project.webp" width="360"></a></p>
 <p>新建任务的字段：</p>
@@ -2117,11 +2114,11 @@
 <tbody>
 <tr>
 <td>任务名称</td>
-<td>短标签，只能用英文小写字母、数字和连字符，如 <code>pick-chips</code></td>
+<td>只能用英文小写字母、数字和连字符，如 <code>pick-chips</code></td>
 </tr>
 <tr>
 <td>任务指令 / prompt</td>
-<td>必填。LeRobot 语言指令，写完整的自然语言，如 <em>open the lid of the container on the table, take out the chips, place them into the box, and close the lid</em></td>
+<td>必填。完整的自然语言指令，如 <em>open the lid of the container on the table, take out the chips, place them into the box, and close the lid</em></td>
 </tr>
 <tr>
 <td>目标条数</td>
@@ -2135,53 +2132,36 @@
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/new-task-live.webp" data-desc-position="bottom"><img alt="新建任务" src="../../assets/backpack/new-task-live.webp"></a></p>
 <ul>
-<li>目标留空时只显示已采数量，不显示进度。</li>
-<li><strong>目标条数是硬门槛</strong>：录满后控制台按钮和夹爪按键都拒绝开录。</li>
-<li><strong>按累计采集计</strong>：「已就绪」「已上传」都计入，<strong>上传与归档都不释放名额</strong>（归档不改状态）；已删除的不计，「删除上条并重录」净条数不变。</li>
+<li><strong>目标条数是硬门槛</strong>：录满后按钮和按键都拒绝开录。</li>
+<li><strong>按累计采集计</strong>：已上传的也计入，<strong>上传与归档都不释放名额</strong>；已删除的不计。</li>
 <li><strong>录满后继续采</strong>：提高目标条数，或删除不应计入的录制。</li>
-<li><strong>「当前任务条数」卡</strong>：左下角，显示已采条数、时长与进度，口径同上，与项目页同步。</li>
+<li>左下角「当前任务条数」卡显示已采条数、时长与进度。</li>
 </ul>
-<p>相机参数与矫正：</p>
-<ul>
-<li><strong>腕部相机与触觉</strong>：新建项目可选 640×480 或 1920×1080 腕部图像，1080p 需要对应鱼眼标定。XHE 录制的触觉图像为采集端矫正、校色后的 700×400，60fps，见 <a href="../xhe-format/#topics">XHE 数据格式</a>。</li>
-<li><strong>V1 导出图像矫正</strong>：触觉按所选方向几何矫正；腕部鱼眼开启矫正时，使用录制开始时保存的标定参数。</li>
-<li><strong>V1 LeRobot 导出</strong>：固定 30fps。开启流式编码后，视频按原生帧率实时编码写盘，画质同 High；导出复用编码结果，导出视频编码固定为项目默认，其他编码置灰并注明原因。</li>
-</ul>
+<p>XHE 录制的触觉图像为采集端矫正后的 700×400，60Hz，见 <a href="../xhe-format/#topics">XHE 数据格式</a>。V1 LeRobot 导出固定 30fps。</p>
 <h2 id="record">录制<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
 <ul>
-<li><strong>夹爪按键（日常）</strong>：右爪长按开始，左爪长按停止，无需浏览器在线，见<a href="../gripper/#buttons">按键</a>。</li>
-<li><strong>控制台按钮</strong>：「开始录制 / 结束录制」，供未拿夹爪的人使用；也可绑定<a href="../system/#keybinding">录制快捷键</a>。</li>
-<li><strong>现场反馈</strong>：不在平板旁时看<a href="../gripper/#leds">指示灯</a>、听<a href="../gripper/#voice-cues">语音播报</a>。</li>
+<li><strong>夹爪按键（日常）</strong>：右爪长按开始，左爪长按停止，无需浏览器，见<a href="../gripper/#buttons">按键</a>。</li>
+<li><strong>控制台按钮</strong>：「开始录制 / 结束录制」，也可绑定<a href="../system/#keybinding">录制快捷键</a>。</li>
+<li><strong>现场反馈</strong>：看<a href="../gripper/#leds">指示灯</a>、听<a href="../gripper/#voice-cues">语音播报</a>。</li>
 </ul>
 <h3 id="record-gates">开录门槛<a class="headerlink" href="#record-gates" title="锚点链接">¶</a></h3>
-<p>按键或按钮开录均按以下顺序检查，一项不过即停：</p>
+<p>开录时按顺序检查，一项不过即拒绝，弹出「无法开始录制」窗口写明原因：</p>
 <ol>
 <li>磁盘占用低于 70%。</li>
-<li>已选项目与任务，且任务累计采集条数未达目标。</li>
-<li>夹爪 MCU 在线，主、从夹爪固件为 1.3.1 或更高版本（见<a href="../versions/#baseline">版本基线</a>）；1080p 腕部项目还需对应鱼眼标定。</li>
-<li>Pico 就绪：头显已连接，位姿与时钟同步正常；录头显画面时所选眼的视频正常，且采集帧率不低于 <strong>28fps</strong>。</li>
-<li>Tracker 就绪：已连接、处于「视线内正常追踪」，未静止 5 秒以上。录制中短暂静止不中断、不计入质检。</li>
-<li>头显画面参数与项目一致：选中项目或头显重连后自动重读单目 / 双目、分辨率与图像源，开录前再核对。<strong>未确认、超时、期间断线或参数变化都拒绝开录</strong>，提示写明原因。</li>
-<li>头显画面时钟正常：某眼视频时间比接收时间超前 1 秒以上时提示「头显…眼视频时间同步异常」。问题在头显应用的时钟，不在背包。</li>
-<li>头显重置世界坐标系成功，失败提示「开录前重置 Pico 坐标系失败」。</li>
-<li>左右 tracker 未拿反，且能分辨左右。</li>
-<li>
-<p>双手在初始范围内（录头显画面的模式），见<a href="#initial-pose">开录初始位姿检查</a>。</p>
-</li>
-<li>
-<p><strong>被拒时</strong>：弹出「无法开始录制」窗口写明原因（按键开录同样），同时有语音和灯语。</p>
-</li>
-<li><strong>录满提示</strong>：「任务「…」已达到累计采集目标（N/M），已拒绝开始录制。如需继续采集，请提高任务的目标条数，或删除不应计入目标的录制」。</li>
+<li>已选<a href="#project-task">项目与任务</a>，且未达目标条数。</li>
+<li>夹爪 MCU 在线，主、从夹爪固件为 1.3.3 或更高版本（见<a href="../versions/#baseline">版本基线</a>）；1080p 腕部项目需对应鱼眼标定。</li>
+<li>头显已连接，位姿与时钟同步正常；录头显画面时所选眼视频正常、采集帧率不低于 <strong>28fps</strong>。</li>
+<li>Tracker 在视野内正常追踪，且未静止 5 秒以上。</li>
+<li>头显画面参数（单目 / 双目、分辨率、图像源）与项目一致。</li>
+<li>头显视频时间未超前接收时间 1 秒以上，否则提示「头显…眼视频时间同步异常」（头显应用问题）。</li>
+<li>头显重置世界坐标系成功，否则提示「开录前重置 Pico 坐标系失败」。</li>
+<li>左右 tracker 未拿反。</li>
+<li>双手在初始范围内（录头显画面的模式），见下节。</li>
 </ol>
+<p>录满时提示：「任务「…」已达到累计采集目标（N/M），已拒绝开始录制。如需继续采集，请提高任务的目标条数，或删除不应计入目标的录制」。</p>
 <h3 id="initial-pose">开录初始位姿检查<a class="headerlink" href="#initial-pose" title="锚点链接">¶</a></h3>
-<p>录头显画面的模式开录前，检查双手是否在<strong>身体前下方的初始范围</strong>内，以保证同一数据集起始姿势一致。按钮、按键和「删除上条并重录」都经过此检查。</p>
-<ul>
-<li><strong>参考系</strong>：以开录时刻的头显为原点，X 朝前（头显朝向，只取水平分量）、Y 朝左、Z 朝上，单位米，与<a href="../../common/coordinates/#episode-origin">导出数据的原点</a>相同。</li>
-<li><strong>检查对象</strong>：左右夹爪末端 TCP 位置，各对应一个立方体范围；右手范围为左手沿左右方向镜像。</li>
-<li><strong>判定</strong>：最多等 1.5 秒，要求连续几个采样都在范围内（约 3 帧、100ms）。</li>
-<li><strong>挂脖</strong>：原点在胸前，双手相对高约 5–20cm，上下范围更宽。</li>
-</ul>
-<p>当前参考范围（单位米），后续版本可能微调，以设备提示为准：</p>
+<p>录头显画面的模式开录前，双手须在<strong>身体前下方的初始范围</strong>内，保证起始姿势一致。「删除上条并重录」也经过此检查。</p>
+<p>范围以开录时刻的头显为原点，X 朝前、Y 朝左、Z 朝上，单位米（同<a href="../../common/coordinates/#episode-origin">导出数据的原点</a>）；检查两爪末端 TCP，右手取左手镜像。最多等 1.5 秒。参考范围（以设备提示为准）：</p>
 <table>
 <thead>
 <tr>
@@ -2206,53 +2186,41 @@
 </tr>
 </tbody>
 </table>
-<p>戴头范围对应自然垂臂、小臂前伸、双手分开的姿势。</p>
-<p>位姿视图的「开录包围盒」开关显示该范围：绿色为在范围内，橙色为越界，灰色为该手暂无位姿。录制中包围盒和开关隐藏。</p>
+<p>即自然垂臂、小臂前伸、双手分开。位姿视图的「开录包围盒」开关可显示范围：绿色在内，橙色越界，灰色无位姿。</p>
 <p>被拒时的两种提示：</p>
 <ul>
-<li><strong>越界</strong>：「双手不在开录初始位姿范围内，已阻止录制：左手偏高 5 厘米、右手偏左 2 厘米。请按提示调整，稳定后重试。」同时播报「夹爪开录位置超出有效范围」。按提示反向移动。</li>
-<li><strong>拿不到位姿</strong>：「开录前未能拿到同时有效的头显与 tracker 位姿，无法确认双手初始位姿，已阻止录制」。先检查头显与 tracker 追踪。</li>
+<li><strong>越界</strong>：「双手不在开录初始位姿范围内，已阻止录制：左手偏高 5 厘米、右手偏左 2 厘米。请按提示调整，稳定后重试。」同时播报「夹爪开录位置超出有效范围」。</li>
+<li><strong>拿不到位姿</strong>：「开录前未能拿到同时有效的头显与 tracker 位姿，无法确认双手初始位姿，已阻止录制」。检查头显与 tracker 追踪。</li>
 </ul>
-<p>只检查开录时刻，开录后动作不受限制。导出时对每条的前 3 帧再检查一次，越界条目只在导出结果中列出编号，导出照常完成。</p>
+<p>开录后动作不受限制。</p>
 <h3 id="record-live">录制中<a class="headerlink" href="#record-live" title="锚点链接">¶</a></h3>
 <ul>
-<li><strong>状态行</strong>：显示「录制中」与计时，采集模式徽章保留；顶栏「录制时长」同步计时。</li>
-<li><strong>红字累计</strong>：「坏帧 N」（送达但残缺）、「掉线 N」（设备断开、帧未送达）、「tracker 出视野 X s」（多次带 ×N）。相机全绿时出视野是唯一线索，出现时考虑重录。</li>
-<li><strong>帧率偏低</strong>：某路连续 3 秒有效帧率低于标称 90% 时显示「帧率偏低」及相机名；持续出现时停录查线后重录。</li>
-<li>关闭实时预览后，相机卡片中央以大号数字显示该路帧率。</li>
-<li>录制中不能删条目、改任务；采集模式任何时候都不能切换。</li>
+<li>状态行显示「录制中」与计时。</li>
+<li>录制卡红字累计「坏帧 N」「掉线 N」「tracker 出视野 X s」。相机全绿时出视野是唯一线索，出现时考虑重录。</li>
+<li>某路连续 3 秒有效帧率低于标称 90% 时显示「帧率偏低」；持续出现时停录查线后重录。</li>
+<li>录制中不能删条目、改任务。</li>
 </ul>
 <h3 id="usb-disconnect">录制中 USB 设备断连<a class="headerlink" href="#usb-disconnect" title="锚点链接">¶</a></h3>
+<p>夹爪或本条用到的腕部、视触觉相机 USB 掉线时：</p>
 <ul>
-<li><strong>触发</strong>：录制中夹爪，或本条用到的腕部鱼眼、视触觉相机 USB 掉线。</li>
-<li><strong>设备动作</strong>：立即停录、收尾并标为失败，提示「…断开连接，录制已终止」。</li>
-<li><strong>语音与灯</strong>：夹爪掉线播「左夹爪断开连接」或「右夹爪断开连接」，相机掉线播「录制失败」；夹爪灯按录制失败亮黄。</li>
-<li><strong>失败的录制</strong>：不计入累计条数，不导出、不上传。</li>
-<li><strong>不续录</strong>：设备后台自动重连，恢复后手动开录。</li>
+<li>立即停录并标为失败，提示「…断开连接，录制已终止」。</li>
+<li>夹爪掉线播「左夹爪断开连接」或「右夹爪断开连接」，相机掉线播「录制失败」；夹爪灯亮黄。</li>
+<li>失败的录制不计入条数，不导出、不上传。</li>
+<li>不续录：设备自动重连后手动开录。</li>
 </ul>
 <h3 id="pico-disconnect">录制中头显断联<a class="headerlink" href="#pico-disconnect" title="锚点链接">¶</a></h3>
+<p>PICO 口的线松脱、头显断开，或位姿 / 头显画面约 3 秒未更新时：</p>
 <ul>
-<li><strong>触发</strong>：PICO 口的线拔掉或松动、头显断开，或位姿 / 所需头显画面连续约 3 秒未更新。</li>
-<li><strong>设备动作</strong>：立即停录、收尾并标为失败。</li>
-<li><strong>控制台提示</strong>：「Pico 异常：录制已中断」及断联类别（如「Pico 已断开连接」「Pico tracker 已断开连接」「Pico 位姿数据连续 3 秒未更新」），每次断联只弹一次；手机端也显示。</li>
-<li><strong>语音与灯</strong>：播「pico连接失败」或「Tracker 连接失败」，夹爪灯按录制失败亮黄。</li>
-<li><strong>失败的录制</strong>：保留供排查，不计入累计条数，不导出、不上传。</li>
-<li><strong>不续录</strong>：恢复后黄灯解除，提示「Pico 已恢复，可在设备就绪后重新开始录制」，手动开录。</li>
+<li>立即停录并标为失败，弹出「Pico 异常：录制已中断」及类别（如「Pico 已断开连接」「Pico tracker 已断开连接」「Pico 位姿数据连续 3 秒未更新」）。</li>
+<li>播「pico连接失败」或「Tracker 连接失败」，夹爪灯亮黄。</li>
+<li>失败的录制保留供排查，不计入条数，不导出、不上传。</li>
+<li>不续录：恢复后提示「Pico 已恢复，可在设备就绪后重新开始录制」，手动开录。</li>
 </ul>
 <h3 id="record-stop">停止后<a class="headerlink" href="#record-stop" title="锚点链接">¶</a></h3>
-<p>左爪长按或点「结束录制」，条目存入当前任务，灯白闪一下后回到待机；编号规则见<a href="../projects-export/#projects">项目页</a>。</p>
-<p><strong>XHE 封存检查（自 Collector 0.5.0 起）</strong>：每路跳帧数不超过该路采集帧数的 <strong>2%</strong> 即通过；超限时提示该相机的采集、写入和跳帧数。封存后可在项目页<a href="../projects-export/#playback">回放</a>。</p>
-<p>旧版的「数据可疑」标记条件：</p>
-<ul>
-<li>录制时长低于 1s（基本是误触）；</li>
-<li>任一相机通道一帧未录到，或整条未收到任何视频帧；</li>
-<li>追踪器追踪失效时长超过本条时长的 20%（疑似出视野）；</li>
-<li>触觉矫正配方缺失，导致 LeRobot 导出失败（仅 V1 项目）；</li>
-<li>任一相机帧率偏低的累计时长超过本条时长的 5%。</li>
-</ul>
-<p>可疑条目建议当场<a href="#record-delete">删除上一条</a>重录。</p>
+<p>左爪长按或点「结束录制」，条目存入当前任务，灯白闪一下回到待机；编号见<a href="../projects-export/#projects">项目页</a>。</p>
+<p><strong>XHE 封存检查</strong>：每路跳帧不超过采集帧数的 <strong>2%</strong> 即通过；超限时提示该相机的帧数。封存后可在项目页<a href="../projects-export/#playback">回放</a>。</p>
+<p>有问题的条目当场<a href="#record-delete">删除</a>重录。</p>
 <h3 id="episode-state">条目状态<a class="headerlink" href="#episode-state" title="锚点链接">¶</a></h3>
-<p>项目页条目行与手机端卡片显示四种状态：</p>
 <table>
 <thead>
 <tr>
@@ -2264,35 +2232,32 @@
 <tbody>
 <tr>
 <td>已就绪</td>
-<td>刚录完，原始文件在设备上，未上传</td>
-<td>回放、按项目支持的格式导出或上传、归档、删除</td>
+<td>原始文件在设备上，未上传</td>
+<td>回放、导出、上传、归档、删除</td>
 </tr>
 <tr>
 <td>已上传</td>
-<td>至少用一种格式上传过，原始文件仍在设备上</td>
-<td>同上。V1 项目还可导出另一种格式</td>
+<td>已上传，原始文件仍在设备上</td>
+<td>同上</td>
 </tr>
 <tr>
 <td>已归档</td>
-<td>原始文件已在归档时清理，只剩目录记录</td>
-<td>仅删除；回放入口置灰，不能导出</td>
+<td>原始文件已删，只剩记录</td>
+<td>仅删除</td>
 </tr>
 <tr>
 <td>已丢弃</td>
-<td>录制中途失败（如<a href="#pico-disconnect">头显断联</a>、夹爪掉线、断电 / 系统重启），写明原因，保留供排查</td>
+<td>录制中途失败（如<a href="#pico-disconnect">头显断联</a>、夹爪掉线、断电），保留供排查</td>
 <td>删除</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li>「已上传」（远端有副本）与「已归档」（本地已删）分两列显示。</li>
-<li>上传后本地文件<strong>默认保留</strong>；要删除，上传前勾选自动归档，或事后<a href="../projects-export/#archive">归档</a>。</li>
-</ul>
+<p>上传后本地文件<strong>默认保留</strong>；要删除，上传前勾选自动归档，或事后<a href="../projects-export/#archive">归档</a>。</p>
 <h3 id="record-delete">删除上一条<a class="headerlink" href="#record-delete" title="锚点链接">¶</a></h3>
 <ul>
 <li><strong>按键</strong>：左爪双击进入删除确认，再双击删除，见<a href="../gripper/#buttons">按键</a>。</li>
-<li><strong>控制台</strong>：「删除上条并重录」删除当前任务最新一条并立即开录，无二次确认，录制中不可用。</li>
-<li><strong>更早的条目</strong>：在<a href="../projects-export/">项目页</a>该行点「删除」。确认框列出编号、时长与大小，MCAP 与 H264 导出文件一并删除，不可恢复。</li>
+<li><strong>控制台</strong>：「删除上条并重录」删除最新一条并立即开录，无二次确认。</li>
+<li><strong>更早的条目</strong>：在<a href="../projects-export/">项目页</a>该行点「删除」，MCAP 与 H264 导出文件一并删除，不可恢复。</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/delete-select.webp" data-desc-position="bottom"><img alt="项目页里选中要删的条目" src="../../assets/backpack/delete-select.webp"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/delete-confirm.webp" data-desc-position="bottom"><img alt="删除确认" src="../../assets/backpack/delete-confirm.webp"></a></p>

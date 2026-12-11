@@ -1982,7 +1982,6 @@
 <p>清空爪子运动范围，手指远离夹爪，随时准备断开 24V。装在机器人上时，先在机器人静止时测试。</p>
 </div>
 <h2 id="first-motion">用键盘控制<a class="headerlink" href="#first-motion" title="锚点链接">¶</a></h2>
-<p>首次运动建议用键盘控制台。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>python/examples/gripper_console.py<span class="w"> </span>left
 </span></code></pre></div>
 <table>
@@ -2019,9 +2018,9 @@
 </tr>
 </tbody>
 </table>
-<p>默认为阻抗控制；按指定力夹持时加 <code>--mode force-position --grasp-torque 0.6</code>（夹持力，单位 N·m，不超过 1.1）。</p>
+<p>默认为阻抗控制；按指定力夹持时加 <code>--mode force-position --grasp-torque 0.6</code>（单位 N·m，不超过 3.6）。</p>
 <h3 id="full-chain">全链路检查<a class="headerlink" href="#full-chain" title="锚点链接">¶</a></h3>
-<p>SDK 0.4.4 起，控制台加 <code>--rerun</code> 可在按键开合的同时，在 <a href="https://rerun.io">Rerun</a> 中实时查看该从夹爪的全部数据：</p>
+<p>加 <code>--rerun</code> 可在 <a href="https://rerun.io">Rerun</a> 中实时查看该从夹爪的全部数据：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>python/examples/gripper_console.py<span class="w"> </span>left<span class="w"> </span>--mode<span class="w"> </span>force-position<span class="w"> </span>--rerun
 </span></code></pre></div>
 <table>
@@ -2042,19 +2041,19 @@
 </tr>
 <tr>
 <td>控制器状态</td>
-<td>文本记录，夹住时为 <code>HOLDING_FORCE</code>，故障为 <code>FAULT</code></td>
+<td>夹住时为 <code>HOLDING_FORCE</code>，故障为 <code>FAULT</code></td>
 </tr>
 <tr>
 <td>腕部相机</td>
-<td>帧率稳定在 30Hz</td>
+<td>稳定在 30Hz</td>
 </tr>
 <tr>
 <td>视触觉图像、标记点位移、合力</td>
-<td>夹住物体时有响应，松开后回落</td>
+<td>夹住时有响应，松开后回落</td>
 </tr>
 </tbody>
 </table>
-<p>投入使用或采集前，夹一个物体逐项检查。相机与查看器在电机使能前打开，<strong>启动时不要碰凝胶</strong>。其余参数（<code>--no-wrist</code>、<code>--save</code> 等）同 <code>rerun_viewer.py</code>，见 <a href="../../sdk/#full-chain">SDK 示例 → 全链路检查</a>。</p>
+<p>投入使用前夹一个物体逐项检查。<strong>启动时不要碰凝胶</strong>。其余参数同 <code>rerun_viewer.py</code>，见 <a href="../../sdk/#full-chain">SDK 示例 → 全链路检查</a>。</p>
 <h2 id="choose">两种控制方式<a class="headerlink" href="#choose" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2072,12 +2071,12 @@
 </tr>
 <tr>
 <td>被物体挡住时</td>
-<td>以 1.1N·m 顶住</td>
+<td>以 3.6N·m 顶住</td>
 <td>以设定的夹持力顶住，并报告已夹住</td>
 </tr>
 </tbody>
 </table>
-<p>开度用 0 到 1 表示：<strong>0 = 闭合，1 = 张开</strong>。</p>
+<p>开度 <strong>0 = 闭合，1 = 张开</strong>。</p>
 <h2 id="basic">在程序里控制<a class="headerlink" href="#basic" title="锚点链接">¶</a></h2>
 <p><span id="impedance"></span></p>
 <p><strong>阻抗控制</strong></p>
@@ -2096,12 +2095,11 @@
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">c</span><span class="o">.</span><span class="n">set_target</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>                       <span class="c1"># 张开</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </span></code></pre></div>
-<p>遥操作或执行策略时，在控制循环中每周期调用一次 <code>c.set_target(开度)</code>，无需等待。</p>
+<p>遥操作或执行策略时，每个控制周期调用一次 <code>c.set_target(开度)</code>。</p>
 <p><span id="force-position"></span></p>
 <p><strong>力位控制</strong></p>
-<p>仅配置和控制器不同：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">ForcePositionConfig</span><span class="o">.</span><span class="n">for_spec</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">motor</span><span class="o">.</span><span class="n">get_spec</span><span class="p">())</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">cfg</span><span class="o">.</span><span class="n">grasp_torque_nm</span> <span class="o">=</span> <span class="mf">0.6</span>                   <span class="c1"># 夹持力,不超过 1.1 N·m</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">cfg</span><span class="o">.</span><span class="n">grasp_torque_nm</span> <span class="o">=</span> <span class="mf">0.6</span>                   <span class="c1"># 夹持力,不超过 3.6 N·m</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">g</span><span class="o">.</span><span class="n">motor</span><span class="o">.</span><span class="n">clear_fault</span><span class="p">()</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">with</span> <span class="n">t</span><span class="o">.</span><span class="n">ForcePositionController</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">cfg</span><span class="p">)</span> <span class="k">as</span> <span class="n">c</span><span class="p">:</span>
@@ -2112,18 +2110,17 @@
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">c</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>                             <span class="c1"># 松开</span>
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </span></code></pre></div>
-<p>SDK 0.5.0 起：<code>c.set_target(开度, grip=True)</code> 将目标开度标记为预期接触位置，用于薄物体夹持；起步与制动加速度可配置，端点运动更平顺。</p>
+<p>夹持薄物体时用 <code>c.set_target(开度, grip=True)</code>，将目标开度标记为预期接触位置。</p>
 <div class="admonition danger">
 <p class="admonition-title">停止控制或断链时夹爪会松开</p>
-<p>控制器停止（退出 <code>with</code>、程序结束）、控制台按 <code>d</code> / <code>q</code> 或 USB 断开时，夹爪松开，<strong>夹持物会掉落</strong>。先将物体放到安全位置再停止控制。</p>
+<p>退出 <code>with</code>、程序结束、控制台按 <code>d</code> / <code>q</code> 或 USB 断开时，<strong>夹持物会掉落</strong>。先将物体放到安全位置再停止控制。</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">长时间夹持会降低夹持力</p>
 <p>电机发热后固件自动降低输出。持续夹持数十分钟时，将夹持力降至约 0.6N·m。</p>
 </div>
-<p>接口用法与状态字段见<a href="../api/">API 与示例</a>。</p>
 <h2 id="fault">故障与恢复<a class="headerlink" href="#fault" title="锚点链接">¶</a></h2>
-<p>控制器检测到异常时停止并卸力，<code>c.snapshot().state</code> 变为 <code>FAULT</code>，原因见 <code>c.snapshot().fault_reason</code>。排除后依次调用 <code>g.motor.clear_fault()</code> 和 <code>c.reset()</code> 继续；无法恢复时断电重启夹爪。常见原因见<a href="../troubleshooting/#fault">故障排查</a>。</p>
+<p>控制器检测到异常时停止并卸力，<code>c.snapshot().state</code> 变为 <code>FAULT</code>，原因见 <code>c.snapshot().fault_reason</code>。排除后依次调用 <code>g.motor.clear_fault()</code> 和 <code>c.reset()</code>；无法恢复时断电重启。常见原因见<a href="../troubleshooting/#fault">故障排查</a>，接口详情见<a href="../api/">API 与示例</a>。</p>
 
 
 

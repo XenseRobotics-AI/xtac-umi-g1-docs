@@ -1413,6 +1413,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#whats-new-sdk052" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SDK 0.5.2 / firmware 1.3.3 (2026-12-04)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#whats-new-016" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2092,11 +2103,11 @@
 
 
 <h1 id="versions-and-upgrades">Versions and upgrades<a class="headerlink" href="#versions-and-upgrades" title="锚点链接">¶</a></h1>
-<p>Serial and version numbers on this page are examples. Full change history: <a href="https://github.com/XenseRobotics-AI/xense-taccap-lerobot/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+<p>Full change history: <a href="https://github.com/XenseRobotics-AI/xense-taccap-lerobot/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
 <h2 id="required">You must upgrade to the latest versions<a class="headerlink" href="#required" title="锚点链接">¶</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Upgrade to the versions below before collecting</p>
-<p><code>gripper.pos</code> normalization depends on <a href="#v21">command set V2.1</a> firmware, the SDK 0.5.1 images (which fix <a href="#ota-when">known defects</a>) and travel calibration. An uncalibrated leader or one on old firmware is refused; other mismatches still record, but the data is wrong.</p>
+<p><code>gripper.pos</code> normalization depends on firmware with <a href="#v21">command set V2.1</a> or later, the SDK 0.5.2 images (which fix <a href="#ota-when">known defects</a>) and travel calibration. An uncalibrated leader or one on old firmware is refused; other mismatches still record, but the data is wrong.</p>
 </div>
 <table>
 <thead>
@@ -2110,16 +2121,16 @@
 <tr>
 <td><code>xense-taccap-lerobot</code></td>
 <td><code>0.5.1+xtac.0.1.6</code></td>
-<td><code>pip show lerobot</code> or <code>pyproject.toml</code></td>
+<td><code>pip show lerobot</code></td>
 </tr>
 <tr>
 <td><code>xense.taccap</code> SDK</td>
-<td><strong>0.5.1</strong></td>
+<td><strong>0.5.2</strong></td>
 <td><code>python -c "import xense.taccap as t; print(t.__version__)"</code></td>
 </tr>
 <tr>
 <td>Gripper firmware</td>
-<td>Leader and follower <strong>≥ 1.3.1</strong> (bundled with SDK 0.5.1)</td>
+<td>Leader and follower <strong>≥ 1.3.3</strong> (bundled with SDK 0.5.2)</td>
 <td><a href="../calibration/#41"><code>calibrate.py</code></a> or <a href="#check-versions">read directly</a></td>
 </tr>
 <tr>
@@ -2139,12 +2150,12 @@
 </tr>
 <tr>
 <td>XenseVR PC Service</td>
-<td>≥ v0.2.0; install v0.2.1 on a new machine</td>
+<td>≥ v0.2.0; install v0.2.1</td>
 <td><code>Version</code> from <code>dpkg -s xensevr-pc-service</code></td>
 </tr>
 </tbody>
 </table>
-<p>Upgrade in this order, calibrating last; see <a href="#repo-update">Repo and submodule update</a>, <a href="#ota">Firmware OTA upgrade</a> and <a href="../calibration/#41">Gripper calibration</a>:</p>
+<p>Upgrade in this order; see <a href="#repo-update">Repo and submodule update</a>, <a href="#ota">Firmware OTA upgrade</a> and <a href="../calibration/#41">Gripper calibration</a>:</p>
 <pre class="mermaid"><code>flowchart LR
     A[Pull repo + submodules] --&gt; B[Rebuild xense.taccap] --&gt; C[Flash firmware OTA] --&gt; D[Calibrate each leader]</code></pre>
 <ul>
@@ -2152,7 +2163,7 @@
 <li>After upgrading, redo environment verification and the device self-check, and record a short validation episode.</li>
 </ul>
 <h2 id="compatibility-baseline">Compatibility baseline<a class="headerlink" href="#compatibility-baseline" title="锚点链接">¶</a></h2>
-<p>For collection PC hardware, see <a href="../install/#host-spec">Collection PC requirements</a>.</p>
+<p>For PC hardware, see <a href="../install/#host-spec">Collection PC requirements</a>.</p>
 <table>
 <thead>
 <tr>
@@ -2179,7 +2190,7 @@
 </tr>
 <tr>
 <td>Python</td>
-<td>≥ 3.12 (<code>conda_environment.yaml</code> pins <code>python=3.12</code>)</td>
+<td>≥ 3.12</td>
 <td>3.12.13</td>
 </tr>
 <tr>
@@ -2189,12 +2200,12 @@
 </tr>
 <tr>
 <td><code>torchcodec</code></td>
-<td><code>&gt;=0.2.1,&lt;0.11.0</code>, <code>setup_env.sh</code> aligns it to the current torch</td>
+<td><code>&gt;=0.2.1,&lt;0.11.0</code>, aligned to torch automatically</td>
 <td>0.10.0</td>
 </tr>
 <tr>
 <td>PyAV</td>
-<td><code>av&gt;=15.0.0,&lt;16.0.0</code>, the install script pins 15.1.0</td>
+<td><code>av&gt;=15.0.0,&lt;16.0.0</code></td>
 <td>15.1.0</td>
 </tr>
 <tr>
@@ -2219,13 +2230,13 @@
 </tr>
 <tr>
 <td><code>xense.taccap</code> SDK</td>
-<td>Matched to the main repo's submodule <code>third_party/taccap-gripper</code></td>
-<td>0.5.1 (tag <code>v0.5.1</code>)</td>
+<td>Submodule <code>third_party/taccap-gripper</code></td>
+<td>0.5.2 (tag <code>v0.5.2</code>)</td>
 </tr>
 <tr>
 <td>Gripper firmware</td>
-<td>Leader and follower ≥ 1.3.1</td>
-<td>Leader and follower 1.3.1, command set V2.11, bundled with SDK 0.5.1, with <code>firmware/manifest.json</code> as the authority</td>
+<td>Leader and follower ≥ 1.3.3</td>
+<td>1.3.3, command set V2.12, bundled with SDK 0.5.2; <code>firmware/manifest.json</code> is authoritative</td>
 </tr>
 <tr>
 <td><code>xensesdk</code></td>
@@ -2234,17 +2245,17 @@
 </tr>
 <tr>
 <td>XenseVR PC Service (<code>.deb</code>)</td>
-<td>≥ v0.2.0 (v0.2.0 onward relays <a href="../recording/#56">head camera</a> frames)</td>
+<td>≥ v0.2.0 (relays <a href="../recording/#56">head camera</a> frames)</td>
 <td>v0.2.1</td>
 </tr>
 <tr>
 <td><code>xensevr_pc_service_sdk</code></td>
 <td>In the main repo; links the <code>.deb</code>'s C SDK</td>
-<td>0.2.1, the version comes from the <code>.deb</code></td>
+<td>0.2.1</td>
 </tr>
 </tbody>
 </table>
-<p>The <code>.deb</code> (<code>/opt/apps/roboticsservice/SDK</code>) is the only source of the Pico4 C SDK, and <code>--install</code> does not update it; staying on v0.2.0 builds the bindings against the old SDK.</p>
+<p>The <code>.deb</code> (<code>/opt/apps/roboticsservice/SDK</code>) is the only source of the Pico4 C SDK; <code>--install</code> does not update it.</p>
 <h2 id="v21">Three numbering schemes: V2.1 is a command set, not a firmware version<a class="headerlink" href="#v21" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2258,43 +2269,38 @@
 <tr>
 <td>Wire framing</td>
 <td><code>V1.8</code></td>
-<td>Byte layout of frames; rarely changes</td>
+<td>Byte layout of frames</td>
 </tr>
 <tr>
 <td><strong>Command set</strong></td>
-<td><strong><code>V2.11</code></strong> in firmware 1.3.1. Travel calibration requires <code>V2.1</code> or later</td>
-<td>The commands the firmware implements. <code>EncoderMaxCal</code>, used by travel calibration, came with V2.1 (V2.0 fisheye calibration, V1.9 the LED and the private motor parameters)</td>
+<td><strong><code>V2.12</code></strong> in firmware 1.3.3; travel calibration requires <code>V2.1</code> or later</td>
+<td>The commands the firmware implements; <code>EncoderMaxCal</code> for travel calibration came with V2.1</td>
 </tr>
 <tr>
 <td>Firmware build</td>
 <td>leader ≥ 1.2.0 / follower ≥ 1.1.0</td>
-<td>Minimum threshold; higher builds (such as leader 1.2.2) also support V2.1</td>
+<td>Lowest build supporting V2.1</td>
 </tr>
 </tbody>
 </table>
-<p>Firmware above the threshold may still have defects; see <a href="#ota-when">Do I need to flash</a>.</p>
 <h2 id="check-versions">How to check versions<a class="headerlink" href="#check-versions" title="锚点链接">¶</a></h2>
-<p>Read the firmware version with <code>GetVersion</code> (it is not in the SN); the script also prints the SDK version:</p>
+<p>Read the firmware version with <code>GetVersion</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="s">import xense.taccap as t</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="s">from xense.taccap import scan_grippers, LeaderGripper, Cmd</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="s">print("xense.taccap", t.__version__, "(needs &gt;= 0.5.1)")</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="s">print("xense.taccap", t.__version__, "(needs &gt;= 0.5.2)")</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="s">for ep in scan_grippers():</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s">    g = LeaderGripper(mcu_device=ep.mcu_device)   # read-only version query, works for both roles</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="s">    ack = g.transport.send_cmd(Cmd.GetVersion, b"", 500)</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="s">    print(f"  {ep.firmware_sn}  {ep.side.name:5}  fw={ack.data[0]}.{ack.data[1]}.{ack.data[2]}")</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="s">EOF</span>
 </span></code></pre></div>
-<p>Example output before flashing (two leaders; after flashing it should read 1.3.1):</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>xense.taccap 0.5.1 (needs &gt;= 0.5.1)
+<p>Example output before flashing (it should read 1.3.3 afterwards):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>xense.taccap 0.5.2 (needs &gt;= 0.5.2)
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  TCGU01A28Z0023m  Left   fw=1.2.5
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  TCGU01A28Z0024m  Right  fw=1.2.5
 </span></code></pre></div>
-<ul>
-<li>Open both roles with <code>LeaderGripper</code>; <code>FollowerGripper</code> refuses a follower with firmware older than 1.2.5.</li>
-<li>Pass only <code>mcu_device</code> (<code>normalize_position</code> defaults to <code>False</code>) so uncalibrated grippers can be read.</li>
-<li>The ACK's fourth byte <code>build</code> is always 0; compare by <code>MAJOR.MINOR.PATCH</code>.</li>
-</ul>
+<p>Open both roles with <code>LeaderGripper</code> (<code>FollowerGripper</code> refuses a follower with firmware older than 1.2.5); uncalibrated grippers can be read.</p>
 <p>The other components:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="s">import importlib.metadata as M</span>
@@ -2309,62 +2315,71 @@
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>dpkg<span class="w"> </span>-s<span class="w"> </span>xensevr-pc-service<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(Package|Version|Architecture):'</span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xensevr_pc_service_sdk as xrt; print('pico camera API:', hasattr(xrt, 'has_pico_camera_frame'))"</span>
 </span></code></pre></div>
-<p><code>pip show xensevr-pc-service-sdk</code> shows the <code>.deb</code> version at build time; for gripper SNs and roles see the <a href="../quickstart/#self-check">self-check</a>.</p>
+<p>For gripper SNs and roles, see the <a href="../quickstart/#self-check">self-check</a>.</p>
 <h2 id="whats-new">What's new<a class="headerlink" href="#whats-new" title="锚点链接">¶</a></h2>
 <p>After every version update you <strong>must re-run <code>./setup_env.sh --install</code></strong>, see <a href="#repo-update">Repo and submodule update</a>.</p>
+<h3 id="whats-new-sdk052">SDK 0.5.2 / firmware 1.3.3 (2026-12-04)<a class="headerlink" href="#whats-new-sdk052" title="锚点链接">¶</a></h3>
+<p>The collection repo is still 0.1.6: move the SDK submodule to v0.5.2 manually and flash the firmware, see <a href="#repo-update">Repo and submodule update</a>. Fixes IMU sample loss at 1125Hz.</p>
 <h3 id="whats-new-016">0.1.6<a class="headerlink" href="#whats-new-016" title="锚点链接">¶</a></h3>
-<p>Released 2026-11-25 alongside <code>lerobot-xense</code> 0.5.1; both collection repositories use SDK submodule 0.5.1.</p>
+<p>Released 2026-11-25 alongside <code>lerobot-xense</code> 0.5.1.</p>
 <ul>
-<li>The gripper SDK moves to <strong>0.5.1</strong>, bundling leader / follower firmware <strong>1.3.1</strong>; <a href="#ota">flash it</a>. 1.3.1 stores separate fisheye intrinsics for 640×480 and 1920×1080 wrist cameras; the SDK adapts automatically and still runs on 1.2.7 / 1.2.17. SDK changes are in <a href="../../sdk/#migrate">SDK · Migrating from older versions</a>.</li>
-<li><strong>Visuotactile image orientation fixed</strong>: the driver used a transpose to make the portrait image landscape, so Developer Kit visuotactile images were mirrored relative to the Backpack Kit; it now rotates 90° clockwise, matching the Backpack Kit. Do not mix old and new recordings in one dataset; flipping old visuotactile frames left-right once makes them match.</li>
-<li>Follower grippers (<code>--robot.role=follower</code>) can be recorded: the opening is read from motor status and converted with the device's own travel calibration, matching the SDK's <code>g.position()</code>; read-only, the motor is not enabled.</li>
-<li>1920×1080 wrist cameras supported: <code>--robot.wrist_camera_width=1920 --robot.wrist_camera_height=1080</code> no longer fails with <code>failed to set fps=30</code>.</li>
-<li>New visuotactile modules (serials with a role suffix, such as <code>GSPS01A29Z0023m</code>) and wrist cameras whose serial ends in an upper-case <code>S</code> are recognized.</li>
-<li>Follower firmware 1.2.17 resends an uplink frame when transmissions overlap, and the old SDK stepped the controller one extra time; 0.4.6 drops the duplicate, so status frames in push mode are back to 100Hz.</li>
+<li>The gripper SDK moves to <strong>0.5.1</strong>, bundling firmware <strong>1.3.1</strong>; <a href="#ota">flash it</a>. Wrist cameras store separate fisheye intrinsics for 640×480 and 1920×1080. SDK changes are in <a href="../../sdk/#migrate">SDK · Migrating from older versions</a>.</li>
+<li><strong>Visuotactile image orientation fixed</strong>: Developer Kit visuotactile images used to be mirrored relative to the Backpack Kit; they now match. Do not mix old and new recordings in one dataset; flipping old frames left-right once makes them match.</li>
+<li>Follower grippers (<code>--robot.role=follower</code>) can be recorded, read-only; the motor is not enabled.</li>
+<li>1920×1080 wrist cameras supported: <code>--robot.wrist_camera_width=1920 --robot.wrist_camera_height=1080</code>.</li>
+<li>New visuotactile modules (such as <code>GSPS01A29Z0023m</code>) and wrist cameras whose serial ends in an upper-case <code>S</code> are recognized.</li>
+<li>From SDK 0.4.6, duplicate frames resent by follower firmware 1.2.17 are dropped, so status frames in push mode are back to 100Hz.</li>
 </ul>
 <h3 id="whats-new-015">0.1.5<a class="headerlink" href="#whats-new-015" title="锚点链接">¶</a></h3>
 <ul>
-<li>Merging datasets (<code>lerobot-edit-dataset</code> merge / <code>aggregate_datasets</code>) no longer turns the fixed-length columns (<code>action</code>, <code>observation.state</code>) of video-only datasets into variable-length ones. Earlier merge results disagree with their <code>info.json</code>; re-merge to fix them. Recording is unaffected.</li>
+<li>Merging datasets (<code>lerobot-edit-dataset</code> merge / <code>aggregate_datasets</code>) no longer turns fixed-length columns (<code>action</code>, <code>observation.state</code>) into variable-length ones; re-merge earlier merged datasets to fix them.</li>
 </ul>
 <h3 id="whats-new-014">0.1.4<a class="headerlink" href="#whats-new-014" title="锚点链接">¶</a></h3>
 <ul>
-<li>The gripper SDK moves to 0.4.5 and the bundled firmware to leader <strong>1.2.7</strong> / follower <strong>1.2.17</strong>; <a href="#ota">flash it</a>.</li>
-<li>The new firmware uses a 1MHz timebase for IMU / encoder device timestamps, which older host software does not support. Upgrade to collection 0.1.4 (SDK 0.4.5) before flashing; recording uses host time only, so the data format is unchanged.</li>
+<li>The gripper SDK moves to 0.4.5, bundling leader <strong>1.2.7</strong> / follower <strong>1.2.17</strong> firmware; <a href="#ota">flash it</a>.</li>
+<li>Device timestamps use a 1MHz timebase: upgrade to collection 0.1.4 before flashing; the data format is unchanged.</li>
 </ul>
 <h3 id="whats-new-013">0.1.3<a class="headerlink" href="#whats-new-013" title="锚点链接">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Headset dataset fields are renamed and incompatible with older data</p>
-<p>The headset camera keys <code>left_head</code> / <code>right_head</code> become <code>head_left</code> / <code>head_right</code> (directories under <code>videos/</code> are renamed too), and head pose dimensions <code>head_camera.*</code> become <code>head.*</code>, matching the Backpack Kit export; values are unchanged. Update downstream code to the new names. The <code>--robot.head_camera_*</code> options keep their names.</p>
+<p><code>left_head</code> / <code>right_head</code> become <code>head_left</code> / <code>head_right</code> (directories under <code>videos/</code> too), and <code>head_camera.*</code> becomes <code>head.*</code>, matching the Backpack Kit export. Update downstream code to the new names.</p>
 </div>
 <ul>
-<li>The gripper SDK moves to 0.4.4; the bundled firmware is unchanged (leader 1.2.6 / follower 1.2.16). New visuotactile and full-chain check examples, see <a href="../../sdk/#tactile">SDK examples</a>.</li>
+<li>The gripper SDK moves to 0.4.4, with new visuotactile and full-chain check examples, see <a href="../../sdk/#tactile">SDK examples</a>.</li>
 <li>The Docker image includes third-party license notices (since 0.1.2).</li>
 </ul>
 <h3 id="whats-new-011">0.1.1<a class="headerlink" href="#whats-new-011" title="锚点链接">¶</a></h3>
 <ul>
-<li>The gripper SDK moves to 0.4.3, bundling firmware leader 1.2.6 (unchanged) / follower 1.2.16.</li>
-<li>Follower force-position control (<code>ForcePositionController</code>) follows a streamed target more smoothly, at the cost of about 10–15ms more tracking lag; when blocked while the target is still moving, it enters <code>HOLDING_FORCE</code> about 150ms later. Collection with leader grippers only is unaffected.</li>
+<li>The gripper SDK moves to 0.4.3.</li>
+<li>Follower force-position control (<code>ForcePositionController</code>) follows a streamed target more smoothly, with about 10–15ms more tracking lag.</li>
 </ul>
 <h3 id="whats-new-010">0.1.0<a class="headerlink" href="#whats-new-010" title="锚点链接">¶</a></h3>
 <ul>
-<li><strong><code>--robot.type</code> decides whether the headset is recorded</strong>: new <code>xtac_umi_g1</code> (headset stereo and head pose), <code>bi_taccap_gripper</code> does not record the headset; <code>--robot.enable_head_camera</code> contradicting the type is an error, see <a href="../recording/#52">Recording</a>.</li>
-<li>The gripper SDK moves to 0.4.1, bundling firmware leader 1.2.6 / follower 1.2.14.</li>
-<li><code>meta/runtimes/</code> is no longer written; <code>meta/info.json</code> gains <code>collection_stack</code> (recording software), see <a href="../dataset/#61">Dataset</a>.</li>
-<li><code>lerobot-check-dataset</code> checks video frame counts strictly: missing frames are an error, extra frames a warning; editing a dataset reuses the collection encoder.</li>
-<li>The Docker image can speak voice prompts from inside the container.</li>
+<li><strong><code>--robot.type</code> decides whether the headset is recorded</strong>: <code>xtac_umi_g1</code> includes headset stereo and head pose, <code>bi_taccap_gripper</code> does not, see <a href="../recording/#52">Recording</a>.</li>
+<li>The gripper SDK moves to 0.4.1.</li>
+<li><code>meta/info.json</code> gains <code>collection_stack</code>, see <a href="../dataset/#61">Dataset</a>.</li>
+<li><code>lerobot-check-dataset</code> checks video frame counts strictly: missing frames are an error, extra frames a warning.</li>
+<li>The Docker image supports voice prompts.</li>
 <li>The repo, submodule and image paths moved to the <code>XenseRobotics-AI</code> organization.</li>
 </ul>
 <h2 id="repo-update">Repo and submodule update<a class="headerlink" href="#repo-update" title="锚点链接">¶</a></h2>
-<p><code>xense-taccap-lerobot</code> 0.1.6 and <code>lerobot-xense</code> 0.5.1 both use SDK submodule 0.5.1. After updating either repository, update the submodule and reinstall the SDK. Upgrade commands for <code>xense-taccap-lerobot</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>--force
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>checkout<span class="w"> </span>v0.1.6
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive<span class="w"> </span>--progress
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>./setup_env.sh<span class="w"> </span>--install<span class="w">     </span><span class="c1"># realign the dependencies and rebuild xense.taccap</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>git<span class="w"> </span>submodule<span class="w"> </span>status<span class="w">         </span><span class="c1"># the submodule should match v0.5.1</span>
+<p>Collection repo v0.1.6 pins the SDK submodule at v0.5.1; move it to v0.5.2 manually:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 1. Update the collection repo</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>git<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>--force
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>git<span class="w"> </span>checkout<span class="w"> </span>v0.1.6
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive<span class="w"> </span>--progress
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>./setup_env.sh<span class="w"> </span>--install<span class="w">     </span><span class="c1"># realign the dependencies and rebuild xense.taccap</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># 2. Move the SDK submodule to v0.5.2</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>git<span class="w"> </span>-C<span class="w"> </span>third_party/taccap-gripper<span class="w"> </span>fetch<span class="w"> </span>--tags
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>git<span class="w"> </span>-C<span class="w"> </span>third_party/taccap-gripper<span class="w"> </span>checkout<span class="w"> </span>v0.5.2
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>./setup_env.sh<span class="w"> </span>--install<span class="w">     </span><span class="c1"># rebuild xense.taccap</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t; print(t.__version__)"</span><span class="w">   </span><span class="c1"># should be 0.5.2</span>
 </span></code></pre></div>
+<p>Any later <code>git submodule update</code> resets the submodule to v0.5.1; redo step 2 afterwards.</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>xense.taccap</code> must be rebuilt after pulling the submodule</p>
-<p><code>git submodule update</code> does not rebuild, so <code>import xense.taccap</code> then fails with an error like <code>AttributeError: module 'xense.taccap._taccap_native' has no attribute 'GripperAutoCalConfig'</code>. An unchanged version number (such as 0.4.1) can still include C++ changes, so re-run <code>./setup_env.sh --install</code> every time, or rebuild just the SDK (no sudo needed):</p>
+<p>Otherwise <code>import xense.taccap</code> fails with an error like <code>AttributeError: module 'xense.taccap._taccap_native' has no attribute 'GripperAutoCalConfig'</code>. Re-run <code>./setup_env.sh --install</code>, or rebuild just the SDK (no sudo needed):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>~/xense-taccap-lerobot
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nv">LIBRARY_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">CONDA_PREFIX</span><span class="si">}</span><span class="s2">/lib"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>third_party/taccap-gripper<span class="w"> </span>--no-deps<span class="w"> </span>--no-build-isolation
@@ -2382,19 +2397,17 @@
 <ul>
 <li><a href="../calibration/#41"><code>calibrate.py</code></a> reports <code>needs command set &gt;= V2.1</code> and exits;</li>
 <li>the leader will not connect and the error says to do an OTA first;</li>
-<li>the firmware is below 1.3.1 (see the <a href="../../follower/firmware/#check-version">follower firmware version table</a>); older firmware has known defects.</li>
+<li>the firmware is below 1.3.3 (see the <a href="../../follower/firmware/#check-version">follower firmware version table</a>).</li>
 </ul>
-<p>Once is enough unless the board is replaced or the firmware erased.</p>
 <h3 id="how-to-flash">How to flash<a class="headerlink" href="#how-to-flash" title="锚点链接">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Upgrade the SDK first, then flash the firmware</p>
 <ul>
-<li>Images ship with the SDK: bring the submodule to SDK 0.5.1, then flash 1.3.1 with it; do not flash with an SDK older than 0.1.7.</li>
-<li>From leader firmware 1.2.7, IMU and encoder device timestamps use a 1MHz timebase and wrap after about 71 minutes; the field format is unchanged but the semantics differ, so update any program that parses them.</li>
+<li>Move the submodule to SDK 0.5.2, then flash 1.3.3 with it.</li>
 <li>The image version is the <code>version</code> in <code>firmware/manifest.json</code>; do not infer it from the SDK version.</li>
 </ul>
 </div>
-<p>Images are in <code>third_party/taccap-gripper/firmware/</code> (current release only); versions are in <code>manifest.json</code> there:</p>
+<p>Images are in <code>third_party/taccap-gripper/firmware/</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import json;m=json.load(open('third_party/taccap-gripper/firmware/manifest.json'));[print(i['file'],i['version']) for i in m['images'].values()]"</span>
 </span></code></pre></div>
 <table>
@@ -2406,16 +2419,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>tc-gu-01-master-1.3.1.bin</code></td>
+<td><code>tc-gu-01-master-1.3.3.bin</code></td>
 <td>Leader gripper (SN ending in <code>m</code>)</td>
 </tr>
 <tr>
-<td><code>tc-gu-01-slave-1.3.1.bin</code></td>
+<td><code>tc-gu-01-slave-1.3.3.bin</code></td>
 <td>Follower gripper (SN ending in <code>s</code>)</td>
 </tr>
 </tbody>
 </table>
-<p>Choose the image by role, not by side; for example, <code>TCGU01A28Z0023m</code> takes the leader image. Both grippers in a set are usually leaders.</p>
+<p>Choose the image by role, not by side; both grippers in a set are usually leaders.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># 1. Confirm each gripper's role</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from xense.taccap import scan_grippers</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="s2">for g in scan_grippers(): print(g.firmware_sn, '-&gt;', 'master' if g.firmware_sn.endswith('m') else 'slave')"</span>
@@ -2425,28 +2438,27 @@
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># 3. After unplug and replug, read back the flashed version with the script in "How to check versions"</span>
 </span></code></pre></div>
-<p>In step 3, use the script in <a href="#check-versions">How to check versions</a> to confirm firmware 1.3.1. The upgrade keeps motor parameters, motor model and gripper settings; existing devices keep their 640×480 calibration, and 1920×1080 needs its own fisheye calibration before use. Finally, <a href="../calibration/#41">check the opening calibration</a> and complete it if missing.</p>
 <ul>
-<li>The image name is resolved against the given path, the SDK root and the SDK's <code>firmware/</code>, in that order; the script runs from any directory.</li>
-<li><code>--target-version</code> is normally unnecessary: the script looks up the version in <code>manifest.json</code> by CRC32; only unlisted images need it.</li>
-<li>Writing takes about 1 second and the reboot about 1–3 seconds; the new firmware goes to the spare partition and replaces the old one only after verification, so a failed transfer cannot brick the gripper.</li>
+<li>In step 3, use the script in <a href="#check-versions">How to check versions</a> to confirm firmware 1.3.3.</li>
+<li>The upgrade keeps motor parameters and gripper settings; 1920×1080 needs its own fisheye calibration before use.</li>
+<li>Finally, <a href="../calibration/#41">check the opening calibration</a> and complete it if missing.</li>
+<li>Writing takes about 1 second and the reboot about 1–3 seconds; a failed transfer cannot brick the gripper.</li>
 </ul>
 <p>Other forms:</p>
 <ul>
 <li>With one gripper plugged in, give only the role: <code>ota_update.py master</code> / <code>ota_update.py slave</code>.</li>
-<li>To flash one of several same-role grippers, add the side: <code>ota_update.py master left</code> / <code>ota_update.py slave right</code> (SDK 0.5.0 and later); or pass the image file name plus a side or SN: <code>ota_update.py tc-gu-01-master-1.3.1.bin left</code>.</li>
+<li>To flash one of several same-role grippers, add the side: <code>ota_update.py master left</code> / <code>ota_update.py slave right</code>; or pass the image file name plus a side or SN: <code>ota_update.py tc-gu-01-master-1.3.3.bin left</code>.</li>
 </ul>
 <div class="admonition danger">
 <p class="admonition-title">Flashing the wrong role leaves the gripper unbootable; it must be returned to the factory</p>
-<p><code>ota_update.py</code> identifies the image by CRC32 and refuses a role mismatch (<code>--force</code> overrides); a hand-built image passes with a notice. Do not cut power or unplug anything during the upgrade.</p>
+<p><code>ota_update.py</code> refuses a role mismatch; do not override it with <code>--force</code>. Do not cut power or unplug anything during the upgrade.</p>
 </div>
 <div class="admonition danger">
 <p class="admonition-title">You must unplug and replug once after flashing</p>
-<p>The soft reset does not power-cycle the USB serial bridge; without a replug, the gripper may look healthy but drop status frames.</p>
+<p>Otherwise status frames may be dropped. After the gripper has finished rebooting:</p>
 <ul>
-<li>Wait until the gripper has finished rebooting.</li>
 <li>Leader: unplug and replug USB.</li>
-<li>Follower: unplug the 24V power cable, plug it back in after about 2 seconds, and leave USB connected (controller and motor both run on 24V).</li>
+<li>Follower: unplug the 24V power cable, plug it back in after about 2 seconds, and leave USB connected.</li>
 </ul>
 </div>
 

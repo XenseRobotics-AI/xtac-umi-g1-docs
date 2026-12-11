@@ -2097,11 +2097,7 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="锚点链接">¶</a></h1>
-<p>Install <code>xense-taccap-lerobot</code> and the three hardware SDKs; the install is done when <code>lerobot-info</code> runs. Then complete <a href="../host-setup/">Host setup</a>, or the grippers will not open.</p>
-<ul>
-<li><strong>Verified</strong>: Ubuntu 22.04.5 / 24.04.4 LTS (amd64), kernel 6.8 / 6.14 / 7.0 series, Python <code>3.12.13</code> (≥ 3.12 required), environment name <code>xense-taccap</code>.</li>
-<li>Package versions follow <a href="../versions/">Versions and upgrades</a>.</li>
-</ul>
+<p>Install <code>xense-taccap-lerobot</code> and the three hardware SDKs, then complete <a href="../host-setup/">Host setup</a>. Verified on Ubuntu 22.04.5 / 24.04.4 LTS (amd64) with Python <code>3.12.13</code> (≥ 3.12 required); versions are in <a href="../versions/">Versions and upgrades</a>.</p>
 <h2 id="host-spec">Collection PC requirements<a class="headerlink" href="#host-spec" title="锚点链接">¶</a></h2>
 <p>An underpowered PC drops frames silently (33.3ms per frame at 30fps).</p>
 <table>
@@ -2151,14 +2147,13 @@
 </tbody>
 </table>
 <ul>
-<li><strong>CPU</strong>: a 12th-gen i7 is the lowest verified to sustain 30fps.</li>
-<li><strong>GPU</strong>: <code>--dataset.vcodec=auto</code> encodes H.264 on the GPU; without one, see <a href="../recording/#no-gpu">Recording on a collection PC with no NVIDIA GPU</a>. Check the driver: <code>nvidia-smi --query-gpu=driver_version,name --format=csv,noheader</code>.</li>
+<li><strong>GPU</strong>: without an NVIDIA GPU, see <a href="../recording/#no-gpu">Recording on a collection PC with no NVIDIA GPU</a>. Check the driver: <code>nvidia-smi --query-gpu=driver_version,name --format=csv,noheader</code>.</li>
 <li><strong>Memory</strong>: use 32GB with <code>--display_data</code> or when processing data while collecting.</li>
 <li><strong>Disk</strong>: do not record to a spinning disk or a USB external drive; see <a href="../dataset/#storage-planning">Planning and estimating disk usage</a>.</li>
 <li><strong>USB</strong>: see <a href="../host-setup/#usb-budget">USB bandwidth budget</a>.</li>
 </ul>
 <h2 id="choose">Choosing an install path<a class="headerlink" href="#choose" title="锚点链接">¶</a></h2>
-<p>Both paths produce the same environment and need internet access; later pages use Mamba commands.</p>
+<p>Both paths need internet access; later pages use Mamba commands.</p>
 <table>
 <thead>
 <tr>
@@ -2208,14 +2203,10 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>libusb-dev<span class="w">    </span><span class="c1"># cameras do not connect with a stale libusb, see the box below</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>v4l-utils<span class="w">     </span><span class="c1"># not needed to record, but this is how you debug a camera</span>
 </span></code></pre></div>
-<ul>
-<li><code>setup_env.sh</code> stops if build tools are missing; a missing <code>libusb-dev</code> or <code>v4l-utils</code> only warns.</li>
-<li><code>v4l2-ctl --list-formats-ext</code> is for debugging <a href="../troubleshooting/#usb-bandwidth">a camera that will not open</a>.</li>
-<li>System <code>ffmpeg</code> and <code>libudev-dev</code> are not needed.</li>
-</ul>
+<p><code>v4l2-ctl --list-formats-ext</code> is for debugging <a href="../troubleshooting/#usb-bandwidth">a camera that will not open</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Install <code>libusb-dev</code> and update it with the kernel</p>
-<p>With a missing or stale libusb, cameras fail at <code>connect()</code> and the error does not mention libusb (the camera stack loads <code>libusb-0.1.so.4</code>). After a kernel upgrade, run this and reboot:</p>
+<p>Otherwise cameras fail at <code>connect()</code> and the error does not mention libusb. After a kernel upgrade, run this and reboot:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--only-upgrade<span class="w"> </span>libusb-dev<span class="w"> </span>libusb-1.0-0
 </span></code></pre></div>
 </div>
@@ -2226,18 +2217,16 @@
 <h3 id="22">Clone the repo and its submodules<a class="headerlink" href="#22" title="锚点链接">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Without a GitHub SSH key, run this before cloning</p>
-<p>The submodule uses an SSH URL; switch to HTTPS:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>url.<span class="s2">"https://github.com/"</span>.insteadOf<span class="w"> </span><span class="s2">"git@github.com:"</span>
 </span></code></pre></div>
 </div>
-<p>Clone recursively at the tag:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git<span class="w"> </span>clone<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--branch<span class="w"> </span>v0.1.6<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--recurse-submodules<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>https://github.com/XenseRobotics-AI/xense-taccap-lerobot.git
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">cd</span><span class="w"> </span>xense-taccap-lerobot
 </span></code></pre></div>
-<p>Missing submodules: <code>git submodule update --init --recursive --progress</code>. Rebuild <code>xense.taccap</code> after every submodule update, see <a href="../versions/#repo-update">Updating the repo and submodules</a>.</p>
+<p>Missing submodules: <code>git submodule update --init --recursive --progress</code>. v0.1.6 pins SDK v0.5.1; after installing, move it to v0.5.2 as in <a href="../versions/#repo-update">Updating the repo and submodules</a>.</p>
 <table>
 <thead>
 <tr>
@@ -2255,39 +2244,33 @@
 <td>Installed automatically by <code>setup_env.sh --install</code></td>
 </tr>
 <tr>
-<td><code>xensevr_pc_service_sdk</code> (Pico4U)</td>
+<td><code>xensevr_pc_service_sdk</code> (Pico4 Ultra)</td>
 <td>Python bindings in the main repo; the C SDK (<code>PXREARobotSDK.h</code> + <code>libPXREARobotSDK.so</code>) comes from the <a href="#24">XenseVR PC Service <code>.deb</code></a> and is updated only with the <code>.deb</code></td>
 </tr>
 </tbody>
 </table>
 <h3 id="create-and-activate-the-environment">Create and activate the environment<a class="headerlink" href="#create-and-activate-the-environment" title="锚点链接">¶</a></h3>
-<p>The default name is <code>xense-taccap</code>; append a custom name after <code>--mamba</code>:</p>
+<p>Append a custom environment name after <code>--mamba</code> if needed:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./setup_env.sh<span class="w"> </span>--mamba
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>mamba<span class="w"> </span>activate<span class="w"> </span>xense-taccap
 </span></code></pre></div>
 <h3 id="24">One-shot install<a class="headerlink" href="#24" title="锚点链接">¶</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./setup_env.sh<span class="w"> </span>--install
 </span></code></pre></div>
-<p>Updates the environment from <code>conda_environment.yaml</code>, installs the main package, <code>xensesdk</code> and XenseVR PC Service, then builds <code>xensevr_pc_service_sdk</code> and <code>xense.taccap</code>. PC Service <code>.deb</code>:</p>
-<ul>
-<li><strong>Download</strong>: from the <a href="https://github.com/XenseRobotics-AI/xensevr-pc-service/releases/tag/v0.2.1">v0.2.1 release</a> (about 110MB); <code>$XENSEVR_DEB_URL</code> overrides the URL, and a failed download stops the install. Offline, point <code>$XENSEVR_DEB</code> at a local file.</li>
-<li><strong>Install</strong>: <code>sudo dpkg -i</code> into <code>/opt/apps/roboticsservice</code>; skipped if the same version is installed.</li>
-<li><strong>Version</strong>: the <a href="../recording/#56">headset stereo view and head pose</a> need PC Service ≥ v0.2.0; v0.2.0 builds the bindings against the old C SDK, so install v0.2.1.</li>
-</ul>
+<p>Installs all dependencies and builds the SDKs. XenseVR PC Service is downloaded from the <a href="https://github.com/XenseRobotics-AI/xensevr-pc-service/releases/tag/v0.2.1">v0.2.1 release</a> (about 110MB) and installed into <code>/opt/apps/roboticsservice</code>; offline, point <code>$XENSEVR_DEB</code> at a local <code>.deb</code>. The <a href="../recording/#56">headset stereo view and head pose</a> need PC Service ≥ v0.2.0.</p>
 <h3 id="25">Verify the install<a class="headerlink" href="#25" title="锚点链接">¶</a></h3>
-<p>Success when all three packages import:</p>
+<p>Success when all three packages import; then confirm the devices are discovered:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import xensevr_pc_service_sdk; print("xensevr_pc_service_sdk OK -&gt;", xensevr_pc_service_sdk.__file__)'</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import xensesdk; print("xensesdk OK -&gt;", xensesdk.__file__)'</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import xense.taccap; print("xense.taccap OK -&gt;", xense.taccap.__file__)'</span>
 </span></code></pre></div>
-<p>Confirm the devices are discovered:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>lerobot-find-cameras
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>lerobot-info
 </span></code></pre></div>
-<p>With the <a href="../recording/#56">head camera</a>, check one more item; <code>False</code> means an outdated version, so re-run <code>./setup_env.sh --install</code>:</p>
+<p>With the <a href="../recording/#56">head camera</a>, check one more item; on <code>False</code>, re-run <code>./setup_env.sh --install</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import xensevr_pc_service_sdk as xrt; print("pico camera API:", hasattr(xrt, "has_pico_camera_frame"))'</span>
 </span></code></pre></div>
-<p>Optional: confirm the codec dependencies (PyAV is pinned to <code>15.1.0</code>):</p>
+<p>Optional: confirm the codec dependencies:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import torchcodec; print("torchcodec OK -&gt;", torchcodec.__version__)'</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import av; print("PyAV OK -&gt;", av.__version__)'</span>
 </span></code></pre></div>
@@ -2295,9 +2278,9 @@
 <div class="tabbed-block">
 <h3 id="docker">Image contents and host requirements<a class="headerlink" href="#docker" title="锚点链接">¶</a></h3>
 <ul>
-<li><strong>Contents</strong>: the full <code>xense-taccap</code> environment, the CUDA user-space libraries, the collection program and the three hardware SDKs (XenseSDK, TacCap-Gripper, the Pico4 bindings); XenseVR PC Service starts on launch.</li>
-<li><strong>Privileges</strong>: the container runs in <strong>privileged mode</strong> and shares the host's network and IPC; use it only on a trusted host.</li>
-<li><strong>Host</strong>: Ubuntu 22.04 / 24.04 <strong>amd64</strong>, <strong>NVIDIA driver ≥ 570.144</strong> (check with <code>nvidia-smi --query-gpu=driver_version --format=csv,noheader</code>); the script does not install drivers.</li>
+<li><strong>Contents</strong>: the full collection environment and the three hardware SDKs; XenseVR PC Service starts on launch.</li>
+<li><strong>Privileges</strong>: the container runs in <strong>privileged mode</strong>; use it only on a trusted host.</li>
+<li><strong>Host</strong>: Ubuntu 22.04 / 24.04 <strong>amd64</strong>, <strong>NVIDIA driver ≥ 570.144</strong>; the script does not install drivers.</li>
 </ul>
 <h3 id="ghcr">One-shot image install<a class="headerlink" href="#ghcr" title="锚点链接">¶</a></h3>
 <p>The image is public; pulling needs no login:</p>
@@ -2308,7 +2291,7 @@
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nb">cd</span><span class="w"> </span>xense-taccap-lerobot
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>./docker/install_customer.sh
 </span></code></pre></div>
-<p>The script, in order: checks the system and driver → installs Docker and the NVIDIA Container Toolkit as needed (and registers the NVIDIA runtime) → installs the <a href="../host-setup/#32">ModemManager blocking rule</a> → pulls the image → runs a smoke test. <a href="../host-setup/#brltty">Remove <code>brltty</code></a> manually.</p>
+<p>The script installs Docker, the NVIDIA Container Toolkit and the <a href="../host-setup/#32">ModemManager blocking rule</a>, and pulls the image; <a href="../host-setup/#brltty">remove <code>brltty</code></a> manually.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Behind a proxy</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nv">XENSE_PROXY_URL</span><span class="o">=</span>http://127.0.0.1:7897<span class="w"> </span>./docker/install_customer.sh
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
@@ -2317,10 +2300,10 @@
 </span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>./docker/install_customer.sh<span class="w"> </span>xense-taccap-lerobot-0.1.6-linux-amd64.tar
 </span></code></pre></div>
 <h3 id="docker-pin">Pin a version before you record<a class="headerlink" href="#docker-pin" title="锚点链接">¶</a></h3>
-<p>The default <code>latest</code> changes with each release. Before real collection, pin the tag in <code>.env</code> at the repo root:</p>
+<p>Before real collection, pin the tag in <code>.env</code> at the repo root (the default <code>latest</code> changes):</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>LEROBOT_IMAGE_TAG=0.1.6
 </span></code></pre></div>
-<p>Check the resolved tag, then pull:</p>
+<p>Check the tag, then pull:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>config<span class="w"> </span>--images
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>pull
 </span></code></pre></div>
@@ -2331,8 +2314,8 @@
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>xhost<span class="w"> </span>+si:localuser:root<span class="w">         </span><span class="c1"># needed to show Rerun and other windows from the container</span>
 </span></code></pre></div>
 <ul>
-<li>Without <code>newgrp docker</code> you get <code>permission denied</code>; logging out and back in also works.</li>
-<li><code>docker</code> group membership is close to root; add only collection users. Revoke when done: <code>xhost -si:localuser:root</code>.</li>
+<li>Without <code>newgrp docker</code> you get <code>permission denied</code>.</li>
+<li><code>docker</code> group membership is close to root; add only collection users. Revoke the grant when done: <code>xhost -si:localuser:root</code>.</li>
 </ul>
 <h3 id="enter-the-container-and-verify">Enter the container and verify<a class="headerlink" href="#enter-the-container-and-verify" title="锚点链接">¶</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>xense-taccap
@@ -2352,14 +2335,14 @@
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">If the two versions differ, do not record with this image</p>
-<p>Tracker data may be wrong. Switch to another tag and <code>docker compose pull</code> again, or contact Xense or your distributor.</p>
+<p>Switch to another tag and <code>docker compose pull</code> again, or contact Xense or your distributor.</p>
 </div>
 <p>Confirm the devices are discovered:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>lerobot-find-cameras
 </span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>lerobot-info
 </span></code></pre></div>
 <h3 id="docker-data">Where the data lives, and why removing the container does not lose it<a class="headerlink" href="#docker-data" title="锚点链接">¶</a></h3>
-<p>Four directories live on volumes and survive container removal:</p>
+<p>These directories live on volumes and survive container removal:</p>
 <table>
 <thead>
 <tr>
@@ -2391,14 +2374,14 @@
 </tr>
 </tbody>
 </table>
-<p>The host path <code>/var/lib/docker/volumes/xense-taccap-lerobot_&lt;volume&gt;/_data</code> is root-owned; view it through the container:</p>
+<p>The host path is <code>/var/lib/docker/volumes/xense-taccap-lerobot_&lt;volume&gt;/_data</code> (root-owned); you can also view it through the container:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>xense-taccap<span class="w"> </span>bash<span class="w"> </span>-lc<span class="w"> </span><span class="s1">'ls -la /data/lerobot'</span>
 </span></code></pre></div>
 <div class="admonition danger">
 <p class="admonition-title">Do not run <code>docker volume prune</code></p>
-<p>With <code>--rm</code> containers, the data volume is normally unused and will be deleted permanently. Clean up with <code>docker image prune</code> and <code>docker builder prune</code>.</p>
+<p>It deletes the data volume permanently. Clean up with <code>docker image prune</code> and <code>docker builder prune</code>.</p>
 </div>
-<p>Export to the host:</p>
+<p>Export to the host (every part of the command is required):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nb">export</span>
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span>--entrypoint<span class="w"> </span>/bin/bash<span class="w"> </span><span class="se">\</span>
@@ -2406,46 +2389,37 @@
 </span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">    </span>xense-taccap<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">    </span>-lc<span class="w"> </span><span class="s2">"cp -a /data/lerobot /export/ &amp;&amp; chown -R </span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">:</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="s2"> /export"</span>
 </span></code></pre></div>
-<p>All three parts are required:</p>
-<ul>
-<li><code>--entrypoint /bin/bash</code>: skips the startup script's <code>chmod 0700</code>.</li>
-<li><code>chown</code> in the same command: otherwise exported files are root-owned.</li>
-<li><code>mkdir -p export</code> first: otherwise the mount point is root-owned.</li>
-</ul>
-<p>Data recorded by <code>0.0.5</code> and earlier exports as <code>0600</code>; to make it readable for other users, append:</p>
+<p>To make data recorded by <code>0.0.5</code> and earlier readable for other users, append:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span>-R<span class="w"> </span>u+rwX,go+rX<span class="w"> </span>/export
 </span></code></pre></div>
 <div class="admonition warning">
-<p class="admonition-title">Do not use <code>--user</code> to copy as yourself</p>
-<ul>
-<li><code>docker compose run --user ...</code> still runs the startup script and fails with <code>chmod: changing permissions of '/tmp/xdg-runtime': Operation not permitted</code>.</li>
-<li>Videos recorded by <code>0.0.5</code> and earlier are <code>-rw------- root</code>, so every <code>.mp4</code> reports <code>Permission denied</code>; from <code>0.0.6</code> on they are written as <code>0644</code>, and existing files are unchanged.</li>
-</ul>
+<p class="admonition-title">Do not use <code>--user</code> to copy</p>
+<p>It fails with <code>chmod: changing permissions of '/tmp/xdg-runtime': Operation not permitted</code>, and <code>.mp4</code> files from older recordings also report <code>Permission denied</code>.</p>
 </div>
 <h3 id="docker-data-dir">Writing data straight to a host directory<a class="headerlink" href="#docker-data-dir" title="锚点链接">¶</a></h3>
 <p>Set it in <code>.env</code> (not <code>compose.yaml</code>, which conflicts on <code>git pull</code>):</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>LEROBOT_DATA_DIR=/home/&lt;user&gt;/.cache/huggingface/docker_data
 </span></code></pre></div>
-<p>A value with <code>/</code> is a bind mount, otherwise a named volume; the default is <code>lerobot-data</code>. Confirm with <code>docker compose config</code> before recording; data goes to <code>&lt;that directory&gt;/lerobot/</code>.</p>
+<p>Confirm with <code>docker compose config</code> before recording; data goes to <code>&lt;that directory&gt;/lerobot/</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">A bind mount does not change file ownership</p>
-<p>Recording runs as root, so files are root-owned. Hand them back with the command below or <code>sudo chown -R "$(id -u):$(id -g)" ~/.cache/huggingface/docker_data</code>:</p>
+<p>Recording runs as root; hand ownership back with the command below:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>--entrypoint<span class="w"> </span>/bin/bash<span class="w"> </span>--user<span class="w"> </span><span class="m">0</span>:0<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span>xense-taccap<span class="w"> </span>-lc<span class="w"> </span><span class="s2">"chown -R </span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">:</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="s2"> /data"</span>
 </span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>ls<span class="w"> </span>-ln<span class="w"> </span>~/.cache/huggingface/docker_data/lerobot
 </span></code></pre></div>
 </div>
-<p>Compose passes the host's <code>/dev</code> and <code>/run/udev</code> through for <a href="../host-setup/#33">device auto-discovery</a>.</p>
-<p>To <a href="../dataset/#64">push to the Hub</a> from the container, put the token in <code>.env</code> instead of running <code>hf auth login</code>:</p>
+<p>Compose passes the host's <code>/dev</code> through for <a href="../host-setup/#33">device auto-discovery</a>.</p>
+<p>Before you <a href="../dataset/#64">push to the Hub</a> from the container, put the token in <code>.env</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>HF_TOKEN=hf_xxxxxxxxxxxxxxxx
 </span></code></pre></div>
 <h3 id="docker-gui">Graphics inside the container<a class="headerlink" href="#docker-gui" title="锚点链接">¶</a></h3>
-<p>The default is <code>WGPU_BACKEND=vulkan</code>. If no Rerun window appears, complete the <a href="#docker-host"><code>xhost</code> authorization</a>, then confirm the GPU is visible in the container with <code>vulkaninfo --summary</code>.</p>
+<p>If no Rerun window appears, complete the <a href="#docker-host"><code>xhost</code> authorization</a>, then confirm the GPU is visible in the container with <code>vulkaninfo --summary</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Do not change <code>runtime: nvidia</code> in <code>compose.yaml</code> to <code>gpus: all</code></p>
-<p><code>gpus: all</code> does not inject the Vulkan ICD, so Rerun fails with <code>WGPU error: Failed to create surface for any enabled backend</code>. <code>runtime: nvidia</code> needs the NVIDIA runtime registered; otherwise see <a href="../troubleshooting/#docker">Troubleshooting · Docker image</a>.</p>
+<p>Otherwise Rerun fails with <code>WGPU error: Failed to create surface for any enabled backend</code>. For other issues, see <a href="../troubleshooting/#docker">Troubleshooting · Docker image</a>.</p>
 </div>
-<p>Without a Pico4U you can skip XenseVR PC Service (log: <code>/tmp/xensevr-service.log</code>):</p>
+<p>Without a Pico4 Ultra you can skip XenseVR PC Service:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nv">START_XENSEVR_SERVICE</span><span class="o">=</span><span class="m">0</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>xense-taccap
 </span></code></pre></div>
 </div>

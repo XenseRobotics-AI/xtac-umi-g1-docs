@@ -1868,13 +1868,7 @@
 
 
 <h1 id="从夹爪概览">从夹爪概览<a class="headerlink" href="#从夹爪概览" title="锚点链接">¶</a></h1>
-<p>从夹爪（Follower）装在机器人末端，由电机驱动开合，执行主夹爪采集的动作。本章介绍用 <code>xense.taccap</code> SDK（<a href="https://github.com/XenseRobotics-AI/taccap-gripper">TacCap-Gripper</a>）控制从夹爪，背包版与 PC 版通用。</p>
-<p>两款型号用法相同，差异在各页注明：</p>
-<ul>
-<li><strong>RS00</strong>（当前款）：SDK <strong>0.5.2</strong>，夹爪固件 <strong>1.3.3</strong>。</li>
-<li><strong>EL05</strong>（早期款，现有设备继续支持）：SDK <strong>0.5.1</strong>，夹爪固件 <strong>1.3.1</strong>。</li>
-</ul>
-<p>标注「0.4.4 起」的功能需要 0.4.4 及以上。</p>
+<p>从夹爪（Follower）装在机器人末端，由 RobStride RS00 电机驱动开合，执行主夹爪采集的动作。用 <code>xense.taccap</code> SDK（<a href="https://github.com/XenseRobotics-AI/taccap-gripper">TacCap-Gripper</a>）<strong>0.5.2</strong> 控制，夹爪固件 <strong>1.3.3</strong>，背包版与 PC 版通用。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/product/follower-scene-front.webp" data-desc-position="bottom"><img alt="XTac UMI G1 从夹爪" src="../assets/product/follower-scene-front.webp" width="720"></a></p>
 <h2 id="vs-leader">和主夹爪的区别<a class="headerlink" href="#vs-leader" title="锚点链接">¶</a></h2>
 <table>
@@ -1894,7 +1888,7 @@
 <tr>
 <td>电机</td>
 <td>无</td>
-<td>RobStride RS00（当前款）或 EL05（早期款）</td>
+<td>RobStride RS00</td>
 </tr>
 <tr>
 <td>供电</td>
@@ -1904,7 +1898,7 @@
 <tr>
 <td>IMU</td>
 <td>有</td>
-<td>有（固件 1.2.17 / SDK 0.4.5 起）</td>
+<td>有</td>
 </tr>
 <tr>
 <td>编码器 / 按键</td>
@@ -1923,22 +1917,17 @@
 </tr>
 <tr>
 <td>夹爪固件</td>
-<td>RS00 配对时 1.3.3（SDK 0.5.2）；EL05 配对时 1.3.1（SDK 0.5.1）</td>
-<td>RS00：1.3.3（SDK 0.5.2）；EL05：1.3.1（SDK 0.5.1）</td>
+<td>1.3.3</td>
+<td>1.3.3</td>
 </tr>
 </tbody>
 </table>
-<p>主、从夹爪固件镜像各自独立编号；SDK 0.5.2 附带的两份均为 <strong>1.3.3</strong>，SDK 0.5.1 附带的均为 <strong>1.3.1</strong>。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/product/follower-five-views.webp" data-desc-position="bottom"><img alt="从夹爪五视图" src="../assets/product/follower-five-views.webp" width="720"></a></p>
 <h2 id="sn">序列号<a class="headerlink" href="#sn" title="锚点链接">¶</a></h2>
 <p>以 <code>TCGU01A24A0001s</code> 为例：</p>
 <ul>
 <li><strong>最后一个字母</strong>表示角色：<code>m</code> = 主夹爪，<code>s</code> = 从夹爪。刷固件时按它选镜像。</li>
-<li>角色字母前<strong>流水号的末位</strong>（例中为 <code>1</code>）：单数 = 左，双数 = 右。<ul>
-<li>EL05：机械上不分左右，软件据此区分两只。</li>
-<li>RS00：左右两只是不同型号（齿轮镜像安装，开合方向相反），须装到对应一侧。</li>
-</ul>
-</li>
+<li>角色字母前<strong>流水号的末位</strong>（例中为 <code>1</code>）：单数 = 左，双数 = 右。左右两只是不同型号（齿轮镜像安装，开合方向相反），须装到对应一侧。</li>
 </ul>
 <h2 id="motor-model">电机<a class="headerlink" href="#motor-model" title="锚点链接">¶</a></h2>
 <table>
@@ -1951,34 +1940,29 @@
 </thead>
 <tbody>
 <tr>
-<td>RS00（当前款）</td>
+<td>RS00</td>
 <td>3.6N·m</td>
 <td>33rad/s</td>
 </tr>
-<tr>
-<td>EL05（早期款）</td>
-<td>1.1N·m</td>
-<td>50rad/s</td>
-</tr>
 </tbody>
 </table>
-<p><strong>持续堵转额定</strong>是爪子顶住物体时可持续保持的力矩，也是默认夹持力和上限。</p>
+<p>持续堵转额定 3.6N·m 即默认夹持力和上限。</p>
 <h2 id="safety-model">安全须知<a class="headerlink" href="#safety-model" title="锚点链接">¶</a></h2>
 <ul>
-<li>固件 1.2.12 起内置<strong>运动安全包络</strong>（力矩上限、过热降额），任何程序都无法绕过。<strong>更旧的固件没有这层保护</strong>，顶住硬物时会拉垮 24V 电源导致夹爪松手，使用前须<a href="firmware/#mcu-ota">升级</a>到随 SDK 附带的版本。</li>
+<li>固件内置<strong>运动安全包络</strong>（力矩上限、过热降额），任何程序都无法绕过。旧固件没有这层保护，使用前须<a href="firmware/#mcu-ota">升级</a>到 1.3.3。</li>
 <li>停止控制、程序退出或 USB 断开时，夹爪会松开，夹持物会掉落。</li>
 <li>上电后夹爪自动开合一次完成标定（约 10 秒），期间不要放物体或发命令。</li>
 </ul>
 <h2 id="next">接下来<a class="headerlink" href="#next" title="锚点链接">¶</a></h2>
 <p><span id="install"></span><span id="miniforge"></span><span id="apt"></span><span id="clone"></span><span id="env"></span><span id="build"></span><span id="host"></span><span id="discover"></span><span id="self-check"></span><span id="motion-check"></span></p>
 <ol>
-<li>安装接线：<a href="../common/gripper/#follower-install">夹爪连接与序列号 → 从夹爪安装与连接</a></li>
-<li>安装 SDK 与自检：<a href="setup/">准备与自检</a></li>
+<li>安装接线：<a href="../common/gripper/#follower-install">从夹爪安装与连接</a></li>
+<li><a href="setup/">准备与自检</a></li>
 <li><a href="control/">运动控制</a></li>
-<li>编写程序：<a href="api/">API 与示例</a></li>
-<li>升级固件：<a href="firmware/">固件与电机升级</a></li>
+<li><a href="api/">API 与示例</a></li>
+<li><a href="firmware/">固件与电机升级</a></li>
 <li><a href="troubleshooting/">从夹爪故障排查</a></li>
-<li>机器人模型：<a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>（URDF、Xacro、MJCF、USD，支持 ROS 2），两款区别见<a href="../common/coordinates/#gripper-model">夹爪模型</a></li>
+<li>机器人模型：<a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>（URDF、Xacro、MJCF、USD，支持 ROS 2），见<a href="../common/coordinates/#gripper-model">夹爪模型</a></li>
 </ol>
 
 

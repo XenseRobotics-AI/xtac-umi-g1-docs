@@ -2070,7 +2070,7 @@
 
 
 <h1 id="system-settings">System settings<a class="headerlink" href="#system-settings" title="锚点链接">¶</a></h1>
-<p>Open "System" from the console's top bar. A first deployment needs gripper calibration, upload configuration and network setup.</p>
+<p>Open "System" from the console's top bar. On first deployment, complete gripper calibration, upload configuration and network setup.</p>
 <table>
 <thead>
 <tr>
@@ -2117,31 +2117,19 @@
 </tr>
 </tbody>
 </table>
-<p><strong id="language">Interface language</strong>: follows the browser, Chinese or English (other languages fall back to English). Switch temporarily in the System page sidebar or the mobile settings; reloading restores "Follow browser".</p>
+<p><strong id="language">Interface language</strong>: follows the browser, Chinese or English (other languages fall back to English); switch temporarily in the System page sidebar or the mobile settings; reloading restores it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Stop recording first</p>
-<p>While recording, switching project, gripper calibration, gripper firmware upgrades, camera parameter package imports and system updates are refused with "Recording in progress". Stop recording on the Live monitoring page first.</p>
+<p>While recording, switching project, gripper calibration, firmware upgrades, camera parameter package imports and system updates are refused with "Recording in progress".</p>
 </div>
 <h2 id="device-info">Device information<a class="headerlink" href="#device-info" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/device-info-en.webp" data-desc-position="bottom"><img alt="Device information page" src="../../../assets/backpack/device-info-en.webp"></a></p>
-<p>Read-only; "Refresh" at the top right reloads it.</p>
-<ul>
-<li><strong>Collector</strong>: software version, build time, device SN (matches the body label).</li>
-<li><strong>Headset</strong>: online status, headset serial number, XUMI software version, resolution and camera parameters, current project's headset mount.</li>
-<li><strong>Grippers</strong>: SN and firmware version of each gripper.</li>
-<li><strong>Cameras</strong>: camera list, offline ones marked "(Offline)".</li>
-</ul>
-<p>When reporting a fault, note the device SN and headset serial number, not the IP (it changes).</p>
-<p><strong>Export diagnostics</strong>: click "Export diagnostics" to download an encrypted ZIP (application logs, kernel log dmesg, system and collection-service logs from the two previous boots, version information) and send it to technical support unchanged; it can also explain unexpected restarts. Other information to include is in <a href="../../common/reference/#support">Support and feedback</a>.</p>
-<p><strong>Clean up leftover data</strong>: click "Scan data" to list leftover files and empty folders that belong to no valid recording (grouped as "Recording files", "H264 archives" and "Export files"), tick items and click "Delete selected".</p>
-<ul>
-<li>Deletion cannot be undone.</li>
-<li>Cleanup is refused while recording or processing data.</li>
-<li>If told the list has expired, scan again.</li>
-</ul>
+<p>Read-only: Collector version and device SN, headset status and serial number, each gripper's SN and firmware version, and the camera list (offline ones marked "(Offline)"). When reporting a fault, note the device SN and headset serial number, not the IP.</p>
+<p><strong>Export diagnostics</strong>: click "Export diagnostics" to download an encrypted ZIP (application logs, dmesg, logs from the two previous boots, version information) and send it to technical support unchanged. Other information to include is in <a href="../../common/reference/#support">Support and feedback</a>.</p>
+<p><strong>Clean up leftover data</strong>: click "Scan data" to list leftover files and empty folders, tick items and click "Delete selected". Deletion cannot be undone; cleanup is refused while recording or processing data; if told the list has expired, scan again.</p>
 <h2 id="gripper">Gripper configuration<a class="headerlink" href="#gripper" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/gripper-en.webp" data-desc-position="bottom"><img alt="Gripper configuration page" src="../../../assets/backpack/gripper-en.webp"></a></p>
-<p>Opening calibration normalizes the gripper opening to 0–1: write the zero when closed and the maximum travel when fully open. Values are stored in the gripper, survive power loss and moving to another backpack, and are the same values the Developer Kit calibration script writes. When to recalibrate: see the Developer Kit's <a href="../../pc/calibration/#41">Gripper calibration (zero + travel)</a>.</p>
+<p>Opening calibration normalizes the gripper opening to 0–1; values are stored in the gripper and shared with the Developer Kit. When to recalibrate: see the Developer Kit's <a href="../../pc/calibration/#41">Gripper calibration (zero + travel)</a>.</p>
 <p>One gripper at a time, no skipped steps:</p>
 <ol>
 <li>Confirm the gripper is online; if it shows "Unsupported", check it is a leader gripper with firmware ≥ 1.2.0.</li>
@@ -2151,13 +2139,13 @@
 </ol>
 <div class="admonition danger">
 <p class="admonition-title">Writing overwrites, and both grippers must be finished</p>
-<p>Writes cannot be undone. A zero alone leaves the opening unusable; calibrating only one gripper puts left and right on different scales, invisibly in the data.</p>
+<p>Writes cannot be undone. A zero alone leaves the opening unusable; calibrating only one puts left and right on different scales, invisibly in the data.</p>
 </div>
-<p>"Gripper firmware update" is further down the same page; see <a href="../versions/#gripper-firmware">Gripper firmware</a>.</p>
+<p>For "Gripper firmware update", see <a href="../versions/#gripper-firmware">Gripper firmware</a>.</p>
 <h2 id="capture-settings">Capture settings<a class="headerlink" href="#capture-settings" title="锚点链接">¶</a></h2>
 <h3 id="capture-mode">Current project capture configuration<a class="headerlink" href="#capture-mode" title="锚点链接">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/capture-mode-en.webp" data-desc-position="bottom"><img alt="Current project capture configuration" src="../../../assets/backpack/capture-mode-en.webp"></a></p>
-<p>Read-only view of the current project's capture configuration, chosen when you <a href="../monitor-record/#project-task">create the project</a> and fixed afterwards.</p>
+<p>Read-only; chosen when you <a href="../monitor-record/#project-task">create the project</a> and fixed afterwards.</p>
 <table>
 <thead>
 <tr>
@@ -2188,35 +2176,23 @@
 </tr>
 </tbody>
 </table>
-<p>The other items (PICO resolution and image source, headset mount, export quality, wrist fisheye rectification, tactile rectified-image export orientation) are explained in <a href="../monitor-record/#project-task">Picking a project and task</a>. Projects created before 0.4.6 show the headset mount as "On head (not specified, legacy project)".</p>
-<p>Selecting a project syncs its settings to the headset automatically. From Collector 0.5.0, headset modes and status checks require a compatible newer <a href="../../common/pico4/#pico-app">headset app</a>.</p>
+<p>For the other items, see <a href="../monitor-record/#project-task">Picking a project and task</a>. Selecting a project syncs its settings to the headset automatically; this requires a newer <a href="../../common/pico4/#pico-app">headset app</a>.</p>
 <h3 id="undistort">Wrist fisheye rectification<a class="headerlink" href="#undistort" title="锚点链接">¶</a></h3>
 <p>When on, the wrist view is rectified to straight-line perspective at export; recordings always keep the raw fisheye image.</p>
-<p>1080p projects require device-specific 1920×1080 fisheye calibration (gripper firmware 1.3.1 or later). The default-intrinsics message below describes legacy settings and does not replace 1080p calibration. "Not calibrated · rectified with default intrinsics" means the lens model's generic parameters are used; capture and export work normally, slightly less precisely than per-unit calibration.</p>
+<p>1080p projects require device-specific 1920×1080 fisheye calibration (gripper firmware 1.3.1 or later). "Not calibrated · rectified with default intrinsics" applies to legacy settings: it uses the lens model's generic parameters, so capture and export work normally with slightly lower precision than per-unit calibration, but it does not replace 1080p calibration.</p>
 <h3 id="keybinding">Recording shortcut<a class="headerlink" href="#keybinding" title="锚点链接">¶</a></h3>
-<p>With a keyboard on the tablet, click "Bind shortcut" and press a key to start / stop recording with it; "Clear" removes it.</p>
-<ul>
-<li>The shortcut is stored in the current browser; another tablet needs binding again.</li>
-<li>It works only while the console page is open and does not fire while typing in an input box.</li>
-</ul>
-<p>On site, recording with the <a href="../gripper/#buttons">gripper buttons</a> is recommended.</p>
+<p>With a keyboard on the tablet, click "Bind shortcut" and press a key to start / stop recording with it; "Clear" removes it. The shortcut is stored in the current browser and works only while the console page is open. On site, recording with the <a href="../gripper/#buttons">gripper buttons</a> is recommended.</p>
 <h3 id="voice">Voice prompts<a class="headerlink" href="#voice" title="锚点链接">¶</a></h3>
-<p>What is announced and when: see <a href="../gripper/#voice-cues">Voice prompts</a>. Four settings:</p>
+<p>For what is announced, see <a href="../gripper/#voice-cues">Voice prompts</a>. Settings: switch, volume (0–100), language (Chinese or English, following the interface language by default) and audio output:</p>
 <ul>
-<li><strong>Switch</strong>: one-click mute.</li>
-<li><strong>Volume</strong>: 0–100.</li>
-<li><strong>Language</strong>: Chinese or English, following the interface language by default.</li>
-<li><strong>Audio output</strong>:<ul>
-<li><strong>Pico</strong> (default): plays through the headset first; if the headset is not connected, unsupported or playback fails, the backpack speaker plays instead.</li>
-<li><strong>Backpack</strong>: all prompts and tones play from the backpack speaker, from the next prompt after saving.</li>
+<li><strong>Pico</strong> (default): plays through the headset first, falling back to the backpack speaker.</li>
+<li><strong>Backpack</strong>: everything plays from the backpack speaker.</li>
 <li>"Pico connection failed" always plays from the backpack.</li>
-</ul>
-</li>
 </ul>
 <p>"Preview" confirms where the sound comes out.</p>
 <h2 id="upload">Upload configurations<a class="headerlink" href="#upload" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/upload-en.webp" data-desc-position="bottom"><img alt="Upload configurations page" src="../../../assets/backpack/upload-en.webp"></a></p>
-<p>Save named remote upload accounts here; bind one when creating a project and exports no longer ask for it.</p>
+<p>Save remote upload accounts here and bind one when creating a project.</p>
 <table>
 <thead>
 <tr>
@@ -2258,16 +2234,15 @@
 </tr>
 </tbody>
 </table>
-<p>Uploads go to <strong><code>&lt;root&gt;/ project name / mode prefix-task name-date /</code></strong>; the device adds the prefix and date (except for STS).</p>
+<p>Uploads go to <strong><code>&lt;root&gt;/ project name / mode prefix-task name-date /</code></strong>; the prefix and date are added automatically (except for STS).</p>
 <ul>
 <li><strong>ModelScope</strong>: create a token at <a href="https://www.modelscope.cn/my/overview">ModelScope</a> under avatar → Account settings → Access tokens; private repositories are recommended.</li>
-<li><strong>S3</strong>: create the bucket beforehand. Path-style is the usual addressing style; choose Virtual-hosted-style when the service requires the bucket name in the host name (it must then follow DNS naming rules). Configurations saved before the upgrade stay on Path-style.</li>
+<li><strong>S3</strong>: create the bucket beforehand. Path-style is usual; choose Virtual-hosted-style when the service requires the bucket name in the host name (it must then follow DNS naming rules).</li>
 <li><strong>Tencent Cloud COS</strong>: create the bucket beforehand; HTTPS is used automatically.<ul>
 <li>Set the path (prefix) per data supplier, such as <code>vendors/vendor-a</code>, or leave it empty.</li>
 <li>With "Separate directory per device (factory SN)" ticked, uploads go to <code>bucket / path / project name / factory SN / mode prefix-task name-date /</code>, so several devices can share one configuration.</li>
-<li>New configurations have it ticked; configurations saved before the upgrade keep their original directories until you edit them and tick it.</li>
 <li>A device whose factory SN cannot be read cannot upload with such a configuration; the list shows "factory SN unavailable".</li>
-<li>Tasks with earlier-version upload records cannot turn it on. After switching, tasks start in the new directory, recordings already uploaded in the same format are not re-sent, and old files are not moved.</li>
+<li>Tasks with earlier-version upload records cannot turn it on; after switching, uploaded recordings are not re-sent and old files are not moved.</li>
 <li>Upload-only accounts work; each file can be at most 625 GiB.</li>
 </ul>
 </li>
@@ -2276,19 +2251,18 @@
 </ul>
 <p>To set one up:</p>
 <ol>
-<li>"New configuration": enter the name, choose the kind, fill in the fields and save.</li>
+<li>"New configuration": enter the name, kind and fields, then save.</li>
 <li>Click "Validate" or "Test read/write" to confirm the account and directory work.</li>
 <li>Select it under "Upload backend" when creating a project; for an existing project, bind it on the project's row.</li>
 </ol>
-<p>From Collector 0.5.0, automatic upload can be set at device and project level: on Ethernet the device uploads while idle, failures retry automatically, and S3 transfers can resume.</p>
-<p>Credentials are hidden after saving; leaving a field blank when editing keeps the stored value. Uploading is covered in <a href="../projects-export/#export">Export</a>.</p>
+<p>Automatic upload can be set at device and project level: on Ethernet the device uploads while idle, failures retry automatically, and S3 transfers can resume. Credentials are hidden after saving; leaving a field blank when editing keeps the stored value. Uploading is covered in <a href="../projects-export/#export">Export</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Binding the wrong account cannot be undone</p>
-<p>Data in someone else's account is hard to retrieve, and public publishing is irreversible. Check the bound configuration when creating a project.</p>
+<p>Data in someone else's account is hard to retrieve, and public publishing is irreversible.</p>
 </div>
 <h2 id="wifi">Network / Setup<a class="headerlink" href="#wifi" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/wifi-en.webp" data-desc-position="bottom"><img alt="Network / Setup page" src="../../../assets/backpack/wifi-en.webp"></a></p>
-<p>Ways to open the console are in <a href="../network/">Network and console access</a>; this section covers changing settings.</p>
+<p>To open the console, see <a href="../network/">Network and console access</a>.</p>
 <table>
 <thead>
 <tr>
@@ -2320,15 +2294,14 @@
 </tbody>
 </table>
 <h3 id="wifi-site">Joining site Wi-Fi<a class="headerlink" href="#wifi-site" title="锚点链接">¶</a></h3>
-<p>Use this when the site has 5GHz Wi-Fi and several devices need to reach the backpack.</p>
 <ol>
-<li>Open the console from the tablet (USB) or the <a href="../network/#softap">backpack hotspot</a> and go to System → Network / Setup.</li>
+<li>Open the console via the <a href="../network/#softap">backpack hotspot</a> and go to System → Network / Setup.</li>
 <li>"Scan again", click the target network, enter the password and connect.</li>
-<li>The backpack saves the network and reconnects after a restart or a drop (reconnecting after a drop from Collector 0.5.0, together with improved hotspot channel management).</li>
+<li>The backpack saves the network and reconnects after a restart or a drop.</li>
 </ol>
-<p>Only 5GHz networks are listed (2.4GHz would disrupt the backpack hotspot). If the site has only 2.4GHz, use wired or the hotspot.</p>
+<p>Only 5GHz networks are listed (2.4GHz would disrupt the backpack hotspot); if the site has only 2.4GHz, use wired or the hotspot.</p>
 <h3 id="wifi-wired">Wired IP<a class="headerlink" href="#wifi-wired" title="锚点链接">¶</a></h3>
-<p>Defaults to DHCP and works as soon as it is plugged into a router. Change it only for a direct cable to a computer or when IT requires a fixed address:</p>
+<p>Defaults to DHCP. Change it only for a direct cable to a computer or when IT requires a fixed address:</p>
 <ol>
 <li>Set the mode to "Static IP".</li>
 <li>Enter the IP with prefix, e.g. <code>192.168.1.10/24</code>; leave gateway and DNS blank for a direct cable.</li>
@@ -2336,11 +2309,11 @@
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Changing the wired IP can drop the current page</p>
-<p>If connected over wired, reopen the console at the new address. If it goes wrong, get in via the tablet or hotspot and switch back to "Automatic (DHCP)".</p>
+<p>If connected over wired, reopen the console at the new address. If it goes wrong, get in via the hotspot and switch back to "Automatic (DHCP)".</p>
 </div>
 <h2 id="camera-profiles">Camera parameter packages<a class="headerlink" href="#camera-profiles" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/camera-profiles-en.webp" data-desc-position="bottom"><img alt="Camera parameter packages page" src="../../../assets/backpack/camera-profiles-en.webp"></a></p>
-<p>A camera parameter package (<code>.xpack</code>) is built in at the factory; import one only when technical support provides a new pack.</p>
+<p>Camera parameter packages (<code>.xpack</code>) are built in at the factory; import one only when technical support provides a new pack.</p>
 <ol>
 <li>Pick the <code>.xpack</code> file, click "Upload and apply" and confirm.</li>
 <li>"Applied" means done; offline cameras pick it up when they come online.</li>

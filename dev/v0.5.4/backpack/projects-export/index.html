@@ -2126,7 +2126,7 @@
 
 
 <h1 id="项目回放与导出">项目、回放与导出<a class="headerlink" href="#项目回放与导出" title="锚点链接">¶</a></h1>
-<p>控制台「项目」页用于管理录制：XHE 项目可在封存后<a href="#playback">回放</a>，按任务导出或上传原始 XHE MCAP；V1 项目导出 LeRobot 数据集和 Training MCAP。</p>
+<p>在控制台「项目」页<a href="#playback">回放</a>、导出和删除录制。</p>
 <h2 id="projects">项目页<a class="headerlink" href="#projects" title="锚点链接">¶</a></h2>
 <p>层级为 <strong>项目 → 任务 → 录制条目</strong>。每条录制显示帧数、数据量与<a href="#quality">质量</a>。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/project-list-live.webp" data-desc-position="bottom"><img alt="项目页" src="../../assets/backpack/project-list-live.webp"></a></p>
@@ -2158,26 +2158,25 @@
 </table>
 <p>新建项目与任务的字段见<a href="../monitor-record/#project-task">选项目与任务</a>。</p>
 <h2 id="playback">回放<a class="headerlink" href="#playback" title="锚点链接">¶</a></h2>
-<p>在平板或电脑上打开控制台「项目」，点录制条目行尾的「回放」。回放直接读取设备上的源文件，无需下载或导出。</p>
+<p>在平板或电脑上点录制条目行尾的「回放」，无需下载或导出。手机版没有回放入口。</p>
 <ul>
-<li>XHE 项目须等条目通过<a href="../monitor-record/#record-stop">封存检查</a>后再回放。</li>
-<li>已归档的录制不能回放，请查看之前保存的副本。</li>
+<li>XHE 项目须等条目通过<a href="../monitor-record/#record-stop">封存检查</a>。</li>
 <li>
-<p>手机版界面没有回放入口。</p>
+<p>已归档的录制不能回放。</p>
 </li>
 <li>
-<p>点击「在线播放」，相机画面、位姿和夹爪开合度同步播放，可拖动进度条。</p>
+<p>「在线播放」：相机画面、位姿和夹爪开合度同步播放，可拖动进度条。</p>
 </li>
-<li>点击「录制信息」查看时长、帧数、数据量和通道信息。</li>
-<li>点击「返回项目」回到项目页。</li>
+<li>「录制信息」：时长、帧数、数据量和通道信息。</li>
+<li>「返回项目」：回到项目页。</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/playback-live.webp" data-desc-position="bottom"><img alt="旧版控制台回放界面，底部显示播放进度条和录制信息入口" src="../../assets/backpack/playback-live.webp"></a></p>
 <div class="admonition warning">
 <p class="admonition-title">回放与预览、导出不能同时进行</p>
-<p>三者共用背包的硬件编解码器。实时预览或导出进行中时回放会被拒绝并提示占用方（相机断开后 15 秒内仍视为占用）；回放中发起导出同样被拒绝。请在实时监控页点击「关闭推流」，或等导出结束后重试。</p>
+<p>三者共用硬件编解码器，占用时会被拒绝并提示占用方（相机断开后 15 秒内仍视为占用）。在实时监控页点击「关闭推流」或等导出结束后重试。</p>
 </div>
 <h3 id="quality">质量标记<a class="headerlink" href="#quality" title="锚点链接">¶</a></h3>
-<p>XHE 项目停录时逐路检查相机跳帧，见<a href="../monitor-record/#record-stop">停录后的封存检查</a>。「质量」列汇总每条录制的情况：</p>
+<p>「质量」列汇总每条录制的检查结果（XHE 项目见<a href="../monitor-record/#record-stop">停录后的封存检查</a>）：</p>
 <table>
 <thead>
 <tr>
@@ -2228,29 +2227,28 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/export-options.webp" data-desc-position="bottom"><img alt="导出对话框：去向、格式与上传设置" src="../../assets/backpack/export-options.webp"></a></p>
 </div>
 <ol>
-<li><strong>预检</strong>：通过时显示「预检通过，可导出或上传」；未通过时列出阻塞项，处理后点「重新导出」。</li>
-<li><strong>选录制</strong>：勾选要处理的录制（表头复选框全选）。未勾选时不能下载、上传、归档或删除。</li>
+<li><strong>预检</strong>：通过时显示「预检通过，可导出或上传」；否则按列出的阻塞项处理后点「重新导出」。</li>
+<li><strong>选录制</strong>：勾选录制（表头复选框全选），之后才能下载、上传、归档或删除。</li>
 <li><strong>选去向</strong>：「下载到设备」或「上传到远端」。</li>
-<li><strong>选格式</strong>：XHE 项目可选原始 XHE；下游需要 LeRobot 或 Training MCAP 时，应在创建项目时选择 V1。按 MCAP 上传时文件名随格式变化。</li>
-<li><strong>开始</strong>：点「下载 …」或「上传 …」。进度为 预检 → 转码 → 构建 → 打包 / 上传 → 完成；关闭对话框后在后台继续。</li>
-<li><strong>导出提示</strong>：有条目开录时双手不在<a href="../monitor-record/#initial-pose">初始范围</a>内，会提示「N 条录制开录时双手位置不在设定范围内」并列出编号，导出照常完成。</li>
+<li><strong>选格式</strong>：XHE 项目为原始 XHE；需要 LeRobot 或 Training MCAP 时须在创建项目时选 V1。MCAP 文件名随格式变化。</li>
+<li><strong>开始</strong>：点「下载 …」或「上传 …」。进度为 预检 → 转码 → 构建 → 打包 / 上传 → 完成，关闭对话框不影响。</li>
+<li><strong>导出提示</strong>：开录时双手不在<a href="../monitor-record/#initial-pose">初始范围</a>内的条目会提示「N 条录制开录时双手位置不在设定范围内」并列出编号，不影响导出。</li>
 </ol>
 <h3 id="download">下载到设备<a class="headerlink" href="#download" title="锚点链接">¶</a></h3>
-<p>完成后由浏览器下载压缩包。XHE 项目可按任务或从历史项目中多选录制，下载包含原始 <code>.xhe.mcap</code> 的 ZIP。</p>
-<p>设备上的文件名为 <code>&lt;录制编号&gt;.g1.xhe.mcap</code>，下载和上传时统一为 <code>&lt;录制编号&gt;.xhe.mcap</code>，内容不变。</p>
+<p>浏览器下载 ZIP。XHE 项目可按任务或从历史项目多选录制，ZIP 内为原始 <code>.xhe.mcap</code>：设备上的 <code>&lt;录制编号&gt;.g1.xhe.mcap</code> 在下载和上传时命名为 <code>&lt;录制编号&gt;.xhe.mcap</code>，内容不变。</p>
 <p>勾选「下载完成后自动删除背包上的数据」可释放空间，「删除范围」二选一：</p>
 <ul>
 <li><strong>原始录制和导出包</strong>（默认）：删除原始文件和本次压缩包。</li>
 <li><strong>仅原始录制</strong>：保留压缩包，可再次下载。</li>
 </ul>
-<p>压缩包完整下载到本机后才删除，下载中断不删。删除方式同<a href="#archive">归档</a>：保留记录，之后不能回放或重新导出。</p>
+<p>只在压缩包完整下载后删除。删除方式同<a href="#archive">归档</a>。</p>
 <h3 id="upload">上传到远端<a class="headerlink" href="#upload" title="锚点链接">¶</a></h3>
-<p>选择<a href="../system/#upload">上传后端</a>（或在下拉框点「＋ 新建上传后端…」），可勾选「上传完成后自动归档（删除本地源，只留元数据）」。未配置后端时使用设备已保存的全局凭据。</p>
+<p>选择<a href="../system/#upload">上传后端</a>（或点「＋ 新建上传后端…」），可勾选「上传完成后自动归档（删除本地源，只留元数据）」。未配置后端时使用设备保存的全局凭据。</p>
 <ul>
 <li><strong>上传内容</strong>：XHE 项目每条录制一个 <code>&lt;录制编号&gt;.xhe.mcap</code>；V1 项目按所选格式上传 LeRobot 数据集或每条一个 <code>.train.mcap</code>。</li>
-<li><strong>远端目录</strong>：<code>项目名称 / 前缀-任务名-日期 /</code>，同一天的录制追加到同一目录。腾讯云 COS 可在前面加一级桶内路径；开启「按设备分目录」时在项目名称后加一级出厂 SN。已有旧版上传记录的任务沿用原目录。</li>
-<li><strong>确认清单</strong>：打包后弹出「确认本次上传文件」，列出文件数、总大小和文件列表，点「确认上传」开始传输。关闭对话框后再打开仍可确认。</li>
-<li><strong>进度</strong>：显示当前组与文件序号、已传字节、速度、当前组剩余时间和重试次数。边导出边上传，失败自动重试，S3 支持断点续传。LeRobot 元信息最后提交，中途失败时远端保持上一批的完整状态。</li>
+<li><strong>远端目录</strong>：<code>项目名称 / 前缀-任务名-日期 /</code>，同一天追加到同一目录。腾讯云 COS 可加一级桶内路径前缀；「按设备分目录」在项目名称后加一级出厂 SN。已有旧版上传记录的任务沿用原目录。</li>
+<li><strong>确认清单</strong>：打包后在「确认本次上传文件」中核对文件数、总大小和列表，点「确认上传」开始传输。</li>
+<li><strong>进度</strong>：显示当前组与文件序号、已传字节、速度、当前组剩余时间和重试次数。失败自动重试，S3 支持断点续传；中途失败时远端 LeRobot 数据集保持上一批的完整状态。</li>
 <li><strong>续传同一数据集</strong>：视频编码须与远端一致。</li>
 </ul>
 <table>
@@ -2284,16 +2282,16 @@
 </tbody>
 </table>
 <p>「MCAP」在 XHE 项目中指原始 <code>.xhe.mcap</code>（XHE 项目只上传此格式），在 V1 项目中指 <code>.train.mcap</code>。</p>
-<p><strong>发布到 ModelScope</strong> 即选 ModelScope 后端上传，没有单独的发布按钮。私有或公开只在首次建仓库时生效。公开发布无法从设备撤回，需在 ModelScope 网页控制台处理。</p>
+<p><strong>发布到 ModelScope</strong> 即用 ModelScope 后端上传。私有或公开只在首次建仓库时生效；公开后只能在 ModelScope 网页控制台撤回。</p>
 <h2 id="formats">导出格式<a class="headerlink" href="#formats" title="锚点链接">¶</a></h2>
 <p>V1 项目导出 LeRobot 或 Training MCAP。XHE 项目直接生成 <code>.xhe.mcap</code>（XHE 0.3），默认不生成 <code>.train.mcap</code>。</p>
 <ul>
-<li>XHE 保留各路相机和传感器的原生帧率与全部读数（触觉 60fps；夹爪 IMU 在主夹爪固件 1.3.0 及以上时为 200Hz）。</li>
-<li>按实际到达时间记录夹爪、头显位姿和相机数据，并记录相机成像参数（如曝光、白平衡）、设备时钟到主机时钟的换算、设备与版本信息，以及去畸变用的相机内参。</li>
-<li>可用 Foxglove 直接打开。读取工具需支持 0.3；旧版录制仍可回放和导出。</li>
+<li>保留各路原生帧率与全部读数（触觉 60fps；夹爪 IMU 在主夹爪固件 1.3.0 及以上时为 200Hz），按实际到达时间记录。</li>
+<li>附带相机成像参数（如曝光、白平衡）、设备时钟到主机时钟的换算、设备与版本信息和相机内参。</li>
+<li>可用 Foxglove 直接打开；读取工具需支持 0.3。旧版录制仍可回放和导出。</li>
 </ul>
 <h3 id="lerobot">LeRobot 数据集<a class="headerlink" href="#lerobot" title="锚点链接">¶</a></h3>
-<p>标准 LeRobotDataset v3.0，30fps，包含 <code>meta/</code>、<code>data/</code>、<code>videos/</code>，见 <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">LeRobotDataset v3.0 官方文档</a>。</p>
+<p>标准 LeRobotDataset v3.0，30fps，含 <code>meta/</code>、<code>data/</code>、<code>videos/</code>，见 <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3">LeRobotDataset v3.0 官方文档</a>。</p>
 <table>
 <thead>
 <tr>
@@ -2330,7 +2328,7 @@
 <li><strong>6-D 旋转 <code>r1..r6</code></strong>：同 PC 版，取旋转矩阵 R（世界 ← 本体）的前两列，<code>r1..r3</code> 为本体 X 轴、<code>r4..r6</code> 为本体 Y 轴，第三列为二者叉积，见<a href="../../pc/recording/#53">每帧记录内容</a>。</li>
 <li><strong>数据集级声明</strong>：<code>meta/info.json</code> 写明 <code>tcp_frame_convention</code>（当前为 <code>mirrored-v1</code>：左手 TCP 是右手约定绕自身 X 轴转 180°，相比同轴约定 <code>r4..r6</code> 反号、<code>r1..r3</code> 不变）和 <code>headset_mount</code>（<code>head</code> / <code>neck</code>）。一个数据集只能有一种佩戴方式，混合导出会报错。</li>
 <li>
-<p><strong>追踪器置信度 <code>observation.tracker_confidence</code></strong>：逐帧 2 维（<code>left_tracker.confidence</code>、<code>right_tracker.confidence</code>），取该帧位姿所用追踪器样本的置信度，不计入状态与动作。导出不改写或剔除轨迹，是否掩掉不可信帧由训练侧决定。</p>
+<p><strong>追踪器置信度 <code>observation.tracker_confidence</code></strong>：逐帧 2 维（<code>left_tracker.confidence</code>、<code>right_tracker.confidence</code>），取该帧位姿所用追踪器样本的置信度，不计入状态与动作。导出不剔除轨迹，由训练侧决定是否掩掉不可信帧。</p>
 <table>
 <thead>
 <tr>
@@ -2363,16 +2361,16 @@
 </table>
 </li>
 <li>
-<p><strong>不能与 0.4.3 及更早的导出混用</strong>：位姿原点和左手 TCP 约定已变，合并前按上述两个字段区分。</p>
+<p><strong>不能与 0.4.3 及更早的导出混用</strong>：位姿原点和左手 TCP 约定已变，按上述两个字段区分。</p>
 </li>
 </ul>
 <h3 id="mcap">MCAP<a class="headerlink" href="#mcap" title="锚点链接">¶</a></h3>
-<p>V1 项目在导出对话框选「V1 训练 MCAP」（也可在新建项目时设为默认导出格式），以左腕相机为参考，按训练时间轴每条录制导出一个 <code>&lt;录制编号&gt;.train.mcap</code>。内容与 <a href="#lerobot">LeRobot 数据集</a>同源，可直接用 Foxglove 打开。XHE 项目见 <a href="../xhe-format/">XHE 数据格式</a>。</p>
+<p>V1 项目选「V1 训练 MCAP」（可在新建项目时设为默认），每条录制导出一个 <code>&lt;录制编号&gt;.train.mcap</code>，以左腕相机为参考按训练时间轴对齐。内容与 <a href="#lerobot">LeRobot 数据集</a>同源，可用 Foxglove 打开。</p>
 <h4 id="mcap-timeline">时间轴<a class="headerlink" href="#mcap-timeline" title="锚点链接">¶</a></h4>
 <ul>
 <li><strong>训练网格</strong>：取左腕鱼眼每帧的真实时刻（名义 30fps，不严格等间隔），只保留各路数据都覆盖的时段，并去掉第一帧。</li>
 <li><strong>训练行与图像</strong>：每个网格点一条，<code>log_time</code> 与 <code>publish_time</code> 均等于网格时刻。</li>
-<li><strong>传感器</strong>：夹爪编码器、IMU、头显与追踪器位姿等按原生频率和原始时间戳照搬，不重采样。</li>
+<li><strong>传感器</strong>：夹爪编码器、IMU、头显与追踪器位姿等保留原生频率和原始时间戳。</li>
 <li><strong>网格 → 源帧</strong>：每个网格点选用的各路源帧（含原始帧号）记录在 <code>episode</code> 元数据的 <code>training_alignment_v1</code> 与 <code>training_alignment_selection_v1</code>。</li>
 </ul>
 <h4 id="mcap-topics">话题<a class="headerlink" href="#mcap-topics" title="锚点链接">¶</a></h4>
@@ -2461,8 +2459,8 @@
 </tbody>
 </table>
 <ul>
-<li><code>&lt;编码&gt;</code> 为 <code>h264</code>、<code>h265</code> 或 <code>mjpeg</code>，由项目的导出视频编码决定；直接复用转码结果，不二次编码。</li>
-<li>相机路数同 LeRobot：「双爪」6 路，「双爪 + 头显双目」8 路，「双爪 + 头显右单目」7 路。</li>
+<li><code>&lt;编码&gt;</code> 为 <code>h264</code>、<code>h265</code> 或 <code>mjpeg</code>，由项目的导出视频编码决定，不二次编码。</li>
+<li>相机路数同 LeRobot（6 / 8 / 7 路）。</li>
 <li>状态与动作每条消息同时提供按部位嵌套（<code>left_tcp{x,y,z,r1..r6}</code>、<code>left_gripper.pos</code>、<code>right_tcp</code>、<code>right_gripper.pos</code>，头显模式另有 <code>head{…}</code>）和扁平数组 <code>values[]</code>（顺序同 LeRobot）两种写法，位姿约定同 <a href="#lerobot">LeRobot 数据集</a>。</li>
 <li>文件不压缩，不含 <code>/tf_static</code> 和附件。</li>
 </ul>
@@ -2521,27 +2519,28 @@
 </tbody>
 </table>
 <h4 id="mcap-zip">压缩包结构<a class="headerlink" href="#mcap-zip" title="锚点链接">¶</a></h4>
-<p>下载的 ZIP 只打包不压缩，路径为 <code>&lt;项目名称&gt;/&lt;前缀&gt;-&lt;任务名&gt;-&lt;YYMMDD&gt;/&lt;录制编号&gt;.train.mcap</code>。前缀：「双爪」为 <code>taccap-g1</code>，两种头显模式为 <code>xtac-umi-g1</code>。日期为录制开始时的北京时间，同一任务跨天会分成多个目录。</p>
+<p>ZIP 不压缩，路径为 <code>&lt;项目名称&gt;/&lt;前缀&gt;-&lt;任务名&gt;-&lt;YYMMDD&gt;/&lt;录制编号&gt;.train.mcap</code>。前缀：「双爪」为 <code>taccap-g1</code>，头显模式为 <code>xtac-umi-g1</code>。日期为录制开始时的北京时间，跨天的任务分多个目录。</p>
 <h2 id="raw-mcap">下载原始录制<a class="headerlink" href="#raw-mcap" title="锚点链接">¶</a></h2>
-<p>XHE 项目通过<a href="#export">任务导出</a>下载或上传原始 <code>.xhe.mcap</code>，内容见 <a href="../xhe-format/">XHE 数据格式</a>。以下工程模式步骤用于下载旧版 V1 的单条原始录制，供技术支持或数据分析使用。</p>
+<p>XHE 项目的原始文件通过<a href="#export">任务导出</a>获取，见 <a href="../xhe-format/">XHE 数据格式</a>。以下步骤用于下载旧版 V1 的单条原始录制，供技术支持或数据分析。</p>
 <ol>
-<li>在技术支持指导下开启工程模式（普通模式无此入口）。</li>
+<li>在技术支持指导下开启工程模式。</li>
 <li>
-<p>在「项目」页找到录制，点「导出原始 MCAP」，浏览器直接下载该条 <code>.mcap</code>（电脑、手机均可）。</p>
+<p>在「项目」页点录制的「导出原始 MCAP」，浏览器下载该条 <code>.mcap</code>（电脑、手机均可）。</p>
 </li>
 <li>
-<p>只能下载已就绪，或已上传但仍保留本地源文件的录制；已归档的不能下载，请在<a href="#archive">归档</a>前下载。</p>
+<p>仅限已就绪、或已上传但保留本地源文件的录制；须在<a href="#archive">归档</a>前下载。</p>
 </li>
 <li>下载的是设备原件，不转码、不矫正、不做 30Hz 重采样。</li>
 </ol>
 <h2 id="archive">归档<a class="headerlink" href="#archive" title="锚点链接">¶</a></h2>
-<p>归档<strong>删除设备上的原始文件，只保留记录</strong>，用于释放空间。归档后不能回放、重新导出或下载原始 MCAP。</p>
-<p>在导出对话框勾选录制后点「归档」，或上传时勾选「上传完成后自动归档」。确认时按是否已上传、已下载分别提示，从未上传或下载过的录制需额外确认一次。</p>
+<p>归档<strong>删除设备上的原始文件，只保留记录</strong>，之后不能回放、重新导出或下载原始 MCAP。</p>
+<p>在导出对话框勾选录制后点「归档」，或上传时勾选「上传完成后自动归档」。从未上传或下载过的录制需额外确认。</p>
 <h2 id="delete">删除<a class="headerlink" href="#delete" title="锚点链接">¶</a></h2>
+<p>删除不可恢复，记录一并删除；远端副本不受影响。</p>
 <ul>
-<li><strong>单条</strong>：录制行点「删除」，连同文件删除，不可恢复。</li>
-<li><strong>多条</strong>：在导出对话框勾选后点「彻底删除」。与归档不同，记录一并删除；远端副本不受影响。</li>
-<li><strong>整个项目或任务</strong>：编辑菜单中点「彻底删除」，需输入名称确认。</li>
+<li><strong>单条</strong>：录制行点「删除」。</li>
+<li><strong>多条</strong>：在导出对话框勾选后点「彻底删除」。</li>
+<li><strong>整个项目或任务</strong>：编辑菜单中点「彻底删除」，输入名称确认。</li>
 </ul>
 
 

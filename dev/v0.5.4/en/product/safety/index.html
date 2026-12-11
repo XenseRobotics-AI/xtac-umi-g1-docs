@@ -1992,16 +1992,16 @@
 
 
 <h1 id="safety-and-compliance">Safety and compliance<a class="headerlink" href="#safety-and-compliance" title="锚点链接">¶</a></h1>
-<p>Applies to both editions. Read it before first use; check the relevant section before connecting, powering up or dismantling anything.</p>
+<p>Applies to both editions. Read it before first use.</p>
 <div class="admonition danger">
 <p class="admonition-title">Any odor, smoke, obvious overheating, structural damage or damaged cable insulation</p>
 <p>Cut power and stop using the device immediately. Note the serial number on the body and contact <a href="../../common/reference/#support">support</a>.</p>
 </div>
 <h2 id="liabilities-and-limitations">Liabilities and limitations<a class="headerlink" href="#liabilities-and-limitations" title="锚点链接">¶</a></h2>
 <ul>
-<li>Install, use and maintain the product as described in this manual. Damage from not following the instructions, dismantling or modifying the product, non-matching accessories or use outside the specified environment is not covered by the warranty.</li>
-<li>The product is for research and development; users assess the real-world safety of the data and of any model trained on it.</li>
-<li>Software and documentation are updated continuously; the latest version applies.</li>
+<li>Damage from not following this manual, dismantling or modifying the product, non-matching accessories or use outside the specified environment is not covered by the warranty.</li>
+<li>Users assess the real-world safety of the data and of any model trained on it.</li>
+<li>The latest version of the software and documentation applies.</li>
 </ul>
 <h2 id="environmental-requirements">Environmental requirements<a class="headerlink" href="#environmental-requirements" title="锚点链接">¶</a></h2>
 <table>
@@ -2027,7 +2027,6 @@
 </tbody>
 </table>
 <h2 id="gripper">Gripper<a class="headerlink" href="#gripper" title="锚点链接">¶</a></h2>
-<p>During collection the leader gripper's motor is not energized; the operator moves it by hand. Safety centers on power, cabling and the sensor surfaces.</p>
 <table>
 <thead>
 <tr>
@@ -2039,18 +2038,18 @@
 <tbody>
 <tr>
 <td>Leader gripper power</td>
-<td>Use only the supplied Type-C cable to the collection unit (a USB port on the collection PC, or <code>UMI-L</code> / <code>UMI-R</code> on the backpack); bus-powered at DC 5V / 500mA</td>
-<td>Out-of-spec power may damage the device</td>
+<td>Use only the supplied Type-C cable to the collection unit (a USB port on the PC, or <code>UMI-L</code> / <code>UMI-R</code> on the backpack); DC 5V / 500mA</td>
+<td>May damage the device</td>
 </tr>
 <tr>
 <td>Follower gripper power</td>
-<td>24V adapter for power, Type-C for communication only; never use a mismatched or faulty supply</td>
-<td>A miswired supply may damage the hardware</td>
+<td>24V adapter for power, Type-C for communication only</td>
+<td>May damage the hardware</td>
 </tr>
 <tr>
 <td>Plugging and unplugging cables</td>
-<td>Stop collection first; loosen the screws before pulling the connector. Order: <a href="../../common/gripper/#power">Power and connection requirements</a></td>
-<td>Strain on the connector, interrupted data</td>
+<td>Stop collection first; loosen the screws before pulling. Order: <a href="../../common/gripper/#power">Power and connection requirements</a></td>
+<td>Connector strain, interrupted data</td>
 </tr>
 <tr>
 <td>Static electricity</td>
@@ -2059,57 +2058,56 @@
 </tr>
 <tr>
 <td>Sensor surface</td>
-<td>Do not touch, scratch or squeeze it with anything sharp; do not peel at the bonded face; do not wipe with alcohol or solvents unless confirmed safe; see <a href="../../common/maintenance/#sensor">Maintenance</a></td>
-<td>Elastomer or optical damage means replacing the sensor</td>
+<td>Do not touch or squeeze it with anything sharp; do not peel at the bonded face; do not wipe with alcohol or solvents unless confirmed safe; see <a href="../../common/maintenance/#sensor">Maintenance</a></td>
+<td>Sensor must be replaced</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition danger">
 <p class="admonition-title">Never connect a 9V / 12V fast-charge adapter directly to the leader gripper</p>
-<p>Fast-charge voltages will destroy the leader gripper's control board.</p>
+<p>It will destroy the leader gripper's control board.</p>
 </div>
-<p>Before fitting the follower gripper, stop the robot in a safe pose. Run the first motion slowly to confirm there is no interference; see <a href="../../common/gripper/#follower-install">Follower gripper mounting and connection</a>. For motion safety (such as the gripper releasing when control stops), see <a href="../../follower/#safety-model">Safety notes</a>.</p>
+<p>Before fitting the follower gripper, stop the robot in a safe pose; run the first motion slowly to confirm there is no interference. See <a href="../../common/gripper/#follower-install">Follower gripper mounting and connection</a> and <a href="../../follower/#safety-model">Safety notes</a>.</p>
 <div class="admonition danger">
 <p class="admonition-title">Gripper firmware: the wrong role means a factory return; power-cycle after flashing</p>
 <ul>
-<li>Leader and follower images are not interchangeable; a wrongly flashed gripper will not start. Do not cut power or unplug while flashing.</li>
-<li>Without a power-cycle, the gripper reports the correct version but silently drops frames.</li>
-<li>After the gripper restarts: reconnect USB on the leader; reconnect 24V power on the follower, leaving USB connected. See <a href="../../pc/versions/#ota">Developer Kit firmware OTA</a> and <a href="../../backpack/versions/#gripper-firmware">Backpack Kit firmware upgrades</a>.</li>
+<li>Leader and follower images are not interchangeable. Do not cut power or unplug while flashing.</li>
+<li>Without a power-cycle, the gripper silently drops frames.</li>
+<li>After the restart: reconnect USB on the leader; reconnect 24V power on the follower. See <a href="../../pc/versions/#ota">Developer Kit firmware OTA</a> and <a href="../../backpack/versions/#gripper-firmware">Backpack Kit firmware upgrades</a>.</li>
 </ul>
 </div>
 <h2 id="backpack-power">The backpack and its power<a class="headerlink" href="#backpack-power" title="锚点链接">¶</a></h2>
 <ul>
 <li>The <code>DC</code> port takes only the supplied 12V 3A (36W) adapter, or the supplied power bank over the supplied 0.3m 12V PD power cable. See <a href="../../backpack/unbox-connect/#adapter">Adapter power</a> and <a href="../../backpack/unbox-connect/#powerbank">Power-bank power</a>.</li>
-<li>Grippers are powered from <code>UMI-L</code> / <code>UMI-R</code>; follow the order in <a href="../../common/gripper/#power">Power and connection requirements</a>, and stop recording before unplugging (the console's "Stop recording", or a long press on the left gripper).</li>
-<li>Do not add devices to the power bank during collection; an underpowered headset shuts down and stops collection.</li>
-<li>Poor contact on the <code>DC</code>, <code>PICO</code> or <code>USB</code> port is a hardware fault; do not force the connector. Note the serial number on the body and send it in for repair.</li>
-<li>Do not block the fan outlet. Overheating drops the Wi-Fi, and a restart recovers it; check the fan is turning, and report it if it recurs.</li>
+<li>Stop recording before unplugging a gripper (the console's "Stop recording", or a long press on the left gripper).</li>
+<li>Do not add devices to the power bank during collection; the headset may lose power.</li>
+<li>If a port makes poor contact, do not force the connector; note the serial number and send it in for repair.</li>
+<li>Do not block the fan outlet. If overheating drops the Wi-Fi, restart; report it if it recurs.</li>
 <li>Before a Collector OTA, stop recording and upload or export all recordings. See <a href="../../backpack/versions/#bundle">upgrade compatibility and backup requirements</a>.</li>
-<li>The device back end is for technical support only; do not log in or change the configuration yourself. See <a href="../../backpack/network/#ssh">Advanced diagnosis: handled by technical support</a>.</li>
-<li>Power draw and power-bank runtime: <a href="../specs/">Technical specifications</a>.</li>
+<li>The device back end is for technical support only. See <a href="../../backpack/network/#ssh">Advanced diagnosis: handled by technical support</a>.</li>
 </ul>
 <h2 id="headset">Headset and trackers<a class="headerlink" href="#headset" title="锚点链接">¶</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">Developer Kit: never restart XTac UMI XR during a collection run</p>
-<p>On the Developer Kit the world frame is set when XR starts, so a restart resets it: episodes in one dataset end up in different frames, undetectably. Screen-off or sleep suspends XR the same way. The Backpack Kit resets the world frame at every recording start and is not affected. See <a href="../../common/pico4/#pico-frame">Startup and frame alignment</a>.</p>
+<p>A restart or sleep resets the world frame, so episodes in one dataset end up in different frames, undetectably. The Backpack Kit is not affected. See <a href="../../common/pico4/#pico-frame">Startup and frame alignment</a>.</p>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">Set both the headset's system sleep and its screen timeout to \"Never\"</p>
-<p>Set system sleep first, then screen timeout; otherwise the screen timeout's "Never" does not take effect. See <a href="../../common/pico4/#pico-system">Pico4 headset and tracker setup</a>.</p>
+<p class="admonition-title">Set both system sleep and screen timeout to \"Never\"</p>
+<p>Set system sleep first, or the screen timeout setting does not take effect. See <a href="../../common/pico4/#pico-system">Pico4 headset and tracker setup</a>.</p>
 </div>
 <ul>
-<li>Trackers with an odd last serial digit go on the left gripper, even on the right; swapped trackers give poses that do not match the grippers. See <a href="../../common/pico4/#pico-tracker-bind">Binding the tracker to the headset</a>.</li>
+<li>Trackers with an odd last serial digit go on the left gripper, even on the right. See <a href="../../common/pico4/#pico-tracker-bind">Binding the tracker to the headset</a>.</li>
 <li>Headset wearing, charging and visual health follow Pico's <em>PICO 4 Ultra User Guide</em>.</li>
 </ul>
 <h2 id="data">Data safety<a class="headerlink" href="#data" title="锚点链接">¶</a></h2>
 <ul>
-<li><strong>The console has no login</strong>: anyone on the backpack's network (hotspot, wired or site Wi-Fi) can operate the device and download or delete data. The hotspot password is on the body label; take care when the device leaves your hands or joins an uncontrolled network.</li>
-<li><strong>"Delete permanently" cannot be undone</strong>: it removes every recording under the task and its MCAP, H264 and LeRobot export files from disk; you must type the name to confirm.</li>
-<li>After upload, episodes are marked "Uploaded" and local files are kept by default. They are removed only if you tick clean-up before uploading or <a href="../../backpack/projects-export/#archive">archive</a> them, after which they cannot be replayed or exported. For a local copy, first choose "Download to device" in the export dialog and collect the archive.</li>
-<li>Upload credentials (ModelScope token, S3 keys, FTP password and so on) are stored on the device and not shown again after saving.</li>
-<li>Choose a "Private (recommended)" repository in the upload configuration; publishing publicly cannot be undone. Uploads to the wrong account can only be handled in the ModelScope web console, so check the bound configuration when creating a project.</li>
-<li>Developer Kit: add <code>--private</code> when pushing to a private Hugging Face Hub repository; see <a href="../../pc/dataset/#64">Pushing to the Hugging Face Hub and backup</a>.</li>
-<li>Data is stored only on your local device and the upload destinations you configure. Recordings may capture faces, screens or other personal information; inform the people involved, obtain consent, and handle data under local law.</li>
+<li><strong>The console has no login</strong>: anyone on the backpack's network can operate the device and download or delete data. The hotspot password is on the body label.</li>
+<li><strong>"Delete permanently" cannot be undone</strong>: it removes every recording under the task and its MCAP, H264 and LeRobot export files.</li>
+<li>Local files are kept after upload by default; once <a href="../../backpack/projects-export/#archive">archived</a> they cannot be replayed or exported. For a local copy, use "Download to device" first.</li>
+<li>Upload credentials are stored on the device and not shown again after saving.</li>
+<li>Choose a "Private (recommended)" repository in the upload configuration; publishing publicly cannot be undone. Uploads to the wrong account can only be handled in the ModelScope web console.</li>
+<li>Developer Kit: add <code>--private</code> for a private Hub repository; see <a href="../../pc/dataset/#64">Pushing to the Hugging Face Hub and backup</a>.</li>
+<li>Recordings may capture faces, screens or other personal information; obtain consent beforehand and handle data under local law.</li>
 </ul>
 <h2 id="compliance-statement">Compliance statement<a class="headerlink" href="#compliance-statement" title="锚点链接">¶</a></h2>
 <ul>

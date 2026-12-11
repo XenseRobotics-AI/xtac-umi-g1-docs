@@ -1976,7 +1976,7 @@
 
 
 <h1 id="technical-specifications">Technical specifications<a class="headerlink" href="#technical-specifications" title="锚点链接">¶</a></h1>
-<p>Wiring: <a href="../../common/gripper/">Gripper connection and serial numbers</a>. Choosing an edition: <a href="../editions/">Product line and configuration comparison</a>.</p>
+<p>Wiring: <a href="../../common/gripper/">Gripper connection and serial numbers</a>. Editions: <a href="../editions/">Product line and configuration comparison</a>.</p>
 <h2 id="specs">Leader gripper<a class="headerlink" href="#specs" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2016,7 +2016,7 @@
 </tr>
 <tr>
 <td>IMU</td>
-<td>9-axis: accelerometer and gyroscope (6 axes) up to 1125Hz, magnetometer 100Hz (firmware 1.3.1). See the <a href="../../sdk/#migrate">SDK</a>. The Backpack Kit records at 200Hz (leader firmware 1.3.0 or later; 100Hz on earlier firmware)</td>
+<td>9-axis: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz (firmware 1.3.1+, via the <a href="../../sdk/#migrate">SDK</a>); the Backpack Kit records at 200Hz (firmware 1.3.0+)</td>
 </tr>
 <tr>
 <td>Opening encoder</td>
@@ -2033,7 +2033,7 @@
 </tbody>
 </table>
 <h3 id="sensor">Visuotactile sensor<a class="headerlink" href="#sensor" title="锚点链接">¶</a></h3>
-<p>The fingertip sensor is the Xense GS-PS; see the <a href="https://www.xenserobotics.com/product/367/detail/23">product page</a>.</p>
+<p>Xense GS-PS visuotactile sensor; see the <a href="https://www.xenserobotics.com/product/367/detail/23">product page</a>.</p>
 <table>
 <thead>
 <tr>
@@ -2080,71 +2080,58 @@
 </tr>
 </tbody>
 </table>
-<p>Recording frame rate: Backpack Kit XHE recordings store the 700×400 image, rectified and color-corrected on the device, at 60fps; the Developer Kit records at 30fps by default.</p>
+<p>Backpack Kit XHE records the rectified, color-corrected 700×400 image at 60fps; aligned LeRobot datasets are 30fps.</p>
 <h2 id="follower">Follower gripper<a class="headerlink" href="#follower" title="锚点链接">¶</a></h2>
-<p>There are two follower models, <strong>RS00</strong> (current) and <strong>EL05</strong> (earlier, still supported). They differ in the finger motor and the matching SDK and firmware.</p>
 <table>
 <thead>
 <tr>
 <th>Parameter</th>
-<th>RS00 follower (current)</th>
-<th>EL05 follower (earlier)</th>
+<th>Specification</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Structure</td>
 <td>Two-finger gripper, mounted on the robot's end effector</td>
-<td>Same</td>
 </tr>
 <tr>
 <td>Dimensions</td>
-<td>Slightly longer than the EL05; see <a href="../../common/coordinates/#gripper-model">Gripper models</a></td>
-<td>200 × 157 × 111mm (L × W × H), see the drawing below</td>
+<td>See <a href="../../common/coordinates/#gripper-model">Gripper models</a></td>
 </tr>
 <tr>
 <td>Motor</td>
 <td>RobStride RS00</td>
-<td>RobStride EL05</td>
 </tr>
 <tr>
 <td>Continuous stall torque</td>
 <td>3.6N·m</td>
-<td>1.1N·m</td>
 </tr>
 <tr>
 <td>Left / right</td>
-<td>The left and right units are different models (gear train mirror-mounted)</td>
-<td>Either side</td>
+<td>Left and right are different models (gear train mirror-mounted)</td>
 </tr>
 <tr>
 <td>Opening angle</td>
 <td>0–70°</td>
-<td>Same</td>
 </tr>
 <tr>
 <td>Control</td>
 <td>Impedance control (default), force-position control</td>
-<td>Same</td>
 </tr>
 <tr>
 <td>Connector and power</td>
 <td>USB Type-C for communication + 24V power adapter (24V 2.5A)</td>
-<td>Same</td>
 </tr>
 <tr>
 <td>SDK and gripper firmware</td>
 <td>TacCap-Gripper SDK 0.5.2, firmware 1.3.3</td>
-<td>TacCap-Gripper SDK 0.5.1, firmware 1.3.1</td>
 </tr>
 <tr>
 <td>Operating temperature</td>
 <td>0–50°C</td>
-<td>Same</td>
 </tr>
 </tbody>
 </table>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/product/follower-dimensions.webp" data-desc-position="bottom"><img alt="EL05 follower gripper dimensions (mm)" src="../../../assets/product/follower-dimensions.webp" width="760"></a></p>
 <p>Usage: <a href="../../follower/">Follower gripper</a>. Flange interface, frames and 3D models: <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>.</p>
 <h2 id="tracking">Tracking and synchronization<a class="headerlink" href="#tracking" title="锚点链接">¶</a></h2>
 <table>
@@ -2161,7 +2148,7 @@
 </tr>
 <tr>
 <td>Pose streaming</td>
-<td><a href="../../common/pico4/#pico-app">XTac UMI XR</a> (0.4.6 or later) sends headset and tracker poses to the collection unit</td>
+<td><a href="../../common/pico4/#pico-app">XTac UMI XR</a> (0.4.6 or later)</td>
 </tr>
 <tr>
 <td>Headset video specifications (from Collector 0.5.0)</td>
@@ -2197,15 +2184,15 @@
 </tr>
 <tr>
 <td>Storage</td>
-<td>eMMC system disk + 1TB NVMe data disk; recordings and exports live on the data disk</td>
+<td>eMMC system disk + 1TB NVMe data disk (recordings and exports)</td>
 </tr>
 <tr>
 <td>Disk-full rule</td>
-<td>From Collector 0.5.0, new recordings are blocked when the recording disk reaches 70% usage</td>
+<td>New recordings are blocked at 70% data-disk usage</td>
 </tr>
 <tr>
 <td>Exported data size</td>
-<td>About 0.5GB per hour of exported LeRobot dataset</td>
+<td>LeRobot dataset about 0.5GB per hour</td>
 </tr>
 <tr>
 <td>Power</td>
@@ -2225,7 +2212,7 @@
 </tr>
 <tr>
 <td>Ports</td>
-<td><code>UMI-L</code> / <code>UMI-R</code> for the leader grippers, <code>PICO</code> for the headset, <code>DC IN</code> for power, <code>HOST1</code> / <code>HOST2</code> USB host ports, plus Ethernet, TF slot, <code>HDMI</code> and headphone jack, see <a href="../../backpack/unbox-connect/#ports">Connectors</a></td>
+<td><code>UMI-L</code> / <code>UMI-R</code> (leader grippers), <code>PICO</code> (headset), <code>DC IN</code>, <code>HOST1</code> / <code>HOST2</code> (USB), Ethernet, TF slot, <code>HDMI</code>, headphone jack; see <a href="../../backpack/unbox-connect/#ports">Connectors</a></td>
 </tr>
 <tr>
 <td>Operating temperature</td>
@@ -2233,11 +2220,11 @@
 </tr>
 <tr>
 <td>Environment</td>
-<td>Indoor use; not waterproof, keep away from rain, splashes and heavy dust</td>
+<td>Indoor; not waterproof, avoid rain, splashes and dust</td>
 </tr>
 </tbody>
 </table>
-<p>For the body label (serial number, hotspot name and password), see <a href="../../backpack/network/#label">Identifying the unit: by its label, not by IP</a>.</p>
+<p>Body label: see <a href="../../backpack/network/#label">Identifying the unit: by its label, not by IP</a>.</p>
 
 
 

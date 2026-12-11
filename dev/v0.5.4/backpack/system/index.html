@@ -2070,7 +2070,7 @@
 
 
 <h1 id="系统设置">系统设置<a class="headerlink" href="#系统设置" title="锚点链接">¶</a></h1>
-<p>控制台顶栏进「系统」。首次部署需完成夹爪标定、上传配置和网络。</p>
+<p>控制台顶栏进「系统」。首次部署完成夹爪标定、上传配置和网络。</p>
 <table>
 <thead>
 <tr>
@@ -2117,47 +2117,35 @@
 </tr>
 </tbody>
 </table>
-<p><strong id="language">界面语言</strong>：跟随浏览器显示中文或英文（其他语言显示英文）。可在系统页侧栏或手机版设置中临时切换，刷新后恢复「跟随浏览器」。</p>
+<p><strong id="language">界面语言</strong>：跟随浏览器显示中文或英文（其他语言显示英文）；可在系统页侧栏或手机版设置中临时切换，刷新后恢复。</p>
 <div class="admonition warning">
 <p class="admonition-title">先停录制</p>
-<p>录制中，切换项目、夹爪标定、夹爪固件升级、相机参数包导入和系统更新均被拒绝，提示「录制进行中」。先在监控页停止录制。</p>
+<p>录制中切换项目、夹爪标定、固件升级、导入相机参数包和系统更新均被拒绝，提示「录制进行中」。</p>
 </div>
 <h2 id="device-info">设备信息<a class="headerlink" href="#device-info" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/device-info.webp" data-desc-position="bottom"><img alt="设备信息页" src="../../assets/backpack/device-info.webp"></a></p>
-<p>只读页面，右上角「刷新」重新读取。</p>
-<ul>
-<li><strong>采集端</strong>：软件版本、构建时间、设备 SN（与机身标签一致）。</li>
-<li><strong>头显</strong>：在线状态、头显序列号、XUMI 软件版本、分辨率与相机参数、当前项目的头显佩戴方式。</li>
-<li><strong>夹爪</strong>：左右爪的 SN 与固件版本。</li>
-<li><strong>相机</strong>：各路相机清单，离线的标注「（离线）」。</li>
-</ul>
-<p>报修时记设备 SN 和头显序列号，不记 IP（会变）。</p>
-<p><strong>导出诊断</strong>：点「导出诊断」下载加密 ZIP（运行日志、内核日志 dmesg、前两次启动的系统与采集服务日志、版本信息），原样交给技术支持，异常重启也可据此追查。其他反馈材料见<a href="../../common/reference/#support">支持与反馈</a>。</p>
-<p><strong>清理残留数据</strong>：点「扫描数据」列出不属于有效录制的残留文件与空文件夹（分「录制文件」「H264 归档」「导出文件」），勾选后点「删除所选」。</p>
-<ul>
-<li>删除不可恢复。</li>
-<li>录制或处理数据时不能清理，提示「正在录制或处理数据，请完成后再清理」。</li>
-<li>提示「清理列表已失效」时重新扫描。</li>
-</ul>
+<p>只读页面，显示采集端版本与设备 SN、头显状态与序列号、左右爪 SN 与固件版本、相机清单（离线的标注「（离线）」）。报修时记设备 SN 和头显序列号，不记 IP。</p>
+<p><strong>导出诊断</strong>：点「导出诊断」下载加密 ZIP（含运行日志、dmesg、前两次启动的日志与版本信息），原样交给技术支持。其他反馈材料见<a href="../../common/reference/#support">支持与反馈</a>。</p>
+<p><strong>清理残留数据</strong>：点「扫描数据」列出残留文件与空文件夹，勾选后点「删除所选」。删除不可恢复；录制或处理数据时不能清理；提示「清理列表已失效」时重新扫描。</p>
 <h2 id="gripper">夹爪配置<a class="headerlink" href="#gripper" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/gripper.webp" data-desc-position="bottom"><img alt="夹爪配置页" src="../../assets/backpack/gripper.webp"></a></p>
-<p>开合标定将开度归一到 0–1：闭合写零点，全开写最大行程。标定值存在夹爪内，断电、换背包不丢，与 PC 版标定脚本写的是同一份值。何时重标见 PC 版<a href="../../pc/calibration/#41">夹爪标定</a>。</p>
+<p>开合标定将开度归一到 0–1，标定值存在夹爪内，与 PC 版共用。何时重标见 PC 版<a href="../../pc/calibration/#41">夹爪标定</a>。</p>
 <p>逐爪进行，不可跳步：</p>
 <ol>
-<li>确认该爪在线；显示「不支持」时，检查是否为主夹爪、固件是否 ≥ 1.2.0。</li>
+<li>确认该爪在线；显示「不支持」时检查是否为主夹爪、固件是否 ≥ 1.2.0。</li>
 <li>完全闭合并握住，点「确认已完全闭合」写入零点。</li>
 <li>打开到机械极限并保持，点「确认已完全打开」写入最大行程。</li>
 <li>提示「开合标定完成」后，换另一只爪重复。</li>
 </ol>
 <div class="admonition danger">
 <p class="admonition-title">写入即覆盖，两只爪都要标完</p>
-<p>写入不可撤销。只写零点则开度不可用；只标一只爪则左右刻度不一致，且数据中看不出来。</p>
+<p>写入不可撤销。只写零点则开度不可用；只标一只则左右刻度不一致，数据中看不出来。</p>
 </div>
-<p>同页下方为「夹爪固件升级」，见<a href="../versions/#gripper-firmware">夹爪固件</a>。</p>
+<p>「夹爪固件升级」见<a href="../versions/#gripper-firmware">夹爪固件</a>。</p>
 <h2 id="capture-settings">采集设置<a class="headerlink" href="#capture-settings" title="锚点链接">¶</a></h2>
 <h3 id="capture-mode">当前项目采集配置<a class="headerlink" href="#capture-mode" title="锚点链接">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/capture-mode.webp" data-desc-position="bottom"><img alt="当前项目采集配置" src="../../assets/backpack/capture-mode.webp"></a></p>
-<p>只读显示当前项目的采集配置，在<a href="../monitor-record/#project-task">新建项目</a>时选定，之后不能改。</p>
+<p>只读，在<a href="../monitor-record/#project-task">新建项目</a>时选定，之后不能改。</p>
 <table>
 <thead>
 <tr>
@@ -2188,35 +2176,23 @@
 </tr>
 </tbody>
 </table>
-<p>其余各项（PICO 分辨率与图像源、头显佩戴方式、导出质量、腕部鱼眼矫正、触觉矫正图导出方向）见<a href="../monitor-record/#project-task">选项目与任务</a>。0.4.6 之前建的项目，佩戴方式显示「戴头（旧项目未指定）」。</p>
-<p>选中项目后头显自动同步项目设置。自 Collector 0.5.0 起，头显规格与状态检查需配套新版<a href="../../common/pico4/#pico-app">头显应用</a>。</p>
+<p>其余各项见<a href="../monitor-record/#project-task">选项目与任务</a>。选中项目后头显自动同步项目设置，需配套新版<a href="../../common/pico4/#pico-app">头显应用</a>。</p>
 <h3 id="undistort">腕部鱼眼矫正<a class="headerlink" href="#undistort" title="锚点链接">¶</a></h3>
-<p>开启后，导出时将腕部画面矫正为直线透视；录制文件始终保存原始鱼眼图。</p>
-<p>1080p 项目需要实际的 1920×1080 鱼眼标定（夹爪固件 1.3.1 及以上）。以下默认内参提示适用于旧版配置，不能代替 1080p 标定。「未标定 · 按默认内参矫正」表示使用同型号镜头通用参数，可正常采集导出，精度略低于逐台标定。</p>
+<p>开启后导出时将腕部画面矫正为直线透视，录制文件始终保存原始鱼眼图。</p>
+<p>1080p 项目需要实际的 1920×1080 鱼眼标定（夹爪固件 1.3.1 及以上）。「未标定 · 按默认内参矫正」提示适用于旧版配置：使用同型号镜头通用参数，可正常采集导出，精度略低于逐台标定，但不能代替 1080p 标定。</p>
 <h3 id="keybinding">录制快捷键<a class="headerlink" href="#keybinding" title="锚点链接">¶</a></h3>
-<p>平板接键盘时，点「绑定快捷键」后按键，即可用该键开始 / 结束录制；「清除」撤销。</p>
-<ul>
-<li>快捷键存在当前浏览器中，换平板需重新绑定。</li>
-<li>仅在控制台页面打开时生效，在输入框打字不触发。</li>
-</ul>
-<p>现场推荐用<a href="../gripper/#buttons">夹爪按键</a>录制。</p>
+<p>平板接键盘时，点「绑定快捷键」后按键，即可用该键开始 / 结束录制；「清除」撤销。快捷键存在当前浏览器中，仅在控制台页面打开时生效。现场推荐用<a href="../gripper/#buttons">夹爪按键</a>录制。</p>
 <h3 id="voice">语音播报<a class="headerlink" href="#voice" title="锚点链接">¶</a></h3>
-<p>播报内容与时机见<a href="../gripper/#voice-cues">语音播报</a>。可调四项：</p>
+<p>播报内容见<a href="../gripper/#voice-cues">语音播报</a>。可调开关、音量（0–100）、语言（中文或英文，默认跟随界面语言）和播报位置：</p>
 <ul>
-<li><strong>开关</strong>：一键静音。</li>
-<li><strong>音量</strong>：0–100。</li>
-<li><strong>语言</strong>：中文或英文，默认跟随界面语言。</li>
-<li><strong>播报位置</strong>：<ul>
-<li><strong>Pico</strong>（默认）：优先头显播报；头显未连接、不支持或播放失败时改由背包喇叭播放。</li>
-<li><strong>背包</strong>：全部语音和提示音从背包喇叭播放，保存后下一次播报起生效。</li>
+<li><strong>Pico</strong>（默认）：优先头显播报，失败时改由背包喇叭播放。</li>
+<li><strong>背包</strong>：全部从背包喇叭播放。</li>
 <li>「pico连接失败」始终从背包播报。</li>
 </ul>
-</li>
-</ul>
-<p>「试听」可确认声音从哪里播出。</p>
+<p>「试听」确认声音从哪里播出。</p>
 <h2 id="upload">上传配置<a class="headerlink" href="#upload" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/upload.webp" data-desc-position="bottom"><img alt="上传配置页" src="../../assets/backpack/upload.webp"></a></p>
-<p>保存多份命名的远端上传账号，新建项目时绑定一份，导出上传时无需再填。</p>
+<p>保存多份远端上传账号，新建项目时绑定一份。</p>
 <table>
 <thead>
 <tr>
@@ -2258,16 +2234,15 @@
 </tr>
 </tbody>
 </table>
-<p>上传目录为 <strong><code>&lt;根&gt;/ 项目名称 / 模式前缀-任务名-日期 /</code></strong>，前缀和日期由设备自动添加（STS 除外）。</p>
+<p>上传目录为 <strong><code>&lt;根&gt;/ 项目名称 / 模式前缀-任务名-日期 /</code></strong>，前缀和日期自动添加（STS 除外）。</p>
 <ul>
 <li><strong>ModelScope</strong>：在 <a href="https://www.modelscope.cn/my/overview">ModelScope</a> 头像 → 账号设置 → 访问令牌中新建 Token；仓库建议设为私有。</li>
-<li><strong>S3</strong>：提前建好桶。寻址方式一般用 Path-style；服务要求桶名在域名中时选 Virtual-hosted-style（桶名须符合 DNS 命名规则）。升级前保存的配置仍为 Path-style。</li>
+<li><strong>S3</strong>：提前建好桶。一般用 Path-style；服务要求桶名在域名中时选 Virtual-hosted-style（桶名须符合 DNS 命名规则）。</li>
 <li><strong>腾讯云 COS</strong>：提前建好桶，自动使用 HTTPS。<ul>
-<li>桶内路径（prefix）按数采商填写，如 <code>vendors/vendor-a</code>，可留空。</li>
+<li>桶内路径（prefix）可按数采商填写，如 <code>vendors/vendor-a</code>，可留空。</li>
 <li>勾选「按设备分目录（出厂 SN）」后，目录为 <code>桶 / 路径 / 项目名称 / 出厂 SN / 模式前缀-任务名-日期 /</code>，多台设备可共用一份配置。</li>
-<li>新建配置默认勾选；升级前已有的配置保持原目录，需要时编辑勾选。</li>
 <li>读不到出厂 SN 的设备不能用此类配置上传，配置页显示「未读到出厂 SN」。</li>
-<li>已有旧版上传记录的任务不能开启。切换后任务从新目录开始，已上传的同格式录制不重传，旧文件不搬迁。</li>
+<li>已有旧版上传记录的任务不能开启；切换后已上传的录制不重传，旧文件不搬迁。</li>
 <li>只有上传权限的账号也可用；单个文件上限 625 GiB。</li>
 </ul>
 </li>
@@ -2276,19 +2251,18 @@
 </ul>
 <p>配置步骤：</p>
 <ol>
-<li>「新建配置」，填名称、选种类、填字段，保存。</li>
+<li>「新建配置」，填名称、种类和字段，保存。</li>
 <li>点「校验」或「检测读写」，确认账号和目录可用。</li>
 <li>新建项目时在「上传后端」中选择；已有项目在项目行中补绑。</li>
 </ol>
-<p>自 Collector 0.5.0 起，可分别配置设备级和项目级自动上传：接有线网络时空闲自动上传，失败自动重试，S3 支持断点续传。</p>
-<p>凭据保存后不再显示，编辑时留空即沿用原值。上传步骤见<a href="../projects-export/#export">导出与上传</a>。</p>
+<p>可分别配置设备级和项目级自动上传：接有线网络时空闲自动上传，失败自动重试，S3 支持断点续传。凭据保存后不再显示，编辑时留空即沿用原值。上传步骤见<a href="../projects-export/#export">导出与上传</a>。</p>
 <div class="admonition warning">
 <p class="admonition-title">绑错账号撤不回来</p>
-<p>数据传入他人账号很难撤回，公开发布不可逆。建项目时核对绑定的配置。</p>
+<p>数据传入他人账号很难撤回，公开发布不可逆。</p>
 </div>
 <h2 id="wifi">网络 / 配网<a class="headerlink" href="#wifi" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/wifi.webp" data-desc-position="bottom"><img alt="网络 / 配网页" src="../../assets/backpack/wifi.webp"></a></p>
-<p>打开控制台的方式见<a href="../network/">网络与控制台入口</a>，本节只讲修改。</p>
+<p>打开控制台见<a href="../network/">网络与控制台入口</a>。</p>
 <table>
 <thead>
 <tr>
@@ -2320,15 +2294,14 @@
 </tbody>
 </table>
 <h3 id="wifi-site">连现场 WiFi<a class="headerlink" href="#wifi-site" title="锚点链接">¶</a></h3>
-<p>适用于现场有 5GHz WiFi、需多台设备访问背包的情况。</p>
 <ol>
-<li>用平板（USB）或<a href="../network/#softap">背包热点</a>打开控制台，进 系统 → 网络 / 配网。</li>
+<li>通过<a href="../network/#softap">背包热点</a>打开控制台，进 系统 → 网络 / 配网。</li>
 <li>「重新扫描」，点目标网络，输入密码，连接。</li>
-<li>背包保存该网络，重启或断开后自动重连（断开重连自 Collector 0.5.0 起，同时优化了热点信道管理）。</li>
+<li>背包保存该网络，重启或断开后自动重连。</li>
 </ol>
-<p>列表只显示 5GHz 网络（2.4GHz 会干扰背包热点）。现场只有 2.4GHz 时改用有线或热点。</p>
+<p>列表只显示 5GHz 网络（2.4GHz 会干扰背包热点）；现场只有 2.4GHz 时改用有线或热点。</p>
 <h3 id="wifi-wired">有线 IP<a class="headerlink" href="#wifi-wired" title="锚点链接">¶</a></h3>
-<p>默认 DHCP，接路由器即可用。仅在直连电脑或 IT 要求固定地址时修改：</p>
+<p>默认 DHCP。仅在直连电脑或 IT 要求固定地址时修改：</p>
 <ol>
 <li>模式选「静态 IP」。</li>
 <li>填 IP 与前缀，如 <code>192.168.1.10/24</code>；直连时网关和 DNS 留空。</li>
@@ -2336,11 +2309,11 @@
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">改有线 IP 可能断开当前页面</p>
-<p>有线访问时需用新地址重新打开。改错时用平板或热点进入，改回「自动（DHCP）」。</p>
+<p>有线访问时用新地址重新打开。改错时用热点进入，改回「自动（DHCP）」。</p>
 </div>
 <h2 id="camera-profiles">相机参数包<a class="headerlink" href="#camera-profiles" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/camera-profiles.webp" data-desc-position="bottom"><img alt="相机参数包页" src="../../assets/backpack/camera-profiles.webp"></a></p>
-<p>相机参数包（<code>.xpack</code>）出厂已内置，仅在技术支持提供新包时导入。</p>
+<p>相机参数包（<code>.xpack</code>）出厂内置，仅在技术支持提供新包时导入。</p>
 <ol>
 <li>选择 <code>.xpack</code> 文件，点「上传并生效」，确认。</li>
 <li>提示「已生效」即完成；离线相机在上线时应用。</li>

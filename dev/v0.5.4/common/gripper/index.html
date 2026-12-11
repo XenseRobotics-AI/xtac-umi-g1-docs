@@ -2037,7 +2037,7 @@
 
 
 <h1 id="夹爪连接与序列号">夹爪连接与序列号<a class="headerlink" href="#夹爪连接与序列号" title="锚点链接">¶</a></h1>
-<p>两种形态夹爪相同，接线与识别分标签页写。另见<a href="../../product/specs/#specs">技术参数</a>、<a href="../../product/safety/#gripper">安全与合规</a>、<a href="../maintenance/">维护保养</a>、<a href="../../backpack/gripper/">夹爪按键、指示灯与语音</a>（背包版）。</p>
+<p>两种形态夹爪相同。另见<a href="../../product/specs/#specs">技术参数</a>、<a href="../../product/safety/#gripper">安全与合规</a>、<a href="../maintenance/">维护保养</a>、<a href="../../backpack/gripper/">夹爪按键、指示灯与语音</a>（背包版）。</p>
 <h2 id="install">主夹爪连接与使用<a class="headerlink" href="#install" title="锚点链接">¶</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">左主夹爪</label><label for="__tabbed_1_2">右主夹爪</label></div>
 <div class="tabbed-content">
@@ -2049,13 +2049,12 @@
 </div>
 </div>
 </div>
-<p>主夹爪通过 USB Type-C 供电与通信。</p>
 <h3 id="连接前检查">连接前检查<a class="headerlink" href="#连接前检查" title="锚点链接">¶</a></h3>
 <ul>
 <li>左 / 右主夹爪、两根 USB 锁紧线、数采终端（数采背包或数采主机，见<a href="../../pc/install/#host-spec">采集主机配置要求</a>）。</li>
 <li>不用 9V/12V 快充适配器直连主夹爪。</li>
 <li>Type-C 锁紧端完好，接口内无异物。</li>
-<li>视触觉传感器表面无污渍、划伤、松动。</li>
+<li>视触觉传感器表面无污渍、划伤。</li>
 </ul>
 <h3 id="连接步骤">连接步骤<a class="headerlink" href="#连接步骤" title="锚点链接">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/hardware/master-connection.webp" data-desc-position="bottom"><img alt="主夹爪连接关系简图" src="../../assets/hardware/master-connection.webp" width="560"></a></p>
@@ -2070,9 +2069,7 @@
 <div class="tabbed-block">
 <ul>
 <li>指示灯绿色常亮（待机）。</li>
-<li>控制台右上角「路相机」在线数等于总数，夹爪侧共 6 路（2 路腕相机 + 4 路视触觉）。</li>
-<li>「实时监控」页有左右鱼眼与四路触觉画面。</li>
-<li>离线相机在 系统 → 设备信息 页标为「（离线）」。</li>
+<li>控制台右上角「路相机」在线数等于总数（夹爪侧 6 路：2 路腕相机 + 4 路视触觉）；离线相机在 系统 → 设备信息 页标为「（离线）」。</li>
 </ul>
 </div>
 <div class="tabbed-block">
@@ -2103,16 +2100,16 @@
 </tbody>
 </table>
 <ul>
-<li><strong>分左右</strong>：看序列号末位（见<a href="#sn">序列号与左右识别</a>），图中 <code>…0069</code>/<code>…0071</code> 是左，<code>…0070</code>/<code>…0072</code> 是右。</li>
-<li><strong>数量不对</strong>：检查线缆锁紧与 USB 接触，仍不对见<a href="../../pc/troubleshooting/#hardware">硬件异常</a>。</li>
+<li><strong>分左右</strong>：看序列号末位（见<a href="#sn">序列号与左右识别</a>）；图中 <code>…0069</code>/<code>…0071</code> 是左，<code>…0070</code>/<code>…0072</code> 是右。</li>
+<li><strong>数量不对</strong>：检查锁紧与 USB 接触，仍不对见<a href="../../pc/troubleshooting/#hardware">硬件异常</a>。</li>
 </ul>
 </div>
 </div>
 </div>
-<p>主夹爪须先做开合标定，才能输出归一化开度：</p>
+<p>主夹爪须先标定才能输出归一化开度：</p>
 <ul>
 <li><strong>背包版</strong>：控制台 系统 → 夹爪配置 页（闭合写零点 → 全开写最大行程）。</li>
-<li><strong>PC 版</strong>：见<a href="../../pc/calibration/#41">夹爪标定</a>。未标定会被拒连，双夹爪两侧都要标。</li>
+<li><strong>PC 版</strong>：见<a href="../../pc/calibration/#41">夹爪标定</a>；未标定会被拒连，两侧都要标。</li>
 <li>固件、SDK 与仓库版本须配套，见<a href="../../pc/versions/#required">必须升级到最新版本</a>。</li>
 </ul>
 <h2 id="follower-install">从夹爪安装与连接<a class="headerlink" href="#follower-install" title="锚点链接">¶</a></h2>
@@ -2121,9 +2118,9 @@
 <h3 id="安装前检查">安装前检查<a class="headerlink" href="#安装前检查" title="锚点链接">¶</a></h3>
 <ul>
 <li>机器人已停机并处于安全姿态。</li>
-<li>法兰、螺钉、安装方向、末端负载符合项目要求。</li>
+<li>法兰、螺钉、安装方向、负载符合要求。</li>
 <li>24V 适配器、Type-C 通信线与锁紧结构完好。</li>
-<li>走线避开关节、夹爪运动区和障碍物，留足余量，运动中不被拉扯或缠绕。</li>
+<li>走线避开关节、运动区和障碍物，留足余量。</li>
 </ul>
 <h3 id="法兰安装">法兰安装<a class="headerlink" href="#法兰安装" title="锚点链接">¶</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">法兰安装</label><label for="__tabbed_3_2">法兰尺寸</label></div>
@@ -2136,14 +2133,14 @@
 </div>
 </div>
 </div>
-<p>转接件孔位、安装坐标系与夹爪模型（URDF / MJCF / USD）见 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>；RS00 与 EL05 两款从夹爪的区别见<a href="../coordinates/#gripper-model">夹爪模型</a>。</p>
+<p>转接件孔位、安装坐标系与模型（URDF / MJCF / USD）见 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>；RS00 从夹爪见<a href="../coordinates/#gripper-model">夹爪模型</a>。</p>
 <h3 id="电源与通信连接">电源与通信连接<a class="headerlink" href="#电源与通信连接" title="锚点链接">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/hardware/follower-connection.webp" data-desc-position="bottom"><img alt="从夹爪连接关系简图" src="../../assets/hardware/follower-connection.webp" width="560"></a></p>
 <ol>
 <li>接本体端 24V 电源适配器。</li>
 <li>Type-C 锁紧线带螺钉端接本体，<strong>旋紧锁紧螺钉</strong>。</li>
-<li>另一端接数采终端，在软件中确认通信正常。</li>
-<li>运动前按<a href="../../follower/setup/#install">从夹爪 → 安装与自检</a>自检；首次低速运行，确认无干涉。</li>
+<li>另一端接数采终端，在软件中确认通信。</li>
+<li>运动前按<a href="../../follower/setup/#install">从夹爪 → 安装与自检</a>自检，首次低速运行。</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/hardware/follower-connect.webp" data-desc-position="bottom"><img alt="从夹爪连接" src="../../assets/hardware/follower-connect.webp" width="480"></a></p>
 <h2 id="power">供电与连接要求<a class="headerlink" href="#power" title="锚点链接">¶</a></h2>
@@ -2158,7 +2155,7 @@
 <tbody>
 <tr>
 <td>供电</td>
-<td>USB Type-C 总线供电，DC 5V/500mA，无需单独电源</td>
+<td>USB Type-C 总线供电，DC 5V/500mA</td>
 <td>24V 电源适配器，Type-C 只做通信</td>
 </tr>
 <tr>
@@ -2179,16 +2176,16 @@
 </tbody>
 </table>
 <ul>
-<li>拔线前先停止采集、录制、机器人运动和回放。</li>
-<li>整套系统上下电：背包版见<a href="../../backpack/unbox-connect/#order">接线与拔线顺序</a>，PC 版见<a href="../../pc/quickstart/#power-on">上电与下电顺序</a>。</li>
+<li>拔线前停止采集、录制、机器人运动和回放。</li>
+<li>整机上下电：背包版见<a href="../../backpack/unbox-connect/#order">接线与拔线顺序</a>，PC 版见<a href="../../pc/quickstart/#power-on">上电与下电顺序</a>。</li>
 <li>异常重启或无法识别时立即停止，见<a href="../../pc/troubleshooting/#hardware">硬件异常</a>。</li>
 </ul>
 <h2 id="sn">序列号与左右识别<a class="headerlink" href="#sn" title="锚点链接">¶</a></h2>
 <p>序列号流水号末位<strong>单数 = 左，双数 = 右</strong>。</p>
+<p>适用于夹爪、视触觉传感器、腕相机与 Pico 追踪器。</p>
 <ul>
-<li>适用于夹爪、视触觉传感器、腕相机与 Pico 追踪器。</li>
-<li><strong>PC 版</strong>：采集软件自动分侧（见<a href="../../pc/host-setup/#33">设备发现规则</a>），手动核对用 <code>lsusb</code> 看末位。</li>
-<li><strong>背包版</strong>：控制台 系统 → 设备信息 页有各夹爪的左右徽章与 SN。</li>
+<li><strong>PC 版</strong>：自动分侧（见<a href="../../pc/host-setup/#33">设备发现规则</a>），手动核对用 <code>lsusb</code>。</li>
+<li><strong>背包版</strong>：控制台 系统 → 设备信息 页显示各夹爪的左右徽章与 SN。</li>
 </ul>
 
 

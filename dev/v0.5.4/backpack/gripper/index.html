@@ -1948,7 +1948,7 @@
 
 
 <h1 id="buttons-leds">夹爪按键、指示灯与语音<a class="headerlink" href="#buttons-leds" title="锚点链接">¶</a></h1>
-<p>夹爪侧边两个按键用于开始、停止和删除录制，指示灯与语音反馈状态。全部由背包处理，不需要浏览器在线。接线与左右识别见<a href="../../common/gripper/">夹爪连接与序列号</a>。</p>
+<p>夹爪侧边两个按键开始、停止和删除录制，指示灯与语音反馈状态，无需浏览器在线。接线与左右识别见<a href="../../common/gripper/">夹爪连接与序列号</a>。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/hardware/master-controls.webp" data-desc-position="bottom"><img alt="主夹爪操作部件示意图（接口 / 按键 / 指示灯）" src="../../assets/hardware/master-controls.webp" width="480"></a></p>
 <h2 id="buttons">按键<a class="headerlink" href="#buttons" title="锚点链接">¶</a></h2>
 <table>
@@ -1969,11 +1969,11 @@
 </tr>
 <tr>
 <td><strong>左爪双击</strong></td>
-<td>进入删除确认（紫闪，5 秒无操作自动退出）</td>
+<td>进入删除确认（紫闪，5 秒无操作退出）</td>
 </tr>
 <tr>
 <td>确认态再<strong>双击</strong></td>
-<td>删除上一条（紫常亮 3 秒，同时为冷却期，期间双击不响应）</td>
+<td>删除上一条（紫常亮 3 秒冷却，期间双击不响应）</td>
 </tr>
 <tr>
 <td>确认态<strong>左爪长按</strong></td>
@@ -1981,18 +1981,18 @@
 </tr>
 <tr>
 <td>确认态<strong>右爪长按</strong></td>
-<td>放弃删除并立即开始新录制（上一条保留）</td>
+<td>放弃删除并立即开录（上一条保留）</td>
 </tr>
 <tr>
 <td>录制中<strong>右爪单击</strong></td>
-<td>打一个 subtask 标记（子任务分段点），响一声提示音</td>
+<td>打 subtask 标记（子任务分段点），响提示音</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>录制中双击和右爪长按被静默忽略，防止误触。</li>
+<li>录制中双击和右爪长按被忽略。</li>
 <li>没有可删条目时双击被拒绝（黄快闪）。</li>
-<li>爪位（右开 / 左停）、时序与灯语固定不可调，当前值在 系统 → <a href="../system/#capture-settings">采集设置</a> 查看。</li>
+<li>爪位、时序与灯语固定，当前值见 系统 → <a href="../system/#capture-settings">采集设置</a> 查看。</li>
 </ul>
 <h2 id="leds">指示灯<a class="headerlink" href="#leds" title="锚点链接">¶</a></h2>
 <table>
@@ -2027,32 +2027,32 @@
 <tr>
 <td><span class="tc-lamp amber pulse"></span></td>
 <td>黄 脉冲</td>
-<td>数据可疑，该条质量存疑（亮 0.2 秒、灭 0.8 秒，共 3 次）</td>
+<td>数据可疑（亮 0.2 秒、灭 0.8 秒，共 3 次）</td>
 </tr>
 <tr>
 <td><span class="tc-lamp amber strobe"></span></td>
 <td>黄 快闪</td>
-<td>动作被拒，如没有可删条目时双击（0.1 秒明灭，共 3 次）</td>
+<td>动作被拒，如无可删条目时双击（0.1 秒明灭，共 3 次）</td>
 </tr>
 <tr>
 <td><span class="tc-lamp purple blink"></span></td>
 <td>紫 闪</td>
-<td>删除确认中，等待再次双击（0.3 秒明灭，超时自动取消）</td>
+<td>删除确认中（0.3 秒明灭，超时取消）</td>
 </tr>
 <tr>
 <td><span class="tc-lamp purple solid"></span></td>
 <td>紫 常亮</td>
-<td>删除后 3 秒冷却期，期间双击不响应</td>
+<td>删除后 3 秒冷却，双击不响应</td>
 </tr>
 <tr>
 <td><span class="tc-lamp red solid"></span></td>
 <td>红 常亮</td>
-<td>系统问题（如夹爪掉线，由背包点亮）</td>
+<td>系统问题，如夹爪掉线（背包点亮）</td>
 </tr>
 <tr>
 <td><span class="tc-lamp red burst"></span></td>
 <td>红 爆闪</td>
-<td>夹爪端问题（夹爪自己点亮，不经过背包）</td>
+<td>夹爪端问题（夹爪自身点亮）</td>
 </tr>
 <tr>
 <td><span class="tc-lamp cyan ota"></span></td>
@@ -2061,9 +2061,9 @@
 </tr>
 </tbody>
 </table>
-<p>红色只表示故障。黄快闪密集、黄脉冲稀疏，系统 → <a href="../system/#capture-settings">采集设置</a> 页有按实际节奏演示的对照表。</p>
+<p>红色只表示故障。各灯语的实际节奏可在 系统 → <a href="../system/#capture-settings">采集设置</a> 页演示。</p>
 <h2 id="voice-cues">语音播报<a class="headerlink" href="#voice-cues" title="锚点链接">¶</a></h2>
-<p>默认<strong>从 Pico 头显播报</strong>；头显未连接、不支持或播放失败时（例如「pico连接失败」）改由背包喇叭播放，也可设为全部从背包播报。</p>
+<p>默认<strong>从头显播报</strong>，头显不可用时改由背包喇叭播放；也可设为全部从背包播报。</p>
 <table>
 <thead>
 <tr>
@@ -2078,7 +2078,7 @@
 </tr>
 <tr>
 <td>一条录完</td>
-<td>「录制完成请重置环境」，复位现场准备下一条</td>
+<td>「录制完成请重置环境」</td>
 </tr>
 <tr>
 <td>录制中出现严重问题</td>
@@ -2102,7 +2102,7 @@
 </tr>
 <tr>
 <td>录制中追踪器掉线</td>
-<td>「Tracker 连接失败」，头显可能仍在线，先检查追踪器</td>
+<td>「Tracker 连接失败」，先检查追踪器</td>
 </tr>
 <tr>
 <td>录制中右爪单击打标记</td>
@@ -2110,10 +2110,7 @@
 </tr>
 </tbody>
 </table>
-<ul>
-<li>开关、语言（中文 / 英文，默认跟随界面语言）、音量、播报位置与逐句试听在 系统 → <a href="../system/#voice">采集设置</a>。</li>
-<li>播报内容与时机固定，不可更改。</li>
-</ul>
+<p>开关、语言（中文 / 英文，默认跟随界面语言）、音量、播报位置与试听在 系统 → <a href="../system/#voice">采集设置</a>；播报内容与时机固定。</p>
 
 
 

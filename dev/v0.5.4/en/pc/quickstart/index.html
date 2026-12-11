@@ -1970,18 +1970,18 @@
 
 
 <h1 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="锚点链接">¶</a></h1>
-<p>From power-on to your first recorded episode. Before you start, confirm:</p>
+<p>Before you start, confirm:</p>
 <ul>
 <li>Hardware connected → <a href="../../common/gripper/#install">Leader gripper connection and use</a></li>
 <li>Collection environment active (<code>mamba activate xense-taccap</code> or the Docker container) → <a href="../install/">Installation</a></li>
-<li>Host configured: brltty removed, serial permissions set, ModemManager blocked (miss one and the gripper will not connect) → <a href="../host-setup/#first-use">Host setup · Required on first use</a></li>
-<li>Every leader gripper calibrated (an uncalibrated leader is refused) → <a href="../calibration/#41">Gripper calibration (zero + travel)</a></li>
+<li>First-use host setup done (otherwise the gripper will not connect) → <a href="../host-setup/#first-use">Host setup · Required on first use</a></li>
+<li>Every leader gripper calibrated → <a href="../calibration/#41">Gripper calibration (zero + travel)</a></li>
 <li>Repo, SDK and gripper firmware up to date → <a href="../versions/#required">You must upgrade to the latest versions</a></li>
 </ul>
 <h2 id="power-on">1. Power on and connect<a class="headerlink" href="#power-on" title="锚点链接">¶</a></h2>
 <ol>
 <li>Plug in the gripper USB.</li>
-<li>Connect the headset to the PC by cable and <strong>turn off the PC's Wi-Fi</strong>, or tracking is unstable (see <a href="../../common/pico4/#pico-network">Network connection</a>).</li>
+<li>Connect the headset to the PC by cable and <strong>turn off the PC's Wi-Fi</strong> (see <a href="../../common/pico4/#pico-network">Network connection</a>).</li>
 <li>Turn on the headset and short-press the tracker power button until the LED is solid blue.</li>
 <li>Start the XenseVR PC Service: <code>/opt/apps/roboticsservice/runService.sh</code></li>
 <li><strong>Facing the same direction as the robot</strong>, open XTac UMI XR, choose "USB Network" → "Connect"; Status shows "Connected".</li>
@@ -1997,20 +1997,17 @@
 </figure>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">Startup order and restarts</p>
-<ul>
-<li>Start the PC Service before opening XR, or it cannot connect.</li>
-<li>Do not restart XR during collection: the world origin resets and poses within one dataset no longer align.</li>
-</ul>
+<p class="admonition-title">Do not restart XR during collection</p>
+<p>The world origin resets and poses within one dataset no longer align.</p>
 </div>
-<p>Power off in reverse: stop recording and let the current episode save → quit XR → stop the PC Service → unplug (order in <a href="../../common/gripper/#power">Power and connection requirements</a>).</p>
+<p>To power off, stop recording and let the current episode save, then shut down in reverse order (unplugging order in <a href="../../common/gripper/#power">Power and connection requirements</a>).</p>
 <h2 id="self-check">2. Self-check<a class="headerlink" href="#self-check" title="锚点链接">¶</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from xense.taccap import scan_grippers</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="s2">for g in scan_grippers(): print(g.side.name, g.role.name, repr(g.firmware_sn))"</span>
 </span></code></pre></div>
-<p>One line per gripper, <code>role</code> is <code>Leader</code> or <code>Follower</code>, serial not empty. Otherwise see <a href="../troubleshooting/">Troubleshooting</a>.</p>
+<p>One line per gripper with a non-empty serial. Otherwise see <a href="../troubleshooting/">Troubleshooting</a>.</p>
 <h2 id="3-preview-check">3. Preview check<a class="headerlink" href="#3-preview-check" title="锚点链接">¶</a></h2>
-<p>Keep the trackers in the headset's view before starting; occlusion loses tracking.</p>
+<p>Keep the trackers in the headset's view before starting.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">② With wrist pose</label><label for="__tabbed_1_2">③ Full setup</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2033,15 +2030,15 @@
 </div>
 </div>
 </div>
-<p>Move and open/close the grippers, confirm images, tactile data and poses update, then press Ctrl+C.</p>
+<p>Open and close the grippers, confirm images, tactile data and poses update, then press Ctrl+C.</p>
 <ul>
 <li>① Grippers only (no PC Service needed): add <code>--robot.enable_tracker=false</code> to the ② command.</li>
 <li>Single gripper: <code>--robot.type=taccap_gripper</code>; with both grippers plugged in, add <code>--robot.side=left</code> or <code>right</code>.</li>
-<li><code>--robot.id</code> is required: the station number (<code>0</code>, <code>1</code>, …), one per setup.</li>
+<li><code>--robot.id</code> is required: the station number (<code>0</code>, <code>1</code>, …).</li>
 </ul>
-<p>Per-tier data and the checklist: <a href="../recording/#preview">Preview before recording</a>.</p>
+<p>Checklist: <a href="../recording/#preview">Preview before recording</a>.</p>
 <h2 id="4-full-recording">4. Full recording<a class="headerlink" href="#4-full-recording" title="锚点链接">¶</a></h2>
-<p>Keep <code>--robot.type</code> and <code>--robot.enable_tracker</code> <strong>the same as in the preview</strong>; for ③ Full setup, change the type to <code>xtac_umi_g1</code>.</p>
+<p>Keep the parameters <strong>the same as in the preview</strong>; for ③ Full setup, change the type to <code>xtac_umi_g1</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>lerobot-record<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--robot.type<span class="o">=</span>bi_taccap_gripper<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--robot.id<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
@@ -2053,7 +2050,7 @@
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span>--dataset.reset_time_s<span class="o">=</span><span class="m">60</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span>--dataset.push_to_hub<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
-<p>② records 6 image streams per frame (four visuotactile, both wrist cameras), gripper opening and gripper pose; ③ adds the headset stereo pair and the head pose, 8 streams in total:</p>
+<p>② records 6 image streams, gripper opening and gripper pose; ③ adds the headset stereo pair and head pose:</p>
 <figure class="tc-shot tc-shot--narrow">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/dataset/sensor-key-map.webp" data-desc-position="bottom"><img alt="The eight streams and their dataset keys" src="../../../assets/dataset/sensor-key-map.webp"></a></p>
 <figcaption>The eight streams and their keys in the dataset</figcaption>

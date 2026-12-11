@@ -1982,7 +1982,6 @@
 <p>Clear the fingers' range of motion, keep your hands away, and be ready to cut the 24V. On a robot, test first with the robot stationary.</p>
 </div>
 <h2 id="first-motion">Keyboard control<a class="headerlink" href="#first-motion" title="锚点链接">¶</a></h2>
-<p>Use the keyboard console for the first motion.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>python/examples/gripper_console.py<span class="w"> </span>left
 </span></code></pre></div>
 <table>
@@ -2019,9 +2018,9 @@
 </tr>
 </tbody>
 </table>
-<p>The default is impedance control. To grasp with a set force, add <code>--mode force-position --grasp-torque 0.6</code> (grip force in N·m, no more than 1.1).</p>
+<p>The default is impedance control. To grasp with a set force, add <code>--mode force-position --grasp-torque 0.6</code> (N·m, no more than 3.6).</p>
 <h3 id="full-chain">Full-chain check<a class="headerlink" href="#full-chain" title="锚点链接">¶</a></h3>
-<p>From SDK 0.4.4, add <code>--rerun</code> to view all of this follower gripper's data live in <a href="https://rerun.io">Rerun</a> while you open and close it from the keyboard:</p>
+<p>Add <code>--rerun</code> to view all of this follower gripper's data live in <a href="https://rerun.io">Rerun</a>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>python/examples/gripper_console.py<span class="w"> </span>left<span class="w"> </span>--mode<span class="w"> </span>force-position<span class="w"> </span>--rerun
 </span></code></pre></div>
 <table>
@@ -2042,7 +2041,7 @@
 </tr>
 <tr>
 <td>Controller state</td>
-<td>Text log: <code>HOLDING_FORCE</code> while grasping, <code>FAULT</code> on a fault</td>
+<td><code>HOLDING_FORCE</code> while grasping, <code>FAULT</code> on a fault</td>
 </tr>
 <tr>
 <td>Wrist camera</td>
@@ -2054,7 +2053,7 @@
 </tr>
 </tbody>
 </table>
-<p>Before service or collection, grasp an object and check each item. The cameras and viewer open before the motor is enabled; <strong>do not touch the gel at startup</strong>. Other options (<code>--no-wrist</code>, <code>--save</code> and so on) match <code>rerun_viewer.py</code>; see <a href="../../sdk/#full-chain">SDK examples → Full-chain check</a>.</p>
+<p>Before putting the gripper into service, grasp an object and check each item. <strong>Do not touch the gel at startup</strong>. Other options match <code>rerun_viewer.py</code>; see <a href="../../sdk/#full-chain">SDK examples → Full-chain check</a>.</p>
 <h2 id="choose">Two control modes<a class="headerlink" href="#choose" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2072,12 +2071,12 @@
 </tr>
 <tr>
 <td>When blocked by an object</td>
-<td>Presses with 1.1N·m</td>
+<td>Presses with 3.6N·m</td>
 <td>Presses with the set grip force and reports that it is holding</td>
 </tr>
 </tbody>
 </table>
-<p>The opening is expressed from 0 to 1: <strong>0 = closed, 1 = open</strong>.</p>
+<p>Opening: <strong>0 = closed, 1 = open</strong>.</p>
 <h2 id="basic">Control from a program<a class="headerlink" href="#basic" title="锚点链接">¶</a></h2>
 <p><span id="impedance"></span></p>
 <p><strong>Impedance control</strong></p>
@@ -2096,12 +2095,11 @@
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">c</span><span class="o">.</span><span class="n">set_target</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>                       <span class="c1"># open</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </span></code></pre></div>
-<p>For teleoperation or a policy, call <code>c.set_target(opening)</code> once per control cycle; no waiting is needed.</p>
+<p>For teleoperation or a policy, call <code>c.set_target(opening)</code> once per control cycle.</p>
 <p><span id="force-position"></span></p>
 <p><strong>Force-position control</strong></p>
-<p>Only the config and controller differ:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">ForcePositionConfig</span><span class="o">.</span><span class="n">for_spec</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">motor</span><span class="o">.</span><span class="n">get_spec</span><span class="p">())</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">cfg</span><span class="o">.</span><span class="n">grasp_torque_nm</span> <span class="o">=</span> <span class="mf">0.6</span>                   <span class="c1"># grip force, no more than 1.1 N·m</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">cfg</span><span class="o">.</span><span class="n">grasp_torque_nm</span> <span class="o">=</span> <span class="mf">0.6</span>                   <span class="c1"># grip force, no more than 3.6 N·m</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">g</span><span class="o">.</span><span class="n">motor</span><span class="o">.</span><span class="n">clear_fault</span><span class="p">()</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">with</span> <span class="n">t</span><span class="o">.</span><span class="n">ForcePositionController</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">cfg</span><span class="p">)</span> <span class="k">as</span> <span class="n">c</span><span class="p">:</span>
@@ -2112,18 +2110,17 @@
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">c</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>                             <span class="c1"># release</span>
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </span></code></pre></div>
-<p>From SDK 0.5.0: <code>c.set_target(opening, grip=True)</code> marks the target opening as the expected contact position, for grasping thin objects; start and braking acceleration are configurable for smoother motion at the endpoints.</p>
+<p>For thin objects, use <code>c.set_target(opening, grip=True)</code> to mark the target opening as the expected contact position.</p>
 <div class="admonition danger">
 <p class="admonition-title">The gripper releases when control stops or the link drops</p>
-<p>When the controller stops (leaving the <code>with</code> block, program exit), when you press <code>d</code> / <code>q</code> in the console, or when USB disconnects, the gripper releases and <strong>drops whatever it is holding</strong>. Put the object somewhere safe before stopping control.</p>
+<p>Leaving the <code>with</code> block, program exit, pressing <code>d</code> / <code>q</code> in the console or a USB disconnect <strong>drops whatever the gripper is holding</strong>. Put the object somewhere safe before stopping control.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Holding for a long time reduces the grip force</p>
 <p>The firmware reduces output as the motor heats up. For continuous holds of tens of minutes, lower the grip force to about 0.6N·m.</p>
 </div>
-<p>For method signatures and state fields, see <a href="../api/">API and examples</a>.</p>
 <h2 id="fault">Faults and recovery<a class="headerlink" href="#fault" title="锚点链接">¶</a></h2>
-<p>On an anomaly the controller stops and releases torque; <code>c.snapshot().state</code> becomes <code>FAULT</code> and the reason is in <code>c.snapshot().fault_reason</code>. After fixing the cause, call <code>g.motor.clear_fault()</code> then <code>c.reset()</code> to continue; if that fails, power-cycle the gripper. Common causes are in <a href="../troubleshooting/#fault">Troubleshooting</a>.</p>
+<p>On an anomaly the controller stops and releases torque; <code>c.snapshot().state</code> becomes <code>FAULT</code> and the reason is in <code>c.snapshot().fault_reason</code>. After fixing the cause, call <code>g.motor.clear_fault()</code> then <code>c.reset()</code>; if that fails, power-cycle. Common causes are in <a href="../troubleshooting/#fault">Troubleshooting</a>; interface details in <a href="../api/">API and examples</a>.</p>
 
 
 

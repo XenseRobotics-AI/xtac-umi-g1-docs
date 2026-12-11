@@ -2118,14 +2118,14 @@
 <p>First confirm the devices with <code>lerobot-teleoperate</code>, then record a <code>LeRobotDataset</code> with <code>lerobot-record</code>. Storage, checking and upload are in <a href="../dataset/">Dataset</a>.</p>
 <h2 id="51">How collection works<a class="headerlink" href="#51" title="锚点链接">¶</a></h2>
 <ul>
-<li><code>taccap_gripper</code> recording is self-driven; there are no <code>--teleop.*</code> arguments.</li>
-<li>Shifted-frame pairing: the observation at step <em>t-1</em> is paired with the pose at step <em>t</em> as its action (EEF TCP pose + normalized <code>gripper.pos</code>, plus the headset pose with the <a href="#56">head camera</a> on), so each episode is one frame shorter.</li>
-<li><code>tcp.*</code> is the gripper tip pose, derived from the tracker pose through a built-in mount transform (one per side); definitions are in <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>.</li>
-<li>The world frame is gravity-aligned, X forward / Y left / Z up, and frozen when XTac UMI XR starts; see <a href="../../common/pico4/#pico-frame">frame alignment</a>.</li>
-<li><code>--display_data=true</code> opens Rerun's <code>/world</code> 3D view (<code>--show_trajectory=false</code> hides the trail); see <a href="../../common/coordinates/#world-view">Coordinate frames · The pose view during collection</a>.</li>
+<li>Recording is self-driven; there are no <code>--teleop.*</code> arguments.</li>
+<li>The action is the next step's pose: the observation at <em>t-1</em> is paired with the EEF TCP pose + <code>gripper.pos</code> at <em>t</em> (plus the headset pose with the <a href="#56">head camera</a> on), so each episode is one frame shorter.</li>
+<li><code>tcp.*</code> is the gripper tip pose, derived from the tracker pose through a built-in mount transform; see <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>.</li>
+<li>The world frame is X forward / Y left / Z up, fixed when XTac UMI XR starts; see <a href="../../common/pico4/#pico-frame">frame alignment</a>.</li>
+<li><code>--display_data=true</code> opens the Rerun 3D view (<code>--show_trajectory=false</code> hides the trail); see <a href="../../common/coordinates/#world-view">Coordinate frames · The pose view during collection</a>.</li>
 </ul>
 <h2 id="preview">Preview before recording<a class="headerlink" href="#preview" title="锚点链接">¶</a></h2>
-<p><code>lerobot-teleoperate</code> previews without writing data and takes the same switches as recording:</p>
+<p><code>lerobot-teleoperate</code> previews without writing data and takes the same arguments as recording:</p>
 <table>
 <thead>
 <tr>
@@ -2163,9 +2163,8 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span>--display_data<span class="o">=</span><span class="nb">true</span>
 </span></code></pre></div>
 <ul>
-<li>On a bimanual setup, <code>--robot.type</code> decides whether the headset is included; a contradicting <code>--robot.enable_head_camera</code> fails and names the correct type.</li>
-<li>For a single gripper use <code>--robot.type=taccap_gripper</code>. With one connected it is selected automatically; with both connected add <code>--robot.side=left|right</code>.</li>
-<li><code>--teleop_time_s=10</code> exits after 10 seconds; <code>--debug_timing=true</code> prints sampling times and the camera count.</li>
+<li>For a single gripper use <code>--robot.type=taccap_gripper</code>; with both connected add <code>--robot.side=left|right</code>.</li>
+<li><code>--teleop_time_s=10</code> exits after 10 seconds; <code>--debug_timing=true</code> prints sampling times.</li>
 </ul>
 <p>Check each item, then press <code>Ctrl+C</code> (pose rows only for ② and ③):</p>
 <table>
@@ -2178,7 +2177,7 @@
 <tbody>
 <tr>
 <td>Both tactile streams</td>
-<td>Image present; texture changes clearly when pressed</td>
+<td>Texture changes clearly when pressed</td>
 </tr>
 <tr>
 <td>Wrist camera</td>
@@ -2190,7 +2189,7 @@
 </tr>
 <tr>
 <td>The EE marker and trail in <code>/world</code></td>
-<td>Smooth, no jumps or freezes; tracking is lost when the tracker leaves the headset's view or is blocked</td>
+<td>Smooth, no jumps or freezes</td>
 </tr>
 <tr>
 <td>Bimanual: the two trails</td>
@@ -2199,7 +2198,7 @@
 </tbody>
 </table>
 <h2 id="52">Recording<a class="headerlink" href="#52" title="锚点链接">¶</a></h2>
-<p>Devices are discovered by serial number and matched to left/right automatically; tiers and the single-gripper form work as in the preview.</p>
+<p>Devices are matched to left/right by serial number; tiers work as in the preview.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>lerobot-record<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>--robot.type<span class="o">=</span>bi_taccap_gripper<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--robot.id<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
@@ -2213,11 +2212,11 @@
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span>--dataset.single_task<span class="o">=</span><span class="s1">'Pick up the object'</span>
 </span></code></pre></div>
 <ul>
-<li>Rerun runs on its own thread and does not consume the collection frame budget; a lagging viewer only drops on-screen frames and prints <code>Rerun display: N/M frames dropped …</code> at the end.</li>
-<li>If a camera or the gripper encoder drops out mid-recording, collection stops, saves what it has and prints <code>Device lost mid-recording</code>. Until the device is declared lost, its last value is repeated (about 2s for a camera, 1s for the encoder), so discard the last second or two of that episode. Check the cabling, then <code>--resume</code>.</li>
+<li>A lagging Rerun only drops on-screen frames, not collection frames; it prints <code>Rerun display: N/M frames dropped …</code> at the end.</li>
+<li>If a device drops out mid-recording, collection stops, saves what it has and prints <code>Device lost mid-recording</code>; the last second or two of that episode are stale, so discard them. Check the cabling, then <code>--resume</code>.</li>
 </ul>
 <h3 id="55">Episodes and resets<a class="headerlink" href="#55" title="锚点链接">¶</a></h3>
-<p><code>--dataset.num_episodes=N</code> records several episodes per run; reposition the scene within <code>--dataset.reset_time_s</code> between episodes. Keyboard controls:</p>
+<p><code>--dataset.num_episodes=N</code> records several episodes per run; reset the scene within <code>--dataset.reset_time_s</code> between episodes. Keyboard controls:</p>
 <table>
 <thead>
 <tr>
@@ -2232,7 +2231,7 @@
 </tr>
 <tr>
 <td>←</td>
-<td>Discard and re-record this episode (during recording or the following reset); the reset time is still given</td>
+<td>Discard and re-record this episode (during recording or reset)</td>
 </tr>
 <tr>
 <td>Esc</td>
@@ -2240,7 +2239,7 @@
 </tr>
 </tbody>
 </table>
-<p>The keyboard listener is global: arrow keys work in <strong>any window</strong>, including Rerun, which uses left/right to step frames.</p>
+<p>The keyboard listener is global: arrow keys work in <strong>any window</strong>, including Rerun.</p>
 <h2 id="params">Parameters<a class="headerlink" href="#params" title="锚点链接">¶</a></h2>
 <p>For complete definitions see lerobot's official <a href="https://huggingface.co/docs/lerobot/v0.5.1/en/il_robots#record-a-dataset">recording guide</a> (lerobot baseline 0.5.1).</p>
 <h3 id="dataset-parameters---dataset">Dataset parameters <code>--dataset.*</code><a class="headerlink" href="#dataset-parameters---dataset" title="锚点链接">¶</a></h3>
@@ -2373,7 +2372,7 @@
 <tr>
 <td><code>display_compressed_images</code></td>
 <td><code>false</code></td>
-<td>JPEG-compress on the display thread; only useful when the viewer is on another machine (<code>--display_ip</code>)</td>
+<td>JPEG-compress for display; only useful when the viewer is on another machine (<code>--display_ip</code>)</td>
 </tr>
 <tr>
 <td><code>display_image_every_n</code></td>
@@ -2383,12 +2382,12 @@
 <tr>
 <td><code>play_sounds</code></td>
 <td><code>true</code></td>
-<td>Spoken announcements; the container has no speech synthesizer, so sound only on the host</td>
+<td>Spoken announcements; silent in the container</td>
 </tr>
 <tr>
 <td><code>resume</code></td>
 <td><code>false</code></td>
-<td>Continue an existing local dataset; errors if not found, never downloads from the Hub; <code>--robot.id</code> must match the dataset</td>
+<td>Continue an existing local dataset (never downloaded from the Hub); <code>--robot.id</code> must match the dataset</td>
 </tr>
 </tbody>
 </table>
@@ -2420,7 +2419,7 @@
 <tr>
 <td><code>robot.tracker_serial</code></td>
 <td>unset</td>
-<td>Pin a tracker by SN, bypassing the side rule, unvalidated (a typo reports not found at connect); for non-conforming serials or flaky enumeration</td>
+<td>Pin a tracker by SN (unvalidated); for non-conforming serials or flaky enumeration</td>
 </tr>
 <tr>
 <td><code>robot.enable_wrist_camera</code></td>
@@ -2435,7 +2434,7 @@
 <tr>
 <td><code>robot.wrist_camera_fourcc</code></td>
 <td><code>MJPG</code></td>
-<td>MJPG saves USB bandwidth for the tactile sensors; <code>YUYV</code> is uncompressed, only with spare bandwidth</td>
+<td><code>MJPG</code> saves USB bandwidth; <code>YUYV</code> is uncompressed, only with spare bandwidth</td>
 </tr>
 <tr>
 <td><code>robot.wrist_undistort</code></td>
@@ -2520,7 +2519,7 @@
 <tr>
 <td><code>robot.gripper_stream_hz</code></td>
 <td><code>100</code></td>
-<td>Rate at which the leader firmware pushes encoder (and IMU) readings; <code>0</code> polls every frame; falls back to polling with a warning if streaming fails</td>
+<td>Rate at which the leader firmware pushes encoder (and IMU) readings; <code>0</code> polls every frame</td>
 </tr>
 <tr>
 <td><code>robot.gripper_open_rad</code></td>
@@ -2546,7 +2545,7 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">On a bimanual setup, per-unit options need a <code>left_</code> / <code>right_</code> prefix</p>
-<p>The table above is for a single gripper. Under <code>bi_taccap_gripper</code> these options exist once per side; without the prefix the field does not exist:</p>
+<p>The table above is for a single gripper. Under <code>bi_taccap_gripper</code> these options exist once per side; without the prefix you get an error:</p>
 <table>
 <thead>
 <tr>
@@ -2576,7 +2575,7 @@
 <p>Shared by both sides: <code>--robot.enable_tactile</code>, <code>--robot.enable_tracker</code>, <code>--robot.tactile_*</code>, <code>--robot.wrist_camera_width/_height/_fps/_fourcc</code>, <code>--robot.head_camera_*</code>, <code>--robot.gripper_stream_hz</code>.</p>
 </div>
 <h3 id="robot-id"><code>--robot.id</code> and the hardware manifest<a class="headerlink" href="#robot-id" title="锚点链接">¶</a></h3>
-<p><code>--robot.id</code> is the station number: one per setup (a bimanual setup counts as one), unchanged when a gripper is swapped. It is used in the log prefix, the calibration filename and the hardware manifest, not as a dataset column. Pass a number; the prefix is added from <code>--robot.type</code>:</p>
+<p><code>--robot.id</code> is the station number, one per setup, unchanged when a gripper is swapped. Pass a number; the prefix is added from <code>--robot.type</code>:</p>
 <table>
 <thead>
 <tr>
@@ -2603,10 +2602,10 @@
 </tr>
 </tbody>
 </table>
-<p>Do not type the prefix: non-numeric values are kept verbatim, so <code>--robot.id=taccap_0</code> still works but disagrees with the device type on a bimanual setup. A missing or blank id exits immediately:</p>
+<p>Do not type the prefix. A missing id exits immediately:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ValueError: --robot.id is required: the station label for this rig, e.g. --robot.id=0 …
 </span></code></pre></div>
-<p>After <code>connect()</code>, <code>lerobot-record</code> writes the hardware manifest <code>meta/hardware.json</code> with each gripper's firmware SN and the SNs of its two tactile sensors (each with its observation key).</p>
+<p>After <code>connect()</code>, <code>lerobot-record</code> writes the hardware manifest <code>meta/hardware.json</code> with the SNs of each gripper and its tactile sensors:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">"robot_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bi_taccap_gripper"</span><span class="p">,</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">"robot_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bi_taccap_0"</span><span class="p">,</span>
@@ -2633,21 +2632,19 @@
 </span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="p">}</span>
 </span></code></pre></div>
 <ul>
-<li><code>side</code> is which gripper and <code>finger</code> is which tactile sensor on it, both by <a href="../host-setup/#33">odd-left / even-right</a>; <code>observation_key</code> maps a dataset column to a physical sensor.</li>
-<li><code>gripper_sn</code> is the firmware SN, not the CH343 <code>mcu_serial</code> (which changes with the adapter).</li>
-<li>A single gripper has one entry in <code>units</code>; a disabled side records <code>"gripper_sn": null</code>; with <code>--robot.enable_tactile=false</code>, <code>tactile_sensors</code> is an empty list.</li>
-<li>It is a separate file, not part of <code>meta/info.json</code>; trackers and wrist cameras are accessories and are not listed.</li>
-<li><code>wrist_undistort</code> records whether frames were undistorted and with which intrinsics; see <a href="#57">fisheye undistortion</a>.</li>
+<li><code>side</code> / <code>finger</code> follow <a href="../host-setup/#33">odd-left / even-right</a>; <code>observation_key</code> maps to the dataset column.</li>
+<li><code>gripper_sn</code> is the firmware SN, not the CH343 <code>mcu_serial</code>.</li>
+<li>A disabled side records <code>"gripper_sn": null</code>; trackers and wrist cameras are not listed.</li>
+<li><code>wrist_undistort</code> records the fisheye undistortion setting; see <a href="#57">fisheye undistortion</a>.</li>
 </ul>
 <p><code>epochs</code> lets one dataset span several setups:</p>
 <ul>
-<li>Each epoch records <code>from_episode</code> / <code>to_episode</code> (half-open, matching <code>dataset_from_index</code> / <code>dataset_to_index</code>) and <code>recorded_at</code>; the open epoch has <code>to_episode</code> <code>null</code>.</li>
-<li>On <code>--resume</code> with the same setup no new epoch is added; after a gripper or sensor swap, the old epoch closes at the current episode count and a new one starts.</li>
-<li>A <code>--robot.type</code> mismatch counts as a different dataset: the original file is kept and a warning is logged. <code>bi_taccap_gripper</code> ↔ <code>xtac_umi_g1</code> (adding or removing the headset) is also a different dataset, and data recorded by earlier versions with the headset under <code>bi_taccap_gripper</code> cannot be resumed either. All of these need a new <code>--dataset.repo_id</code>.</li>
-<li>Older datasets (flat <code>units</code>) read as one open epoch, which only means "no evidence the hardware changed".</li>
+<li>Each epoch records <code>from_episode</code> / <code>to_episode</code> (half-open) and <code>recorded_at</code>; the open epoch has <code>to_episode</code> <code>null</code>.</li>
+<li>If a gripper or sensor is swapped before <code>--resume</code>, the old epoch closes and a new one starts.</li>
+<li>A <code>--robot.type</code> mismatch (including <code>bi_taccap_gripper</code> ↔ <code>xtac_umi_g1</code>) is a different dataset and needs a new <code>--dataset.repo_id</code>.</li>
 </ul>
-<p><strong>One dataset belongs to one station</strong>: on <code>--resume</code>, a <code>--robot.id</code> that differs from the recorded one is refused before any device connects (the error contains <code>refusing to resume it</code>). Resume on the original station or use a new <code>--dataset.repo_id</code>; older datasets with no recorded station are exempt.</p>
-<p>Derived tactile channels (depth / force / difference) can be rebuilt from the dataset alone: the reference image is each episode's first <code>rectify</code> frame, and all other parameters are fixed by the sensor model. A <code>meta/runtimes/</code> directory and per-sensor <code>runtime</code> key in older datasets are ignored.</p>
+<p><strong>One dataset belongs to one station</strong>: on <code>--resume</code>, a <code>--robot.id</code> that differs from the recorded one is refused (the error contains <code>refusing to resume it</code>).</p>
+<p>Derived tactile channels (depth / force / difference) can be rebuilt from the recorded <code>rectify</code> stream, using each episode's first frame as reference.</p>
 <h2 id="53">What each frame records<a class="headerlink" href="#53" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2680,8 +2677,8 @@
 <tr>
 <td><code>tactile_left</code> / <code>tactile_right</code></td>
 <td>Left and right visuotactile sensors</td>
-<td>recorded by default; <code>--robot.enable_tactile=false</code> is diagnostic only</td>
-<td>uint8, about <code>(400, 700, 3)</code>; size is derived automatically, do not hard-code it. The portrait image is rotated 90° clockwise to landscape, the same orientation as the Backpack Kit (from 0.1.6; earlier recordings are mirrored, see <a href="../versions/#whats-new-016">the release notes</a>)</td>
+<td>recorded by default</td>
+<td>uint8, about <code>(400, 700, 3)</code>, do not hard-code the size; landscape, same orientation as the Backpack Kit (from 0.1.6, see <a href="../versions/#whats-new-016">the release notes</a>)</td>
 </tr>
 <tr>
 <td><code>wrist_cam</code></td>
@@ -2727,39 +2724,33 @@
 </tr>
 </tbody>
 </table>
-<p>The 6-D rotation stores the first two columns of the rotation matrix R (world ← body), taken by column; the same applies to <code>tcp.*</code> and <code>head.*</code>:</p>
+<p>The 6-D rotation is the first two columns of the rotation matrix R (world ← body), for both <code>tcp.*</code> and <code>head.*</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>R = ⎡ r1  r4  · ⎤     column 1 (r1,r2,r3) = direction of the body X axis in the world frame
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    ⎢ r2  r5  · ⎥     column 2 (r4,r5,r6) = direction of the body Y axis in the world frame
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    ⎣ r3  r6  · ⎦     column 3 = cross product of the first two; recompute it yourself
 </span></code></pre></div>
-<p><code>observation.state</code> dimensions: 10 for a single gripper, 20 for bimanual; the headset adds 9 to each (19 / 29); <code>--robot.enable_imu=true</code> (applies to both sides of a bimanual setup, keys prefixed <code>left_</code> / <code>right_</code>) adds 9 for a single gripper and 18 for bimanual (19 / 38 without the headset).</p>
+<p><code>observation.state</code> dimensions: 10 for a single gripper, 20 for bimanual; the headset adds 9 to each (19 / 29); the IMU adds 9 for a single gripper and 18 for bimanual (19 / 38 without the headset).</p>
 <div class="admonition warning">
 <p class="admonition-title">Do not record with <code>--robot.enable_tactile=false</code></p>
-<p>The switch exists only to bisect USB bandwidth problems, see <a href="../troubleshooting/#usb-bandwidth">a camera that will not open</a>; with it off there are no tactile keys. To record one stream fewer, use <code>--robot.enable_wrist_camera=false</code> or <code>--robot.enable_tracker=false</code>.</p>
+<p>It is only for diagnosing USB bandwidth, see <a href="../troubleshooting/#usb-bandwidth">a camera that will not open</a>. To record one stream fewer, use <code>--robot.enable_wrist_camera=false</code> or <code>--robot.enable_tracker=false</code>.</p>
 </div>
 <p><strong>Tactile display vs. recording</strong>:</p>
 <ul>
-<li>On disk (<code>--robot.tactile_output_types</code>) and on screen (<code>--robot.tactile_display_output_types</code>) both default to <code>rectify</code> (the raw image, no baseline subtraction), read once per frame, so Rerun shows exactly what is recorded.</li>
-<li>Setting display to another type adds a display-only stream, keyed like <code>tactile_left_difference</code> and not in <code>observation_features</code>.</li>
-<li><code>difference</code> is an enhanced difference image against the baseline captured at init; enable it with <code>--robot.tactile_display_output_types='["difference"]'</code>:<ul>
-<li>Force on the gel at connect time is subtracted for the whole session, so keep all four fingertips unloaded at connect.</li>
-<li>Do not set <code>--robot.tactile_output_types</code> to <code>difference</code>.</li>
-<li><code>--robot.tactile_diff_gain</code> only applies when <code>difference</code> is requested; the factory value of 1.5 is noisy on this gel and clips.</li>
-</ul>
-</li>
+<li>Recording and display both default to <code>rectify</code> (the raw image), so Rerun shows exactly what is recorded.</li>
+<li><code>--robot.tactile_display_output_types='["difference"]'</code> adds a display-only difference image (keyed like <code>tactile_left_difference</code>): keep all four fingertips unloaded at connect, or that force is subtracted for the whole session.</li>
+<li>Do not set <code>--robot.tactile_output_types</code> to <code>difference</code>; the <code>--robot.tactile_diff_gain</code> factory value of 1.5 is noisy and clips.</li>
 </ul>
 <h2 id="54">Streaming encoding<a class="headerlink" href="#54" title="锚点链接">¶</a></h2>
 <p>Video is encoded live during collection (<code>--dataset.streaming_encoding=true</code>, the default), so there is almost no wait at episode end.</p>
 <ul>
-<li>One encoder thread per camera, fed through a bounded queue (<code>--dataset.encoder_queue_maxsize</code>, about one second of frames); when full it waits up to 0.1s, then drops the current frame and warns <code>Encoder queue full … dropped N frame(s)</code> without blocking collection.</li>
-<li>Saving is transactional: a failed save or Ctrl+C rolls back to the last episode, and <code>--resume</code> works directly.</li>
-<li><code>--dataset.vcodec=auto</code> prefers NVIDIA GPU H.264 hardware encoding; cap threads per encoder with <code>--dataset.encoder_threads=2</code> if needed.</li>
-<li>Encoders warm up automatically before each episode and do not consume the first frame's time budget.</li>
+<li>When the encoder queue (<code>--dataset.encoder_queue_maxsize</code>) stays full for 0.1s, a frame is dropped with the warning <code>Encoder queue full … dropped N frame(s)</code>.</li>
+<li>A failed save or Ctrl+C rolls back to the last episode; <code>--resume</code> works directly.</li>
+<li><code>--dataset.vcodec=auto</code> prefers NVIDIA hardware encoding; <code>--dataset.encoder_threads=2</code> caps threads per encoder.</li>
 </ul>
 <h3 id="no-gpu">Recording on a collection PC with no NVIDIA GPU<a class="headerlink" href="#no-gpu" title="锚点链接">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Temporary workaround only</p>
-<p>A CPU-only server, a VM or a laptop with no NVIDIA card is below the <a href="../install/#host-spec">collection PC minimum</a>. It can record as below, but saves are slow and frames drop more easily; use a compliant collection PC for real collection. Upgrade to v0.1.0 first.</p>
+<p>A machine with no NVIDIA card is below the <a href="../install/#host-spec">collection PC minimum</a>. It can record as below, but saves are slow and frames drop more easily; use a compliant collection PC for real collection. <code>xense-taccap-lerobot</code> must be v0.1.0 or later.</p>
 </div>
 <p>Turn streaming encoding off:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>lerobot-record<span class="w"> </span><span class="se">\</span>
@@ -2767,8 +2758,8 @@
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>--dataset.streaming_encoding<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
 <ul>
-<li><code>--dataset.vcodec=auto</code> probes by actually encoding and falls back to <code>libsvtav1</code> (AV1 on the CPU) with no NVIDIA driver; offline re-encoding chooses the same way (<code>h264_nvenc</code> with NVIDIA). You can also pass <code>--dataset.vcodec=libsvtav1</code> explicitly.</li>
-<li><code>libsvtav1</code> competes with capture for the CPU within a 33.3ms budget at 30fps, causing <code>[slow_frame] ... overrun=</code>. With streaming off, frames are batch-encoded at <code>save_episode()</code>: a slow save only means waiting, whereas dropped frames cannot be recovered. Ignore the suggestion to turn streaming encoding back on.</li>
+<li>Without an NVIDIA driver, <code>--dataset.vcodec=auto</code> falls back to <code>libsvtav1</code> (CPU encoding); you can also pass <code>--dataset.vcodec=libsvtav1</code> explicitly.</li>
+<li>Streaming encoding competes with capture for the CPU, causing <code>[slow_frame] ... overrun=</code>; with it off, frames are batch-encoded at <code>save_episode()</code>. Ignore the suggestion to turn streaming encoding back on.</li>
 </ul>
 <p>To keep streaming encoding on a many-core server, tune these:</p>
 <table>
@@ -2783,17 +2774,17 @@
 <tr>
 <td><code>--dataset.encoder_threads</code></td>
 <td>auto</td>
-<td><code>libsvtav1</code> takes cores that capture needs; <code>2</code> per encoder is a safe cap</td>
+<td>Set <code>2</code> per encoder so capture keeps its cores</td>
 </tr>
 <tr>
 <td><code>--dataset.encoder_queue_maxsize</code></td>
 <td><code>30</code></td>
-<td>About 1s of buffer at 30fps; throttles here when encoding falls behind, so memory stops growing</td>
+<td>About 1s of buffer; caps memory growth</td>
 </tr>
 </tbody>
 </table>
 <h2 id="practice">Collection standards<a class="headerlink" href="#practice" title="锚点链接">¶</a></h2>
-<p>Record 5–10 episodes first, verify with <a href="../dataset/#62"><code>lerobot-check-dataset</code></a> and replay a few, then scale up. One complete demonstration per episode, at a consistent pace for the same task.</p>
+<p>Record 5–10 episodes first, verify with <a href="../dataset/#62"><code>lerobot-check-dataset</code></a> and replay a few, then scale up. One complete demonstration per episode.</p>
 <table>
 <thead>
 <tr>
@@ -2819,7 +2810,7 @@
 <tr>
 <td>Tactile signal</td>
 <td>Real contact and deformation</td>
-<td>Empty grasp, no signal in the tactile image (little value)</td>
+<td>Empty grasp, no signal in the tactile image</td>
 <td>Confirm contact in the Rerun tactile view</td>
 </tr>
 <tr>
@@ -2832,7 +2823,7 @@
 <td>Coordinate consistency</td>
 <td>Same origin as other episodes</td>
 <td>XTac UMI XR restarted mid-collection, pose jumps between episodes</td>
-<td>Never restart XTac UMI XR during collection; data after a restart is a new dataset (<a href="../../common/pico4/#pico-frame">why</a>)</td>
+<td>Do not restart XTac UMI XR; after a restart, start a new dataset (<a href="../../common/pico4/#pico-frame">why</a>)</td>
 </tr>
 <tr>
 <td>Gripper reading</td>
@@ -2855,22 +2846,22 @@
 </tbody>
 </table>
 <ul>
-<li><strong>Consistency and diversity</strong>: keep the task definition (<code>--dataset.single_task</code>), motion intent and coordinate origin consistent; vary the object's initial pose and position, the grasp point and the lighting moderately. One task/variant per dataset, see <a href="../dataset/#naming">Naming</a>.</li>
-<li><strong>Episode length</strong>: make <code>--dataset.episode_time_s</code> long enough but no longer, or idle frames pile up at the end.</li>
-<li><strong>Record</strong>: add one <a href="../dataset/#ledger">collection record</a> row per dataset.</li>
+<li>Keep the task definition, motion intent and coordinate origin consistent; vary object position, grasp point and lighting moderately. One task per dataset, see <a href="../dataset/#naming">Naming</a>.</li>
+<li>Keep <code>--dataset.episode_time_s</code> just long enough; longer adds idle frames at the end.</li>
+<li>Add one <a href="../dataset/#ledger">collection record</a> row per dataset.</li>
 </ul>
 <p>Before each recording run:</p>
 <ul>
-<li>[ ] <a href="#preview">Preview</a> done: <code>scan_grippers</code> output is normal; the tracker is charged, has a pose and a normal trajectory</li>
+<li>[ ] <a href="#preview">Preview</a> done: devices, pose and trajectory normal</li>
 <li>[ ] <code>gripper.pos</code> ≈ 0 when closed</li>
 <li>[ ] On a wired link, the collection PC's Wi-Fi is off (see <a href="../../common/pico4/#pico-network">network</a>)</li>
 <li>[ ] Tactile images show signal when grasping; wrist camera view unobstructed</li>
 <li>[ ] <code>single_task</code> matches this dataset</li>
 <li>[ ] Enough free disk space (see <a href="../dataset/#storage-planning">storage planning</a>)</li>
-<li>[ ] XTac UMI XR not restarted during collection; no dropped-frame warnings</li>
+<li>[ ] XTac UMI XR not restarted; no dropped-frame warnings</li>
 </ul>
 <h2 id="56">Optional: head camera<a class="headerlink" href="#56" title="锚点链接">¶</a></h2>
-<p>Records the headset's stereo frames and pose (the operator's first-person view) as <code>head_left</code> / <code>head_right</code> and <code>head.*</code> (see <a href="#53">what each frame records</a>); <code>head.*</code> also goes into the action. Bimanual uses <code>--robot.type=xtac_umi_g1</code>; a single gripper adds <code>--robot.enable_head_camera=true</code>. The parameters below apply to both.</p>
+<p>Records the headset's stereo frames and pose (<code>head_left</code> / <code>head_right</code>, <code>head.*</code>; see <a href="#53">what each frame records</a>). Bimanual uses <code>--robot.type=xtac_umi_g1</code>; a single gripper adds <code>--robot.enable_head_camera=true</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>lerobot-record<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>--robot.type<span class="o">=</span>xtac_umi_g1<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span>--robot.id<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
@@ -2881,44 +2872,39 @@
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span>--dataset.push_to_hub<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
 <ul>
-<li>Prerequisites: XenseVR PC Service ≥ v0.2.0 (older versions do not forward frames); the headset app is streaming and connected to the <a href="../host-setup/#35">PC Service</a>. Camera and tracker share one SDK connection; turning one off does not affect the other.</li>
-<li><code>left_</code> / <code>right_</code> are the headset's eyes, not the hands (only <code>{side}_wrist</code> and <code>{side}_tcp.*</code> are per hand); two single-gripper processes with the head camera on get the same stream.</li>
+<li>Requires XenseVR PC Service ≥ v0.2.0, with the headset app connected to the <a href="../host-setup/#35">PC Service</a> and streaming.</li>
+<li><code>head_left</code> / <code>head_right</code> are the headset's eyes, not the hands.</li>
 <li><code>--robot.head_camera_eyes=left</code> (or <code>right</code>) records one eye and halves the decode/encode load.</li>
-<li>Changing the resolution or eye selection produces a different dataset; episodes before and after cannot be mixed.</li>
-<li>Each frame compares both eyes' newest frames: matching sequence numbers mean the same exposure; otherwise timestamps must agree within <code>--robot.head_camera_pair_max_skew_ms</code> (default 20ms, vs. about 33ms per frame at 30fps). Exceeding it only logs a rate-limited warning with the measured skew; recording continues.</li>
-<li><code>head.*</code> is mapped into the <code>tcp.*</code> world frame with the tracker's Pico→world transform.</li>
+<li>After changing the resolution or eye selection, episodes before and after cannot be mixed.</li>
+<li>An eye-to-eye gap above <code>--robot.head_camera_pair_max_skew_ms</code> only warns; recording continues.</li>
+<li><code>head.*</code> is in the same world frame as <code>tcp.*</code>.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">The headset resolution must match <code>--robot.head_camera_width/_height</code></p>
-<p>Only <code>640x480</code> (default), <code>1024x768</code> and <code>1280x960</code> are accepted. XTac UMI XR outputs 640x480 per eye by default, matching the collection side, so no flags are needed.</p>
-<ul>
-<li>Any other value, or a first frame that does not match (checked at connect), is an error; nothing is resampled automatically.</li>
-<li>All three are 4:3, like the sensor (the PICO camera API's per-frame cap of 2328x1748 is also 4:3); 16:9 would only crop or stretch.</li>
-<li>For a higher resolution, contact <a href="../../common/reference/#support">technical support</a> to change it on the headset, and update both flags.</li>
-</ul>
+<p>Only <code>640x480</code> (default), <code>1024x768</code> and <code>1280x960</code> are accepted; a mismatch fails at connect. XTac UMI XR outputs 640x480 per eye by default, so no flags are needed. For a higher resolution, contact <a href="../../common/reference/#support">technical support</a> to change it on the headset, and update both flags.</p>
 </div>
 <p>If it will not connect, see <a href="../troubleshooting/#head-camera">Troubleshooting · Head camera</a>.</p>
 <h2 id="57">Optional: wrist camera fisheye undistortion<a class="headerlink" href="#57" title="锚点链接">¶</a></h2>
-<p>The wrist camera is a 190° fisheye and records raw frames by default. <code>--robot.wrist_undistort=true</code> rectifies frames with the gripper's intrinsics before writing; <code>--robot.wrist_undistort_balance</code> adjusts the field of view. Earlier versions support 640×480 only; SDK 0.5.0 with gripper firmware 1.3.1 supports separate calibration for 640×480 and 1920×1080. Calibrate 1080p before its first use.</p>
+<p>The wrist camera is a 190° fisheye and records raw frames by default. <code>--robot.wrist_undistort=true</code> rectifies frames with the gripper's intrinsics before writing; <code>--robot.wrist_undistort_balance</code> adjusts the field of view. From SDK 0.5.0 with gripper firmware 1.3.1, 640×480 and 1920×1080 are calibrated separately; calibrate 1080p before its first use.</p>
 <div class="admonition warning">
 <p class="admonition-title">Rectified and raw data cannot be told apart; use one setting per dataset</p>
-<p>Both produce <code>wrist_cam</code> with the same shape and dtype, so recording writes the setting into every unit of <a href="#robot-id"><code>meta/hardware.json</code></a> (<code>{"applied": false}</code> if not undistorted):</p>
+<p>Both have the same shape and dtype, so the setting is written to <a href="#robot-id"><code>meta/hardware.json</code></a> (<code>{"applied": false}</code> if not undistorted):</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">"wrist_undistort"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"applied"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"calibration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unit"</span><span class="p">,</span><span class="w"> </span><span class="nt">"balance"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
-<p><code>calibration</code> is <code>"unit"</code> (this gripper's calibration) or <code>"reference"</code> (SDK reference values); changing the setting mid-recording opens a new epoch.</p>
+<p><code>calibration</code> is <code>"unit"</code> (this gripper's calibration) or <code>"reference"</code> (SDK reference values).</p>
 </div>
 <h3 id="fisheye-fallback">What happens when the fisheye calibration cannot be read<a class="headerlink" href="#fisheye-fallback" title="锚点链接">¶</a></h3>
-<p>In these cases undistortion falls back to the SDK's built-in reference intrinsics, warns <code>Wrist undistortion is using the SDK's REFERENCE intrinsics ... Rectification will be approximate</code> and records <code>"calibration": "reference"</code> in the manifest:</p>
+<p>In these cases undistortion falls back to the SDK reference intrinsics and warns <code>Wrist undistortion is using the SDK's REFERENCE intrinsics ... Rectification will be approximate</code>:</p>
 <ul>
 <li>Never calibrated (<code>read_fisheye()</code> returns <code>None</code>).</li>
-<li>The firmware returns an all-zero record (1.1.1 and 1.2.2 both do): test with <code>is_usable_fisheye_cal()</code>, not <code>is None</code>, or the remap from <code>fx = fy = 0</code> outputs a pure black image without an error.</li>
+<li>The firmware returns an all-zero record (1.1.1 and 1.2.2): test with <code>is_usable_fisheye_cal()</code>, not <code>is None</code>.</li>
 <li>The firmware predates command set V2.0.</li>
 </ul>
-<p>In code, prefer <code>Calibration::resolve_fisheye_for(width, height)</code> (returns <code>(calibration, is_reference, reason)</code>) over <code>read_fisheye()</code>. From SDK 0.5.0 with firmware 1.3.1, intrinsics for 640×480 and 1920×1080 are stored separately and chosen by resolution; a gripper calibrated only at the other resolution raises an error instead of falling back, see <a href="../../sdk/#camera">SDK · Wrist camera and fisheye undistortion</a>.</p>
+<p>In code, prefer <code>Calibration::resolve_fisheye_for(width, height)</code> over <code>read_fisheye()</code>. A gripper calibrated only at the other resolution raises an error instead of falling back, see <a href="../../sdk/#camera">SDK · Wrist camera and fisheye undistortion</a>.</p>
 <ul>
-<li><strong>Reference values are for preview only</strong>: for measurement or visual calibration on rectified images, write and verify the calibration for the current resolution per the <a href="../../sdk/#camera">SDK fisheye calibration instructions</a>.</li>
-<li><strong>An off-center or slightly tilted rectified image does not mean bad calibration</strong>: undistortion centers on the principal point, not the image center (one unit: <code>cx = 359.1</code>, fingertip midpoint x = 360.1, about 1px apart). Do not change <code>cx</code>; forcing 320 makes it worse and adds tilt.</li>
-<li>How these parameters are stored in the exported file, and how to rebuild undistortion and cropping with OpenCV: <a href="../../product/faq/#calibration">FAQ · How undistortion parameters are stored in an xhe file</a>.</li>
+<li><strong>Reference values are for preview only</strong>: measurement or visual calibration needs the actual calibration at the current resolution, see the <a href="../../sdk/#camera">SDK fisheye calibration instructions</a>.</li>
+<li>A slightly off-center or tilted rectified image is normal (undistortion centers on the principal point); do not change <code>cx</code>.</li>
+<li>To undistort yourself with OpenCV, see <a href="../../product/faq/#calibration">FAQ · How undistortion parameters are stored in an xhe file</a>.</li>
 </ul>
 
 

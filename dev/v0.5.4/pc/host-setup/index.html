@@ -2009,11 +2009,10 @@
 
 
 <h1 id="主机配置">主机配置<a class="headerlink" href="#主机配置" title="锚点链接">¶</a></h1>
-<p>三项一次性主机配置、设备左右分配规则，以及 XenseVR PC Service 的启动。</p>
 <h2 id="first-use">首次使用必做<a class="headerlink" href="#first-use" title="锚点链接">¶</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">三项配置缺一不可，否则夹爪可能连不上</p>
-<p>新主机首次连接夹爪（主夹爪、从夹爪或仅用 SDK）前执行：</p>
+<p>新主机首次连接夹爪前执行：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>purge<span class="w"> </span>-y<span class="w"> </span>brltty<span class="w">                     </span><span class="c1"># 1. 卸载 brltty</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>dialout,video<span class="w"> </span><span class="s2">"</span><span class="nv">$USER</span><span class="s2">"</span><span class="w">       </span><span class="c1"># 2. 加入 dialout / video 组</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/udev/rules.d/99-taccap-ignore-modemmanager.rules<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
@@ -2022,37 +2021,36 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s">EOF</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload-rules<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger<span class="w">   </span><span class="c1"># 3. 屏蔽 ModemManager</span>
 </span></code></pre></div>
-<p>然后<strong>注销并重新登录</strong>（dialout 组重登后生效），重新插拔夹爪，按下文各节验证。</p>
+<p>然后<strong>注销并重新登录</strong>，重新插拔夹爪，按下文各节验证。</p>
 </div>
 <h2 id="brltty">卸载 brltty<a class="headerlink" href="#brltty" title="锚点链接">¶</a></h2>
-<p><code>brltty</code>（Ubuntu 默认的盲文显示器驱动）会占用 <code>1a86</code> USB 串口，导致夹爪串口打不开。udev 规则管不到它，只能卸载。</p>
-<p>验证：<code>dpkg -l brltty | grep ^ii</code> 没有输出。卸载后重新插拔夹爪。</p>
+<p>Ubuntu 默认的盲文驱动 <code>brltty</code> 会占用夹爪串口，只能卸载。验证：<code>dpkg -l brltty | grep ^ii</code> 无输出。</p>
 <h2 id="31">串口权限（dialout）<a class="headerlink" href="#31" title="锚点链接">¶</a></h2>
-<p>夹爪 MCU 枚举为 <code>/dev/ttyACM*</code>，属 <code>dialout</code> 组。不在该组时 SDK 能列出夹爪但打不开串口，<code>scan_grippers()</code> 报 <code>role=Unknown</code>、<code>firmware_sn</code> 为空：</p>
+<p>夹爪串口 <code>/dev/ttyACM*</code> 属 <code>dialout</code> 组。不在该组时 <code>scan_grippers()</code> 报 <code>role=Unknown</code>、<code>firmware_sn</code> 为空：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>RuntimeError: No leader gripper discovered for the left side.
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a># 底层实为: IoError: SerialBus: open(/dev/serial/by-id/...): Permission denied
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">改组后必须重新登录</p>
-<p>当前终端仍是旧权限。注销重登（或执行 <code>newgrp dialout</code>）并重新插拔夹爪后再验证。</p>
+<p>注销重登（或执行 <code>newgrp dialout</code>）并重新插拔夹爪后再验证。</p>
 </div>
-<p>验证：运行<a href="../quickstart/#self-check">自检命令</a>，<code>role</code> 为 <code>Leader</code>/<code>Follower</code>、<code>firmware_sn</code> 非空。修复权限后 <code>firmware_sn</code> 仍为空时，不能据此推断固件版本，见<a href="../troubleshooting/">故障排查</a>。</p>
+<p>验证：运行<a href="../quickstart/#self-check">自检命令</a>，<code>role</code> 为 <code>Leader</code>/<code>Follower</code>、<code>firmware_sn</code> 非空。仍为空时见<a href="../troubleshooting/">故障排查</a>。</p>
 <h2 id="32">关闭 ModemManager 抢占（udev）<a class="headerlink" href="#32" title="锚点链接">¶</a></h2>
-<p>夹爪 MCU 是 CH343 USB 串口（<code>1a86:55d2</code>，CDC-ACM）。每次热插拔，ModemManager（Ubuntu/GNOME 默认的蜂窝调制解调器服务）会探测新端口并占用几秒，导致连接失败：</p>
+<p>每次热插拔，ModemManager 会占用夹爪串口几秒，导致连接失败：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>IoError: SerialBus: open(/dev/serial/by-id/usb-1a86_USB_Dual_Serial_..-if02): Device or resource busy
 </span></code></pre></div>
 <ul>
-<li><strong>症状</strong>：首次启动正常，换口后立即重启报 busy。与触觉、相机或带宽无关。</li>
+<li><strong>症状</strong>：首次启动正常，换口后立即重启报 busy。</li>
 <li><strong>临时办法</strong>：插好后等约 3 秒再启动。</li>
-<li><strong>永久修复</strong>：<a href="#first-use">上文</a>的 udev 规则，不影响真正的调制解调器。<a href="../install/#docker">Docker 交付镜像</a>的 <code>install_customer.sh</code> 已安装该规则。</li>
-<li><strong>还原</strong>：删除规则文件并重载。无蜂窝模块的专用主机也可 <code>sudo systemctl disable --now ModemManager</code>。</li>
+<li><strong>永久修复</strong>：<a href="#first-use">上文</a>的 udev 规则（<a href="../install/#docker">Docker 交付镜像</a>的 <code>install_customer.sh</code> 已安装）。</li>
+<li><strong>还原</strong>：删除规则文件并重载。无蜂窝模块的主机也可 <code>sudo systemctl disable --now ModemManager</code>。</li>
 </ul>
 <p>验证：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>udevadm<span class="w"> </span>info<span class="w"> </span>-q<span class="w"> </span>property<span class="w"> </span>-n<span class="w"> </span>/dev/ttyACM0<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>ID_MM_DEVICE_IGNORE<span class="w">   </span><span class="c1"># -&gt; ID_MM_DEVICE_IGNORE=1</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>mmcli<span class="w"> </span>-L<span class="w">                                                               </span><span class="c1"># 夹爪不再被列出</span>
 </span></code></pre></div>
 <h2 id="33">设备自动发现与"单左双右"<a class="headerlink" href="#33" title="锚点链接">¶</a></h2>
-<p>所有设备按序列号和 USB 拓扑自动分到 <code>left</code>/<code>right</code>，无需手写序列号。</p>
+<p>设备按序列号和 USB 拓扑自动分到 <code>left</code>/<code>right</code>。</p>
 <table>
 <thead>
 <tr>
@@ -2079,35 +2077,34 @@
 </tr>
 </tbody>
 </table>
-<p><code>&lt;seq&gt;</code> 为 4 位，末位奇数 → 左，偶数 → 右，适用于夹爪、腕相机及同一夹爪上的两枚指尖触觉。<code>m</code> → 主夹爪，<code>s</code> → 从夹爪。</p>
+<p><code>&lt;seq&gt;</code> 末位奇数 → 左，偶数 → 右；<code>m</code> → 主夹爪，<code>s</code> → 从夹爪。</p>
 <ul>
-<li><strong>触觉</strong>：映射到 <code>{side}_tactile_{left,right}</code>。同一夹爪 USB hub 上的两枚 GSPS 归该夹爪，侧别取夹爪固件 SN（<code>scan_grippers()</code> 输出中的 side），而非 CH343 的 <code>mcu_serial</code>。</li>
-<li><strong>追踪器</strong>：SN 形如 <code>PC2310MLL3200496G</code>，按末尾 <code>G</code> 前的数字单左双右，此例 <code>6</code> 为右侧。头显上不显示 SN，见<a href="../../common/pico4/#pico-tracker-sn">读取追踪器 SN</a>。</li>
-<li><strong>报错</strong>：序列号不合规、每侧数量不对、两枚指尖触觉同侧、两只夹爪争用同一触觉侧别、触觉 hub 找不到夹爪，均直接报错并指明 hub/序列号。先报重复再报缺失；某侧为空时先查多出一台的另一侧。</li>
+<li><strong>触觉</strong>：映射到 <code>{side}_tactile_{left,right}</code>，归属同一 USB hub 上的夹爪，侧别随该夹爪。</li>
+<li><strong>追踪器</strong>：按末尾 <code>G</code> 前的数字单左双右，如 <code>PC2310MLL3200496G</code> 为右侧。<a href="../../common/pico4/#pico-tracker-sn">读取追踪器 SN</a>。</li>
+<li><strong>报错</strong>：序列号不合规、每侧数量不对或触觉归属冲突时直接报错并指明 hub/序列号。某侧为空时先查另一侧是否多出一台。</li>
 </ul>
 <h3 id="usb-budget">USB 带宽预算<a class="headerlink" href="#usb-budget" title="锚点链接">¶</a></h3>
-<p>相机打不开先查带宽。每个 UVC 相机独占一份等时带宽：一条 USB 2.0 总线 480 Mbit/s，约 384 Mbit/s 可用于等时传输。双夹爪共六个相机（四路触觉 + 两路腕相机），另有笔记本自带摄像头。</p>
+<p>相机打不开先查带宽。双夹爪共六个 USB 2.0 相机（四路触觉 + 两路腕相机），每条 USB 2.0 总线约 384 Mbit/s 可用。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lsusb<span class="w"> </span>-t
 </span></code></pre></div>
 <ul>
-<li><strong>数相机</strong>：每个 <code>480M</code> 的 <code>root_hub</code> 是一份预算。两条总线各挂三个较宽裕；六个挤一条需实测。</li>
-<li><strong>USB 3 口</strong>：触觉和腕相机都是 USB 2.0 设备，插蓝色 USB 3 口仍走该控制器的 USB 2.0 总线。分流需要另一个主控制器（Thunderbolt / USB4 扩展坞自带，普通 hub 没有）。</li>
-<li><strong>报错</strong>：内核日志出现 <code>Not enough bandwidth for altsetting N</code>，判定见<a href="../troubleshooting/#usb-bandwidth">故障排查 · USB 带宽不够</a>。</li>
+<li><strong>分配</strong>：每个 <code>480M</code> 的 <code>root_hub</code> 是一条总线。两条各挂三个较宽裕；六个挤一条需实测。</li>
+<li><strong>USB 3 口</strong>：不增加带宽。分流需另一个主控制器（如 Thunderbolt / USB4 扩展坞，普通 hub 不行）。</li>
+<li><strong>报错</strong>：内核日志 <code>Not enough bandwidth for altsetting N</code>，见<a href="../troubleshooting/#usb-bandwidth">故障排查 · USB 带宽不够</a>。</li>
 </ul>
 <h2 id="35">启动 XenseVR PC Service<a class="headerlink" href="#35" title="锚点链接">¶</a></h2>
-<p>采集程序从 XenseVR PC Service（RoboticsService）守护进程读取追踪器位姿。头显与追踪器配置见 <a href="../../common/pico4/">Pico4 头显与追踪器</a>。</p>
+<p>采集程序从 XenseVR PC Service 读取追踪器位姿，每次采集前启动。头显配置见 <a href="../../common/pico4/">Pico4 头显与追踪器</a>。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>/opt/apps/roboticsservice/runService.sh
 </span></code></pre></div>
 <ul>
-<li><strong>Docker</strong>：<a href="../install/#docker">交付镜像</a>启动时自动拉起服务，不用追踪器时设 <code>START_XENSEVR_SERVICE=0</code> 关闭。</li>
-<li><strong>命名</strong>：头显应用为 <strong>XTac UMI XR</strong>，电脑端服务为 <strong>XenseVR PC Service</strong>。安装包 <code>XenseVR-PC-Service_&lt;版本&gt;_amd64.deb</code> 装到 <code>/opt/apps/roboticsservice/</code>，Python 包为 <code>xensevr_pc_service_sdk</code>。</li>
-<li><strong>单实例</strong>：重复启动会失败或冲突。</li>
-<li><strong>数据</strong>：数采使用服务提供的 Tracker 位姿（以 <code>sn</code> 区分）和头部位姿（配合<a href="../recording/#56">头显双目画面</a>）。</li>
-<li><strong>头显画面</strong>：与追踪器共用同一连接，服务未启动时两者都没有。头显画面需服务 ≥ v0.2.0（见<a href="../versions/#required">版本基线</a>），仅用追踪器不限版本。</li>
-<li><strong>演示程序</strong>：服务目录附带的 <code>ConsoleDemo</code> / <code>RobotDemoQt</code> 可确认头显已发现、追踪数据正常（需与服务相同的运行环境）。</li>
+<li><strong>Docker</strong>：<a href="../install/#docker">交付镜像</a>自动启动服务；不用追踪器时设 <code>START_XENSEVR_SERVICE=0</code>。</li>
+<li><strong>安装</strong>：<code>XenseVR-PC-Service_&lt;版本&gt;_amd64.deb</code> 装到 <code>/opt/apps/roboticsservice/</code>。</li>
+<li><strong>单实例</strong>：只运行一个。</li>
+<li><strong><a href="../recording/#56">头显画面</a></strong>：与追踪器共用此服务，需服务 ≥ v0.2.0（见<a href="../versions/#required">版本基线</a>）。</li>
+<li><strong>排查</strong>：服务目录中的 <code>ConsoleDemo</code> / <code>RobotDemoQt</code> 可确认头显与追踪数据正常。</li>
 </ul>
 <h2 id="36">上电顺序<a class="headerlink" href="#36" title="锚点链接">¶</a></h2>
-<p>按<a href="../quickstart/#power-on">一页速通 · 上电与连接</a>执行；双夹爪插线前先看 <a href="#usb-budget">USB 带宽预算</a>。</p>
+<p>按<a href="../quickstart/#power-on">一页速通 · 上电与连接</a>执行；双夹爪先看 <a href="#usb-budget">USB 带宽预算</a>。</p>
 
 
 

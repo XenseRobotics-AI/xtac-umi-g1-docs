@@ -2030,13 +2030,9 @@
 <h2 id="unbox">Unboxing checks<a class="headerlink" href="#unbox" title="锚点链接">¶</a></h2>
 <p>Box contents are listed in <a href="../../product/editions/">Product line and configuration comparison</a>. Before cabling, check:</p>
 <ol>
-<li><strong>Leader grippers (XTac UMI G1)</strong><ul>
-<li>One left, one right: an odd last serial digit means left, even means right; see <a href="../../common/gripper/#sn">Serial numbers and side identification</a>.</li>
-<li>Type-C locking connectors are undamaged and the gripper ports are clear.</li>
-</ul>
-</li>
-<li><strong>Backpack body label</strong>: shows the SN, hotspot name and password, and device name, needed to identify the unit and get online. Do not remove it; see <a href="../network/#label">Identifying the unit: by its label, not by IP</a>.</li>
-<li><strong>Headset</strong>: set up per <a href="../../common/pico4/">Pico4 headset and tracker setup</a>: developer mode on, screen timeout and sleep set to "Never", both trackers paired, XTac UMI XR installed.</li>
+<li><strong>Leader grippers</strong>: one left, one right (odd last serial digit = left, even = right; see <a href="../../common/gripper/#sn">Serial numbers and side identification</a>); Type-C locking connectors undamaged and ports clear.</li>
+<li><strong>Backpack body label</strong>: shows the SN, hotspot name and password, and device name. Do not remove it; see <a href="../network/#label">Identifying the unit: by its label, not by IP</a>.</li>
+<li><strong>Headset</strong>: set up per <a href="../../common/pico4/">Pico4 headset and tracker setup</a>.</li>
 </ol>
 <h2 id="ports">The backpack's ports<a class="headerlink" href="#ports" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/product/backpack-ports-drawing.webp" data-desc-position="bottom"><img alt="Backpack connector locations" src="../../../assets/product/backpack-ports-drawing.webp" width="900"></a></p>
@@ -2107,27 +2103,20 @@
 </tbody>
 </table>
 <h3 id="belt">Waist belt<a class="headerlink" href="#belt" title="锚点链接">¶</a></h3>
-<p>The belt holds the backpack and the power bank.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/product/backpack-belt-drawing.webp" data-desc-position="bottom"><img alt="Waist belt structure" src="../../../assets/product/backpack-belt-drawing.webp" width="720"></a></p>
-<ul>
-<li>Check everything is secure before putting it on.</li>
-<li>Leave cable slack so movement does not pull on a connector.</li>
-<li>Do not cover the vents.</li>
-</ul>
+<p>The belt holds the backpack and the power bank. Leave cable slack and do not cover the vents.</p>
 <h2 id="order">Connection and disconnection order<a class="headerlink" href="#order" title="锚点链接">¶</a></h2>
-<p>The order is fixed: grippers → headset → power up the backpack.</p>
 <ol>
-<li><strong>Grippers</strong>: plug the screw end of the Type-C locking cable into the gripper and tighten it; plug the other end into UMI-L (left) or UMI-R (right). The cable also powers the gripper.</li>
-<li><strong>Headset</strong>: connect the headset cable (Pico → Pack) to the backpack's PICO port.</li>
-<li><strong>Power up</strong>: connect the adapter or power bank to the DC port. A solid green gripper LED means standby (LED patterns: <a href="../gripper/#buttons-leds">Gripper buttons, LEDs and voice</a>); then plug the tablet into a <code>HOST</code> port to open the console, see <a href="../network/#tablet">Recommended: the tablet over USB</a>.</li>
+<li><strong>Grippers</strong>: plug the screw end of the Type-C locking cable into the gripper and tighten it; plug the other end into <code>UMI-L</code> (left) or <code>UMI-R</code> (right).</li>
+<li><strong>Headset</strong>: connect the headset cable (Pico → Pack) to the backpack's <code>PICO</code> port.</li>
+<li><strong>Power up</strong>: connect the adapter or power bank to the DC port. A solid green gripper LED means standby (see <a href="../gripper/#buttons-leds">Gripper buttons, LEDs and voice</a>); then join the backpack hotspot to open the console. If the hotspot is unavailable, see <a href="../network/#tablet">Tablet over USB</a>.</li>
 </ol>
-<p>Disconnect in reverse: stop recording, unplug the backpack end, then loosen the screws and unplug the gripper end. Take anti-static precautions when plugging cables or switching power.</p>
+<p>Disconnect in reverse: stop recording, unplug the backpack end, then the gripper end. Take anti-static precautions.</p>
 <div class="admonition warning">
 <p class="admonition-title">Tighten the gripper end before connecting the backpack end</p>
-<p>Loose screws let the cable work free and the gripper drops out (the log repeats <code>mcu ... disconnected / reconnected</code>); the recording is lost.</p>
+<p>Loose screws make the gripper drop out (the log repeats <code>mcu ... disconnected / reconnected</code>); the recording is lost.</p>
 </div>
 <h2 id="power">Choosing the power source<a class="headerlink" href="#power" title="锚点链接">¶</a></h2>
-<p>The two options differ only in the backpack's power source:</p>
 <table>
 <thead>
 <tr>
@@ -2154,7 +2143,7 @@
 </tr>
 </tbody>
 </table>
-<p>The backpack cannot fully cover the headset's draw, so the headset battery still drains at a net of about 1–2W and shuts down when empty. Charge the headset fully before starting and watch its battery icon on long sessions (set it to always show under <a href="../../common/pico4/#pico-system">power policy</a>).</p>
+<p>The backpack cannot fully cover the headset's draw, so the headset battery still drains at a net of about 1–2W. Charge the headset fully before starting and watch its battery icon (see <a href="../../common/pico4/#pico-system">power policy</a>).</p>
 <h3 id="adapter">Adapter power<a class="headerlink" href="#adapter" title="锚点链接">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/product/backpack-wiring-adapter-en.webp" data-desc-position="bottom"><img alt="Adapter wiring: left and right grippers to the sides of the backpack, the headset's Type-C to the PICO port, the adapter to the DC port" src="../../../assets/product/backpack-wiring-adapter-en.webp"></a></p>
 <p>Plug the 12V 3A adapter into the backpack's <code>DC</code> port, then into the mains.</p>
@@ -2166,11 +2155,11 @@
 <p>Some power banks cut an existing output when a second device is plugged in, and the backpack loses power.</p>
 </div>
 <h2 id="pico-link">Connecting the headset to the backpack<a class="headerlink" href="#pico-link" title="锚点链接">¶</a></h2>
-<ol>
-<li><strong>Connect</strong>: the headset connects to the backpack by cable only. Open XTac UMI XR and it connects automatically (connection "XTac" by default, address <code>192.168.100.1</code>).</li>
-<li><strong>Status icons</strong>: when tracking accuracy degrades or the backpack link drops, XR and the console's Live monitoring page both show an icon; the fold button is at the top right of XR, see <a href="../../common/pico4/#pico-toolkit-ui">The app's screen</a>.</li>
-<li><strong>Get in position</strong>: each recording start resets the <a href="../../common/pico4/#pico-frame">world frame</a> from the current frame, so face the working direction when you start.</li>
-</ol>
+<ul>
+<li>The headset connects by cable only; open XTac UMI XR and it connects automatically ("XTac", <code>192.168.100.1</code>).</li>
+<li>When tracking accuracy degrades or the link drops, XR and the console's Live monitoring page show an icon; see <a href="../../common/pico4/#pico-toolkit-ui">The app's screen</a>.</li>
+<li>Face the working direction when you start recording; the headset resets the <a href="../../common/pico4/#pico-frame">world frame</a> at that moment.</li>
+</ul>
 <div class="admonition danger">
 <p class="admonition-title">Leave the headset cable alone while recording</p>
 <p>Any looseness stops and fails the current recording; see <a href="../monitor-record/#pico-disconnect">Headset disconnects while recording</a>.</p>
@@ -2178,9 +2167,9 @@
 <h2 id="verify">Checks after powering up<a class="headerlink" href="#verify" title="锚点链接">¶</a></h2>
 <p>Once the console is open, check the following; if any is wrong, check the cabling:</p>
 <ol>
-<li><strong>Camera count</strong>: the "Cameras" counter at the top right shows online / total; "Dual gripper" mode should read 6 / 6. One missing usually means a gripper cable is not tightened or not fully seated.</li>
-<li><strong>Gripper LEDs</strong>: normally solid green. Rapid red flash: gripper self-check failed. Solid red: the backpack detected the gripper dropping out.</li>
-<li><strong>Capture mode</strong>: the project's <a href="../system/#capture-mode">capture mode</a> matches the wiring ("Dual gripper", "Dual gripper + stereo headset" or "Dual gripper + headset right eye"; shown on the System page). With the headset connected, the pose view on the Live monitoring page should follow your hand; see <a href="../monitor-record/#checks">Camera and pose checks</a>.</li>
+<li><strong>Camera count</strong>: the "Cameras" counter should read 6 / 6 in "Dual gripper" mode. One missing usually means a gripper cable is not tightened or not fully seated.</li>
+<li><strong>Gripper LEDs</strong>: solid green is normal; rapid red flash means self-check failed; solid red means the gripper dropped out.</li>
+<li><strong>Capture mode</strong>: the project's <a href="../system/#capture-mode">capture mode</a> matches the wiring. With the headset connected, the pose view should follow your hand; see <a href="../monitor-record/#checks">Camera and pose checks</a>.</li>
 </ol>
 <p>If nothing happens at power-up or the headset keeps dropping out, try another cable and port first; otherwise see <a href="../troubleshooting/#power">Troubleshooting</a>.</p>
 

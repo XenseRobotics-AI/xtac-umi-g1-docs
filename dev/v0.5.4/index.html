@@ -1903,7 +1903,7 @@
 <p><strong>8 路画面</strong> 4 视触觉 + 2 腕部鱼眼 + 2 头显</p>
 <p><strong>3 组 6DoF 位姿</strong> 左右夹爪 + 头部</p>
 <p><strong>5ms 同步</strong> 定位精度 &lt; 3mm</p>
-<p><strong>MCAP · LeRobot v3</strong> 原始与训练格式</p>
+<p><strong>MCAP · LeRobotDataset v3</strong> 原始与训练格式</p>
 </div>
 <h2 id="highlights">产品亮点<a class="headerlink" href="#highlights" title="锚点链接">¶</a></h2>
 <div class="tc-feature">
@@ -1914,16 +1914,16 @@
 </figure>
 <div class="tc-feature__text">
 <ul>
-<li><strong>视触融合</strong>：指尖三色光视触觉，记录接触位置、夹取稳定性与物体滑移趋势</li>
-<li><strong>贴近人手</strong>：穿戴式主夹爪，胜任抓取、插拔与薄片夹取</li>
+<li><strong>视触融合</strong>：记录接触位置、夹取稳定性与滑移趋势</li>
+<li><strong>贴近人手</strong>：胜任抓取、插拔与薄片夹取</li>
 <li><strong>精确同步</strong>：多设备时间同步 5ms，空间定位 &lt; 3mm</li>
-<li><strong>开放格式</strong>：输出 LeRobot / MCAP 格式，兼容主流数据生态</li>
+<li><strong>开放格式</strong>：LeRobot / MCAP，兼容主流数据生态</li>
 </ul>
 <p><a class="md-button md-button--primary" href="product/g1/#highlights">了解产品亮点</a></p>
 </div>
 </div>
 <h2 id="两种配置按场景选择">两种配置，按场景选择<a class="headerlink" href="#两种配置按场景选择" title="锚点链接">¶</a></h2>
-<p>两种配置使用同一套夹爪与头显，数据定义一致。PC 版采集软件与夹爪 SDK 以 Apache-2.0 开源，见 <a href="pc/#repos">PC 版开源仓库</a>。</p>
+<p>两种配置硬件相同、数据一致。PC 版以 Apache-2.0 开源，见 <a href="pc/#repos">PC 版开源仓库</a>。</p>
 <div class="grid cards xu-cards">
 <ul>
 <li>
@@ -1932,7 +1932,7 @@
 <p><strong class="xu-card__title">XTac UMI 数采背包</strong></p>
 <hr>
 <ul>
-<li>背包完成全部采集计算，无需电脑</li>
+<li>无需电脑</li>
 <li>平板浏览器作控制台，夹爪按键启停录制</li>
 <li>单人背负，适合现场与长时间采集</li>
 <li>一键上传 ModelScope，支持 MCAP 与 LeRobotDataset v3</li>
@@ -1949,7 +1949,7 @@
 <ul>
 <li>夹爪与头显直连您的工作站</li>
 <li>基于开源 LeRobot，录制直接生成 LeRobotDataset</li>
-<li>采集软件与夹爪 SDK 开源，可二次开发</li>
+<li>采集软件与夹爪 SDK 开源</li>
 <li>支持从夹爪，在机器人上执行与回放动作</li>
 </ul>
 <p class="xu-card__fit">适用于自建训练流程的科研与算法团队</p>
@@ -1981,7 +1981,7 @@
 <ul>
 <li><strong>150+ 个任务</strong>：办公、家庭、工作台三类场景，共 20 个任务族</li>
 <li><strong>75,000+ 条人类示范</strong>：共 1,400+ 小时、1.5 亿+ 帧</li>
-<li><strong>双手视触觉</strong>：每帧含四路触觉、两路腕部画面与夹爪位姿；部分任务含头显画面与头部位姿</li>
+<li><strong>双手视触觉</strong>：四路触觉、两路腕部画面与夹爪位姿；部分任务含头显画面与头部位姿</li>
 </ul>
 <p>下载需在 Hugging Face 提交访问申请（自动通过）；13 个<a href="https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7">样例</a>免申请，可先预览。</p>
 <p><a class="md-button md-button--primary" href="https://huggingface.co/datasets/TacVerse/TacVerse">Hugging Face</a>

@@ -1970,9 +1970,9 @@
 
 
 <h1 id="coordinate-frames">Coordinate frames<a class="headerlink" href="#coordinate-frames" title="锚点链接">¶</a></h1>
-<p>Both kits take their poses from the same Pico4U headset and trackers, so the frame definition is identical; only the pose view is split into tabs.</p>
+<p>Both kits take their poses from the same Pico4 Ultra headset and trackers, so the frame definition is identical.</p>
 <h2 id="world">The world frame<a class="headerlink" href="#world" title="锚点链接">¶</a></h2>
-<p>The world frame is established by the headset and is a gravity-aligned, right-handed frame:</p>
+<p>A gravity-aligned, right-handed frame established by the headset:</p>
 <table>
 <thead>
 <tr>
@@ -2000,19 +2000,18 @@
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/world-frame-origin.webp" data-desc-position="bottom"><img alt="The world frame" src="../../../assets/pico4/world-frame-origin.webp" width="420"></a></p>
-<p>For when it is established, see <a href="../pico4/#pico-frame">Startup and frame alignment</a>:</p>
+<p>When it is established (see <a href="../pico4/#pico-frame">Startup and frame alignment</a>):</p>
 <ul>
-<li><strong>Backpack Kit</strong>: each time recording starts, the headset resets the world frame from gravity. Every recording is independent, so restarting XTac UMI XR during collection does not affect the data. Face straight ahead at the work area when you start recording.</li>
-<li><strong>Developer Kit</strong>: established and fixed the moment XTac UMI XR starts; a restart changes both the origin and the orientation. Face the robot's front at launch and do not restart within one dataset.</li>
-<li><strong>Poses in the data</strong>:<ul>
-<li>The Developer Kit writes the end-effector TCP pose <code>tcp.x/y/z</code> and the 6-D rotation <code>r1..r6</code> (the first two columns of the rotation matrix; see <a href="../../pc/recording/#53">What each frame records</a>).</li>
-<li>Backpack Kit XHE files record the headset and tracker body poses in the world frame (<code>world</code>), with the tracker-to-TCP extrinsics in <code>/tf_static</code>; see <a href="../../backpack/xhe-format/#frames">XHE data format · Frames</a>.</li>
-<li>For the origin of V1 exported data, see the next section.</li>
+<li><strong>Backpack Kit</strong>: reset at each recording start, so every recording is independent; restarting XTac UMI XR during collection does not affect the data.</li>
+<li><strong>Developer Kit</strong>: fixed when XTac UMI XR starts; a restart changes the origin and orientation, so do not restart within one dataset.</li>
 </ul>
-</li>
+<p>Poses in the data:</p>
+<ul>
+<li>The Developer Kit writes the TCP pose <code>tcp.x/y/z</code> and the 6-D rotation <code>r1..r6</code> (the first two columns of the rotation matrix; see <a href="../../pc/recording/#53">What each frame records</a>).</li>
+<li>Backpack Kit XHE files record headset and tracker body poses in the world frame (<code>world</code>), with the tracker-to-TCP extrinsics in <code>/tf_static</code>; see <a href="../../backpack/xhe-format/#frames">XHE data format · Frames</a>.</li>
 </ul>
 <h2 id="episode-origin">Origin of exported data (Backpack Kit)<a class="headerlink" href="#episode-origin" title="锚点链接">¶</a></h2>
-<p>From XTac UMI Collector 0.4.6, the state and action poses in exported LeRobot datasets and training MCAPs are <strong>relative to the headset at the start of each episode</strong>:</p>
+<p>From Collector 0.4.6, state and action poses in LeRobot datasets and training MCAPs exported from V1 projects are <strong>relative to the headset at frame 0 of each episode</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -2040,25 +2039,23 @@
 </tbody>
 </table>
 <ul>
-<li><strong>Why</strong>: a world-frame reset only zeroes heading and height; the horizontal position can be off by a few centimetres to tens of centimetres. Anchoring on the starting headset gives every episode in a dataset the same starting point, independent of that residual and of XR restarts.</li>
-<li><strong>The transform</strong>: translate to the frame-0 headset position, then rotate about the vertical axis to its horizontal heading. Only translation and yaw are removed; pitch and roll are kept. It is a rigid transform, so the distance and relative orientation between the hands are unchanged.</li>
-<li><strong>Starting heading</strong>: the headset's horizontal heading at the start is the episode's X axis; the <a href="../../backpack/monitor-record/#initial-pose">starting-pose check</a> uses the same frame.</li>
-<li><strong>Scope</strong>: only state and action exported from V1 projects. XHE files, raw recordings, playback and the live view still use the recording-time world frame; <code>meta/xumi_collection_devices.json</code> stores each episode's anchor (position, yaw and time in the recording frame) for converting back.</li>
-<li><strong>Not applied</strong>: "Dual gripper" mode records no headset pose and skips the transform; the Developer Kit still uses the world frame.</li>
+<li><strong>Why</strong>: after a world-frame reset the horizontal position can be off by a few centimetres to tens of centimetres; anchoring on the starting headset gives every episode the same starting point.</li>
+<li><strong>The transform</strong>: only translation and yaw are removed; pitch and roll are kept. It is rigid, so the hands' relative pose is unchanged.</li>
+<li><strong>Face straight towards the work area when you start</strong>: the headset's heading at that moment is the X axis; the <a href="../../backpack/monitor-record/#initial-pose">starting-pose check</a> uses the same frame.</li>
+<li><strong>Not applied</strong>: XHE files, raw recordings, playback and the live view keep the world frame, and <code>meta/xumi_collection_devices.json</code> stores each episode's anchor (position, yaw and time in the recording frame) for converting back; "Dual gripper" mode records no headset pose and skips the transform; the Developer Kit is unaffected.</li>
 </ul>
 <h2 id="world-view">The pose view during collection<a class="headerlink" href="#world-view" title="锚点链接">¶</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Backpack Kit</label><label for="__tabbed_1_2">Developer Kit</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>The pose view on the console's "Live monitor" page shows the gripper and headset poses live, with the gripper opening angles below (rad / deg / percentage open). A closed gripper reads about 0.02rad; a little more force brings it to zero. Before recording, shake each gripper in turn and confirm each pose follows; if one does not move or jumps, check the <a href="../pico4/#pico-tracker-bind">tracker binding</a> and occlusion.</p>
+<p>The console's "Live monitor" page shows gripper and headset poses live, with the opening angles below (rad / deg / percentage open); a closed gripper reads about 0.02rad. Before recording, shake each gripper in turn and confirm each pose follows; if one does not move or jumps, check the <a href="../pico4/#pico-tracker-bind">tracker binding</a> and occlusion.</p>
 </div>
 <div class="tabbed-block">
-<p><code>--display_data=true</code> opens a <code>/world</code> 3D view in Rerun: each gripper is drawn as a labeled ellipsoid with a triad at its live <code>tcp.*</code>, with a trajectory.</p>
+<p><code>--display_data=true</code> opens a <code>/world</code> 3D view in Rerun, drawing each gripper as a labeled ellipsoid with a triad at its live <code>tcp.*</code>.</p>
 <ul>
-<li>The scene is declared <code>FLU</code>, the initial viewpoint faces +X, and the world axes are labeled <code>+X forward / +Y left / +Z up</code>.</li>
-<li>The trajectory keeps the latest 90 samples (about 3 seconds at 30fps), fading with age.</li>
-<li>With the headset camera on, the headset appears in the same <code>/world</code> as a smaller amber <code>HEAD</code> marker, without a trajectory.</li>
-<li><code>--show_trajectory</code> is on by default; set <code>false</code> to turn it off. It is skipped automatically when <code>--robot.enable_tracker=false</code>.</li>
+<li>The scene is declared <code>FLU</code>, with world axes labeled <code>+X forward / +Y left / +Z up</code>.</li>
+<li>The trajectory keeps the latest 90 samples (about 3 seconds at 30fps); <code>--show_trajectory</code> is on by default, set <code>false</code> to turn it off, and it is skipped when <code>--robot.enable_tracker=false</code>.</li>
+<li>With the headset camera on, the headset appears as an amber <code>HEAD</code> marker.</li>
 <li>With the gripper lying flat, the EE marker should sit midway between the fingers with the triad reading X forward / Y left / Z up; otherwise the tracker is mounted incorrectly.</li>
 <li><code>tracker pose</code> in the scalar panel is the raw tracker pose, for inspection only; <code>tcp.*</code> is what gets written.</li>
 </ul>
@@ -2066,46 +2063,17 @@
 </div>
 </div>
 <h2 id="local">Local frames<a class="headerlink" href="#local" title="锚点链接">¶</a></h2>
-<p>The headset body frame (<code>head</code> in XHE) uses the same axis convention as the world frame: X forward (along the normal of the front camera mounting face), Y left, Z up, right-handed. Its origin is the headset Head point defined by the PICO SDK, about 6.9cm straight behind the midpoint between the two front RGB cameras, at roughly the same height. Measured on a Pico4 Ultra Enterprise, the front cameras sit at about (6.9, 3.2, −0.2)cm (left) and (6.9, −3.2, −0.2)cm (right) in this frame; units differ slightly, so use the actual <code>head</code> → <code>head_{left,right}_optical</code> values in the XHE recording.</p>
-<p>The gripper's local frames, end-effector (EEF) definition, tracker mounting position and follower flange interface are defined in <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> (URDF / MJCF / USD and a frame specification); see <a href="#gripper-model">Gripper models</a> below. The Developer Kit's <code>tcp.*</code> is the gripper tip under that definition; to customize it, see <a href="../../pc/recording/#robotconfig">RobotConfig options</a>.</p>
+<p>The headset body frame (<code>head</code> in XHE) uses the world frame's axis convention. Its origin is the PICO SDK Head point, about 6.9cm straight behind the midpoint between the two front RGB cameras. Measured on a Pico4 Ultra Enterprise, the front cameras sit at about (6.9, 3.2, −0.2)cm (left) and (6.9, −3.2, −0.2)cm (right); units differ slightly, so use the actual <code>head</code> → <code>head_{left,right}_optical</code> values in the XHE recording.</p>
+<p>The gripper's local frames, end effector (EEF), tracker mounting position and follower flange are defined in <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>; see <a href="#gripper-model">Gripper models</a>. The Developer Kit's <code>tcp.*</code> is the gripper tip under that definition; to customize it, see <a href="../../pc/recording/#robotconfig">RobotConfig options</a>.</p>
 <h2 id="gripper-model">Gripper models<a class="headerlink" href="#gripper-model" title="锚点链接">¶</a></h2>
-<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.0</strong> provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the follower gripper. There are two follower models, with the same link and joint names:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>RS00 follower (current)</th>
-<th>EL05 follower (earlier, still supported for existing units)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Finger motor</td>
-<td>RobStride RS00, 3.6N·m continuous stall torque</td>
-<td>RobStride EL05, 1.1N·m maximum output torque</td>
-</tr>
-<tr>
-<td>Left / right</td>
-<td>Separate left and right models; every entry point takes <code>side</code></td>
-<td>One model for both sides</td>
-</tr>
-<tr>
-<td>ROS 2 package</td>
-<td><code>taccap_slave_rs00_description</code></td>
-<td><code>taccap_slave_description</code></td>
-</tr>
-<tr>
-<td>Python module</td>
-<td><code>taccap_description.slave_rs00</code></td>
-<td><code>taccap_description.slave</code></td>
-</tr>
-<tr>
-<td>Aligned with the leader</td>
-<td>No; teleoperation must compensate</td>
-<td>Yes</td>
-</tr>
-</tbody>
-</table>
+<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.0</strong> provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the RS00 follower gripper. The RS00 follower:</p>
+<ul>
+<li>Finger motor: RobStride RS00, 3.6N·m continuous stall torque.</li>
+<li>Separate left and right models; every entry point takes <code>side</code>.</li>
+<li>ROS 2 package <code>taccap_slave_rs00_description</code>, Python module <code>taccap_description.slave_rs00</code>.</li>
+<li>Not aligned with the leader; teleoperation must compensate, see the document below.</li>
+</ul>
+<p>Other points:</p>
 <ul>
 <li>The leader's <code>&lt;side&gt;_follower_link</code> coincides with the follower's <code>taccap_base_link</code>; models with the adapter are rooted at <code>taccap_mount_link</code>.</li>
 <li><strong>Wrist camera origin</strong>: on every model, the lens optical centre, on the dome-window axis 22.7mm behind the window ring.</li>
@@ -2113,16 +2081,15 @@
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">The RS00 follower is not aligned with the leader</p>
-<p>Teleoperation that retargets leader poses to an RS00 follower must compensate for the position offsets of the end effector and the wrist camera between the two; the values are in the document above. The EL05 follower is aligned with the leader and needs no compensation.</p>
+<p>Teleoperation that retargets leader poses to an RS00 follower must compensate for the position offsets of the end effector and the wrist camera between the two; the values are in the document above.</p>
 </div>
 <p><strong>Installation</strong>. Python only, no ROS needed:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
 </span></code></pre></div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">taccap_description</span><span class="w"> </span><span class="kn">import</span> <span class="n">master</span><span class="p">,</span> <span class="n">slave</span><span class="p">,</span> <span class="n">slave_rs00</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">taccap_description</span><span class="w"> </span><span class="kn">import</span> <span class="n">master</span><span class="p">,</span> <span class="n">slave_rs00</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">slave_rs00</span><span class="o">.</span><span class="n">get_urdf_path</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">with_mount</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># RS00, side is required</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">slave</span><span class="o">.</span><span class="n">get_urdf_path</span><span class="p">(</span><span class="n">with_mount</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                     <span class="c1"># EL05</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">master</span><span class="o">.</span><span class="n">get_urdf_path</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">master</span><span class="o">.</span><span class="n">get_urdf_path</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
 </span></code></pre></div>
 <p><code>slave_rs00</code> also offers <code>get_xacro_path()</code>, <code>get_mjcf_path(side=...)</code>, <code>get_usd_path(side=...)</code> and <code>get_config_path(side=...)</code>.</p>
 <p>ROS 2 (Humble / Jazzy):</p>
@@ -2135,8 +2102,7 @@
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;xacro:include</span><span class="w"> </span><span class="na">filename=</span><span class="s">"$(find taccap_slave_rs00_description)/urdf/taccap_g1_slave_rs00_macro.xacro"</span><span class="nt">/&gt;</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">&lt;xacro:taccap_g1_slave_rs00</span><span class="w"> </span><span class="na">side=</span><span class="s">"left"</span><span class="w"> </span><span class="na">prefix=</span><span class="s">"left_"</span><span class="w"> </span><span class="na">with_mount=</span><span class="s">"false"</span><span class="nt">/&gt;</span>
 </span></code></pre></div>
-<p>For the EL05 follower, use <code>&lt;xacro:taccap_g1_slave prefix="right_" with_mount="false"/&gt;</code> from <code>$(find taccap_slave_description)/urdf/taccap_g1_slave_macro.xacro</code>.</p>
-<p><strong>RViz colours</strong>: RViz2 colours all of a link's visuals with that link's first material. From v0.4.0, <code>display.launch.py</code> in each package moves every extra visual onto a fixed child link <code>&lt;link&gt;__visual&lt;N&gt;</code>, so the colours follow the materials. To get the same result when you embed these macros in your own robot model, reuse <code>one_visual_per_link()</code> from the launch files.</p>
+<p><strong>RViz colours</strong>: RViz2 colours all of a link's visuals with its first material. From v0.4.0, each package's <code>display.launch.py</code> moves extra visuals onto fixed child links <code>&lt;link&gt;__visual&lt;N&gt;</code>, so colours follow the materials. When embedding these macros in your own robot model, reuse <code>one_visual_per_link()</code> from the launch files.</p>
 
 
 

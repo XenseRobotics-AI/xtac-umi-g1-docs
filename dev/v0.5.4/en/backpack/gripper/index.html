@@ -1948,7 +1948,7 @@
 
 
 <h1 id="buttons-leds">Gripper buttons, LEDs and voice<a class="headerlink" href="#buttons-leds" title="锚点链接">¶</a></h1>
-<p>The gripper's two side buttons start, stop and delete recordings; the LED and voice prompts report the state. The backpack handles all of it, so no browser needs to be online. Wiring and telling left from right are in <a href="../../common/gripper/">Gripper connection and serial numbers</a>.</p>
+<p>The gripper's two side buttons start, stop and delete recordings; the LED and voice prompts report the state, with no browser needed. For wiring and left/right identification, see <a href="../../common/gripper/">Gripper connection and serial numbers</a>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/hardware/master-controls.webp" data-desc-position="bottom"><img alt="Leader gripper controls (port / buttons / LED)" src="../../../assets/hardware/master-controls.webp" width="480"></a></p>
 <h2 id="buttons">Buttons<a class="headerlink" href="#buttons" title="锚点链接">¶</a></h2>
 <table>
@@ -1969,11 +1969,11 @@
 </tr>
 <tr>
 <td><strong>Double-click the left gripper</strong></td>
-<td>Enter delete confirmation (purple blink; exits after 5s without input)</td>
+<td>Enter delete confirmation (purple blink; exits after 5s idle)</td>
 </tr>
 <tr>
 <td><strong>Double-click</strong> again while confirming</td>
-<td>Delete the previous episode (solid purple for 3s, also the cool-down; double-clicks are ignored)</td>
+<td>Delete the previous episode (solid purple 3s cool-down; double-clicks ignored)</td>
 </tr>
 <tr>
 <td><strong>Long-press the left gripper</strong> while confirming</td>
@@ -1981,18 +1981,18 @@
 </tr>
 <tr>
 <td><strong>Long-press the right gripper</strong> while confirming</td>
-<td>Abandon the delete and start a new recording right away (the previous episode is kept)</td>
+<td>Abandon the delete and start recording at once (previous episode kept)</td>
 </tr>
 <tr>
 <td><strong>Right gripper single press</strong> while recording</td>
-<td>Place a subtask marker (a sub-step boundary), with a tone</td>
+<td>Place a subtask marker (sub-step boundary), with a tone</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>While recording, double-clicks and right long-presses are silently ignored to prevent accidental input.</li>
+<li>While recording, double-clicks and right long-presses are ignored.</li>
 <li>With nothing to delete, a double-click is refused (rapid yellow flashing).</li>
-<li>Which gripper does what (right starts / left stops), the timings and the LED patterns are fixed; the values in effect are on System → <a href="../system/#capture-settings">Capture settings</a>.</li>
+<li>Button roles, timings and LED patterns are fixed; current values are on System → <a href="../system/#capture-settings">Capture settings</a>.</li>
 </ul>
 <h2 id="leds">LEDs<a class="headerlink" href="#leds" title="锚点链接">¶</a></h2>
 <table>
@@ -2027,7 +2027,7 @@
 <tr>
 <td><span class="tc-lamp amber pulse"></span></td>
 <td>Yellow · Pulse</td>
-<td>Suspect data; the episode is questionable (on 0.2s, off 0.8s, 3 times)</td>
+<td>Suspect data (on 0.2s, off 0.8s, 3 times)</td>
 </tr>
 <tr>
 <td><span class="tc-lamp amber strobe"></span></td>
@@ -2037,22 +2037,22 @@
 <tr>
 <td><span class="tc-lamp purple blink"></span></td>
 <td>Purple · Blinking</td>
-<td>Delete confirmation, waiting for the second double-click (0.3s on/off, cancels on timeout)</td>
+<td>Delete confirmation (0.3s on/off, cancels on timeout)</td>
 </tr>
 <tr>
 <td><span class="tc-lamp purple solid"></span></td>
 <td>Purple · Steady</td>
-<td>3-second cool-down after deleting; double-clicks are ignored</td>
+<td>3-second cool-down after deleting; double-clicks ignored</td>
 </tr>
 <tr>
 <td><span class="tc-lamp red solid"></span></td>
 <td>Red · Steady</td>
-<td>System problem (e.g. a gripper dropped out, lit by the backpack)</td>
+<td>System problem, e.g. a gripper dropped out (lit by the backpack)</td>
 </tr>
 <tr>
 <td><span class="tc-lamp red burst"></span></td>
 <td>Red · Burst flashing</td>
-<td>Gripper-side problem (lit by the gripper itself, not via the backpack)</td>
+<td>Gripper-side problem (lit by the gripper itself)</td>
 </tr>
 <tr>
 <td><span class="tc-lamp cyan ota"></span></td>
@@ -2061,9 +2061,9 @@
 </tr>
 </tbody>
 </table>
-<p>Red only means a fault. Rapid flashing is dense, the pulse sparse; System → <a href="../system/#capture-settings">Capture settings</a> has a legend that plays each pattern at its real rhythm.</p>
+<p>Red only means a fault. System → <a href="../system/#capture-settings">Capture settings</a> can play each pattern at its real rhythm.</p>
 <h2 id="voice-cues">Voice prompts<a class="headerlink" href="#voice-cues" title="锚点链接">¶</a></h2>
-<p>By default prompts <strong>play through the Pico headset</strong>; when the headset is not connected, unsupported or playback fails (for example "Pico connection failed"), the backpack's speaker plays them instead. You can also send everything to the backpack.</p>
+<p>By default prompts <strong>play through the headset</strong>, falling back to the backpack's speaker when the headset is unavailable; you can also send everything to the backpack.</p>
 <table>
 <thead>
 <tr>
@@ -2078,7 +2078,7 @@
 </tr>
 <tr>
 <td>An episode finishes</td>
-<td>"Recording complete. Please reset the scene." Reset for the next one</td>
+<td>"Recording complete. Please reset the scene."</td>
 </tr>
 <tr>
 <td>A fatal problem while recording</td>
@@ -2102,7 +2102,7 @@
 </tr>
 <tr>
 <td>A tracker drops off while recording</td>
-<td>"Tracker connection failed." The headset may still be connected; check the tracker first</td>
+<td>"Tracker connection failed." Check the tracker first</td>
 </tr>
 <tr>
 <td>Right gripper single press to mark a subtask</td>
@@ -2110,10 +2110,7 @@
 </tr>
 </tbody>
 </table>
-<ul>
-<li>On/off, language (Chinese / English, following the interface language by default), volume, audio output and per-phrase preview are in System → <a href="../system/#voice">Capture settings</a>.</li>
-<li>The phrases and when they play are fixed.</li>
-</ul>
+<p>On/off, language (Chinese / English, following the interface language by default), volume, audio output and preview are in System → <a href="../system/#voice">Capture settings</a>; the phrases and their timing are fixed.</p>
 
 
 

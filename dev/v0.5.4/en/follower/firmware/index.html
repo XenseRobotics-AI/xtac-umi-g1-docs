@@ -1989,15 +1989,15 @@
 <tbody>
 <tr>
 <td>1.3.3</td>
-<td>Bundled with SDK 0.5.2, for the <strong>RS00 follower</strong>; command set V2.12. Fixes lost IMU samples at 1125Hz and occasional motor re-enable after disabling.</td>
+<td>Current; bundled with SDK 0.5.2, command set V2.12</td>
 </tr>
 <tr>
 <td>1.3.1</td>
-<td>Bundled with SDK 0.5.0 / 0.5.1, for the <strong>EL05 follower</strong>; command set V2.11. Separate fisheye calibration for 640×480 and 1920×1080; adds IMU calibration and magnetometer capture; improves initialization and homing.</td>
+<td>Bundled with SDK 0.5.0 / 0.5.1</td>
 </tr>
 <tr>
 <td>1.2.17</td>
-<td>Bundled with SDK 0.4.5 / 0.4.6; upgrade to 1.3.1. Device timestamps use a 1MHz timebase; host needs SDK 0.4.5 or newer</td>
+<td>Bundled with SDK 0.4.5 / 0.4.6; upgrade to 1.3.3</td>
 </tr>
 <tr>
 <td>1.2.16</td>
@@ -2009,7 +2009,7 @@
 </tr>
 <tr>
 <td>1.2.5 – 1.2.10</td>
-<td>Opens, but the SDK prompts an upgrade; an occasional control-port overflow stops command reception and drops the grip force. <strong>Upgrade required</strong></td>
+<td>The SDK prompts an upgrade; the gripper may miss commands and lose grip force. <strong>Upgrade required</strong></td>
 </tr>
 <tr>
 <td>Below 1.2.5</td>
@@ -2022,6 +2022,7 @@
 <p class="admonition-title">Flashing the wrong firmware leaves a gripper that will not start</p>
 <p>Follower grippers take only <code>slave</code> firmware and leader grippers only <code>master</code> firmware; a wrong flash requires factory repair. <strong>Before flashing, confirm the serial number ends in <code>s</code>.</strong></p>
 </div>
+<p>Flash with SDK 0.5.2 (installs 1.3.3):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. Confirm the serial number ends in s</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from xense.taccap import scan_grippers</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="s2">for g in scan_grippers(): print(g.side, g.role, g.firmware_sn)"</span>
@@ -2035,48 +2036,26 @@
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>python<span class="w"> </span>python/examples/follower_status.py<span class="w"> </span>left
 </span></code></pre></div>
 <ul>
-<li>With several followers connected, add the side after the role to flash just one: <code>python python/examples/ota_update.py slave left</code> (SDK 0.5.0 and later).</li>
-<li>Use the SDK for your model: SDK 0.5.2 for the RS00 (flashes 1.3.3), SDK 0.5.1 for the EL05 (flashes 1.3.1).</li>
-<li>Flashing takes about one second, then the gripper restarts automatically.</li>
-<li>Upgrading to 1.3.1 or later keeps motor parameters, motor model, gripper settings and the existing 640×480 calibration; older units have an empty 1920×1080 slot, so calibrate that resolution before use.</li>
-<li>The script refuses to flash firmware that does not match the gripper's role. <strong>Do not force it with <code>--force</code>.</strong></li>
-<li>An interrupted flash does no damage; the original firmware keeps running, so flash again.</li>
+<li>With several followers connected, add the side after the role to flash just one: <code>python python/examples/ota_update.py slave left</code>.</li>
+<li>Flashing takes about one second, then the gripper restarts automatically. Motor parameters, gripper settings and the 640×480 calibration are kept; on units with an empty 1920×1080 slot, calibrate that resolution before using it.</li>
+<li>If the script refuses to flash, <strong>do not force it with <code>--force</code>.</strong></li>
+<li>An interrupted flash does no damage; just flash again.</li>
 </ul>
 <h3 id="power-cycle">You must power-cycle after flashing<a class="headerlink" href="#power-cycle" title="锚点链接">¶</a></h3>
-<p><strong>Unplug the 24V power cable, wait about 2 seconds and plug it back in; leave USB connected.</strong> The main board and motor both run on 24V, so unplugging USB alone does not restart them. Without a power-cycle the gripper looks normal but silently loses data.</p>
+<p><strong>Unplug the 24V power cable, wait about 2 seconds and plug it back in; leave USB connected.</strong> Unplugging USB alone does not restart the gripper; without a power-cycle it looks normal but loses data.</p>
 <h2 id="motor-ota">Upgrade the motor firmware<a class="headerlink" href="#motor-ota" title="锚点链接">¶</a></h2>
-<p>Requires gripper firmware 1.2.8 or later; the motor stays mounted.</p>
+<p>Requires gripper firmware 1.2.8 or later; the motor stays mounted. RS00 motor firmware is not bundled with the SDK; get it from <a href="../../common/reference/#support">technical support</a>.</p>
+<p>One upgrade <strong>runs the same command twice</strong>, with a power-cycle after each run:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>python/examples/motor_ota_update.py<span class="w"> </span>rs00-0.0.3.32.bin<span class="w"> </span>left
+</span></code></pre></div>
 <ol>
-<li>
-<p>Switch the motor into upgrade mode:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="s2">g.motor.switch_protocol(t.MotorProtocol.Private)"</span>
-</span></code></pre></div>
-</li>
-<li>
-<p>Power-cycle (unplug and replug the 24V).</p>
-</li>
-<li>
-<p>Flash the firmware file provided by technical support:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>python/examples/motor_ota_update.py<span class="w"> </span>el05-1.0.5.0.4.bin<span class="w"> </span>left<span class="w"> </span>--model<span class="w"> </span>EL05
-</span></code></pre></div>
-<p>This is the EL05 example; for an RS00 motor, use the RS00 firmware file from technical support. Type <code>yes</code> to start; at <code>confirm the nameplate</code>, check that the motor nameplate matches the model.</p>
-</li>
-<li>
-<p>Power-cycle. If the gripper opens and closes once by itself, the upgrade succeeded. With gripper firmware 1.2.14 or later, the script records the new motor firmware version in the gripper so you can <a href="#motor-version">check it</a> later.</p>
-</li>
-<li>
-<p>If the script says the motor is still in upgrade mode, or the gripper does not open and close by itself after a power-cycle, switch back with the command below and power-cycle; otherwise the follower gripper cannot be controlled:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s2">g.motor.switch_protocol(t.MotorProtocol.Mit)"</span>
-</span></code></pre></div>
-</li>
-<li>
-<p>If the script reports <code>no reply</code>, power-cycle and flash again.</p>
-</li>
+<li>First run: the script switches the motor to its private protocol and exits. Type <code>yes</code> to confirm, then power-cycle and wait about 10 seconds.</li>
+<li>Second run: the script flashes, verifies and records the new version in the gripper; the RS00 returns to the MIT protocol by itself. Type <code>yes</code> to confirm, then power-cycle.</li>
+<li>If the gripper opens and closes once after power-on, the upgrade succeeded.</li>
 </ol>
+<p>Keep the image's original file name; the script checks the motor model and version against it. If a run stops with the motor still on the private protocol, the follower cannot be controlled; switch back to MIT with the command below and power-cycle:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>python/examples/motor_ota_update.py<span class="w"> </span>--to-mit<span class="w"> </span>left
+</span></code></pre></div>
 <h2 id="motor-version">Motor firmware version<a class="headerlink" href="#motor-version" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2092,20 +2071,14 @@
 <td>0.0.3.32</td>
 <td>Motion jitter</td>
 </tr>
-<tr>
-<td>EL05</td>
-<td>1.0.5.0.4 (bundled with the SDK)</td>
-<td>Irregular speed feedback</td>
-</tr>
 </tbody>
 </table>
-<p>The SDK ships EL05 motor firmware <strong>1.0.5.0.4</strong> but not RS00 motor firmware. When needed, get the file from <a href="../../common/reference/#support">technical support</a>.</p>
 <p>Check the version (requires gripper firmware 1.2.14 or later; do not run during control, as the read may stop the motor):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="s2">print(g.motor.motor_version())"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import xense.taccap as t</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="s2">g = t.FollowerGripper(t.find_follower().mcu_device)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s2">print(g.motor.motor_version())"</span>
 </span></code></pre></div>
-<p>The output looks like <code>MotorVersion(1.0.5.0.4, flash: ...)</code>; <code>flash</code> means the value is the record stored in the gripper. <code>invalid</code> means the gripper has no record yet; contact technical support.</p>
+<p>The output looks like <code>MotorVersion(0.0.3.32, flash: ...)</code>; <code>flash</code> means the value is the record stored in the gripper. <code>invalid</code> means there is no record yet; contact technical support.</p>
 
 
 

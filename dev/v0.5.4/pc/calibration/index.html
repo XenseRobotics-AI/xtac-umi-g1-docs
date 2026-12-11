@@ -1976,11 +1976,11 @@
 
 
 <h1 id="标定与自检">标定与自检<a class="headerlink" href="#标定与自检" title="锚点链接">¶</a></h1>
-<p>一次性完成：标定主夹爪零点与行程，确认追踪器链路正常。</p>
+<p>标定主夹爪零点与行程，确认追踪器链路正常，均只需做一次。</p>
 <h2 id="41">夹爪标定（零点 + 行程）<a class="headerlink" href="#41" title="锚点链接">¶</a></h2>
-<p><code>gripper.pos</code> 是归一化开度：<code>0.0</code> 为完全闭合（第 1 步锁存的零点），<code>1.0</code> 为完全张开（第 2 步写入的行程上限）。两个值存在 MCU flash，断电或换主机无需重标。</p>
+<p><code>gripper.pos</code> 为归一化开度：<code>0.0</code> 完全闭合，<code>1.0</code> 完全张开。标定值存在 MCU flash，断电或换主机无需重标。</p>
 <ul>
-<li><strong>仅主夹爪</strong>：从夹爪自 V1.9 起上电自动标定（闭合、张开到堵转），<code>gripper.pos</code> 按 <code>gripper_open_rad</code> 归一化。</li>
+<li><strong>仅主夹爪</strong>：从夹爪上电自动标定，<code>gripper.pos</code> 按 <code>gripper_open_rad</code> 归一化。</li>
 <li><strong>固件</strong>：命令集 ≥ V2.1（leader ≥ 1.2.0 / follower ≥ 1.1.0，<a href="../versions/#v21">区别</a>）。</li>
 </ul>
 <h3 id="何时需要标定">何时需要标定<a class="headerlink" href="#何时需要标定" title="锚点链接">¶</a></h3>
@@ -1989,19 +1989,16 @@
 <tr>
 <th>情况</th>
 <th>表现</th>
-<th>谁发现</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>从未标定</td>
 <td>采集程序<strong>拒绝连接</strong>主夹爪，报错附带标定命令</td>
-<td>程序</td>
 </tr>
 <tr>
 <td>失准（拆装编码器、改动机械限位、擦除固件）</td>
-<td>能连接，但完全张开时 <code>gripper.pos</code> 达不到 <code>1.0</code></td>
-<td>用户在预览中确认，见<a href="#413">确认标定生效</a></td>
+<td>能连接，但完全张开时 <code>gripper.pos</code> 达不到 <code>1.0</code>，需在预览中<a href="#413">确认</a></td>
 </tr>
 </tbody>
 </table>
@@ -2015,29 +2012,29 @@
 </span></code></pre></div>
 <div class="admonition danger">
 <p class="admonition-title">双夹爪必须两侧都标</p>
-<p>只标一侧会使 <code>left_gripper.pos</code> 与 <code>right_gripper.pos</code> 刻度不一致，且数据中无法察觉。</p>
+<p>只标一侧会使左右 <code>gripper.pos</code> 刻度不一致，且数据中无法察觉。</p>
 </div>
 <h3 id="标定步骤">标定步骤<a class="headerlink" href="#标定步骤" title="锚点链接">¶</a></h3>
-<p>两台各运行一次（路径相对 xense-taccap-lerobot 工作区；在 SDK 仓库中为 <code>python/examples/calibrate.py</code>）：</p>
+<p>两台各运行一次（SDK 仓库中路径为 <code>python/examples/calibrate.py</code>）：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>third_party/taccap-gripper/python/examples/calibrate.py<span class="w"> </span>left
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>third_party/taccap-gripper/python/examples/calibrate.py<span class="w"> </span>right
 </span></code></pre></div>
 <ul>
-<li><strong>侧别</strong>：按固件 SN 判定（非 CH343 芯片序列号），与采集规则相同。同侧扫到两台时报错并列出两个 SN。</li>
+<li><strong>侧别</strong>：按固件 SN 判定，同侧扫到两台时报错。</li>
 <li><strong>指定某台</strong>：传入固件 SN，如 <code>calibrate.py TCGU01A28Z0024m</code>。</li>
 </ul>
-<p>固件版本不足时脚本退出且不做修改，先按<a href="../versions/#ota">固件 OTA 升级</a>升级：</p>
+<p>固件版本不足时脚本退出且不做修改，先<a href="../versions/#ota">升级固件</a>：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>✗ encoder-max calibration needs command set &gt;= V2.1 (leader &gt;= 1.2.0); this gripper reports 1.1.0.
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  Nothing was changed. Flash it first: ...
 </span></code></pre></div>
-<p>版本满足后，按提示完成两步：</p>
+<p>按提示完成两步：</p>
 <ol>
-<li>完全闭合 → 回车。脚本发送 <code>SetEncoderZero</code> 锁存零点并校验残差（容差 ±0.01rad）。</li>
-<li>完全张开到机械极限 → 回车。角度直接写入 MCU flash 的 <code>EncoderMaxCal</code>，无二次确认；随后显示 10Hz 实时读数。</li>
+<li>完全闭合 → 回车，锁存零点（容差 ±0.01rad）。</li>
+<li>完全张开到机械极限 → 回车，行程上限直接写入 flash，无二次确认。</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">先到位，再按 Enter</p>
-<p>固件在收到命令的瞬间锁存读数，之后再移动无效。</p>
+<p>固件在收到命令的瞬间锁存读数。</p>
 </div>
 <p>输出示例（已标定过的会多一行 <code>existing span: … — will be overwritten</code>）：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>================================================================
@@ -2060,37 +2057,34 @@
 </span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>  fully-open reading: +1.1486 rad  (+65.81°)
 </span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>  ✓ stored: max_rad = 1.1486 rad (65.81°)
 </span></code></pre></div>
-<ul>
-<li><strong>闭合恒为 0</strong>：无 <code>gripper_closed_rad</code> 配置；负漂移钳位到 0（原始值见 <code>raw_position_rad</code>），超过 -0.1rad 时限频告警。</li>
-<li><strong>字段</strong>：<code>position_rad</code> 仍为原始弧度，归一化值在新增的 <code>position</code> 字段。</li>
-</ul>
+<p>负漂移钳位到 0（原始值见 <code>raw_position_rad</code>），超过 -0.1rad 时限频告警；<code>position_rad</code> 仍为原始弧度，归一化值在 <code>position</code> 字段。</p>
 <h3 id="413">确认标定生效<a class="headerlink" href="#413" title="锚点链接">¶</a></h3>
 <ol>
 <li>
-<p>启动日志中每侧连接时打印：</p>
+<p>启动日志中每侧打印：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[left]  Jaw normalised by the firmware's encoder-max calibration
 </span></code></pre></div>
 </li>
 <li>
-<p><a href="../recording/#preview">预览</a>时加 <code>--display_data=true</code>，在 Rerun 标量面板确认 <code>gripper.pos</code> 完全张开为 <strong>1.0</strong>、完全闭合为 <strong>0.0</strong>。</p>
+<p><a href="../recording/#preview">预览</a>时加 <code>--display_data=true</code>，在 Rerun 中确认 <code>gripper.pos</code> 张开为 <strong>1.0</strong>、闭合为 <strong>0.0</strong>。</p>
 </li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">完全张开明显达不到 1.0 时重新标定</p>
-<p>如只到 <code>0.8</code> 左右，说明行程上限已失准，程序不会报错。用同一命令重标。</p>
+<p>如只到 <code>0.8</code> 左右，说明行程上限失准，程序不会报错。</p>
 </div>
 <h2 id="pico4-ultra-追踪器自检">Pico4 Ultra 追踪器自检<a class="headerlink" href="#pico4-ultra-追踪器自检" title="锚点链接">¶</a></h2>
-<p>追踪器无需标定，侧别按 SN 自动匹配，绑定见<a href="../../common/pico4/#pico-tracker-bind">Pico4 头显与追踪器</a>。以下命令只读，用于确认链路与装配。</p>
+<p>追踪器无需标定，侧别按 SN 自动匹配，绑定见<a href="../../common/pico4/#pico-tracker-bind">Pico4 头显与追踪器</a>。以下命令只读：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>lerobot.robots.taccap_gripper.check_tracker
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># 指定某个 tracker SN(形如 PC2310MLL3200496G):</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>-m<span class="w"> </span>lerobot.robots.taccap_gripper.check_tracker<span class="w"> </span>&lt;tracker<span class="w"> </span>SN&gt;
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># 换算到该侧夹爪末端:</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>python<span class="w"> </span>-m<span class="w"> </span>lerobot.robots.taccap_gripper.check_tracker<span class="w"> </span>--side<span class="w"> </span>right
 </span></code></pre></div>
-<p>以 10Hz 打印 <code>raw</code>（追踪器位姿）与 <code>ee</code>（夹爪末端位姿）。挥动夹爪时 <code>raw xyz</code> 应平滑变化，SN 应与预期一致（<a href="../../common/pico4/#pico-tracker-sn">读取追踪器 SN</a>）。</p>
+<p>以 10Hz 打印 <code>raw</code>（追踪器位姿）与 <code>ee</code>（夹爪末端位姿，需 <code>--side</code>，否则同 <code>raw</code>）。</p>
 <ul>
-<li><strong>安装变换</strong>：已内置左右两套，无需设置；<code>--side</code> 选择侧别，不加时 <code>ee</code> 与 <code>raw</code> 相同。</li>
-<li><strong>支点检查</strong>：两指中点抵住固定点并转动握柄，<code>ee xyz</code> 应基本不变，<code>raw xyz</code> 大幅变化。</li>
+<li>挥动夹爪：<code>raw xyz</code> 平滑变化，SN 与预期一致（<a href="../../common/pico4/#pico-tracker-sn">读取追踪器 SN</a>）。</li>
+<li>支点检查：两指中点抵住固定点并转动握柄，<code>ee xyz</code> 应基本不变。</li>
 </ul>
 
 

@@ -1992,11 +1992,10 @@
 
 
 <h1 id="一页速通">一页速通<a class="headerlink" href="#一页速通" title="锚点链接">¶</a></h1>
-<p>从开机到导出第一份数据集，按顺序操作。</p>
-<p>开始前确认：</p>
+<p>从开机到导出第一份数据集。开始前确认：</p>
 <ul>
-<li><strong>头显与追踪器</strong>：Pico 系统已升级，已安装 XTac UMI XR，两只追踪器已配对，见 <a href="../../common/pico4/">Pico4 头显与追踪器</a>。</li>
-<li><strong>夹爪标定</strong>：主夹爪已标定，见 控制台 → 系统 → <a href="../system/#gripper">夹爪配置</a>。</li>
+<li>头显系统已升级、XTac UMI XR 已安装、两只追踪器已配对，见 <a href="../../common/pico4/">Pico4 头显与追踪器</a>。</li>
+<li>主夹爪已标定，见 系统 → <a href="../system/#gripper">夹爪配置</a>。</li>
 </ul>
 <h2 id="power-on">接线与上电<a class="headerlink" href="#power-on" title="锚点链接">¶</a></h2>
 <ol>
@@ -2008,33 +2007,30 @@
 <h2 id="console">打开控制台<a class="headerlink" href="#console" title="锚点链接">¶</a></h2>
 <ol>
 <li>平板连接背包热点（仅 5GHz），热点名与密码见机身标签。</li>
-<li>在平板浏览器访问 <code>http://192.168.44.1</code>。</li>
+<li>浏览器访问 <code>http://192.168.44.1</code>。</li>
 </ol>
-<p>搜不到热点或打不开控制台，见<a href="../troubleshooting/#connect">故障排查</a>。</p>
+<p>连不上见<a href="../troubleshooting/#connect">故障排查</a>。</p>
 <h2 id="headset">连接头显<a class="headerlink" href="#headset" title="锚点链接">¶</a></h2>
 <ol>
 <li>面朝作业方向戴好头显。</li>
-<li>打开 XTac UMI XR，应用自动连接背包，网络状态显示「连接成功」即完成。</li>
+<li>打开 XTac UMI XR，自动连接背包，网络状态显示「连接成功」。</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/pico4/xr-console-xtac.webp" data-desc-position="bottom"><img alt="XTac UMI XR 控制台：连接方式选 XTac，连接成功" src="../../assets/pico4/xr-console-xtac.webp" width="560"></a></p>
-<p>开录时面朝作业方向：每次开始录制，头显以当前帧按重力方向重置世界坐标系，每条录制各有自己的世界系。采集期间重启 XR 应用不影响数据。</p>
+<p>每次开录时头显重置世界坐标系，开录时应面朝作业方向；采集期间重启 XR 不影响数据。</p>
 <h2 id="project">选择项目与任务<a class="headerlink" href="#project" title="锚点链接">¶</a></h2>
 <ol>
-<li>在控制台「实时监控」页底部选择项目和任务；没有时选「新建项目…」或「新建任务…」。</li>
-<li>填写参数：<ul>
-<li><strong>采集模式</strong>：新建项目默认双夹爪与头显双目鱼眼，录制格式默认 XHE。需要 Training MCAP 或 LeRobot 的项目选 V1，见<a href="../monitor-record/#project-task">项目与任务设置</a>。</li>
-<li><strong>任务指令</strong>：新建任务时填写清晰的自然语言指令。</li>
-</ul>
-</li>
+<li>在「实时监控」页底部选择项目和任务，或选「新建项目…」/「新建任务…」。</li>
+<li>新建项目默认双夹爪、头显双目鱼眼、XHE 格式；需要 Training MCAP 或 LeRobot 时选 V1，见<a href="../monitor-record/#project-task">项目与任务设置</a>。</li>
+<li>新建任务时填写清晰的自然语言指令。</li>
 </ol>
 <h2 id="checks">开录前检查<a class="headerlink" href="#checks" title="锚点链接">¶</a></h2>
 <ul>
-<li><strong>相机画面</strong>：各路相机都有图像，鱼眼画面清晰。</li>
-<li><strong>位姿视图</strong>：随手实时移动，左右没有接反。</li>
-<li><strong>夹爪开合度</strong>：随夹爪实际开合变化。</li>
+<li><strong>相机画面</strong>：各路都有图像，鱼眼清晰。</li>
+<li><strong>位姿视图</strong>：随手移动，左右未接反。</li>
+<li><strong>夹爪开合度</strong>：随实际开合变化。</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/monitor-live.webp" data-desc-position="bottom"><img alt="实时监控页" src="../../assets/backpack/monitor-live.webp"></a></p>
-<p>「录制」按钮不可用时，页面会写明原因，见<a href="../monitor-record/#record-gates">开录门槛</a>。</p>
+<p>「录制」按钮不可用时页面会写明原因，见<a href="../monitor-record/#record-gates">开录门槛</a>。</p>
 <h2 id="record">用夹爪按键录制<a class="headerlink" href="#record" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2066,9 +2062,9 @@
 <h2 id="export">导出与上传<a class="headerlink" href="#export" title="锚点链接">¶</a></h2>
 <p>在控制台「项目」页选中任务，点「导出」：</p>
 <ol>
-<li><strong>数据预检</strong>：自动检查完整性，未通过时按提示处理。</li>
-<li><strong>选择去向</strong>：下载压缩包到本地，或上传到已配置的后端（ModelScope、S3、FTP、NFS）。</li>
-<li><strong>选择格式</strong>：XHE 项目按任务导出原始 <code>.xhe.mcap</code>；V1 项目选 LeRobotDataset v3 或 Training MCAP。</li>
+<li><strong>预检</strong>：自动检查完整性，未通过时按提示处理。</li>
+<li><strong>去向</strong>：下载压缩包，或上传到已配置的后端（ModelScope、S3、FTP、NFS）。</li>
+<li><strong>格式</strong>：XHE 项目导出原始 <code>.xhe.mcap</code>；V1 项目选 LeRobotDataset v3 或 Training MCAP。</li>
 </ol>
 <p>详见<a href="../projects-export/">项目、导出与上传</a>。</p>
 

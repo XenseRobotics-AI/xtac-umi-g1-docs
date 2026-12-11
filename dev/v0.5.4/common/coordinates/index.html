@@ -1970,9 +1970,9 @@
 
 
 <h1 id="坐标系">坐标系<a class="headerlink" href="#坐标系" title="锚点链接">¶</a></h1>
-<p>两种形态的位姿来自同一套 Pico4 头显与追踪器，坐标系定义相同；查看位姿的界面分标签页写。</p>
+<p>两种形态的位姿来自同一套 Pico4 头显与追踪器，坐标系定义相同。</p>
 <h2 id="world">世界坐标系<a class="headerlink" href="#world" title="锚点链接">¶</a></h2>
-<p>世界坐标系由头显建立，为重力对齐的右手系：</p>
+<p>由头显建立的重力对齐右手系：</p>
 <table>
 <thead>
 <tr>
@@ -2000,19 +2000,18 @@
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/pico4/world-frame-origin.webp" data-desc-position="bottom"><img alt="世界坐标系" src="../../assets/pico4/world-frame-origin.webp" width="420"></a></p>
-<p>建立时机见<a href="../pico4/#pico-frame">启动与坐标系对齐</a>：</p>
+<p>建立时机（见<a href="../pico4/#pico-frame">启动与坐标系对齐</a>）：</p>
 <ul>
-<li><strong>背包版</strong>：每次开始录制时，头显按重力方向重置世界系。每条录制各自独立，采集期间重启 XTac UMI XR 不影响数据。开录时面朝作业区正前方。</li>
-<li><strong>PC 版</strong>：XTac UMI XR 启动瞬间建立并固定，重启后原点和方向都会变。启动时面朝机器人正前方，同一数据集内不重启。</li>
-<li><strong>数据中的位姿</strong>：<ul>
-<li>PC 版落盘末端 TCP 位姿 <code>tcp.x/y/z</code> 与 6D 旋转 <code>r1..r6</code>（旋转矩阵前两列，见<a href="../../pc/recording/#53">每帧记录内容</a>）。</li>
-<li>背包版 XHE 文件在世界系（<code>world</code>）下记录头显与追踪器本体位姿，追踪器到 TCP 的外参在 <code>/tf_static</code>，见 <a href="../../backpack/xhe-format/#frames">XHE 数据格式 · 坐标系</a>。</li>
-<li>V1 项目导出数据的原点见下一节。</li>
+<li><strong>背包版</strong>：每次开录时重置，每条录制独立；采集期间重启 XTac UMI XR 不影响数据。</li>
+<li><strong>PC 版</strong>：XTac UMI XR 启动时固定，重启会改变原点和方向；同一数据集内不重启。</li>
 </ul>
-</li>
+<p>数据中的位姿：</p>
+<ul>
+<li>PC 版落盘 TCP 位姿 <code>tcp.x/y/z</code> 与 6D 旋转 <code>r1..r6</code>（旋转矩阵前两列，见<a href="../../pc/recording/#53">每帧记录内容</a>）。</li>
+<li>背包版 XHE 在世界系（<code>world</code>）下记录头显与追踪器本体位姿，追踪器到 TCP 的外参在 <code>/tf_static</code>，见 <a href="../../backpack/xhe-format/#frames">XHE 数据格式 · 坐标系</a>。</li>
 </ul>
 <h2 id="episode-origin">导出数据的原点（背包版）<a class="headerlink" href="#episode-origin" title="锚点链接">¶</a></h2>
-<p>自 XTac UMI Collector 0.4.6 起，导出的 LeRobot 数据集与训练 MCAP 中，状态与动作的位姿<strong>以每条录制开录时的头显为原点</strong>：</p>
+<p>自 Collector 0.4.6 起，V1 项目导出的 LeRobot 数据集与训练 MCAP 中，状态与动作的位姿<strong>以每条录制第 0 帧的头显为原点</strong>：</p>
 <table>
 <thead>
 <tr>
@@ -2040,72 +2039,41 @@
 </tbody>
 </table>
 <ul>
-<li><strong>原因</strong>：头显重置世界系时只把朝向和高度归零，水平位置可能残留几厘米到几十厘米。以开录头显为原点后，同一数据集各条起点一致，不受残留和 XR 重启影响。</li>
-<li><strong>变换</strong>：平移到第 0 帧头显位置，再绕竖直轴转到其水平朝向。只去掉平移和偏航，保留俯仰、侧倾；刚体变换，双手间距和相对姿态不变。</li>
-<li><strong>开录朝向</strong>：开录时头显的水平朝向即该条的 X 轴，<a href="../../backpack/monitor-record/#initial-pose">开录初始位姿检查</a>也用此参考系。</li>
-<li><strong>作用范围</strong>：仅 V1 项目导出的状态与动作。XHE 文件、原始录制、回放和实时视图仍用录制时的世界系；<code>meta/xumi_collection_devices.json</code> 记录每条的锚点（录制系中的位置、偏航与时刻），可换算回录制系。</li>
-<li><strong>不适用</strong>：「双爪」模式不录头显位姿，不做此变换；PC 版仍用世界系。</li>
+<li><strong>原因</strong>：世界系重置后水平位置可能残留几厘米到几十厘米；以开录头显为原点，各条起点一致。</li>
+<li><strong>变换</strong>：只去掉平移和偏航，保留俯仰、侧倾；刚体变换，双手相对位姿不变。</li>
+<li><strong>开录时面朝作业区正前方</strong>：此刻头显的水平朝向即 X 轴，<a href="../../backpack/monitor-record/#initial-pose">开录初始位姿检查</a>也用此参考系。</li>
+<li><strong>不适用</strong>：XHE 文件、原始录制、回放和实时视图仍用世界系，<code>meta/xumi_collection_devices.json</code> 记录每条的锚点（录制系中的位置、偏航与时刻），可换算回去；「双爪」模式不录头显位姿，不做变换；PC 版不受影响。</li>
 </ul>
 <h2 id="world-view">采集时的位姿视图<a class="headerlink" href="#world-view" title="锚点链接">¶</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">背包版</label><label for="__tabbed_1_2">PC 版</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>控制台「实时监控」页的位姿视图实时显示左右爪与头显位姿，下方为左右爪开合角度（rad / deg / 开合百分比）。夹爪闭合时约 0.02rad，再加力可到零。开录前逐个摇晃夹爪，确认左右位姿各自跟随；不动或跳变时检查<a href="../pico4/#pico-tracker-bind">追踪器绑定</a>与视野遮挡。</p>
+<p>控制台「实时监控」页实时显示左右爪与头显位姿，下方为开合角度（rad / deg / 开合百分比），闭合时约 0.02rad。开录前逐个摇晃夹爪，确认左右位姿各自跟随；不动或跳变时检查<a href="../pico4/#pico-tracker-bind">追踪器绑定</a>与遮挡。</p>
 </div>
 <div class="tabbed-block">
-<p><code>--display_data=true</code> 在 Rerun 中打开 <code>/world</code> 3D 视图：夹爪以带标签的椭球与三轴画在实时 <code>tcp.*</code> 处，并显示轨迹。</p>
+<p><code>--display_data=true</code> 在 Rerun 中打开 <code>/world</code> 3D 视图，夹爪以带标签的椭球与三轴画在实时 <code>tcp.*</code> 处。</p>
 <ul>
-<li>场景按 <code>FLU</code> 声明，初始视角朝 +X，世界轴标 <code>+X forward / +Y left / +Z up</code>。</li>
-<li>轨迹保留最近 90 个采样点（30fps 下约 3 秒），越旧越淡。</li>
-<li>头显相机开启时，头显以较小的琥珀色 <code>HEAD</code> 标记画在同一 <code>/world</code> 中，不带轨迹。</li>
-<li><code>--show_trajectory</code> 默认开启，设为 <code>false</code> 关闭；<code>--robot.enable_tracker=false</code> 时自动跳过。</li>
-<li>夹爪平放时 EE 标记应位于两指中点，三轴为 X 前 / Y 左 / Z 上；否则追踪器装错。</li>
-<li>标量面板中的 <code>tracker pose</code> 是追踪器原始位姿，仅供查看；落盘的是 <code>tcp.*</code>。</li>
+<li>场景按 <code>FLU</code> 声明，世界轴标 <code>+X forward / +Y left / +Z up</code>。</li>
+<li>轨迹保留最近 90 个采样点（30fps 下约 3 秒）；<code>--show_trajectory</code> 默认开启，设为 <code>false</code> 关闭，<code>--robot.enable_tracker=false</code> 时自动跳过。</li>
+<li>头显相机开启时，头显显示为琥珀色 <code>HEAD</code> 标记。</li>
+<li>夹爪平放时 EE 标记应在两指中点，三轴为 X 前 / Y 左 / Z 上，否则追踪器装错。</li>
+<li>标量面板的 <code>tracker pose</code> 是追踪器原始位姿，仅供查看；落盘的是 <code>tcp.*</code>。</li>
 </ul>
 </div>
 </div>
 </div>
 <h2 id="local">局部坐标系<a class="headerlink" href="#local" title="锚点链接">¶</a></h2>
-<p>头显本体坐标系（XHE 中的 <code>head</code>）三轴约定与世界系相同：X 前（前部相机安装面法线方向）、Y 左、Z 上，右手系。原点是 PICO SDK 定义的头显 Head 点，位于两只前置 RGB 相机连线中点正后方约 6.9cm，与相机大致同高。实测 Pico4 Ultra 企业版两只前置相机在此坐标系中约为左 (6.9, 3.2, −0.2)cm、右 (6.9, −3.2, −0.2)cm；各台略有差异，以 XHE 录制中 <code>head</code> → <code>head_{left,right}_optical</code> 的实际值为准。</p>
-<p>夹爪局部坐标系、末端（EEF）定义、追踪器安装位置与从夹爪法兰接口以 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> 为准（URDF / MJCF / USD 与坐标系说明），见下方<a href="#gripper-model">夹爪模型</a>。PC 版落盘的 <code>tcp.*</code> 即该定义下的夹爪末端；自定义见 <a href="../../pc/recording/#robotconfig">RobotConfig 配置项</a>。</p>
+<p>头显本体坐标系（XHE 中的 <code>head</code>）三轴约定同世界系。原点是 PICO SDK 定义的 Head 点，位于两只前置 RGB 相机连线中点正后方约 6.9cm。实测 Pico4 Ultra 企业版前置相机约在左 (6.9, 3.2, −0.2)cm、右 (6.9, −3.2, −0.2)cm；各台略有差异，以 XHE 中 <code>head</code> → <code>head_{left,right}_optical</code> 的实际值为准。</p>
+<p>夹爪局部坐标系、末端（EEF）、追踪器安装位置与从夹爪法兰以 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> 为准，见<a href="#gripper-model">夹爪模型</a>。PC 版 <code>tcp.*</code> 即该定义下的夹爪末端，自定义见 <a href="../../pc/recording/#robotconfig">RobotConfig 配置项</a>。</p>
 <h2 id="gripper-model">夹爪模型<a class="headerlink" href="#gripper-model" title="锚点链接">¶</a></h2>
-<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.0</strong> 提供主夹爪（左 / 右）与从夹爪的 URDF、Xacro、MJCF、USD 模型。从夹爪有两款，链接与关节名相同：</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>RS00 从夹爪（当前款）</th>
-<th>EL05 从夹爪（早期款，现有设备继续支持）</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>指部电机</td>
-<td>RobStride RS00，持续堵转力矩 3.6N·m</td>
-<td>RobStride EL05，最大输出力矩 1.1N·m</td>
-</tr>
-<tr>
-<td>左右</td>
-<td>左右分别建模，每个接口都要指定 <code>side</code></td>
-<td>左右共用一个模型</td>
-</tr>
-<tr>
-<td>ROS 2 包</td>
-<td><code>taccap_slave_rs00_description</code></td>
-<td><code>taccap_slave_description</code></td>
-</tr>
-<tr>
-<td>Python 模块</td>
-<td><code>taccap_description.slave_rs00</code></td>
-<td><code>taccap_description.slave</code></td>
-</tr>
-<tr>
-<td>与主夹爪对齐</td>
-<td>不对齐，遥操作需要补偿</td>
-<td>对齐</td>
-</tr>
-</tbody>
-</table>
+<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.0</strong> 提供主夹爪（左 / 右）与 RS00 从夹爪的 URDF、Xacro、MJCF、USD 模型。RS00 从夹爪：</p>
+<ul>
+<li>指部电机为 RobStride RS00，持续堵转力矩 3.6N·m。</li>
+<li>左右分别建模，每个接口都要指定 <code>side</code>。</li>
+<li>ROS 2 包 <code>taccap_slave_rs00_description</code>，Python 模块 <code>taccap_description.slave_rs00</code>。</li>
+<li>与主夹爪不对齐，遥操作需要补偿，见下方说明文档。</li>
+</ul>
+<p>其他要点：</p>
 <ul>
 <li>主夹爪的 <code>&lt;side&gt;_follower_link</code> 与从夹爪的 <code>taccap_base_link</code> 重合；带转接件的模型以 <code>taccap_mount_link</code> 为根。</li>
 <li><strong>腕部相机原点</strong>：所有型号均为镜头光心，位于球罩窗口轴线上、窗口圈后方 22.7mm。</li>
@@ -2113,16 +2081,15 @@
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">RS00 从夹爪与主夹爪不对齐</p>
-<p>遥操作把主夹爪位姿重定向到 RS00 从夹爪时，必须补偿两者末端与腕部相机的位置偏差，数值见上面的说明文档。EL05 从夹爪与主夹爪对齐，不需要补偿。</p>
+<p>遥操作把主夹爪位姿重定向到 RS00 从夹爪时，必须补偿两者末端与腕部相机的位置偏差，数值见上面的说明文档。</p>
 </div>
 <p><strong>安装</strong>。只用 Python 时不需要 ROS：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
 </span></code></pre></div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">taccap_description</span><span class="w"> </span><span class="kn">import</span> <span class="n">master</span><span class="p">,</span> <span class="n">slave</span><span class="p">,</span> <span class="n">slave_rs00</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">taccap_description</span><span class="w"> </span><span class="kn">import</span> <span class="n">master</span><span class="p">,</span> <span class="n">slave_rs00</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">slave_rs00</span><span class="o">.</span><span class="n">get_urdf_path</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">with_mount</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># RS00，必须指定 side</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">slave</span><span class="o">.</span><span class="n">get_urdf_path</span><span class="p">(</span><span class="n">with_mount</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>                     <span class="c1"># EL05</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">master</span><span class="o">.</span><span class="n">get_urdf_path</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">master</span><span class="o">.</span><span class="n">get_urdf_path</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
 </span></code></pre></div>
 <p><code>slave_rs00</code> 还提供 <code>get_xacro_path()</code>、<code>get_mjcf_path(side=...)</code>、<code>get_usd_path(side=...)</code> 与 <code>get_config_path(side=...)</code>。</p>
 <p>ROS 2（Humble / Jazzy）：</p>
@@ -2135,8 +2102,7 @@
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;xacro:include</span><span class="w"> </span><span class="na">filename=</span><span class="s">"$(find taccap_slave_rs00_description)/urdf/taccap_g1_slave_rs00_macro.xacro"</span><span class="nt">/&gt;</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">&lt;xacro:taccap_g1_slave_rs00</span><span class="w"> </span><span class="na">side=</span><span class="s">"left"</span><span class="w"> </span><span class="na">prefix=</span><span class="s">"left_"</span><span class="w"> </span><span class="na">with_mount=</span><span class="s">"false"</span><span class="nt">/&gt;</span>
 </span></code></pre></div>
-<p>EL05 从夹爪用 <code>$(find taccap_slave_description)/urdf/taccap_g1_slave_macro.xacro</code> 里的 <code>&lt;xacro:taccap_g1_slave prefix="right_" with_mount="false"/&gt;</code>。</p>
-<p><strong>RViz 颜色</strong>：RViz2 用一个链接的第一个材质给它的所有可视件上色。v0.4.0 起各包的 <code>display.launch.py</code> 把多出来的可视件挂到固定子链接 <code>&lt;link&gt;__visual&lt;N&gt;</code> 上，所以能按材质分色显示。把这些宏嵌进自己的机器人模型时，可以复用 launch 文件里的 <code>one_visual_per_link()</code>。</p>
+<p><strong>RViz 颜色</strong>：RViz2 用链接的第一个材质给其所有可视件上色。v0.4.0 起各包的 <code>display.launch.py</code> 把多余的可视件挂到固定子链接 <code>&lt;link&gt;__visual&lt;N&gt;</code> 上，从而按材质分色。把宏嵌入自己的机器人模型时，可复用 launch 文件中的 <code>one_visual_per_link()</code>。</p>
 
 
 
