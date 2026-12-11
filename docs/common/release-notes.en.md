@@ -11,7 +11,7 @@ Matching: Collector 0.5.4, XR 0.4.9, SDK 0.5.1 (EL05 follower, firmware 1.3.1) /
 - The Backpack Kit records the gripper IMU at 200Hz (leader firmware 1.3.0 or later); XHE projects can take H.264 video directly from the headset, which needs XTac UMI XR 0.4.9.
 - The FAQ entries on xhe undistortion and the OpenCV script now follow the XHE 0.3 storage layout; the script still reads 0.1 and 0.2 recordings.
 - Troubleshooting adds entries for WebGL being unavailable, the COS factory SN, and S3 bucket names.
-- Gripper models follow XTac-UMI-Description v0.4.0: new RS00 follower (separate left and right models; teleoperation must compensate its offset from the leader), with EL05 still supported as the earlier model; the follower pages give the matching versions per model (RS00: SDK 0.5.2, firmware 1.3.3; EL05: SDK 0.5.1, firmware 1.3.1); the wrist camera origin is now the lens optical centre on every model, and recorded XHE data is unaffected; see [Gripper models](coordinates.md#gripper-model).
+- Gripper models follow XTac-UMI-Description v0.4.0: new RS00 follower (separate left and right models; teleoperation must compensate its offset from the leader), with EL05 still supported as the earlier model; the follower pages give the matching versions per model (RS00: SDK 0.5.2, firmware 1.3.3; EL05: SDK 0.5.1, firmware 1.3.1); the wrist camera origin (the lens optical centre) is now documented; see [Gripper models](coordinates.md#gripper-model).
 
 ## v0.1.4 (2026-11-30) {#v014}
 

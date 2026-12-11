@@ -71,27 +71,14 @@ The gripper's local frames, end-effector (EEF) definition, tracker mounting posi
 | Left / right | Separate left and right models; every entry point takes `side` | One model for both sides |
 | ROS 2 package | `taccap_slave_rs00_description` | `taccap_slave_description` |
 | Python module | `taccap_description.slave_rs00` | `taccap_description.slave` |
-| Mass (bare / with adapter) | 0.930 / 0.965kg | 0.750 / 0.785kg |
-| EEF (from `taccap_base_link`, m) | `[0.03485, 0, 0.2092578]` | `[0.036575, 0, 0.2009217]` |
-| Offset from the leader | See below; teleoperation must compensate | Within 0.1mm |
+| Aligned with the leader | No; teleoperation must compensate | Yes |
 
-- RS00 follower mass breakdown: body 199g, motor 397g, each finger 158g, camera 18g, adapter 35g. The adapter uses the material `taccap_al6061_t6_anodized`.
-- RS00 finger hinges, from `taccap_base_link`: left finger (12.85, +19.925, 56.85) mm, right finger (7.85, −19.925, 56.85) mm.
-- With the adapter, the model's root is `taccap_mount_link`, 12mm below `taccap_base_link`.
-- The leader's `<side>_follower_link` coincides with the follower's `taccap_base_link`.
+- The leader's `<side>_follower_link` coincides with the follower's `taccap_base_link`; models with the adapter are rooted at `taccap_mount_link`.
+- **Wrist camera origin**: on every model, the lens optical centre, on the dome-window axis 22.7mm behind the window ring.
+- Mass, end effector (EEF), hinge positions and other parameters are in [Frames, flanges and naming](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.0/docs/TACCAP_FLANGE_FRAMES.md).
 
 !!! warning "The RS00 follower is not aligned with the leader"
-    In `<side>_follower_link` (follower minus leader), the RS00 follower's EEF is offset by (−1.725, 0, +8.336) mm and its wrist camera by (−1.80, 0, +8.35) mm. Teleoperation that retargets leader poses to an RS00 follower must compensate for these offsets. The EL05 follower is aligned with the leader and needs no compensation.
-
-**Wrist camera origin**: from v0.4.0, every model puts it at the lens optical centre, on the dome-window axis, 22.7mm behind the window ring (25.7mm behind the lens outer surface).
-
-| Model | Parent | From v0.4.0 (m) | Before v0.4.0 (m) |
-|---|---|---|---|
-| RS00 follower `taccap_camera_link` | `taccap_base_link` | `[-0.02465, 0, 0.06685]` | — (new in v0.4.0) |
-| EL05 follower `taccap_camera_link` | `taccap_base_link` | `[-0.02275, 0, 0.0585]` | `[-0.02275, 0, 0.06125]` |
-| Leader `<side>_camera_link` | `<side>_base_link` | `[-0.02285, 0, 0.047]` | `[-0.02285, 0, 0.04975]` |
-
-On the EL05 follower and the leader, the camera origin moves 2.75mm along −Z; the optical frames move with it and the axes are unchanged. The old point was a placeholder on the camera PCB. Only the frames in URDF / MJCF / USD moved: the wrist-camera extrinsics in Backpack Kit XHE recordings (`{left,right}_tcp` → `{left,right}_wrist_optical`) have always used the lens optical centre, so recorded data needs no correction, and extrinsics calibrated on the real camera are unaffected.
+    Teleoperation that retargets leader poses to an RS00 follower must compensate for the position offsets of the end effector and the wrist camera between the two; the values are in the document above. The EL05 follower is aligned with the leader and needs no compensation.
 
 **Installation**. Python only, no ROS needed:
 
