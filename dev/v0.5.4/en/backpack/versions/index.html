@@ -2159,7 +2159,7 @@
 </tr>
 <tr>
 <td>XTac UMI XR (headset app)</td>
-<td><strong>0.4.6</strong> or later (needed for the headset features new in Collector 0.5.0); <strong>0.4.9</strong> or later for H.264 directly from the headset in XHE projects</td>
+<td><strong>0.4.6</strong> or later (needed for the headset features from Collector 0.5.0); <strong>0.4.9</strong> or later for H.264 directly from the headset in XHE projects</td>
 <td>Headset app library. See <a href="../../common/pico4/#pico-app">Installing or upgrading XTac UMI XR</a></td>
 </tr>
 <tr>
@@ -2259,7 +2259,7 @@
 <p>Changes since 0.5.3:</p>
 <ol>
 <li><strong>XHE 0.3 and file names</strong>: recordings use XHE format 0.3. On the device the file name carries the product label, <code>&lt;episode ID&gt;.g1.xhe.mcap</code>; downloads and uploads still use <code>&lt;episode ID&gt;.xhe.mcap</code>. Older recordings can still be played back and exported. Downstream tools that read <code>.xhe.mcap</code> need to support 0.3; see <a href="../xhe-format/">XHE data format</a>.</li>
-<li><strong>More accurate timestamps</strong>: gripper, headset pose and camera data are timestamped when they actually arrive, and the mapping from each device clock to the host clock is recorded; USB camera frame interval jitter is essentially gone.</li>
+<li><strong>More accurate timestamps</strong>: gripper, headset pose and camera data are timestamped when they actually arrive, and the mapping from each device clock to the host clock is recorded; USB camera frame interval jitter is essentially gone. Wrist and visuotactile camera timestamps are now labelled as the exposure midpoint, as for the headset cameras.</li>
 <li><strong>Recorded content</strong>: each camera's imaging settings, such as exposure and white balance, are recorded.</li>
 <li><strong>Video directly from the headset</strong>: in XHE projects the headset can encode its own video as H.264, and the recording keeps it as received. This needs XTac UMI XR 0.4.9 or later, upgraded after the backpack; 0.5.4 offers H.264 only, not H.265 from the headset; with older headset app versions the backpack keeps encoding the headset video. V1 projects are still encoded by the backpack.</li>
 <li><strong>Preview and dropped frames</strong>: fixes camera previews stalling together during recording and upload. The same stalls also dropped frames from recordings without any warning at stop.</li>

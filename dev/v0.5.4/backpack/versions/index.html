@@ -2159,7 +2159,7 @@
 </tr>
 <tr>
 <td>XTac UMI XR（头显应用）</td>
-<td><strong>0.4.6</strong> 及以上（Collector 0.5.0 新增的头显功能需要）；XHE 项目的头显直出 H.264 需 <strong>0.4.9</strong> 及以上</td>
+<td><strong>0.4.6</strong> 及以上（自 Collector 0.5.0 起的头显功能需要）；XHE 项目的头显直出 H.264 需 <strong>0.4.9</strong> 及以上</td>
 <td>在头显应用库查看。见<a href="../../common/pico4/#pico-app">安装或升级 XTac UMI XR</a></td>
 </tr>
 <tr>
@@ -2259,7 +2259,7 @@
 <p>相对 0.5.3 的变化：</p>
 <ol>
 <li><strong>XHE 0.3 与文件名</strong>：录制改用 XHE 0.3 格式。设备上的文件名带产品标签，为 <code>&lt;录制编号&gt;.g1.xhe.mcap</code>；下载或上传时仍用 <code>&lt;录制编号&gt;.xhe.mcap</code>。旧录制仍可回放和导出。下游读取 <code>.xhe.mcap</code> 的工具需要支持 0.3，见 <a href="../xhe-format/">XHE 数据格式</a>。</li>
-<li><strong>时间戳更准</strong>：夹爪、头显位姿和相机数据按实际到达的时间记录，同时记录各设备时钟到主机时钟的换算关系；USB 相机的帧间隔抖动基本消除。</li>
+<li><strong>时间戳更准</strong>：夹爪、头显位姿和相机数据按实际到达的时间记录，同时记录各设备时钟到主机时钟的换算关系；USB 相机的帧间隔抖动基本消除。腕部和视触觉相机的时间戳统一标为曝光中点，与头显相机一致。</li>
 <li><strong>录制内容</strong>：录制时记下每路相机的成像参数，例如曝光与白平衡。</li>
 <li><strong>头显直出</strong>：XHE 项目的头显画面可由头显自己编码为 H.264，录制时原样保存；需要 0.4.9 及以上的 XTac UMI XR，先升级背包再升级头显应用；0.5.4 只开放 H.264，不开放头显 H.265；旧版头显应用照旧由背包编码。V1 项目仍由背包编码。</li>
 <li><strong>预览与丢帧</strong>：修复录制和上传时相机预览一起卡顿的问题。此前同样的卡顿也会导致录制丢帧，但停录时不提示。</li>
