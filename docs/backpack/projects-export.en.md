@@ -187,7 +187,7 @@ For V1 projects, choose "V1 training MCAP" in the export dialog (or set it as th
 | | Raw recording | Exported `.train.mcap` |
 |---|---|---|
 | Location | Backpack data drive; [download individual recordings](#raw-mcap) in engineering mode | Downloaded or uploaded to a remote backend |
-| Rate | Native device rates: visuotactile 120fps, wrist fisheye 30fps, gripper opening 100Hz, IMU 100Hz (200Hz with leader firmware 1.3.0 or later) | Images and state / action aligned to left wrist fisheye frame times (nominally 30fps); sensors keep native rates |
+| Rate | Native device rates: visuotactile 60fps, wrist fisheye 30fps, gripper opening 100Hz, IMU 100Hz (200Hz with leader firmware 1.3.0 or later) | Images and state / action aligned to left wrist fisheye frame times (nominally 30fps); sensors keep native rates |
 | Images | Raw frames, not rectified | Rectified per the project settings |
 
 #### ZIP layout {#mcap-zip}

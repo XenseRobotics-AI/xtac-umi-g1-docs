@@ -13,10 +13,10 @@
 | XTac UMI Collector（采集单元） | 0.5.4 | 控制台 系统 → [设备信息](system.md#device-info)；升级见[导入升级包](#bundle) |
 | Pico OS | **5.15.8** 及以上（必须） | 头显 设置 → 通用 → 关于；见 [Pico4 头显与追踪器](../common/pico4.md#pico-system) |
 | XTac UMI XR（头显应用） | **0.4.6** 及以上（自 Collector 0.5.0 起的头显功能需要）；XHE 项目的头显直出 H.264 需 **0.4.9** 及以上 | 头显应用库；见[安装或升级 XTac UMI XR](../common/pico4.md#pico-app) |
-| 主夹爪固件 | **1.3.1** 及以上 | 控制台 系统 → [设备信息](system.md#device-info)；见[夹爪固件](#gripper-firmware) |
-| 从夹爪固件 | **1.3.1** 及以上 | 见[从夹爪固件](../follower/firmware.md#check-version) |
+| 主夹爪固件 | **1.3.3** 及以上 | 控制台 系统 → [设备信息](system.md#device-info)；见[夹爪固件](#gripper-firmware) |
+| 从夹爪固件 | **1.3.3** 及以上 | 见[从夹爪固件](../follower/firmware.md#check-version) |
 
-- 夹爪固件低于 1.3.1 时，先按[夹爪固件](#gripper-firmware)升级。
+- 夹爪固件低于 1.3.3 时，先按[夹爪固件](#gripper-firmware)升级。
 - 1920×1080 腕部采集需要对应分辨率的鱼眼标定。
 - Collector 与背包系统版本分别管理。PC 版见[配套要求](../pc/versions.md#required)。
 
@@ -86,13 +86,15 @@
 刷写中可点击「中止」；刷写失败可重新刷写，不会损坏夹爪。
 
 !!! danger "按主从角色选择固件，刷写中不要断电"
-    主夹爪（SN 末位为 `m`）用 `tc-gu-01-master-<版本>.bin`（如 `tc-gu-01-master-1.3.1.bin`），从夹爪（SN 末位为 `s`）用 `tc-gu-01-slave-<版本>.bin`，与左右无关。选错固件会导致夹爪无法启动，需返厂恢复；写入中断电或拔线也会损坏固件。
+    主夹爪（SN 末位为 `m`）用 `tc-gu-01-master-<版本>.bin`（如 `tc-gu-01-master-1.3.3.bin`），从夹爪（SN 末位为 `s`）用 `tc-gu-01-slave-<版本>.bin`，与左右无关。选错固件会导致夹爪无法启动，需返厂恢复；写入中断电或拔线也会损坏固件。
 
 ## 各版本要点 {#history}
 
 此处只列近期版本；更早版本的更新内容会在升级后首次进入控制台时显示。
 
 ### 0.5.4（2026-12-10） {#v054}
+
+**固件要求**：主、从夹爪固件须为 **1.3.3 或更高版本**，升级 Collector 前先刷好，见[版本基线](#baseline)。
 
 相对 0.5.3 的变化：
 

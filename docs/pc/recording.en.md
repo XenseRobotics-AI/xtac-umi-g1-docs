@@ -86,7 +86,7 @@ For complete definitions see lerobot's official [recording guide](https://huggin
 | `repo_id` | required | `<org>/<name>`; naming convention in [Dataset](dataset.md#naming) |
 | `single_task` | required | Task description, written to `meta/tasks`, e.g. `'Pick up the object'` |
 | `root` | `$HF_LEROBOT_HOME/repo_id` | Local storage directory |
-| `fps` | `30` | Sample-rate cap; the sensors run at 120Hz ([specs](../product/specs.md#specs)) |
+| `fps` | `30` | Sample-rate cap; the sensors run at 60Hz ([specs](../product/specs.md#specs)) |
 | `episode_time_s` | `120` | Length per episode (seconds) |
 | `reset_time_s` | `60` | Reset time between episodes (seconds) |
 | `num_episodes` | `50` | Number of episodes |

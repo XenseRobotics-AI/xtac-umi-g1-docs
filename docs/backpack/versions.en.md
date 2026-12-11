@@ -13,10 +13,10 @@ Baseline for XTac UMI Collector 0.5.4. Check it after upgrading any component.
 | XTac UMI Collector (collection unit) | 0.5.4 | Console System → [Device information](system.md#device-info). See [Importing an upgrade bundle](#bundle) |
 | Pico OS | **5.15.8** or later (required) | Headset Settings → General → About. See [Pico4 headset and tracker setup](../common/pico4.md#pico-system) |
 | XTac UMI XR (headset app) | **0.4.6** or later (needed for the headset features from Collector 0.5.0); **0.4.9** or later for H.264 directly from the headset in XHE projects | Headset app library. See [Installing or upgrading XTac UMI XR](../common/pico4.md#pico-app) |
-| Leader gripper firmware | **1.3.1** or later | Console System → [Device information](system.md#device-info). See [Gripper firmware](#gripper-firmware) |
-| Follower gripper firmware | **1.3.1** or later | See [Follower firmware](../follower/firmware.md#check-version) |
+| Leader gripper firmware | **1.3.3** or later | Console System → [Device information](system.md#device-info). See [Gripper firmware](#gripper-firmware) |
+| Follower gripper firmware | **1.3.3** or later | See [Follower firmware](../follower/firmware.md#check-version) |
 
-- Gripper firmware below 1.3.1: upgrade first as in [Gripper firmware](#gripper-firmware).
+- Gripper firmware below 1.3.3: upgrade first as in [Gripper firmware](#gripper-firmware).
 - 1920×1080 wrist capture needs fisheye calibration at that resolution.
 - Collector and backpack system versions are managed separately. For the Developer Kit, see [its own requirements](../pc/versions.md#required).
 
@@ -86,13 +86,15 @@ With leader firmware 1.3.0 or later, the backpack records the gripper IMU at 200
 You can click "Abort" while flashing; if flashing fails, flash again. The gripper will not be damaged.
 
 !!! danger "Select firmware by role, and do not cut power while flashing"
-    The leader gripper (SN ending in `m`) uses `tc-gu-01-master-<version>.bin` (such as `tc-gu-01-master-1.3.1.bin`) and the follower (SN ending in `s`) uses `tc-gu-01-slave-<version>.bin`, regardless of left or right. Wrong firmware leaves the gripper unable to start and requires factory repair; cutting power or unplugging during writing also corrupts the firmware.
+    The leader gripper (SN ending in `m`) uses `tc-gu-01-master-<version>.bin` (such as `tc-gu-01-master-1.3.3.bin`) and the follower (SN ending in `s`) uses `tc-gu-01-slave-<version>.bin`, regardless of left or right. Wrong firmware leaves the gripper unable to start and requires factory repair; cutting power or unplugging during writing also corrupts the firmware.
 
 ## Version highlights {#history}
 
 Only recent versions are listed; changes in earlier versions are shown on the device the first time you open the console after upgrading.
 
 ### 0.5.4 (2026-12-10) {#v054}
+
+**Firmware requirements**: leader and follower grippers require firmware **1.3.3 or later**; flash it before upgrading Collector. See the [version baseline](#baseline).
 
 Changes since 0.5.3:
 

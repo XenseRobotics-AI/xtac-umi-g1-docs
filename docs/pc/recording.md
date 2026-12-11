@@ -86,7 +86,7 @@ lerobot-record \
 | `repo_id` | 必填 | `<org>/<name>`，命名约定见[数据集](dataset.md#naming) |
 | `single_task` | 必填 | 任务描述，写入 `meta/tasks`，如 `'Pick up the object'` |
 | `root` | `$HF_LEROBOT_HOME/repo_id` | 本地存储目录 |
-| `fps` | `30` | 采样帧率上限；传感器本身 120Hz（[规格](../product/specs.md#specs)） |
+| `fps` | `30` | 采样帧率上限；传感器本身 60Hz（[规格](../product/specs.md#specs)） |
 | `episode_time_s` | `120` | 每集时长（秒） |
 | `reset_time_s` | `60` | 集间复位时长（秒） |
 | `num_episodes` | `50` | 录制集数 |

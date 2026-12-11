@@ -385,7 +385,7 @@ Grouped into coordinate frames, intrinsics and extrinsics, accuracy verification
     This is **opening travel calibration**, separate from the fisheye intrinsics: an uncalibrated fisheye falls back to reference intrinsics and collection continues, while uncalibrated opening gives untrustworthy readings or refuses the connection.
 
 ??? question "How valuable is tactile data for training? Do empty grasps matter?"
-    Tactile is the core modality. An empty grasp shows no contact deformation and carries almost no information; watch the preview while collecting to confirm real contact, see [Collection standards](../pc/recording.md#practice). Raw tactile is 640×480 at up to 120Hz, rectified at export according to the project settings.
+    Tactile is the core modality. An empty grasp shows no contact deformation and carries almost no information; watch the preview while collecting to confirm real contact, see [Collection standards](../pc/recording.md#practice). Raw tactile is 640×480 at 60Hz, rectified at export according to the project settings.
 
 ## Export and upload {#export}
 

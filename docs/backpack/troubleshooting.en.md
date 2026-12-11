@@ -136,10 +136,10 @@ Find the cause and fix by symptom. Before troubleshooting, note the voice announ
     - **No gripper MCU online**: check the gripper cables, see [Power and connectors](#power).
     - **Other messages** (firmware too old, target reached, disk full, coordinate reset failed, trackers swapped, starting pose out of range): see the entries below.
 
-??? failure "Recording refused: “… gripper firmware version … is too old; this Collector version requires 1.2.7 or later”"
-    **Cause:** the gripper firmware is too old. Leader and follower grippers need firmware 1.3.1 or later, see the [version baseline](versions.md#baseline).
+??? failure "Recording refused: “… gripper firmware version … is too old; this Collector version requires … or later”"
+    **Cause:** the gripper firmware is too old. Leader and follower grippers need firmware 1.3.3 or later, see the [version baseline](versions.md#baseline).
 
-    **Fix:** upgrade to 1.3.1 as in [Gripper firmware](versions.md#gripper-firmware). Reconnect USB for a leader; reconnect 24V power for a follower, leaving USB connected. Check the version in Device information before recording.
+    **Fix:** upgrade to 1.3.3 as in [Gripper firmware](versions.md#gripper-firmware). Reconnect USB for a leader; reconnect 24V power for a follower, leaving USB connected. Check the version in Device information before recording.
 
 ??? failure "Recording refused: “Task '…' has reached its cumulative collection target (N/M)”"
     **Cause:** the target counts **cumulatively**, and **neither uploading nor archiving frees capacity**; see [Picking a project and task](monitor-record.md#project-task).
