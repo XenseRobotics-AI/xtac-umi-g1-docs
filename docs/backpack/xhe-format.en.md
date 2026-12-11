@@ -108,7 +108,7 @@ Which point of the exposure the timestamps stand for is in the channel metadata 
 | Frame | Meaning |
 |---|---|
 | `world` | each recording's own world frame, Z up, right-handed: reset by the headset from the frame at which you press start recording (see [Coordinate frames](../common/coordinates.md#world)). Different recordings' `world` frames are not guaranteed to match |
-| `head` | child frame of the headset pose |
+| `head` | child frame of the headset pose; origin and axes in [Local frames](../common/coordinates.md#local) |
 | `{left,right}_tracker` | body frame of the tracker on the gripper |
 | `{left,right}_tcp` | gripper tool center point (TCP) |
 | `{left,right}_gripper_imu` | gripper IMU sensor frame, axes as the sensor reports them |

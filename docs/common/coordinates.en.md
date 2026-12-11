@@ -57,7 +57,7 @@ From XTac UMI Collector 0.4.6, the poses in state and action in the Backpack Kit
 
 ## Local frames {#local}
 
-The three axes of the headset's own body frame follow the same convention as the world frame: X forward (along the normal of the front camera mounting face), Y left, Z up, right-handed. <!-- TBD: origin definition -->
+The three axes of the headset's own body frame (`head` in XHE) follow the same convention as the world frame: X forward (along the normal of the front camera mounting face), Y left, Z up, right-handed. Its origin is the headset Head point defined by the PICO SDK, about 6.9cm straight behind the midpoint between the two front RGB cameras and at roughly the same height. Measured on a Pico4 Ultra Enterprise, the two front cameras sit at about (6.9, 3.2, −0.2)cm (left) and (6.9, −3.2, −0.2)cm (right) in this frame; each headset differs slightly, so use the actual `head` → `head_{left,right}_optical` values in the XHE recording.
 
 The gripper's local frames, end-effector (EEF) definition, tracker mounting position and follower flange interface are defined in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) (URDF / MJCF / USD and a frame specification); the models and key values are summarized in [Gripper models](#gripper-model) below. The `tcp.*` the Developer Kit writes is the gripper tip under that definition; to customize it, see [RobotConfig options](../pc/recording.md#robotconfig).
 

@@ -57,7 +57,7 @@
 
 ## 局部坐标系 {#local}
 
-头显本体坐标系的三轴与世界系同一约定：X 前（前部相机安装面法线方向）、Y 左、Z 上，右手系。<!-- 待补：原点定义 -->
+头显本体坐标系（XHE 里的 `head`）的三轴与世界系同一约定：X 前（前部相机安装面法线方向）、Y 左、Z 上，右手系。原点是 PICO SDK 定义的头显 Head 点，位于两只前置 RGB 相机连线中点的正后方约 6.9cm，与相机大致同高。实测 Pico4 Ultra 企业版的两只前置相机在这个坐标系里约为左 (6.9, 3.2, −0.2)cm、右 (6.9, −3.2, −0.2)cm；每台头显略有差异，以 XHE 录制里 `head` → `head_{left,right}_optical` 的实际值为准。
 
 夹爪的局部坐标系、末端（EEF）定义、追踪器安装位置与从夹爪法兰接口，以 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) 为准（URDF / MJCF / USD 与坐标系说明），型号与要点见下方[夹爪模型](#gripper-model)。PC 版落盘的 `tcp.*` 即该定义下的夹爪末端；需要自定义时见 [RobotConfig 配置项](../pc/recording.md#robotconfig)。
 
