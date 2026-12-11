@@ -318,13 +318,13 @@
     saved: left.png output shape: (1080, 1920, 3)
     ```
 
-    - 输出与原始帧同尺寸（裁完缩回）；只看裁边效果时，把 `return` 中的 `cv2.resize` 去掉、直接返回裁剪结果。
-    - 已有单帧图片时删掉 `read_frame`，改用 `cv2.imread`。
+    - 输出与原始帧同尺寸（裁完缩回）；只看裁边效果加 `--no-resize`。
+    - 已有单帧图片时，用 `cv2.imread` 读入后直接调用 `process(frame, m, True)`，不经 `iter_frames`。
     - `rectified: true` 的文件不要再处理；不要为居中画面而改 `cx`。
     - 脚本会把整条码流写入临时文件（大小与录制相当），只看开头几帧可在循环中提前 `break`。
 
 ??? question "触觉矫正参数从哪来？"
-    由传感器型号决定，无需现场标定。参考图为每个 episode 第一帧 `rectify` 流；录制保存原始画面，导出时按项目所选方向做几何矫正（默认 700×400，可逆时针 90° 得 400×700）。见[腕部鱼眼矫正](../backpack/system.md#undistort)与[导出格式](../backpack/projects-export.md#lerobot)。
+    由传感器型号决定，无需现场标定。参考图为每个 episode 第一帧 `rectify` 流；录制保存原始画面，导出时按项目所选方向做几何矫正（默认 700×400，可逆时针 90° 得 400×700）。见[选项目与任务](../backpack/monitor-record.md#project-task)与[导出格式](../backpack/projects-export.md#lerobot)。
 
 ??? question "追踪器到夹爪末端的外参需要自己标定吗？"
     不需要，左右各有一套内置变换。自检：

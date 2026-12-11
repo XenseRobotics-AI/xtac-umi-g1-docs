@@ -320,13 +320,13 @@ Grouped into coordinate frames, intrinsics and extrinsics, accuracy verification
     saved: left.png output shape: (1080, 1920, 3)
     ```
 
-    - Output matches the raw frame size (the crop is scaled back); to see the bare crop, drop `cv2.resize` from the `return` and return the crop directly.
-    - If you already have a single frame as an image, drop `read_frame` and use `cv2.imread` instead.
+    - Output matches the raw frame size (the crop is scaled back); add `--no-resize` to see the bare crop.
+    - If you already have a single frame as an image, read it with `cv2.imread` and call `process(frame, m, True)` directly instead of going through `iter_frames`.
     - Do not process files with `rectified: true`; do not change `cx` to centre the image.
     - The script writes the whole stream to a temporary file (as large as the recording); to view only the first frames, `break` out of the loop early.
 
 ??? question "Where do the tactile rectification parameters come from?"
-    They are fixed by the sensor model; no on-site calibration is needed. The reference image is each episode's first `rectify` frame. Recording keeps the raw image; export applies geometric rectification in the project's chosen orientation (700×400 by default, or 400×700 rotated 90° counterclockwise). See [Wrist fisheye rectification](../backpack/system.md#undistort) and [Export formats](../backpack/projects-export.md#lerobot).
+    They are fixed by the sensor model; no on-site calibration is needed. The reference image is each episode's first `rectify` frame. Recording keeps the raw image; export applies geometric rectification in the project's chosen orientation (700×400 by default, or 400×700 rotated 90° counterclockwise). See [Choosing a project and task](../backpack/monitor-record.md#project-task) and [Export formats](../backpack/projects-export.md#lerobot).
 
 ??? question "Do I need to calibrate the tracker-to-gripper-tip extrinsics myself?"
     No; each side has a built-in transform. Self-check:
