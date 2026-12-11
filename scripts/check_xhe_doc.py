@@ -6,8 +6,11 @@ three UMI profiles: the topic exists, the message type matches, and "required / 
 absent" per profile matches the raw-layer requirement (need_raw). Also checks that every
 raw-layer topic the schema requires for a UMI profile is named on the page.
 
-usage: python scripts/check_xhe_doc.py <path to xense-human-exp-schema> [page.md ...]
+usage: python scripts/check_xhe_doc.py [--spec-dir xhe-schema-v0.3] <path to xense-human-exp-schema> [page.md ...]
+
+--spec-dir names the spec directory inside the schema checkout (default xhe-schema-v0.3).
 """
+import argparse
 import itertools
 import json
 import re
@@ -33,8 +36,11 @@ def expand(pattern):
     return out
 
 
-def load_catalogue(schema_dir):
-    cat = json.loads((Path(schema_dir) / "xhe-schema-v0.2" / "catalogue.json").read_text())
+DEFAULT_SPEC_DIR = "xhe-schema-v0.3"
+
+
+def load_catalogue(schema_dir, spec_dir=DEFAULT_SPEC_DIR):
+    cat = json.loads((Path(schema_dir) / spec_dir / "catalogue.json").read_text())
     need = {}      # concrete topic -> (schema set, {profile: need_raw})
     per = {}       # (group, suffix) -> (schema set, {profile: need_raw})
     for e in cat["entries"]:
@@ -102,7 +108,7 @@ def check(page, need, per, required):
             for p in PROFILES:
                 if marks[p] != nr[p]:
                     errors.append(f"{page.name}: {name} [{p}] page={marks[p]} schema={nr[p]}")
-    generic = ("/calibration", "/timing", "/image")
+    generic = ("/calibration", "/frame_info", "/timing", "/image")
     for p in PROFILES:
         for t in sorted(required[p]):
             if t not in named and not t.endswith(generic):
@@ -111,10 +117,13 @@ def check(page, need, per, required):
 
 
 def main():
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
-    need, per, required = load_catalogue(sys.argv[1])
-    pages = [Path(p) for p in sys.argv[2:]] or sorted(Path("docs/backpack").glob("xhe-format*.md"))
+    parser = argparse.ArgumentParser(usage=__doc__)
+    parser.add_argument("--spec-dir", default=DEFAULT_SPEC_DIR)
+    parser.add_argument("schema")
+    parser.add_argument("pages", nargs="*")
+    args = parser.parse_args()
+    need, per, required = load_catalogue(args.schema, args.spec_dir)
+    pages = [Path(p) for p in args.pages] or sorted(Path("docs/backpack").glob("xhe-format*.md"))
     errors = [e for page in pages for e in check(page, need, per, required)]
     for e in errors:
         print(e)

@@ -30,7 +30,7 @@ A read-only page; "Refresh" at the top right reloads it.
 
 When reporting a fault, note the device SN and headset serial number, not the IP (it changes).
 
-**Export diagnostics**: click "Export diagnostics" to download an encrypted ZIP (application logs, the kernel log dmesg and version information) and send it to technical support as is; the other information to include is in [Support and feedback](../common/reference.md#support).
+**Export diagnostics**: click "Export diagnostics" to download an encrypted ZIP (application logs, the kernel log dmesg, system and collection-service logs from the two previous boots, and version information) and send it to technical support as is; it also helps trace an unexpected restart; the other information to include is in [Support and feedback](../common/reference.md#support).
 
 **Clean up leftover data**: click "Scan data" to list leftover files and empty folders that belong to no valid recording, grouped as "Recording files", "H264 archives" and "Export files". Tick what to remove and click "Delete selected"; the result shows how many were deleted, skipped and failed.
 
@@ -72,7 +72,7 @@ Shows the current project's capture config, read-only. These are chosen when you
 
 What the other items mean (PICO resolution and image source, headset mount, export quality, wrist fisheye rectification, tactile rectified-image export orientation) is in [Picking a project and task](monitor-record.md#project-task). For projects created before 0.4.6, the headset mount shows "On head (not specified, legacy project)".
 
-After you select a project, the headset automatically syncs to its settings. The new headset modes and status checks in Collector 0.5.0 require a compatible newer [headset app](../common/pico4.md#pico-app).
+After you select a project, the headset automatically syncs to its settings. From Collector 0.5.0, the headset modes and status checks require a compatible newer [headset app](../common/pico4.md#pico-app).
 
 ### Wrist fisheye rectification {#undistort}
 
@@ -112,17 +112,17 @@ Save remote upload accounts here; you can keep several, each with its own name. 
 | Kind | Formats | Fields |
 |---|---|---|
 | ModelScope | LeRobot, MCAP | Owner, Token, visibility for new repositories |
-| S3 object storage | LeRobot, MCAP | Bucket, Endpoint, Region, Access Key, Secret Key |
-| Tencent Cloud COS | LeRobot, MCAP | Region (such as `ap-guangzhou`), full bucket name including APPID (such as `dataset-1250000000`), SecretId, SecretKey, optional path within the bucket |
+| S3 object storage | LeRobot, MCAP | Bucket, addressing style (Path-style / Virtual-hosted-style), Endpoint, Region, Access Key, Secret Key |
+| Tencent Cloud COS | LeRobot, MCAP | Region (such as `ap-guangzhou`), full bucket name including APPID (such as `dataset-1250000000`), SecretId, SecretKey, optional path within the bucket and "Separate directory per device (factory SN)" |
 | FTP / FTPS | LeRobot, MCAP | Server, port, username, password, target directory |
 | NFS network storage | LeRobot, MCAP | Server, export path, protocol version |
 | STS | MCAP only | Server, Account, Project, Project Type |
 
-Uploads go to **`<root>/ project name / mode prefix-task name-date /`**; the device adds the prefix and date (except for STS).
+Uploads go to **`<root>/ project name / mode prefix-task name-date /`**; the device adds the prefix and date (except for STS). With "Separate directory per device" on, Tencent Cloud COS adds a factory SN level after the project name.
 
 - **ModelScope**: create a token at [ModelScope](https://www.modelscope.cn/my/overview) under avatar → Account settings → Access tokens; private repositories are recommended.
-- **S3**: create the bucket beforehand.
-- **Tencent Cloud COS**: create the bucket beforehand; HTTPS is used automatically. Set the path (prefix) per data supplier, such as `vendors/vendor-a`, giving `bucket / path / project name / mode prefix-task name-date /`; leave it empty for the bucket root. Upload-only accounts work. A task that already has upload records cannot change its path, so a resumed upload never lands in a different directory. Each file can be at most 625 GiB.
+- **S3**: create the bucket beforehand. Path-style is the usual "Addressing style"; choose Virtual-hosted-style when the storage service requires the bucket name in the host name, in which case the bucket name must follow DNS naming rules. Connection checks, uploads and resumed uploads use the same style, and configurations saved before the upgrade stay on Path-style.
+- **Tencent Cloud COS**: create the bucket beforehand; HTTPS is used automatically. Set the path (prefix) per data supplier, such as `vendors/vendor-a`, or leave it empty. With "Separate directory per device (factory SN)" ticked, uploads go to `bucket / path / project name / factory SN / mode prefix-task name-date /`, so devices sharing one configuration each upload into their own directory. New COS configurations have it ticked; configurations saved before the upgrade keep their original directories until you edit them and tick it. A device whose factory SN cannot be read cannot upload with such a configuration, and the configuration list shows "factory SN unavailable". Tasks with earlier-version upload records cannot turn it on; after switching it, tasks already uploaded start in the new directory, recordings already uploaded in the same format are not uploaded again, and old files are not moved. Upload-only accounts work. Each file can be at most 625 GiB.
 - **FTP / FTPS**: FTPS is recommended; create the target directory beforehand and write it starting with `/`.
 - **NFS**: create the target directory beforehand; the protocol version defaults to "Automatic".
 
@@ -132,7 +132,7 @@ To set one up:
 2. Click "Validate" or "Test read/write" to confirm the account and directory work.
 3. Select it under "Upload backend" when creating a project; for an existing project, bind it on the project's row.
 
-Collector 0.5.0 supports automatic upload settings at both device and project levels. When connected over Ethernet, the device can upload while idle. Failed uploads retry automatically, and S3 transfers can resume.
+From Collector 0.5.0, automatic upload can be set at both device and project levels. When connected over Ethernet, the device can upload while idle. Failed uploads retry automatically, and S3 transfers can resume.
 
 Credentials are not shown again after saving; leaving a field blank when editing keeps the stored value. Uploading is covered in [Export](projects-export.md#export).
 
@@ -159,7 +159,7 @@ Set this up when the site has 5GHz Wi-Fi and several computers or tablets need t
 
 1. Open the console from the tablet (USB) or the [backpack hotspot](network.md#softap) and go to System → Network / Setup.
 2. "Scan again", click the target network, enter the password and connect.
-3. The backpack saves the network and reconnects after a restart. Collector 0.5.0 also attempts to restore a dropped Wi-Fi connection automatically and improves hotspot channel management.
+3. The backpack saves the network and reconnects after a restart. From Collector 0.5.0, the backpack also attempts to restore a dropped Wi-Fi connection automatically, with improved hotspot channel management.
 
 Only 5GHz networks are listed (2.4GHz would disrupt the backpack hotspot). If the site has only 2.4GHz, use wired or the hotspot.
 

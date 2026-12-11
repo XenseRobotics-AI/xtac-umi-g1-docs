@@ -8,7 +8,7 @@
 |---|---|
 | **XTac UMI G1** | 穿戴式 UMI 数采夹爪，两种形态共用的传感器载体；见[认识 XTac UMI G1](../product/g1.md) |
 | **数采背包** | 背包版的采集单元（正式名 XTac UMI 数采背包）：RK3588 计算节点，接夹爪与头显，运行 XTac UMI Collector；见[认识数采背包](../backpack/index.md) |
-| **XTac UMI Collector** | 数采背包上的采集软件，接入相机、夹爪 MCU 与头显位姿，负责录制、回放、导出与设备管理；当前发布版 0.5.0，以系统页为准 |
+| **XTac UMI Collector** | 数采背包上的采集软件，接入相机、夹爪 MCU 与头显位姿，负责录制、回放、导出与设备管理；当前发布版 0.5.4，以系统页为准 |
 | **控制台** | Collector 的浏览器界面（实时监控、项目、系统等页面），平板、手机、电脑连上背包后打开 |
 | **项目 / 任务 / episode** | 背包版的数据组织层级：项目下建任务，任务带 LeRobot 语言指令，每次开录到停录是一条 episode |
 | **MCAP** | 按 topic 存多路时序数据的文件格式，背包版的录制与导出都用它：XHE 项目的原始录制 `.xhe.mcap`，V1 项目的原始录制与导出的 `.train.mcap` |
@@ -62,10 +62,11 @@
 
 ## 文档版本与配套软件 {#doc-version}
 
-文档版本号独立于软件与固件，标在页脚。下表记录各文档发布时的配套版本，每一版改了什么见[文档更新记录](release-notes.md)。本轮最新发布版为 Collector 0.5.0、XTac UMI XR 0.4.6、TacCap SDK 0.5.1、主从夹爪固件 1.3.1、`xense-taccap-lerobot` 0.1.6 与 `lerobot-xense` 0.5.1。升级前请核对[背包版兼容要求](../backpack/versions.md#baseline)或 [PC 版兼容要求](../pc/versions.md#required)。
+文档版本号独立于软件与固件，标在页脚。下表记录各文档发布时的配套版本，每一版改了什么见[文档更新记录](release-notes.md)。本轮最新发布版为 Collector 0.5.4、XTac UMI XR 0.4.9、TacCap SDK 0.5.2（随附主从夹爪固件 1.3.3；EL05 从夹爪仍按 SDK 0.5.1、固件 1.3.1）、`xense-taccap-lerobot` 0.1.6 与 `lerobot-xense` 0.5.1。升级前请核对[背包版兼容要求](../backpack/versions.md#baseline)或 [PC 版兼容要求](../pc/versions.md#required)。
 
 | 文档版本 | xense-taccap-lerobot（PC 版数采） | XTac UMI XR（头显应用） | XTac UMI Collector（背包版采集单元） | TacCap-Gripper SDK（夹爪 SDK） |
 |---|---|---|---|---|
+| v0.1.5 | v0.1.6 | 0.4.9 | 0.5.4 | 0.5.2（EL05 从夹爪 0.5.1） |
 | v0.1.4 | v0.1.6 | 0.4.6 | 0.5.0 | 0.5.1 |
 | v0.1.3 | v0.1.6 | 0.3.9 | 0.4.7 | 0.4.6 |
 | v0.1.2 | v0.1.5 | 0.3.6 | 0.4.6 | 0.4.5 |

@@ -120,6 +120,11 @@ Find the cause and fix by symptom. Before troubleshooting, listen for the voice 
 
     **Fix:** restart the backpack to recover. Check that the fan outlet is not blocked and the fan is running. If the problem recurs, report it for repair.
 
+??? failure "3D views show “3D view unavailable in this browser (WebGL not supported)”"
+    **Cause:** the current browser cannot use WebGL. 3D views such as the gripper pose view on the monitor and playback pages and the model preview on the calibration page show only this notice; everything else keeps working, and you can record and export as usual.
+
+    **Fix:** to see the 3D views, open the console in a browser or on a device that can display 3D.<!-- TODO: 是否给出推荐浏览器 / 开启硬件加速的具体说明 -->
+
 ## Collection and recording {#record}
 
 ??? failure "The record button is grayed out, or the gripper button fails to start recording (solid yellow LED)"
@@ -172,7 +177,7 @@ Find the cause and fix by symptom. Before troubleshooting, listen for the voice 
     **Fix:** make sure the headset is connected, XTac UMI XR is running in the foreground and shows "Connected", and its version matches the [version baseline](versions.md#baseline), then retry.
 
 ??? failure "Recording refused: “Recording disk is N% used, at the 70% limit”"
-    **Cause:** Collector 0.5.0 blocks new recordings at 70% recording-disk usage to leave space for exports.
+    **Cause:** from Collector 0.5.0, new recordings are blocked at 70% recording-disk usage to leave space for exports.
 
     **Fix:**
 
@@ -275,6 +280,21 @@ Find the cause and fix by symptom. Before troubleshooting, listen for the voice 
     - **NFS**: check the protocol version and UID / GID.
     - **FTPS**: check that the server address matches the certificate and whether a private CA is required.
     - Save the changes and click "Test read/write" again. If it still fails, contact technical support with the exact check message, device SN, console version and backend type.
+
+??? failure "Saving an S3 configuration fails with “Virtual-hosted addressing requires a DNS-compatible bucket name”"
+    **Cause:** the addressing style is Virtual-hosted-style, but the bucket name contains characters that cannot go in a host name, such as capitals or underscores.
+
+    **Fix:** check which addressing style the storage service requires. If it supports Path-style, switch to Path-style; if it requires Virtual-hosted-style, use a bucket name with only lowercase letters, digits, hyphens and dots. See [Upload configuration](system.md#upload).
+
+??? failure "A COS upload is refused with “factory SN could not be read” or “Factory SN … cannot be used as a COS directory name”"
+    **Cause:** this COS configuration has "Separate directory per device (factory SN)" on, but the device cannot read its factory SN, or the SN cannot be used as a directory name. The device does not fall back to the shared directory, so data from several devices never mixes. The configuration list shows "factory SN unavailable" for it.
+
+    **Fix:** note the SN on the body label and contact technical support. If you need to upload urgently, edit the configuration under System → [Upload configuration](system.md#upload), untick "Separate directory per device" and upload again; the data then goes into the shared directory.
+
+??? failure "A COS upload is refused with “This legacy task already has uploads and cannot be split by device”"
+    **Cause:** this task was already uploaded on an earlier version and keeps its original remote directory, which cannot gain a device level.
+
+    **Fix:** to continue into the original directory, edit the COS configuration and untick "Separate directory per device"; to split by device, create a new task and upload from it.
 
 ??? failure "The LeRobot dataset is larger than expected"
     **Cause:** about 0.5GB per hour of exported LeRobot dataset is normal; the size is mostly set by the project's "Export quality".

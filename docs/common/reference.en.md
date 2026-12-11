@@ -8,7 +8,7 @@ Terms, feedback channels, related repositories and the version matching table sh
 |---|---|
 | **XTac UMI G1** | The wearable UMI data-collection gripper, the sensor carrier shared by both editions; see [XTac UMI G1](../product/g1.md) |
 | **Backpack** | The Backpack Kit's collection unit (formally the XTac UMI Backpack): an RK3588 compute node that the grippers and the headset plug into and that runs XTac UMI Collector; see [The XTac UMI Backpack](../backpack/index.md) |
-| **XTac UMI Collector** | The collection software on the backpack: it takes in the cameras, the gripper MCUs and the headset pose, and handles recording, replay, export and device management; current release 0.5.0, the device's System page is authoritative |
+| **XTac UMI Collector** | The collection software on the backpack: it takes in the cameras, the gripper MCUs and the headset pose, and handles recording, replay, export and device management; current release 0.5.4, the device's System page is authoritative |
 | **Console** | Collector's browser UI (live monitor, projects, system pages), opened from a tablet, phone or PC connected to the backpack |
 | **Project / task / episode** | How the Backpack Kit organizes data: tasks under a project, each task carrying a LeRobot language instruction, and each start-to-stop recording being one episode |
 | **MCAP** | A file format that stores multi-stream time series by topic. The Backpack Kit uses it for recordings and exports: `.xhe.mcap` raw recordings in XHE projects, and raw recordings plus exported `.train.mcap` in V1 projects |
@@ -62,10 +62,11 @@ The repositories below belong to the Developer Kit (apart from the gripper model
 
 ## Documentation version and matching software {#doc-version}
 
-The page footer shows the documentation version, which is independent of software and firmware versions. The table records the component versions at each documentation release; what changed in each version is in the [Release notes](release-notes.md). This update covers Collector 0.5.0, XTac UMI XR 0.4.6, TacCap SDK 0.5.0, leader and follower firmware 1.3.1, `xense-taccap-lerobot` 0.1.6, and `lerobot-xense` 0.5.1. Before upgrading, check the [Backpack Kit compatibility requirements](../backpack/versions.md#baseline) or [Developer Kit requirements](../pc/versions.md#required).
+The page footer shows the documentation version, which is independent of software and firmware versions. The table records the component versions at each documentation release; what changed in each version is in the [Release notes](release-notes.md). This update covers Collector 0.5.4, XTac UMI XR 0.4.9, TacCap SDK 0.5.2 (bundling leader and follower firmware 1.3.3; the EL05 follower stays on SDK 0.5.1 and firmware 1.3.1), `xense-taccap-lerobot` 0.1.6, and `lerobot-xense` 0.5.1. Before upgrading, check the [Backpack Kit compatibility requirements](../backpack/versions.md#baseline) or [Developer Kit requirements](../pc/versions.md#required).
 
 | Docs version | xense-taccap-lerobot (Developer Kit collection) | XTac UMI XR (headset app) | XTac UMI Collector (Backpack Kit collection unit) | TacCap-Gripper SDK (gripper SDK) |
 |---|---|---|---|---|
+| v0.1.5 | v0.1.6 | 0.4.9 | 0.5.4 | 0.5.2 (EL05 follower 0.5.1) |
 | v0.1.4 | v0.1.6 | 0.4.6 | 0.5.0 | 0.5.1 |
 | v0.1.3 | v0.1.6 | 0.3.9 | 0.4.7 | 0.4.6 |
 | v0.1.2 | v0.1.5 | 0.3.6 | 0.4.6 | 0.4.5 |

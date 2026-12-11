@@ -82,7 +82,7 @@ Every device plugs into the backpack, which stores the raw recordings; datasets 
     "tact": {
       "title": "Visuotactile ×2",
       "sub": "One per finger",
-      "desc": "One visuotactile sensor per finger, 640×480 at the sensor. Collector 0.5.0 XHE recordings store the 700×400 image rectified and color-corrected on the device, at 60fps."
+      "desc": "One visuotactile sensor per finger, 640×480 at the sensor. From Collector 0.5.0, XHE recordings store the 700×400 image rectified and color-corrected on the device, at 60fps."
     },
     "wrist": {
       "title": "Wrist camera",

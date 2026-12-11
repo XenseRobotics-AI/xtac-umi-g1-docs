@@ -41,9 +41,11 @@ Otherwise, screen-off or sleep between episodes (also triggered by taking the he
 
 ## Installing XTac UMI XR {#pico-app}
 
-XTac UMI XR must be **0.4.6 or later**. Obtain the latest APK from [technical support](reference.md#support) and use the headset's file manager to install or upgrade it. Update the headset app separately.
+XTac UMI XR must be **0.4.6 or later**; the latest release is **0.4.9**. Obtain the latest APK from [technical support](reference.md#support) and use the headset's file manager to install or upgrade it. Update the headset app separately; for the Backpack Kit, upgrade the backpack to Collector 0.5.4 first, then upgrade XTac UMI XR.
 
-Collector 0.5.0 has two headset video modes only: stereo at **1280×960** per eye and right eye only at **1920×1440**, both at 30fps. See [project settings](../backpack/monitor-record.md#project-task). These features need XTac UMI XR 0.4.6 or later.
+From Collector 0.5.0 there are two headset video modes only: stereo at **1280×960** per eye and right eye only at **1920×1440**, both at 30fps. See [project settings](../backpack/monitor-record.md#project-task). These features need XTac UMI XR 0.4.6 or later.
+
+From Collector 0.5.4, XHE projects can have the headset encode its own video as H.264, recorded as received. This needs XTac UMI XR **0.4.9** or later. Collector 0.5.4 offers H.264 only, not H.265 from the headset. Older headset app versions still work, and the backpack keeps encoding the headset video.
 
 To install or upgrade:
 
@@ -61,6 +63,7 @@ To install or upgrade:
 
 **Headset app release history**
 
+- **0.4.9 (2026-12-10)**. Works with Collector 0.5.4 so that XHE projects can have the headset encode its own video as H.264. When network bandwidth is short, pose data goes first and video gives way. The floor boundary confirmation no longer appears at startup (from the next boot after the first launch of 0.4.9). The display refresh rate is fixed at 90Hz; at very low battery the system keeps 72Hz.
 - **0.4.6**. Improved the stability of headset pose data streaming.
 - **0.4.4 (2026-11-26)**. Improved headset pose and IMU capture and time synchronization between trackers and the headset. This release reported IMU and pose data at approximately 60Hz.
 

@@ -2,6 +2,17 @@
 
 各文档版本的配套软件与主要改动。软件自身的变更见[背包版版本](../backpack/versions.md#history)、[PC 版版本](../pc/versions.md#whats-new)与 [SDK 迁移](../sdk/index.md#migrate)。
 
+## v0.1.5（2026-12-11） {#v015}
+
+配套：Collector 0.5.4、XR 0.4.9、SDK 0.5.1（EL05 从夹爪，固件 1.3.1）/ 0.5.2（RS00 从夹爪，固件 1.3.3）、数采 v0.1.6。
+
+- 背包版更新到 Collector 0.5.4：补 [0.5.1–0.5.4 各版本要点](../backpack/versions.md#history)；XHE 录制为 0.3 格式，设备上的文件名为 `.g1.xhe.mcap`，下载和上传仍为 `.xhe.mcap`。
+- 上传配置补 S3 寻址方式与 COS 按设备分目录；诊断包含前两次启动的日志。
+- 夹爪 IMU 在背包版录制为 200Hz（主夹爪固件 1.3.0 及以上）；XHE 项目头显可直出 H.264，需要 XTac UMI XR 0.4.9。
+- 常见问题的 xhe 去畸变说明与 OpenCV 脚本改为 XHE 0.3 的存储方式，脚本同时兼容 0.1 与 0.2 录制。
+- 故障排查补 WebGL 不可用、COS 出厂 SN 与 S3 桶名相关条目。
+- 夹爪模型对齐 XTac-UMI-Description v0.4.0：新增 RS00 从夹爪（左右分开建模，与主夹爪的偏差需在遥操作中补偿），EL05 作为早期款继续支持；从夹爪各页按型号注明配套版本（RS00：SDK 0.5.2、固件 1.3.3；EL05：SDK 0.5.1、固件 1.3.1）；腕部相机原点统一为镜头光心，XHE 已录数据不受影响；见[夹爪模型](coordinates.md#gripper-model)。
+
 ## v0.1.4（2026-11-30） {#v014}
 
 配套：Collector 0.5.0、XR 0.4.6、SDK 0.5.1（固件 1.3.1）、数采 v0.1.6。
