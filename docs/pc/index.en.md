@@ -1,6 +1,6 @@
 # XTac UMI G1 Developer Kit
 
-The Developer Kit (PC edition) runs collection on your own x86 collection PC: the grippers and headset connect to it directly by cable, recording runs on open-source LeRobot and produces a LeRobotDataset v3 you can push to the Hugging Face Hub. The collection software and gripper SDK are open source, built for research and algorithm teams who want to customize freely. To operate from a tablet in the field instead, choose the [Backpack Kit](../backpack/index.md); the two are compared in [Product line and configuration comparison](../product/editions.md).
+The Developer Kit collects on your own x86 workstation: grippers and headset connect to it directly, and open-source LeRobot records a LeRobotDataset v3 you can push to the Hugging Face Hub. The collection software and gripper SDK are open source and built for customization. To operate from a tablet in the field, choose the [Backpack Kit](../backpack/index.md); see [Product line and configuration comparison](../product/editions.md).
 
 ## The collection workflow {#workflow}
 
@@ -59,11 +59,11 @@ The Developer Kit (PC edition) runs collection on your own x86 collection PC: th
 
 </div>
 
-<p class="tc-flow__more" markdown>To mount the follower gripper on a robot and drive it from code, see [Follower gripper](../follower/index.md); to call the gripper SDK directly, see [SDK & development](../sdk/index.md).</p>
+<p class="tc-flow__more" markdown>Mounting and controlling the follower gripper: [Follower gripper](../follower/index.md). Calling the gripper SDK directly: [SDK & development](../sdk/index.md).</p>
 
 ## System components {#system}
 
-Collection runs inside one `lerobot-record` process on the collection PC. Hover over (or tap) any block to see where its data comes from and where it goes; the buttons above switch between the three tiers.
+All collection runs in one `lerobot-record` process on the collection PC. Hover over or tap a block to see its data flow; the buttons above switch tiers.
 
 <div class="tc-arch"><script type="application/json">
 {
@@ -177,7 +177,7 @@ The tier is chosen with `--robot.type`; the switches, required devices and comma
 
 ## What each frame records {#frame}
 
-Taking a bimanual setup as the example, each dataset row is the **observation** from frame t-1 plus the **action** from frame t. Hover over or tap any item to see where it comes from and where it is stored.
+For a bimanual setup, each row is the **observation** from frame t-1 plus the **action** from frame t. Hover over or tap an item to see its source and storage.
 
 <div class="tc-arch" data-diagram="frame"><script type="application/json">
 {
@@ -212,14 +212,14 @@ Taking a bimanual setup as the example, each dataset row is the **observation** 
 }
 </script></div>
 
-- Dimensions per tier: ① state and action 2-D each, 6 image streams; ② 20-D each, 6 streams; ③ 29-D each, 8 streams.
+- Dimensions: ① state and action 2-D each, 6 image streams; ② 20-D each, 6 streams; ③ 29-D each, 8 streams.
 - With a single gripper (`--robot.type=taccap_gripper`) the keys have no `left_` / `right_` prefix and the wrist camera is `wrist_cam`.
 
 Field details are in [What each frame records](recording.md#53), the dataset format in [Dataset](dataset.md).
 
 ## Developer Kit open-source repositories {#repos}
 
-Everything is open source except `xensesdk`, whose license is not stated. The Backpack Kit's collection software is not open source and is not listed here.
+Everything is open source except `xensesdk` (license not stated). The Backpack Kit's collection software is not open source.
 
 | Repo / package | License | Notes |
 |---|---|---|
@@ -227,4 +227,4 @@ Everything is open source except `xensesdk`, whose license is not stated. The Ba
 | [`xense.taccap`](https://github.com/XenseRobotics-AI/taccap-gripper) | Apache-2.0 | Gripper SDK, included in the data-collection repo as a submodule; [developer docs](../sdk/index.md) |
 | [`xensevr_pc_service_sdk`](https://github.com/XenseRobotics-AI/xensevr-pc-service) | Apache-2.0 | Pico4 Ultra Enterprise PC service, installed as a `.deb` |
 | [`xensesdk`](https://github.com/XenseRobotics/xensesdk) | not stated | Visuotactile sensor SDK, installed by the setup script; [developer docs](https://docs.xenserobotics.com/) |
-| [`xense-lerobot-viewer`](https://github.com/XenseRobotics-AI/xense-lerobot-viewer) | Apache-2.0 | Open-source local visualization tool for browsing LeRobot datasets in the browser |
+| [`xense-lerobot-viewer`](https://github.com/XenseRobotics-AI/xense-lerobot-viewer) | Apache-2.0 | Browse local LeRobot datasets in the browser |

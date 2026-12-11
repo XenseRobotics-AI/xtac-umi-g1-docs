@@ -68,7 +68,7 @@ hide:
 <div class="tc-feature__text" markdown>
 
 - **视触融合**：指尖三色光视触觉，记录接触位置、夹取稳定性与物体滑移趋势
-- **贴近人手**：穿戴式主夹爪，抓取、插拔、薄片夹取都能完成
+- **贴近人手**：穿戴式主夹爪，胜任抓取、插拔与薄片夹取
 - **精确同步**：多设备时间同步 5ms，空间定位 < 3mm
 - **开放格式**：输出 LeRobot / MCAP 格式，兼容主流数据生态
 
@@ -80,7 +80,7 @@ hide:
 
 ## 两种配置，按场景选择
 
-两种配置使用同一套夹爪与头显，录出的数据定义一致。背包版整机交付、采集软件不开源；PC 版的采集软件与夹爪 SDK 以 Apache-2.0 开源，仓库清单见 [PC 版开源仓库](pc/index.md#repos)。
+两种配置使用同一套夹爪与头显，数据定义一致。PC 版采集软件与夹爪 SDK 以 Apache-2.0 开源，见 [PC 版开源仓库](pc/index.md#repos)。
 
 <div class="grid cards xu-cards" markdown>
 
@@ -93,11 +93,11 @@ hide:
     ---
 
     - 背包完成全部采集计算，无需电脑
-    - 平板浏览器即控制台，夹爪按键开始、停止录制
-    - 单人背负即可作业，适合现场与长时间采集
-    - 一键将数据集上传到 ModelScope，支持 MCAP 与 LeRobotDataset v3 两种格式
+    - 平板浏览器作控制台，夹爪按键启停录制
+    - 单人背负，适合现场与长时间采集
+    - 一键上传 ModelScope，支持 MCAP 与 LeRobotDataset v3
 
-    整机交付、开箱即用，采集软件不开源；适用于规模化数据采集团队与数采工厂
+    整机交付，采集软件不开源；适用于规模化采集团队与数采工厂
     { .xu-card__fit }
 
     [快速开始](backpack/quickstart.md){ .md-button .md-button--primary }
@@ -112,12 +112,12 @@ hide:
 
     ---
 
-    - 夹爪与头显直接连接您的工作站
-    - 基于开源 LeRobot，录制即得到 LeRobotDataset
-    - 采集软件与夹爪 SDK 开源，可自由二次开发
-    - 支持从夹爪，可在机器人上执行与回放动作
+    - 夹爪与头显直连您的工作站
+    - 基于开源 LeRobot，录制直接生成 LeRobotDataset
+    - 采集软件与夹爪 SDK 开源，可二次开发
+    - 支持从夹爪，在机器人上执行与回放动作
 
-    适用于科研与算法团队、自建训练流程
+    适用于自建训练流程的科研与算法团队
     { .xu-card__fit }
 
     [快速开始](pc/quickstart.md){ .md-button .md-button--primary }
@@ -155,13 +155,13 @@ hide:
 
 <div class="tc-feature__text" markdown>
 
-用 XTac UMI G1 双夹爪采集的视触觉操作数据，以 LeRobotDataset v3 格式按 CC BY-SA 4.0 协议开放，分批持续发布，可直接下载训练。
+XTac UMI G1 采集的视触觉操作数据，LeRobotDataset v3 格式，CC BY-SA 4.0 协议，分批持续发布。
 
 - **150+ 个任务**：办公、家庭、工作台三类场景，共 20 个任务族
 - **75,000+ 条人类示范**：共 1,400+ 小时、1.5 亿+ 帧
-- **双手视触觉**：每帧四路触觉、两路腕部画面与夹爪位姿；部分任务另含头显画面与头部位姿
+- **双手视触觉**：每帧含四路触觉、两路腕部画面与夹爪位姿；部分任务含头显画面与头部位姿
 
-下载前在 Hugging Face 提交一次访问申请，自动通过；另有 13 个免申请的[样例](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)可先预览。
+下载需在 Hugging Face 提交访问申请（自动通过）；13 个[样例](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)免申请，可先预览。
 
 [Hugging Face](https://huggingface.co/datasets/TacVerse/TacVerse){ .md-button .md-button--primary }
 [ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Opendata){ .md-button }

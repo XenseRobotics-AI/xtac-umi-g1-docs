@@ -1,6 +1,6 @@
 # 技术参数
 
-接线见[夹爪连接与序列号](../common/gripper.md)，两种配置的取舍见[产品线与配置对比](editions.md)。
+接线见[夹爪连接与序列号](../common/gripper.md)，配置选择见[产品线与配置对比](editions.md)。
 
 ## 主夹爪 {#specs}
 
@@ -20,7 +20,7 @@
 
 ### 视触觉传感器 {#sensor}
 
-指尖传感器为千觉 GS-PS 视触觉传感器，详见[产品页](https://www.xenserobotics.com/product/367/detail/23)。
+指尖为千觉 GS-PS 视触觉传感器，见[产品页](https://www.xenserobotics.com/product/367/detail/23)。
 
 | 参数 | 规格 |
 |---|---|
@@ -34,11 +34,11 @@
 | 变形场精度 | 0.1mm |
 | 感知模态 | 三维形貌、六维合力、三维分布力、滑移检测 |
 
-采集帧率可以按需设置：背包版 XHE 记录采集端矫正、校色后的 700×400 图像，60fps；PC 版触觉默认以 30fps 录制。
+录制帧率：背包版 XHE 记录采集端矫正、校色后的 700×400 图像，60fps；PC 版默认 30fps。
 
 ## 从夹爪 {#follower}
 
-从夹爪有两款：**RS00**（当前款）和 **EL05**（早期款，现有设备继续支持）。两款的区别在指部电机与配套的 SDK 和固件，其余参数相同。
+从夹爪有 **RS00**（当前款）和 **EL05**（早期款，继续支持）两款，区别在指部电机及配套 SDK 与固件。
 
 | 参数 | RS00 从夹爪（当前款） | EL05 从夹爪（早期款） |
 |---|---|---|
@@ -55,7 +55,7 @@
 
 ![EL05 从夹爪外形尺寸（mm）](../assets/product/follower-dimensions.webp){ width="760" }
 
-使用见[从夹爪](../follower/index.md)；法兰接口、坐标系与三维模型见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)，RS00 与 EL05 两款从夹爪的模型差异见[夹爪模型](../common/coordinates.md#gripper-model)。
+使用见[从夹爪](../follower/index.md)；法兰接口、坐标系与三维模型见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)。
 
 ## 定位与同步 {#tracking}
 
@@ -70,7 +70,7 @@
 
 ## 数采背包 {#backpack}
 
-背包版的采集单元，介绍见[认识数采背包](../backpack/index.md)。
+背包版的采集单元，见[认识数采背包](../backpack/index.md)。
 
 | 参数 | 规格 |
 |---|---|
@@ -86,4 +86,4 @@
 | 工作温度 | 0–40°C |
 | 使用环境 | 室内使用；无防水设计，避免淋雨、溅水与多尘环境 |
 
-机身标签上的序列号、热点名与密码说明见[认机看标签](../backpack/network.md#label)。
+机身标签（序列号、热点名与密码）见[认机看标签](../backpack/network.md#label)。

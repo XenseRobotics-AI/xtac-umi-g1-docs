@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Most connection problems come from `brltty` still being installed, missing serial permissions or ModemManager claiming the serial port, so first confirm [Host setup · Required on first use](host-setup.md#first-use) is done and run the [self-check](quickstart.md#self-check).
+Most connection problems come from `brltty` still being installed, missing serial permissions or ModemManager claiming the serial port. First confirm [Host setup · Required on first use](host-setup.md#first-use) is done and run the [self-check](quickstart.md#self-check).
 
 ## Attach the full log when reporting a problem {#logs}
 
@@ -14,17 +14,17 @@ The full log is at `~/xenselogs/session_<timestamp>.log`, one file per run. Atta
 ??? failure "`setup_env.sh --install` fails at startup with `needs system packages that are not installed`"
     **Cause:** some of `build-essential` / `cmake` / `pkg-config` / `git` / `curl` are missing.
 
-    **Fix:** install the packages named in the printed command; the list is in [System packages](install.md#apt). A missing `libusb-0.1.so.4` (provided by `libusb-dev`) or `v4l-utils` only warns, but install them too.
+    **Fix:** run the install command from the output; the list is in [System packages](install.md#apt). A missing `libusb-0.1.so.4` (`libusb-dev`) or `v4l-utils` only warns; install them too.
 
 ??? failure "`import xensesdk` / `import xensevr_pc_service_sdk` / `import xense.taccap` fails"
     **Cause:** the environment is incompletely installed or not activated.
 
-    **Fix:** run `mamba activate xense-taccap`, then `./setup_env.sh --install` again. To verify each module, see [Verify the install](install.md#25).
+    **Fix:** run `mamba activate xense-taccap`, then `./setup_env.sh --install` again; per-module checks are in [Verify the install](install.md#25).
 
 ??? failure "`torchcodec` fails to load / video encoding errors"
     **Cause:** the `torchcodec` and PyTorch versions do not match, or PyAV is not `15.1.0`.
 
-    **Fix:** run `setup_env.sh --install` again to correct the versions automatically. A system FFmpeg with `libsvtav1` must be installed separately.
+    **Fix:** run `setup_env.sh --install` again to fix the versions. A system FFmpeg with `libsvtav1` must be installed separately.
 
 ## Hardware faults {#hardware}
 
@@ -34,19 +34,19 @@ Record the serial number, connection method, error message and a photo of the se
     Cut the power immediately and stop using the device.
 
 ??? failure "The software does not detect the leader gripper / `lsusb` shows the wrong device count"
-    **Cause:** an unlocked cable, poor contact or a faulty cable. The leader gripper must be powered only through the supplied Type-C cable (DC 5V/500mA), never a 9V/12V fast charger.
+    **Cause:** an unlocked cable, poor contact or a faulty cable. Power the leader gripper only through the supplied Type-C cable (DC 5V/500mA), never a 9V/12V fast charger.
 
-    **Fix:** `lsusb` should list 6 UVC devices on a bimanual setup (4 `Xense Robotics ... GSPS01…` tactile sensors + 2 `Sunplus ... XCA…` wrist cameras), and 3 on a single gripper; for left/right identification, see [Serial numbers and side identification](../common/gripper.md#sn). If the count is wrong, check cable locking and left/right wiring, restart the software, and try another port or cable; if the devices are listed but cannot be opened, see the next section.
+    **Fix:** `lsusb` should list 6 UVC devices on a bimanual setup (4 `Xense Robotics ... GSPS01…` tactile sensors + 2 `Sunplus ... XCA…` wrist cameras), 3 on a single gripper; for left/right identification, see [Serial numbers and side identification](../common/gripper.md#sn). If the count is wrong, check cable locking and left/right wiring, restart the software, and try another port or cable; if the devices are listed but cannot be opened, see the next section.
 
 ??? failure "Black image / no image"
     **Cause:** the UVC device is not recognized, the sensor connection is faulty, or the wrong channel is selected.
 
-    **Fix:** confirm recognition with `lsusb`, restart the software, then power-cycle the device.
+    **Fix:** confirm recognition with `lsusb`, restart the software, then power-cycle.
 
 ??? failure "Spots on the image / blurry image"
     **Cause:** dirt, foreign matter or damage on the sensor surface.
 
-    **Fix:** clean the surface with a lint-free cloth, see [Maintenance](../common/maintenance.md). A scratched or dented sensor must be replaced.
+    **Fix:** clean with a lint-free cloth, see [Maintenance](../common/maintenance.md). A scratched or dented sensor must be replaced.
 
 ??? failure "The follower gripper does not power on / communication errors"
     **Cause:** no power means the 24V supply is not connected or the adapter is faulty; communication errors mean the Type-C cable is not connected, not recognized, or pulled by the robot's motion.
@@ -54,40 +54,50 @@ Record the serial number, connection method, error message and a photo of the se
     **Fix:** check the 24V adapter, outlet, connector and rating; connect 24V first, then Type-C, and lock the cable (see [Power and connection requirements](../common/gripper.md#power)); route the cable away from moving parts and test at low speed before the first run.
 
 ??? failure "Binding the follower fails with `从爪固件版本过低,必须升级后才能使用本 SDK` / `Follower firmware too old`"
-    **Cause:** the follower firmware is older than 1.2.5, which both `--robot.role=follower` and the SDK refuse (from 1.2.5 onward, the closed zero sits on the mechanical stop). Versions 1.2.5–1.2.10 connect but prompt for an upgrade.
+    **Cause:** the follower firmware is older than 1.2.5 (only from 1.2.5 does the closed zero sit on the mechanical stop), so `--robot.role=follower` and the SDK both refuse it. 1.2.5–1.2.10 connect but prompt for an upgrade.
 
-    **Fix:** flash the follower image bundled with the SDK, then **unplug the 24V power cable, wait about 2 seconds and plug it back in** (the USB cable can remain connected). The command below applies only when a single follower is connected; with several, see the next entry or [Firmware OTA upgrade](versions.md#ota):
+    **Fix:** flash the follower image bundled with the SDK, then **unplug the 24V power cable and plug it back in after about 2 seconds** (USB can stay connected). The command below is for a single connected follower; with several, see the next entry or [Firmware OTA upgrade](versions.md#ota):
 
     ```bash
     python third_party/taccap-gripper/python/examples/ota_update.py slave
     ```
 
 ??? failure "Flashing fails with `firmware file not found`"
-    **Cause:** the first argument was interpreted as an image file name that does not exist: either the unversioned `tc-gu-01-master.bin` / `tc-gu-01-slave.bin`, or `slave left` / `master left` with SDK 0.4.6 or older (a role followed by a side is supported from 0.5.0).
+    **Cause:** the first argument was taken as an image file name that does not exist: either the unversioned `tc-gu-01-master.bin` / `tc-gu-01-slave.bin`, or `slave left` / `master left` on SDK 0.4.6 or older (a side after the role is supported from 0.5.0).
 
-    **Fix:** normally use `ota_update.py --all`; when only one gripper of that role is connected, use `ota_update.py master` / `ota_update.py slave`; to target one gripper, use `ota_update.py slave left`, or pass a file name listed under `shipped images` in the error plus a side or serial number, e.g. `ota_update.py tc-gu-01-slave-1.3.1.bin left`. See [Firmware OTA upgrade](versions.md#ota).
+    **Fix:**
+
+    - Normally use `ota_update.py --all`.
+    - With only one gripper of that role connected, use `ota_update.py master` / `ota_update.py slave`.
+    - To target one gripper, use `ota_update.py slave left`, or a file name listed under `shipped images` in the error plus a side or serial number, e.g. `ota_update.py tc-gu-01-slave-1.3.1.bin left`.
+
+    See [Firmware OTA upgrade](versions.md#ota).
 
 ## Serial permissions and device discovery
 
 ??? failure "`connect()` reports `No leader gripper discovered for the <side> side.`"
-    **Cause (most common):** the user is not in the `dialout` group and cannot open the serial port to read the SN, which results in `role=Unknown` / an empty `firmware_sn`. The underlying error is `IoError: SerialBus: open(...): Permission denied`.
+    **Cause (most common):** the user is not in the `dialout` group and cannot open the serial port to read the SN, so `role=Unknown` / `firmware_sn` is empty. The underlying error is `IoError: SerialBus: open(...): Permission denied`.
 
     **Fix:** run `sudo usermod -aG dialout "$USER"`, log out and back in (or run `newgrp dialout`), then re-plug the gripper. See [Serial permissions (dialout)](host-setup.md#31).
 
-??? failure "`Device or resource busy` (when starting immediately after a hot-plug; `/dev/ttyACM*` reporting busy inside the container has the same cause)"
-    **Cause:** ModemManager probes the CH343 serial port for several seconds on every hot-plug, or `brltty` claims the port (for containers, the rule must be installed on the host); or a previous recording, calibration or example script has not exited and still holds the port.
+??? failure "`Device or resource busy` (when starting right after a hot-plug; also `/dev/ttyACM*` busy inside the container)"
+    **Cause:** one of these holds the serial port:
 
-    **Fix:** close the program holding the port first; [remove brltty](host-setup.md#brltty); for ModemManager, wait about 3s before launching as a stopgap, and install the udev rule as the permanent fix, see [Stop ModemManager grabbing the port (udev)](host-setup.md#32). Re-plug the gripper afterwards.
+    - ModemManager, which probes the CH343 serial port for several seconds on hot-plug;
+    - `brltty` (for containers, the rule must be installed on the host);
+    - a previous recording, calibration or example script that has not exited.
+
+    **Fix:** close the program holding the port; [remove brltty](host-setup.md#brltty); for ModemManager, wait about 3s before launching as a stopgap, and install the udev rule as the permanent fix, see [Stop ModemManager grabbing the port (udev)](host-setup.md#32). Re-plug the gripper afterwards.
 
 ??? failure "`firmware_sn` is still empty after fixing permissions / `role=Unknown`"
     **Cause:** the SN was not written, the serial read still fails, or firmware communication or device configuration is faulty. An empty SN does not indicate the firmware version.
 
-    **Fix:** save the low-level error and retest with another cable and port. If the SN is still empty, contact the device or firmware team.
+    **Fix:** save the low-level error and retest with another cable and port; if still empty, contact the device or firmware team.
 
 ??? failure "The error names a specific hub / serial number"
     **Cause:** the assembly violates the "odd is left, even is right" rule: a non-conforming serial number, the wrong count on one side, both tactile sensors mapped to the same side, or a hub with no matching gripper.
 
-    **Fix:** check the assembly and cabling of the device or hub named in the error. The rules are in [Device auto-discovery and the odd-left/even-right rule](host-setup.md#33).
+    **Fix:** check the assembly and cabling of the device or hub named in the error; rules in [Device auto-discovery and the odd-left/even-right rule](host-setup.md#33).
 
 ??? failure "The wrist camera / visuotactile sensor cannot be opened, `video ... busy`"
     **Cause:** an external service holds the camera, or the user is not in the `video` group.
@@ -96,19 +106,19 @@ Record the serial number, connection method, error message and a photo of the se
 
 ### Not enough USB bandwidth {#usb-bandwidth}
 
-!!! warning "Measure this on the first day of setting up a bimanual setup; do not wait for a camera to fail"
+!!! warning "Measure bandwidth on the day a bimanual setup is installed"
     This is the most common bimanual failure, and it depends on which physical ports the grippers use. The budget and how to read `lsusb -t` are in [USB bandwidth budget](host-setup.md#usb-budget).
 
 ??? failure "One camera cannot be opened (`Cannot open camera N`), and a different camera fails each time"
     **Cause:** not enough USB bandwidth. Once the bus budget (about 384 Mbit/s) is exceeded, the last camera to open fails, so the failing camera varies.
 
-    **Confirm:** use `lsusb -t` to count the cameras on each `480M` bus; six on one bus will very likely exceed the budget. While starting, watch the kernel log in another terminal (`--line-buffered` is required, or `grep` buffers its output); `Not enough bandwidth for altsetting N` confirms the diagnosis:
+    **Confirm:** use `lsusb -t` to count the cameras on each `480M` bus; six on one bus very likely exceed the budget. While starting, watch the kernel log in another terminal (`--line-buffered` is required, or `grep` buffers its output); `Not enough bandwidth for altsetting N` confirms it:
 
     ```bash
     sudo dmesg -w | grep --line-buffered -iE "uvcvideo|bandwidth|disconnect"
     ```
 
-    Alternatively, run the two halves separately; if each works on its own but the combination fails, the cause is bandwidth (`enable_tactile=false` is for this diagnostic only, do not record with it):
+    Or run the two halves separately: if each works alone but both together fail, it is bandwidth (`enable_tactile=false` is for this diagnostic only, do not record with it):
 
     ```bash
     # tactile only (wrist cameras off)
@@ -124,9 +134,9 @@ Record the serial number, connection method, error message and a photo of the se
 
     **Fix:**
 
-    - confirm the wrist cameras were not switched from the default `MJPG` to `YUYV` (`--robot.wrist_camera_fourcc`);
-    - if the budget is still exceeded, add a USB host controller, not a hub (a Thunderbolt / USB4 dock includes its own xHCI controller). After moving one gripper to it, `lsusb -t` should show one more `480M` root_hub;
-    - until the new controller is in place, you can record without wrist cameras (no `{side}_wrist` key). Decide before recording; do not mix both configurations in one dataset.
+    - Confirm the wrist cameras are still on the default `MJPG`, not `YUYV` (`--robot.wrist_camera_fourcc`).
+    - If still over budget, add a USB host controller, not a hub (a Thunderbolt / USB4 dock has its own xHCI controller). After moving one gripper to it, `lsusb -t` should show one more `480M` root_hub.
+    - Until the new controller is in place, you can record without wrist cameras (no `{side}_wrist` key). Decide before recording; do not mix both configurations in one dataset.
 
 ??? question "How far over budget is it?"
     Measured on a bimanual collection PC with a single `480M` bus:
@@ -149,31 +159,31 @@ Record the serial number, connection method, error message and a photo of the se
 ??? question "Does another USB port, a lower `tactile_fps`, or `uvcvideo quirks=128` help?"
     No:
 
-    - another physical USB port (including blue USB 3 ports): all ports on one controller share one USB 2.0 bus, so the camera must move to a different controller;
-    - lowering `--robot.tactile_fps`: this only throttles the Python-side read; the USB stream is unchanged;
-    - `uvcvideo quirks=128` (`UVC_QUIRK_FIX_BANDWIDTH`): it recomputes bandwidth as `width × height × bpp`, which does not cover the MJPEG wrist cameras, the largest consumers; measured to have no effect.
+    - Another physical USB port (including blue USB 3 ports): ports on one controller share one USB 2.0 bus; change the controller instead.
+    - Lowering `--robot.tactile_fps`: only throttles the Python-side read; the USB stream is unchanged.
+    - `uvcvideo quirks=128` (`UVC_QUIRK_FIX_BANDWIDTH`): recomputes bandwidth as `width × height × bpp`, which does not cover the MJPEG wrist cameras, the largest consumers.
 
 ## Pico4U tracker and pose
 
 ??? failure "No pose / the tracker cannot connect / the pose is unstable"
-    **Cause:** most commonly, the collection PC's Wi-Fi conflicts with the Pico4 Ultra Enterprise wired network sharing. Other causes: the service or XTac UMI XR is not running, or the tracker is unpaired or its battery is depleted.
+    **Cause:** most commonly, the collection PC's Wi-Fi conflicts with the headset's wired network sharing; otherwise the service or XTac UMI XR is not running, or the tracker is unpaired or flat.
 
     **Fix:** turn off the collection PC's Wi-Fi (see [Network connection](../common/pico4.md#pico-network)); check each step in [Quickstart · Power on and connect](quickstart.md#power-on); if needed, run the self-check `python -m lerobot.robots.taccap_gripper.check_tracker`.
 
 ??? failure "The pose reference frame drifts between episodes"
-    **Cause:** XTac UMI XR was restarted between episodes, which reset the world origin.
+    **Cause:** XTac UMI XR was restarted during collection, resetting the world origin.
 
     **Fix:** do not restart XTac UMI XR between episodes; treat data recorded after a restart as a new dataset, see [Startup and frame alignment](../common/pico4.md#pico-frame).
 
 ??? failure "The pose drops out between episodes / the headset turns off its screen automatically"
     **Cause:** screen-off and sleep are still enabled on the headset; once it suspends, XTac UMI XR is paused or terminated.
 
-    **Fix:** in Enterprise settings → System settings → Power policy, set "System sleep" and then "Screen off" to "Never" (in the reverse order, screen-off is clamped back to a finite value), see [System settings: developer mode and power policy](../common/pico4.md#pico-system).
+    **Fix:** in Enterprise settings → System settings → Power policy, set "System sleep" first, then "Screen off", to "Never" (in reverse order, screen-off does not take effect), see [System settings: developer mode and power policy](../common/pico4.md#pico-system).
 
-??? failure "The tracker is not selectable in tracking mode / PC Service does not discover that SN / the pairing screen cannot find the tracker"
+??? failure "The tracker is not selectable in tracking mode / PC Service does not discover that SN / the pairing screen does not find the tracker"
     **Cause:** the tracker is not bound to this headset (a new unit, a replaced device, or after a factory reset). If the pairing screen cannot find it, the tracker is not in pairing mode (steady blue light).
 
-    **Fix:** bind both trackers in the "Motion Tracker" app. Before pairing, hold the tracker's power button for about 6 seconds until the light alternates blue and red, then tap "Start pairing". See [Binding the tracker to the headset](../common/pico4.md#pico-tracker-bind).
+    **Fix:** bind both trackers in the "Motion Tracker" app: hold the tracker's power button for about 6 seconds until the light alternates blue and red, then tap "Start pairing". See [Binding the tracker to the headset](../common/pico4.md#pico-tracker-bind).
 
 ??? failure "XTac UMI XR cannot connect (Not connected or Connection failed)"
     **Cause:** usually the wired network is not connected properly, or the collection PC's Wi-Fi is still on.
@@ -221,9 +231,9 @@ Record the serial number, connection method, error message and a photo of the se
 ??? failure "Repeated left/right eye skew warnings in the log"
     **Cause:** the two eyes' timestamps differ by more than `--robot.head_camera_pair_max_skew_ms` (20ms by default), common when the collection PC is heavily loaded or the link is unstable.
 
-    **Fix:** the warning does not interrupt recording, but the affected frames may be out of sync. Reduce the load (fewer cameras, or `--robot.head_camera_eyes=left` to record one eye); for link problems, see [Network connection](../common/pico4.md#pico-network); relax the threshold only after confirming the cause is link jitter.
+    **Fix:** the warning does not stop recording, but the affected frames may be out of sync. Reduce the load (fewer cameras, or `--robot.head_camera_eyes=left` to record one eye); for link problems, see [Network connection](../common/pico4.md#pico-network); relax the threshold only after confirming the cause is link jitter.
 
-??? failure "`head_camera_width/_height` reports an unsupported size, or the size is valid but connect still reports a first-frame size mismatch"
+??? failure "`head_camera_width/_height` reports an unsupported size, or connect reports a first-frame size mismatch"
     **Cause:** only `640x480` (default), `1024x768` and `1280x960` are accepted. If a valid size still mismatches, it differs from the headset's actual output.
 
     **Fix:** the default is 640x480 per eye, so omit both flags. If the headset resolution was changed, confirm the value with [technical support](../common/reference.md#support) and set both flags to the same value, see [Optional: head camera](recording.md#56). Episodes recorded before and after a size change cannot be mixed.
@@ -238,7 +248,7 @@ Record the serial number, connection method, error message and a photo of the se
 ??? failure "On resume, the hardware does not match the dataset record"
     **Cause:** the gripper or tactile sensors were replaced before `--resume`. This is not an error: the manifest starts a new epoch at the current episode count and logs `... recorded as a new epoch in .../hardware.json`. Only a `--robot.type` mismatch keeps the original file and issues a warning.
 
-    **Fix:** if the replacement was intentional, continue recording. Otherwise (e.g. the wrong gripper is plugged in), stop and reconnect the original device.
+    **Fix:** if intentional, continue recording; otherwise (e.g. the wrong gripper is plugged in), stop and reconnect the original device.
 
 ??? failure "Resume fails with `refusing to resume it`"
     **Cause:** `--robot.id` differs from the station number recorded in the dataset, so resume is refused before any device connects.
@@ -259,22 +269,26 @@ Record the serial number, connection method, error message and a photo of the se
 
     **Fix:**
 
-    - **Single-frame** duplicates are expected: capture and recording each run at the nominal rate, and phase drift occasionally samples one frame twice. No action is needed.
+    - **Single-frame** duplicates are expected (phase drift between capture and recording); no action needed.
     - A **long contiguous run** indicates a real stall, most often the GPU encoder starving the tactile threads for 0.3 to 0.9s while 8 cameras encode.
     - Episodes with a low single-digit percentage in short runs are usable; discard episodes that contain a very long run.
     - If the problem persists, work through [Not enough USB bandwidth](#usb-bandwidth) or record fewer cameras.
 
-    `[loop_summary]` reports the actual frame rate, e.g. `= 29.0 fps (nominal 30; dataset timestamps assume nominal)`. Dataset timestamps are still written at the nominal rate.
+    `[loop_summary]` reports the actual frame rate, e.g. `= 29.0 fps (nominal 30; dataset timestamps assume nominal)`. Dataset timestamps still use the nominal rate.
 
 ??? failure "The log shows `[slow_frame] ... overrun=`"
     **Cause:** a frame exceeded the frame budget (33.3ms at 30fps). The Rerun display runs on a separate thread and is **not the cause**.
 
-    **Fix:** read ` | phases obs=… build=… add=… display=…` (time spent in each phase) and `top_obs=` at the end of the line (the slowest sensors). The first 5 `[slow_frame]` lines per episode are shown on screen; the rest go to the [session log](#logs), and the screen shows one `[slow_frame_summary]` every 5s instead. Occasional occurrences do not affect the data; if they persistently point to the same camera, work through [Not enough USB bandwidth](#usb-bandwidth); without an NVIDIA GPU, see [Recording on a collection PC with no NVIDIA GPU](recording.md#no-gpu).
+    **Fix:**
+
+    - Read ` | phases obs=… build=… add=… display=…` (time per phase) and `top_obs=` at the end of the line (the slowest sensors).
+    - The first 5 `[slow_frame]` lines per episode are shown on screen; the rest go to the [session log](#logs), and the screen shows one `[slow_frame_summary]` every 5s instead.
+    - Occasional overruns do not affect the data; if they persistently point to the same camera, work through [Not enough USB bandwidth](#usb-bandwidth); without an NVIDIA GPU, see [Recording on a collection PC with no NVIDIA GPU](recording.md#no-gpu).
 
 ??? failure "Recording stops partway through with `Device lost mid-recording`"
-    **Cause:** a camera or the gripper encoder disconnected: a loose or strained cable, untightened screws, a hub losing power, an unstable power supply or poor contact. The data recorded so far is saved.
+    **Cause:** a camera or the gripper encoder disconnected, e.g. a loose or strained cable, untightened screws, a hub losing power, an unstable power supply or poor contact. The data recorded so far is saved.
 
-    **Fix:** the last second or two of that episode contain stale values, so discard the episode. Check the screws, cable routing and USB port (if it recurs and changing ports does not help, see [Not enough USB bandwidth](#usb-bandwidth)), then continue with `--resume`, see [Recording](recording.md#52).
+    **Fix:** the last 1–2 seconds of that episode are stale, so discard the episode. Check the screws, cable routing and USB port (if it recurs and changing ports does not help, see [Not enough USB bandwidth](#usb-bandwidth)), then continue with `--resume`, see [Recording](recording.md#52).
 
 ??? failure "On a collection PC without a discrete GPU, recording fails at startup because the encoder cannot be opened"
     **Cause:** there is no NVIDIA driver, but a GPU hardware encoder is selected.
@@ -294,18 +308,18 @@ Record the serial number, connection method, error message and a photo of the se
 ??? failure "Calibration reports `encoder-max calibration needs command set >= V2.1`"
     **Cause:** the firmware command set is below V2.1 (i.e. leader < 1.2.0) and does not support travel calibration; `calibrate.py` exits without making changes.
 
-    **Fix:** flash the firmware per [Firmware OTA upgrade](versions.md#ota) (upgrade the SDK first), then run `calibrate.py` again.
+    **Fix:** upgrade the SDK first, flash the firmware per [Firmware OTA upgrade](versions.md#ota), then run `calibrate.py` again.
 
 ## Data and disk
 
 ??? failure "Collection slows down / the disk fills up"
-    **Cause:** insufficient disk space, slow sustained writes or encoding that cannot keep up (a bimanual setup can produce around 280MB/s of raw video).
+    **Cause:** low disk space, slow writes or encoding that cannot keep up (a bimanual setup can produce around 280MB/s of raw video).
 
     **Fix:** first record a few episodes to measure the encoded size and dropped frames; check `df -h` regularly, see [Planning and estimating disk usage](dataset.md#storage-planning).
 
 ## Docker image {#docker}
 
-This section applies only to the [Docker image](install.md#docker) path. For a busy serial port inside the container, see `Device or resource busy` above.
+This section applies only to the [Docker image](install.md#docker). For a busy serial port inside the container, see `Device or resource busy` above.
 
 ??? failure "`could not select device driver ... gpu` / no GPU visible inside the container"
     **Cause:** the NVIDIA Container Toolkit is not installed correctly, or the Docker daemon was not restarted after installation.
@@ -328,41 +342,41 @@ This section applies only to the [Docker image](install.md#docker) path. For a b
 
     **Fix:**
 
-    - as the host desktop user, run `xhost +si:localuser:root`, and confirm that `echo "$DISPLAY"` is non-empty and `/tmp/.X11-unix` exists;
-    - if `docker info --format '{{json .Runtimes}}'` does not list nvidia, register it as in the previous entry; if it does, change `compose.yaml` back to `runtime: nvidia`;
-    - confirm that `vulkaninfo --summary` inside the container recognizes the GPU.
+    - As the host desktop user, run `xhost +si:localuser:root`; confirm `echo "$DISPLAY"` is non-empty and `/tmp/.X11-unix` exists.
+    - If `docker info --format '{{json .Runtimes}}'` does not list nvidia, register it as in the previous entry; if it does, change `compose.yaml` back to `runtime: nvidia`.
+    - Confirm that `vulkaninfo --summary` inside the container recognizes the GPU.
 
 ??? failure "`pull access denied ... 'docker login'`, or the old image is still pulled after changing `LEROBOT_IMAGE_TAG`"
-    **Cause:** the image is public and requires no login. The image name was resolved incorrectly, `.env` was changed without pulling again, or the command was not run in the `docker compose` directory.
+    **Cause:** the image is public; no login is needed. The image name resolved incorrectly, `.env` was changed without pulling again, or the command was not run in the `docker compose` directory.
 
-    **Fix:** run `docker compose config --images` to see the image name, check `LEROBOT_IMAGE` in `.env` (the default is `ghcr.io/xenserobotics-ai/xense-taccap-lerobot`; normally `.env` needs only the tag line), then run `docker compose pull`. See [Pin a version before you record](install.md#docker-pin).
+    **Fix:** run `docker compose config --images` to see the image name, check `LEROBOT_IMAGE` in `.env` (default `ghcr.io/xenserobotics-ai/xense-taccap-lerobot`; normally only the tag is needed), then run `docker compose pull`. See [Pin a version before you record](install.md#docker-pin).
 
 ??? failure "Entering the container prints `groups: cannot find name for group ID <n>`"
-    This message is harmless: the NVIDIA runtime injects the host's `render` group GID, and the container has no group with that name.
+    Harmless: the NVIDIA runtime injects the host's `render` group GID, and the container has no group with that name.
 
-??? failure "Images `0.0.5` and earlier: `mamba activate` reports `Shell not initialized`; recording terminates at startup with `FileNotFoundError: 'spd-say'`; every exported `.mp4` reports `Permission denied` while the metadata copies normally"
+??? failure "Images `0.0.5` and earlier: `mamba activate` reports `Shell not initialized`; recording exits at startup with `FileNotFoundError: 'spd-say'`; exported `.mp4` files report `Permission denied` while metadata copies normally"
     **Cause:** three known issues in old images, fixed from `0.0.6` onward:
 
-    - the environment is already active when you enter the container, so no activation is needed;
-    - the image lacks `spd-say` for voice announcements while `--play_sounds` defaults to `true`, and the process exits with `terminate called without an active exception`;
-    - video files are `-rw------- root` (metadata is `0644`), so a non-root user cannot copy them; the files themselves are intact.
+    - The environment is already active when you enter the container; no activation is needed.
+    - The image lacks `spd-say` for voice announcements while `--play_sounds` defaults to `true`, so the process exits with `terminate called without an active exception`.
+    - Video files are `-rw------- root` (metadata is `0644`), so a non-root user cannot copy them; the files are intact.
 
     **Fix:** upgrade the image (see [Pin a version before you record](install.md#docker-pin)). If you continue to use an old image:
 
-    - before switching environments manually, run `eval "$(mamba shell hook --shell bash)"`;
-    - add `--play_sounds=false` when recording; collection is not affected;
-    - videos recorded with an old image keep their permissions after upgrading, so copy them as root and `chown` as described in [Where the data lives](install.md#docker-data). Do not use `--user`.
+    - Before switching environments manually, run `eval "$(mamba shell hook --shell bash)"`.
+    - Add `--play_sounds=false` when recording; collection is not affected.
+    - Videos recorded with an old image keep their permissions after upgrading; copy them as root and `chown` per [Where the data lives](install.md#docker-data). Do not use `--user`.
 
 ??? failure "The host sees the tactile sensors, but the container does not"
     **Cause:** the container was not started through Compose (`/dev` and `/run/udev` are not passed through), or the device nodes have not settled after re-enumeration.
 
     **Fix:** enter the container with `docker compose run --rm xense-taccap` and check the nodes with `ls /dev/v4l/by-id/*GSPS*`. If the list is empty, re-plug the USB hub on the host and run `sudo udevadm settle --timeout=20`.
 
-??? failure "After a container restart, sensor configuration is re-read and startup is slow"
-    **Cause:** the `xensesdk-cache` volume was deleted. It caches sensor configuration by serial number so that each start avoids re-reading flash and re-enumerating USB.
+??? failure "After a container restart, sensor configuration is re-read and startup slows"
+    **Cause:** the `xensesdk-cache` volume was deleted. It caches sensor configuration by serial number so each start skips re-reading flash and re-enumerating USB.
 
     **Fix:** keep the volume, see [Where the data lives](install.md#docker-data).
 
 ---
 
-If the problem persists, report it through the channels in [Support and feedback](../common/reference.md#support), including the complete error, the self-check output (`scan_grippers`'s side / role / firmware_sn), version information and the command that reproduces it.
+If the problem persists, collect the complete error, the self-check output (`scan_grippers` side / role / firmware_sn), versions and the reproducing command, and report via [Support and feedback](../common/reference.md#support).

@@ -2,7 +2,7 @@
 
 <span id="first-motion"></span><span id="full-chain"></span><span id="basic"></span><span id="impedance"></span><span id="force-position"></span><span id="fault"></span>
 
-For installation, see [Setup and self-check](setup.md#install). For keyboard and programmatic control, see [Motion control](control.md). The examples use Python. C++ interfaces share the names, and `help(t.FollowerGripper)` provides the full reference.
+Installation: [Setup and self-check](setup.md#install). Control examples: [Motion control](control.md). Examples are in Python; the C++ interfaces use the same names. Full reference: `help(t.FollowerGripper)`.
 
 ## Opening the follower gripper {#open}
 
@@ -33,7 +33,7 @@ Follower serials end in `s`; see [Serial number](index.md#sn). Scanning interrup
 - Always generate the config with `for_spec(g.motor.get_spec())`, and change only the grip force as needed.
 - Run only one controller per gripper at a time.
 
-See [Control from a program](control.md#basic) for worked examples.
+Full examples: [Control from a program](control.md#basic).
 
 ## Reading state {#state}
 
@@ -56,14 +56,14 @@ These rewrite gripper or motor configuration; **only under technical support's g
 
 ## Wrist camera {#camera}
 
-Off by default; enable it the same way as on the leader gripper, see [Wrist camera and fisheye undistortion](../sdk/index.md#camera).
+Off by default; enable it as on the leader gripper, see [Wrist camera and fisheye undistortion](../sdk/index.md#camera).
 
 ## Example scripts {#examples}
 
-Scripts are in `python/examples/`; run them from the SDK source directory (the collection repository's `third_party/taccap-gripper`, or a standalone `TacCap-Gripper`). Pick the gripper with `left`, `right` or the full serial, optional with only one connected; options via `--help`.
+Scripts are in `python/examples/`; run them from the SDK source directory (the collection repository's `third_party/taccap-gripper`, or a standalone `TacCap-Gripper`). Select the gripper with `left`, `right` or the full serial number (optional with only one connected); options via `--help`.
 
 !!! warning "Before running the examples"
-    Complete [Setup and self-check](setup.md) before the first run and review the safety requirements in [Motion control](control.md). Scripts scan for devices at start-up. Stop any active control or data collection program first.
+    Complete [Setup and self-check](setup.md) and read the safety requirements in [Motion control](control.md). Scripts scan for devices at start-up, so stop any running control or collection program first.
 
 | Script | Purpose | Effect |
 |---|---|---|

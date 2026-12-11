@@ -1,9 +1,9 @@
 # 产品线与配置对比
 
-XTac UMI 提供两种配置，使用同一套 XTac UMI G1 夹爪与 Pico4 Ultra 企业版头显，采集到的数据定义一致：
+两种配置使用同一套 XTac UMI G1 夹爪与 Pico4 Ultra 企业版头显，数据定义一致：
 
-- **背包版**：数采背包完成全部采集，平板浏览器即控制台，开箱即用，适合规模化现场采集；采集软件不开源。
-- **PC 版（开源）**：夹爪与头显直连您的工作站，基于开源 LeRobot 录制，适合科研与算法团队自由二次开发。
+- **背包版**：数采背包完成全部采集，平板浏览器作控制台，开箱即用，适合规模化现场采集。
+- **PC 版（开源）**：夹爪与头显直连您的工作站，基于开源 LeRobot 录制，适合需要二次开发的科研与算法团队。
 
 ## 两种配置的差别
 
@@ -39,7 +39,7 @@ XTac UMI 提供两种配置，使用同一套 XTac UMI G1 夹爪与 Pico4 Ultra 
     | 平板电脑 | 1 | 6GB + 128GB，含保护套，作为控制台 |
     | Type-C 充电插头 | 1 | PD 快充，100W |
 
-    固定工位用适配器供电，移动采集用充电宝供电：
+    固定工位用适配器，移动采集用充电宝：
 
     === "适配器供电（固定工位）"
 
@@ -49,7 +49,9 @@ XTac UMI 提供两种配置，使用同一套 XTac UMI G1 夹爪与 Pico4 Ultra 
 
         ![充电宝供电接线：左右主夹爪与头显接数采背包，充电宝接背包 DC 口](../assets/product/backpack-wiring-powerbank-diagram.webp)
 
-    接线见[适配器供电](../backpack/unbox-connect.md#adapter)与[充电宝供电](../backpack/unbox-connect.md#powerbank)；供电与拔线顺序的安全要求见[数采背包与供电](safety.md#backpack-power)；打开控制台见[平板插 USB](../backpack/network.md#tablet)，无平板时用[背包热点](../backpack/network.md#softap)。
+    - 接线：[适配器供电](../backpack/unbox-connect.md#adapter)、[充电宝供电](../backpack/unbox-connect.md#powerbank)
+    - 供电安全：[数采背包与供电](safety.md#backpack-power)
+    - 打开控制台：[平板插 USB](../backpack/network.md#tablet)，无平板时用[背包热点](../backpack/network.md#softap)
 
 === "PC 版"
 
@@ -69,40 +71,40 @@ XTac UMI 提供两种配置，使用同一套 XTac UMI G1 夹爪与 Pico4 Ultra 
     | 24V 电源适配器 | 2 | 24V 2.5A，线长 4.5m，带磁环，每只从夹爪一个 |
     | 束线带 | 1 | 3m，沿机械臂整理线缆 |
 
-    主机自备，配置要求见[采集主机配置要求](../pc/install.md#host-spec)。一共 3 条线：
+    主机自备，见[采集主机配置要求](../pc/install.md#host-spec)。共 3 条线：
 
-    - **主夹爪 × 2**：Type-C 转 USB-A 线，左右各一条接主机的 USB-A 口；两只夹爪要分挂两条 USB 总线，见 [USB 带宽预算](../pc/host-setup.md#usb-budget)。
-    - **头显 × 1**：双头 Type-C 线接主机，走有线共享网络，见[网络连接](../common/pico4.md#pico-network)。
+    - **主夹爪 × 2**：Type-C 转 USB-A 线接主机 USB-A 口；两只夹爪分挂两条 USB 总线，见 [USB 带宽预算](../pc/host-setup.md#usb-budget)。
+    - **头显 × 1**：双头 Type-C 线接主机（有线共享网络），见[网络连接](../common/pico4.md#pico-network)。
 
-    上电顺序与第一次采集见 [PC 版一页速通](../pc/quickstart.md#power-on)。
+    上电顺序与首次采集见 [PC 版一页速通](../pc/quickstart.md#power-on)。
 
 ## 常见问题
 
-??? question "两种配置采的数据能混在一起训练吗"
+??? question "两种配置的数据能混合训练吗"
 
-    可以。两边导出的都是 LeRobotDataset v3，同一套 LeRobot 工具都能读；相机键名与字段布局略有不同，合并前对照各自的 `meta/info.json`。
+    可以，两者均为 LeRobotDataset v3。相机键名与字段布局略有不同，合并前对照各自的 `meta/info.json`。
 
 ??? question "背包版能二次开发吗"
 
-    只能轻量定制：采集软件不开源，可以基于导出的数据、上传配置与采集设置做定制。要改采集逻辑或接自己的机器人，选开源的 PC 版。
+    仅限基于导出数据、上传配置与采集设置的轻量定制。要改采集逻辑或接自己的机器人，选 PC 版。
 
 ??? question "PC 版一定要 NVIDIA 显卡吗"
 
-    正式采集建议配 NVIDIA 显卡，配置见[主机配置要求](../pc/install.md#host-spec)。没有显卡也能录，但存盘慢、容易掉帧，见[没有 NVIDIA GPU 的主机怎么录](../pc/recording.md#no-gpu)。
+    正式采集建议配，见[主机配置要求](../pc/install.md#host-spec)。无显卡也能录，但存盘慢、易掉帧，见[没有 NVIDIA GPU 的主机怎么录](../pc/recording.md#no-gpu)。
 
 ??? question "头显是必需的吗"
 
-    背包版必需，所有采集模式都要靠头显和追踪器提供位姿。PC 版只录夹爪数据（触觉、腕部画面、开合度）时可以不用头显。
+    背包版必需，所有采集模式都依赖头显和追踪器提供位姿。PC 版只录夹爪数据（触觉、腕部画面、开合度）时可不用。
 
 ??? question "手机能当背包版的控制台吗"
 
-    可以，平板、手机、电脑都只用浏览器打开控制台，连接方法见[网络与控制台入口](../backpack/network.md)。
+    可以，任何设备用浏览器即可打开控制台，见[网络与控制台入口](../backpack/network.md)。
 
 ??? question "背包版需要联网吗"
 
-    采集不需要，背包自带热点。只有上传到远端时才要联网：传 ModelScope、S3 要能上外网，传局域网里的 FTP / NFS 连上同一局域网即可。
+    采集不需要，背包自带热点。上传 ModelScope、S3 需要外网；上传局域网内的 FTP / NFS 只需接入同一局域网。
 
 ## 售后
 
-- **开箱缺件或配件损坏**：请联系售后团队补发，不要用其他线缆或电源替代。
-- **使用中遇到问题**：先查对应版本的故障排查，仍未解决请联系售后团队，并按[支持与反馈](../common/reference.md#support)附上设备序列号与日志。
+- **缺件或配件损坏**：联系售后补发，勿用其他线缆或电源替代。
+- **使用中遇到问题**：先查对应版本的故障排查；仍未解决，按[支持与反馈](../common/reference.md#support)附设备序列号与日志联系售后。

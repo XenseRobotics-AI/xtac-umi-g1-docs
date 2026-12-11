@@ -1,6 +1,13 @@
 # 从夹爪概览
 
-从夹爪（Follower）装在机器人末端，由电机驱动开合，执行主夹爪采集到的动作。本章讲怎样用 `xense.taccap` SDK 控制它，按 [TacCap-Gripper](https://github.com/XenseRobotics-AI/taccap-gripper) 编写，背包版与 PC 版都适用。从夹爪有两款：**RS00**（当前款）需要 SDK **0.5.2** 和夹爪固件 **1.3.3**；**EL05**（早期款）按 SDK **0.5.1** 和夹爪固件 **1.3.1** 使用，现有设备继续支持。两款的用法相同，不同之处在各页分别注明；标注「0.4.4 起」的功能需要 0.4.4 及以上。
+从夹爪（Follower）装在机器人末端，由电机驱动开合，执行主夹爪采集的动作。本章介绍用 `xense.taccap` SDK（[TacCap-Gripper](https://github.com/XenseRobotics-AI/taccap-gripper)）控制从夹爪，背包版与 PC 版通用。
+
+两款型号用法相同，差异在各页注明：
+
+- **RS00**（当前款）：SDK **0.5.2**，夹爪固件 **1.3.3**。
+- **EL05**（早期款，现有设备继续支持）：SDK **0.5.1**，夹爪固件 **1.3.1**。
+
+标注「0.4.4 起」的功能需要 0.4.4 及以上。
 
 ![XTac UMI G1 从夹爪](../assets/product/follower-scene-front.webp){ width="720" }
 
@@ -17,7 +24,7 @@
 | 序列号末位字母 | `m` | `s` |
 | 夹爪固件 | RS00 配对时 1.3.3（SDK 0.5.2）；EL05 配对时 1.3.1（SDK 0.5.1） | RS00：1.3.3（SDK 0.5.2）；EL05：1.3.1（SDK 0.5.1） |
 
-- 主夹爪和从夹爪使用各自的固件镜像，版本号相互独立，SDK 0.5.2 附带的两份恰好都是 **1.3.3**，SDK 0.5.1 附带的都是 **1.3.1**。
+主、从夹爪固件镜像各自独立编号；SDK 0.5.2 附带的两份均为 **1.3.3**，SDK 0.5.1 附带的均为 **1.3.1**。
 
 ![从夹爪五视图](../assets/product/follower-five-views.webp){ width="720" }
 
@@ -25,8 +32,10 @@
 
 以 `TCGU01A24A0001s` 为例：
 
-- **最后一个字母**是角色：`m` = 主夹爪，`s` = 从夹爪。刷固件时按它选镜像。
-- 角色字母前**流水号的末位**（例中是 `1`）：单数 = 左，双数 = 右。EL05 从夹爪机械上不分左右，软件以此区分两只；RS00 从夹爪的左右两只是不同型号（齿轮镜像安装，开合方向相反），装到对应一侧。
+- **最后一个字母**表示角色：`m` = 主夹爪，`s` = 从夹爪。刷固件时按它选镜像。
+- 角色字母前**流水号的末位**（例中为 `1`）：单数 = 左，双数 = 右。
+    - EL05：机械上不分左右，软件据此区分两只。
+    - RS00：左右两只是不同型号（齿轮镜像安装，开合方向相反），须装到对应一侧。
 
 ## 电机 {#motor-model}
 
@@ -35,22 +44,22 @@
 | RS00（当前款） | 3.6N·m | 33rad/s |
 | EL05（早期款） | 1.1N·m | 50rad/s |
 
-**持续堵转额定**是爪子顶住物体时可以一直保持的力矩，也是默认的夹持力和上限。
+**持续堵转额定**是爪子顶住物体时可持续保持的力矩，也是默认夹持力和上限。
 
 ## 安全须知 {#safety-model}
 
-- 夹爪固件内置**运动安全包络**（力矩上限、过热降额），任何程序都绕不过去，固件 1.2.12 起自动生效。**更旧的固件没有这层保护**，爪子顶住硬物时会把 24V 电源拉垮、夹爪松手，使用前务必[升级](firmware.md#mcu-ota)到随 SDK 附带的版本。
-- 停止控制、程序退出或 USB 断开时，夹爪会松开，夹着的东西会掉。
-- 上电后夹爪会自己开合一次做标定（约 10 秒），期间不要放东西、不要发命令。
+- 固件 1.2.12 起内置**运动安全包络**（力矩上限、过热降额），任何程序都无法绕过。**更旧的固件没有这层保护**，顶住硬物时会拉垮 24V 电源导致夹爪松手，使用前须[升级](firmware.md#mcu-ota)到随 SDK 附带的版本。
+- 停止控制、程序退出或 USB 断开时，夹爪会松开，夹持物会掉落。
+- 上电后夹爪自动开合一次完成标定（约 10 秒），期间不要放物体或发命令。
 
 ## 接下来 {#next}
 
 <span id="install"></span><span id="miniforge"></span><span id="apt"></span><span id="clone"></span><span id="env"></span><span id="build"></span><span id="host"></span><span id="discover"></span><span id="self-check"></span><span id="motion-check"></span>
 
-1. 安装与接线：[夹爪连接与序列号 → 从夹爪安装与连接](../common/gripper.md#follower-install)
+1. 安装接线：[夹爪连接与序列号 → 从夹爪安装与连接](../common/gripper.md#follower-install)
 2. 安装 SDK 与自检：[准备与自检](setup.md)
-3. 让它动起来：[运动控制](control.md)
-4. 写自己的程序：[API 与示例](api.md)
+3. [运动控制](control.md)
+4. 编写程序：[API 与示例](api.md)
 5. 升级固件：[固件与电机升级](firmware.md)
-6. 出问题时：[从夹爪故障排查](troubleshooting.md)
-7. 加进机器人模型：[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)（URDF、Xacro、MJCF、USD，支持 ROS 2），两款从夹爪的区别见[夹爪模型](../common/coordinates.md#gripper-model)
+6. [从夹爪故障排查](troubleshooting.md)
+7. 机器人模型：[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)（URDF、Xacro、MJCF、USD，支持 ROS 2），两款区别见[夹爪模型](../common/coordinates.md#gripper-model)

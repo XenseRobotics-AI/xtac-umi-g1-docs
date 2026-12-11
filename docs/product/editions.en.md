@@ -1,9 +1,9 @@
 # Product line and configuration comparison
 
-XTac UMI comes in two configurations that share the same XTac UMI G1 grippers and Pico4 Ultra Enterprise headset and record the same data:
+Both editions use the same XTac UMI G1 grippers and Pico4 Ultra Enterprise headset and produce the same data:
 
-- **Backpack Kit**: the backpack runs all collection and a tablet browser is the console; turnkey and built for large-scale field collection. The collection software is not open source.
-- **Developer Kit (open source)**: the grippers and headset connect straight to your collection PC and record with open-source LeRobot; built for research and algorithm teams who want to customize freely.
+- **Backpack Kit**: the backpack runs all collection and a tablet browser is the console; turnkey, for large-scale field collection.
+- **Developer Kit (open source)**: grippers and headset connect directly to your workstation and record with open-source LeRobot; for research and algorithm teams that need to customize.
 
 ## How the two differ
 
@@ -39,7 +39,7 @@ XTac UMI comes in two configurations that share the same XTac UMI G1 grippers an
     | Tablet | 1 | 6GB + 128GB, with case; serves as the console |
     | Type-C charging plug | 1 | PD fast charging, 100W |
 
-    Use the adapter at a fixed workstation and the power bank for mobile collection:
+    Adapter for a fixed station, power bank for mobile collection:
 
     === "Adapter power (fixed station)"
 
@@ -49,7 +49,9 @@ XTac UMI comes in two configurations that share the same XTac UMI G1 grippers an
 
         ![Power-bank wiring: both leader grippers and the headset to the backpack, the power bank to the backpack's DC port](../assets/product/backpack-wiring-powerbank-diagram-en.webp)
 
-    The wiring steps are in [Adapter power](../backpack/unbox-connect.md#adapter) and [Power-bank power](../backpack/unbox-connect.md#powerbank); the safety requirements for powering and unplugging in order are in [The backpack and its power](safety.md#backpack-power); opening the console is in [Recommended: the tablet over USB](../backpack/network.md#tablet), or use [the backpack hotspot](../backpack/network.md#softap) without a tablet.
+    - Wiring: [Adapter power](../backpack/unbox-connect.md#adapter), [Power-bank power](../backpack/unbox-connect.md#powerbank)
+    - Power safety: [The backpack and its power](safety.md#backpack-power)
+    - Opening the console: [the tablet over USB](../backpack/network.md#tablet), or [the backpack hotspot](../backpack/network.md#softap) without a tablet
 
 === "Developer Kit"
 
@@ -69,40 +71,40 @@ XTac UMI comes in two configurations that share the same XTac UMI G1 grippers an
     | 24V power adapter | 2 | 24V 2.5A, 4.5m lead with ferrite, one per follower |
     | Cable sleeve | 1 | 3m, for routing cables along the arm |
 
-    You supply the collection PC; the requirements are in [Collection PC requirements](../pc/install.md#host-spec). Three cables in total:
+    You supply the collection PC; see [Collection PC requirements](../pc/install.md#host-spec). Three cables in total:
 
-    - **Leader grippers × 2**: a Type-C to USB-A cable from each gripper to a USB-A port on the collection PC; put the two grippers on two separate USB buses, see [USB bandwidth budget](../pc/host-setup.md#usb-budget).
-    - **Headset × 1**: a Type-C to Type-C cable to the collection PC, over wired network sharing, see [Network connection](../common/pico4.md#pico-network).
+    - **Leader grippers × 2**: Type-C to USB-A, into USB-A ports on the PC; put the two grippers on separate USB buses, see [USB bandwidth budget](../pc/host-setup.md#usb-budget).
+    - **Headset × 1**: Type-C to Type-C to the PC (wired network sharing), see [Network connection](../common/pico4.md#pico-network).
 
-    The power-up order and your first collection run are in [Developer Kit quickstart](../pc/quickstart.md#power-on).
+    Power-up order and first collection: [Developer Kit quickstart](../pc/quickstart.md#power-on).
 
 ## Common questions
 
-??? question "Can data from the two editions be trained on together?"
+??? question "Can data from both editions be trained together?"
 
-    Yes. Both produce LeRobotDataset v3 and the same LeRobot tools read them; camera keys and field layout differ slightly, so compare each `meta/info.json` before merging.
+    Yes; both are LeRobotDataset v3. Camera keys and field layout differ slightly, so compare each `meta/info.json` before merging.
 
 ??? question "Can the Backpack Kit be customized?"
 
-    Only lightly: the collection software is not open source, so customization builds on the exported data, the upload configuration and the capture settings. To change the collection logic or connect your own robot, choose the open-source Developer Kit.
+    Only lightly, through the exported data, upload configuration and capture settings. To change the collection logic or connect your own robot, choose the Developer Kit.
 
 ??? question "Does the Developer Kit need an NVIDIA GPU?"
 
-    An NVIDIA GPU is recommended for real collection, see [Collection PC requirements](../pc/install.md#host-spec). It still records without one, but saving is slower and frames drop more easily, see [Recording on a collection PC with no NVIDIA GPU](../pc/recording.md#no-gpu).
+    Recommended for production collection; see [Collection PC requirements](../pc/install.md#host-spec). It records without one, but saving is slower and frames drop more easily; see [Recording on a collection PC with no NVIDIA GPU](../pc/recording.md#no-gpu).
 
 ??? question "Is the headset required?"
 
-    On the Backpack Kit, yes: every capture mode takes its poses from the headset and trackers. On the Developer Kit you can record grippers only (tactile, wrist views, opening) without the headset.
+    On the Backpack Kit, yes: every capture mode relies on the headset and trackers for poses. On the Developer Kit it is optional when recording gripper data only (tactile, wrist views, opening).
 
 ??? question "Can a phone be the Backpack Kit console?"
 
-    Yes. Tablets, phones and computers all open the console in a browser; how to connect is in [Network and console access](../backpack/network.md).
+    Yes. Any device with a browser can open the console; see [Network and console access](../backpack/network.md).
 
 ??? question "Does the Backpack Kit need internet access?"
 
-    Not for collection; the backpack has its own hotspot. You only need a network to upload: ModelScope and S3 need internet access, while FTP / NFS on your LAN only need the same LAN.
+    Not for collection; the backpack has its own hotspot. Uploading to ModelScope or S3 needs internet access; FTP / NFS on your LAN only needs the same LAN.
 
 ## After-sales support
 
-- **Missing or damaged items in the box**: contact our after-sales team for a replacement; do not substitute other cables or power supplies.
-- **Problems in use**: check the troubleshooting page for your edition first; if that does not solve it, contact our after-sales team with the device serial numbers and logs described in [Support and feedback](../common/reference.md#support).
+- **Missing or damaged items**: contact after-sales for a replacement; do not substitute other cables or power supplies.
+- **Problems in use**: check your edition's troubleshooting page first; if unresolved, contact after-sales with the device serial numbers and logs described in [Support and feedback](../common/reference.md#support).

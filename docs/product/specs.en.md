@@ -1,6 +1,6 @@
 # Technical specifications
 
-Wiring is in [Gripper connection and serial numbers](../common/gripper.md); choosing between the editions is in [Product line and configuration comparison](editions.md).
+Wiring: [Gripper connection and serial numbers](../common/gripper.md). Choosing an edition: [Product line and configuration comparison](editions.md).
 
 ## Leader gripper {#specs}
 
@@ -20,7 +20,7 @@ Wiring is in [Gripper connection and serial numbers](../common/gripper.md); choo
 
 ### Visuotactile sensor {#sensor}
 
-The fingertip sensor is Xense's GS-PS visuotactile sensor; see the [product page](https://www.xenserobotics.com/product/367/detail/23).
+The fingertip sensor is the Xense GS-PS; see the [product page](https://www.xenserobotics.com/product/367/detail/23).
 
 | Parameter | Specification |
 |---|---|
@@ -34,11 +34,11 @@ The fingertip sensor is Xense's GS-PS visuotactile sensor; see the [product page
 | Deformation accuracy | 0.1mm |
 | Modalities | 3D shape, 6-axis force, 3D force distribution, slip detection |
 
-The frame rate used during collection can be set as needed: Backpack Kit XHE recordings store the 700×400 image rectified and color-corrected on the device, at 60fps; the Developer Kit records tactile at 30fps by default.
+Recording frame rate: Backpack Kit XHE recordings store the 700×400 image, rectified and color-corrected on the device, at 60fps; the Developer Kit records at 30fps by default.
 
 ## Follower gripper {#follower}
 
-There are two follower models: **RS00** (current) and **EL05** (earlier, still supported for existing units). They differ in the finger motor and in the SDK and firmware they need; everything else is the same.
+There are two follower models, **RS00** (current) and **EL05** (earlier, still supported). They differ in the finger motor and the matching SDK and firmware.
 
 | Parameter | RS00 follower (current) | EL05 follower (earlier) |
 |---|---|---|
@@ -55,7 +55,7 @@ There are two follower models: **RS00** (current) and **EL05** (earlier, still s
 
 ![EL05 follower gripper dimensions (mm)](../assets/product/follower-dimensions.webp){ width="760" }
 
-How to use it is in [Follower gripper](../follower/index.md); the flange interface, frames and 3D models are in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description), and the model differences between the RS00 and EL05 followers are in [Gripper models](../common/coordinates.md#gripper-model).
+Usage: [Follower gripper](../follower/index.md). Flange interface, frames and 3D models: [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description).
 
 ## Tracking and synchronization {#tracking}
 
@@ -86,4 +86,4 @@ The Backpack Kit's collection unit; see [The XTac UMI Backpack](../backpack/inde
 | Operating temperature | 0–40°C |
 | Environment | Indoor use; not waterproof, keep away from rain, splashes and heavy dust |
 
-The serial number, hotspot name and password on the body label are explained in [Identifying the unit: by its label, not by IP](../backpack/network.md#label).
+For the body label (serial number, hotspot name and password), see [Identifying the unit: by its label, not by IP](../backpack/network.md#label).
