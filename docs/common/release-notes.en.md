@@ -8,7 +8,7 @@ Matching: Collector 0.5.4, XR 0.4.9, SDK 0.5.2 (firmware 1.3.3), collection v0.1
 
 - Backpack Kit updated to Collector 0.5.4 ([0.5.1–0.5.4 highlights](../backpack/versions.md#history)); XHE recordings use format 0.3: `.g1.xhe.mcap` on the device, `.xhe.mcap` when downloaded or uploaded.
 - Upload configuration covers the S3 addressing style and per-device COS directories; the diagnostics package includes logs from the two previous boots.
-- The Backpack Kit records the gripper IMU at 200Hz (leader firmware 1.3.0 or later); XHE projects can record H.264 encoded by the headset (needs XTac UMI XR 0.4.9).
+- The Backpack Kit records the gripper IMU at 200Hz (gripper firmware 1.3.3); XHE projects can record H.264 encoded by the headset (needs XTac UMI XR 0.4.9).
 - The FAQ's xhe undistortion script follows the XHE 0.3 storage layout and also reads 0.1 and 0.2 recordings.
 - Troubleshooting adds entries on unavailable WebGL, the COS factory SN and S3 bucket names.
 - Gripper models follow XTac-UMI-Description v0.4.0: RS00 follower (separate left and right models; its offset from the leader is compensated in teleoperation); wrist camera origin (lens optical centre) documented; see [Gripper models](coordinates.md#gripper-model).

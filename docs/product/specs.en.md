@@ -13,7 +13,7 @@ Wiring: [Gripper connection and serial numbers](../common/gripper.md). Editions:
 | Opening travel | 0–150mm (each unit's calibrated value applies) |
 | Visuotactile sensors | 2 (one per finger), see [Visuotactile sensor](#sensor) |
 | Wrist fisheye camera | 190° field of view, 640×480 and 1920×1080, both at 30fps |
-| IMU | 9-axis: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz (firmware 1.3.1+, via the [SDK](../sdk/index.md#migrate)); the Backpack Kit records at 200Hz (firmware 1.3.0+) |
+| IMU | 9-axis: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz (via the [SDK](../sdk/index.md#migrate)); the Backpack Kit records at 200Hz. Requires gripper firmware 1.3.3 |
 | Opening encoder | 100Hz |
 | Connector and power | USB Type-C (locking), DC 5V / 500mA bus power, no internal battery |
 | Operating temperature | 0–50°C |

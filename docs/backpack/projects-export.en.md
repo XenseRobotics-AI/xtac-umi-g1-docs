@@ -106,7 +106,7 @@ Pick an [upload backend](system.md#upload) (or "+ New upload backend…"), and o
 
 V1 projects export LeRobot or Training MCAP. XHE projects write `.xhe.mcap` (XHE 0.3) directly and do not generate `.train.mcap` by default.
 
-- Native rates and all readings are kept (tactile 60fps; gripper IMU 200Hz with leader firmware 1.3.0 or later), recorded by actual arrival time.
+- Native rates and all readings are kept (tactile 60fps; gripper IMU 200Hz), recorded by actual arrival time.
 - Includes camera imaging settings (such as exposure and white balance), device-to-host clock mappings, device and version information, and camera intrinsics.
 - Opens directly in Foxglove; readers must support 0.3. Older recordings can still be played back and exported.
 
@@ -184,7 +184,7 @@ For V1 projects, choose "V1 training MCAP" (or make it the default when creating
 | | Raw recording | Exported `.train.mcap` |
 |---|---|---|
 | Location | Backpack data drive; [download individual recordings](#raw-mcap) in engineering mode | Downloaded or uploaded to a remote backend |
-| Rate | Native device rates: visuotactile 60fps, wrist fisheye 30fps, gripper opening 100Hz, IMU 100Hz (200Hz with leader firmware 1.3.0 or later) | Images and state / action aligned to left wrist fisheye frame times (nominally 30fps); sensors keep native rates |
+| Rate | Native device rates: visuotactile 60fps, wrist fisheye 30fps, gripper opening 100Hz, IMU 200Hz | Images and state / action aligned to left wrist fisheye frame times (nominally 30fps); sensors keep native rates |
 | Images | Raw frames, not rectified | Rectified per the project settings |
 
 #### ZIP layout {#mcap-zip}

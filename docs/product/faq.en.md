@@ -362,7 +362,7 @@ Each entry gives the answer and its source; where the [Backpack Kit](../backpack
     | Multi-device time sync | 5ms |
     | Visuotactile force accuracy / deformation accuracy | 0.2N / 0.1mm |
     | Headset pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) |
-    | Tactile video and gripper IMU | Tactile 60fps; IMU 200Hz (firmware 1.3.0+), up to 1125Hz via the SDK (firmware 1.3.1+) |
+    | Tactile video and gripper IMU | Tactile 60fps; IMU 200Hz, up to 1125Hz via the SDK (gripper firmware 1.3.3) |
 
     These are system specifications; real accuracy depends on tracker field of view, mounting and lighting. To verify:
 

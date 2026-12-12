@@ -206,7 +206,7 @@
     某帧超出帧预算（30fps 时 33.3ms），与 Rerun 无关。行末 `top_obs=` 列出最慢的传感器；偶发不影响数据。持续指向同一路相机时按 [USB 带宽不足](#usb-bandwidth) 排查；没有 NVIDIA 显卡见[没有 NVIDIA GPU 的主机怎么录](recording.md#no-gpu)。完整记录在[会话日志](#logs)。
 
 ??? failure "录制中途停止，提示 `Device lost mid-recording`"
-    相机或夹爪编码器掉线，已录部分已保存；该集末尾约 1~2 秒为旧值，建议弃用。检查螺钉、走线与 USB 口（反复出现见 [USB 带宽不足](#usb-bandwidth)），再 `--resume` 续录，见[录制](recording.md#52)。
+    相机或夹爪编码器掉线，已录部分已保存；该集末尾约 1~2 秒为旧值，整条弃用。检查螺钉、走线与 USB 口（反复出现见 [USB 带宽不足](#usb-bandwidth)），再 `--resume` 续录，见[录制](recording.md#52)。
 
 ??? failure "无独立显卡的主机上，录制开始即报编码器无法打开"
     `lerobot-record ... --dataset.vcodec=libsvtav1 --dataset.streaming_encoding=false`，见[没有 NVIDIA GPU 的主机怎么录](recording.md#no-gpu)。

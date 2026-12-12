@@ -60,7 +60,7 @@ lerobot-record \
 ```
 
 - A lagging Rerun only drops on-screen frames, not collection frames; it prints `Rerun display: N/M frames dropped …` at the end.
-- If a device drops out mid-recording, collection stops, saves what it has and prints `Device lost mid-recording`; the last second or two of that episode are stale, so discard them. Check the cabling, then `--resume`.
+- If a device drops out mid-recording, collection stops, saves what it has and prints `Device lost mid-recording`; the last second or two of that episode are stale, so discard the whole episode. Check the cabling, then `--resume`.
 
 ### Episodes and resets {#55}
 

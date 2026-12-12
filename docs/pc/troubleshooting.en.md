@@ -206,7 +206,7 @@ Record the serial number, connection method, error message and a photo of the se
     A frame exceeded the frame budget (33.3ms at 30fps); Rerun is not the cause. `top_obs=` at the end of the line lists the slowest sensors; occasional overruns do not affect the data. If they persistently point to the same camera, work through [Not enough USB bandwidth](#usb-bandwidth); without an NVIDIA GPU, see [Recording on a collection PC with no NVIDIA GPU](recording.md#no-gpu). The full record is in the [session log](#logs).
 
 ??? failure "Recording stops partway through with `Device lost mid-recording`"
-    A camera or the gripper encoder disconnected; the data so far is saved. The last 1–2 seconds of that episode are stale, so discard the episode. Check the screws, cable routing and USB port (if it recurs, see [Not enough USB bandwidth](#usb-bandwidth)), then `--resume`; see [Recording](recording.md#52).
+    A camera or the gripper encoder disconnected; the data so far is saved. The last 1–2 seconds of that episode are stale, so discard the whole episode. Check the screws, cable routing and USB port (if it recurs, see [Not enough USB bandwidth](#usb-bandwidth)), then `--resume`; see [Recording](recording.md#52).
 
 ??? failure "On a collection PC without a discrete GPU, recording fails at startup because the encoder cannot be opened"
     `lerobot-record ... --dataset.vcodec=libsvtav1 --dataset.streaming_encoding=false`; see [Recording on a collection PC with no NVIDIA GPU](recording.md#no-gpu).

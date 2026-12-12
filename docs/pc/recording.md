@@ -60,7 +60,7 @@ lerobot-record \
 ```
 
 - Rerun 跟不上只丢屏幕帧，不影响采集；结束时打印 `Rerun display: N/M frames dropped …`。
-- 设备中途掉线时停止采集、保存已录部分并打印 `Device lost mid-recording`；该集末尾一两秒为旧值，建议弃用。检查线缆后 `--resume` 续录。
+- 设备中途掉线时停止采集、保存已录部分并打印 `Device lost mid-recording`；该集末尾一两秒为旧值，整条弃用。检查线缆后 `--resume` 续录。
 
 ### 分集与复位 {#55}
 

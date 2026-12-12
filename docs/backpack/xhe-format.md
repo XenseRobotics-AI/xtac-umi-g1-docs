@@ -12,7 +12,7 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | 一集一个文件 | 一次录制（开始到停止）一个 MCAP，导出和上传交付的即是原件 |
 | 文件名 | 本机为 `<录制编号>.g1.xhe.mcap`；上传到远端为 `<录制编号>.xhe.mcap` |
 | 只记原始数据 | 按设备上报原样记录。唯一的变换是把头显 SDK 坐标轴换到 `world`；不计算 TCP 位姿和开合度，不做对齐 |
-| 原生频率 | 相机 30fps、视触觉 60fps、夹爪编码器 100Hz、夹爪 IMU 200Hz（主爪固件 1.3.0 起且走双向对时，否则 100Hz）、位姿按头显上报频率；一个样本一条消息，不丢、不补、不重采样，视频通道元数据 `time_mapping: native` |
+| 原生频率 | 相机 30fps、视触觉 60fps、夹爪编码器 100Hz、夹爪 IMU 200Hz（夹爪固件 1.3.3；双向对时只影响时钟对齐精度）、位姿按头显上报频率；一个样本一条消息，不丢、不补、不重采样，视频通道元数据 `time_mapping: native` |
 | 消息编码 | 一律 protobuf，每个话题一种类型。优先用 [Foxglove 标准类型](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction)，其余用 `xhe.*`（见[消息定义](#messages)）；消息定义存于 MCAP schema 记录 |
 | 视频 | H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧为带参数集的关键帧（IDR），之后按固定帧数间隔，相邻关键帧不超过 2 秒。腕部与视触觉由采集端编码为 H.264，间隔 2 秒（30fps 相机每 60 帧，60fps 视触觉每 120 帧）。头显相机可由头显自行编码（Collector 0.5.4 只开放 H.264，码流原样写入），此时 `xhe.capture.streams` 中该路带 `encoded_by`，通道元数据 `codec` 为实际编码 |
 | 压缩 | 文件整体不压缩 |
