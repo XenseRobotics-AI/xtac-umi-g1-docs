@@ -2213,7 +2213,7 @@
 </span></code></pre></div>
 <ul>
 <li>A lagging Rerun only drops on-screen frames, not collection frames; it prints <code>Rerun display: N/M frames dropped …</code> at the end.</li>
-<li>If a device drops out mid-recording, collection stops, saves what it has and prints <code>Device lost mid-recording</code>; the last second or two of that episode are stale, so discard them. Check the cabling, then <code>--resume</code>.</li>
+<li>If a device drops out mid-recording, collection stops, saves what it has and prints <code>Device lost mid-recording</code>; the last second or two of that episode are stale, so discard the whole episode. Check the cabling, then <code>--resume</code>.</li>
 </ul>
 <h3 id="55">Episodes and resets<a class="headerlink" href="#55" title="锚点链接">¶</a></h3>
 <p><code>--dataset.num_episodes=N</code> records several episodes per run; reset the scene within <code>--dataset.reset_time_s</code> between episodes. Keyboard controls:</p>

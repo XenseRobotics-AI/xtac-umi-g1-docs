@@ -2249,7 +2249,7 @@
 <li>Check the version in <a href="../system/#device-info">Device information</a>; if it shows "Not calibrated", recalibrate in <a href="../system/#gripper">Gripper configuration</a>.</li>
 </ol>
 <p>For follower grippers, follow the <a href="../../follower/firmware/#mcu-ota">separate upgrade procedure</a>; after flashing, reconnect the 24V power cable, leaving USB connected.</p>
-<p>From leader firmware 1.3.0 the IMU runs at 200Hz (previously 100Hz); see <a href="../../product/specs/#specs">Technical specifications</a>. Flashing can be aborted, and a failed flash can be retried without damage.</p>
+<p>With gripper firmware 1.3.3 the IMU runs at 200Hz; see <a href="../../product/specs/#specs">Technical specifications</a>. Flashing can be aborted, and a failed flash can be retried without damage.</p>
 <div class="admonition danger">
 <p class="admonition-title">Select firmware by role, and do not cut power while flashing</p>
 <p>The leader gripper (SN ending in <code>m</code>) uses <code>tc-gu-01-master-&lt;version&gt;.bin</code> (such as <code>tc-gu-01-master-1.3.3.bin</code>) and the follower (SN ending in <code>s</code>) uses <code>tc-gu-01-slave-&lt;version&gt;.bin</code>, regardless of left or right. Wrong firmware leaves the gripper unable to start and requires factory repair; cutting power or unplugging during writing also corrupts the firmware.</p>

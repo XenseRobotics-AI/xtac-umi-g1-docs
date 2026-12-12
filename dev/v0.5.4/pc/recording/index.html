@@ -2213,7 +2213,7 @@
 </span></code></pre></div>
 <ul>
 <li>Rerun 跟不上只丢屏幕帧，不影响采集；结束时打印 <code>Rerun display: N/M frames dropped …</code>。</li>
-<li>设备中途掉线时停止采集、保存已录部分并打印 <code>Device lost mid-recording</code>；该集末尾一两秒为旧值，建议弃用。检查线缆后 <code>--resume</code> 续录。</li>
+<li>设备中途掉线时停止采集、保存已录部分并打印 <code>Device lost mid-recording</code>；该集末尾一两秒为旧值，整条弃用。检查线缆后 <code>--resume</code> 续录。</li>
 </ul>
 <h3 id="55">分集与复位<a class="headerlink" href="#55" title="锚点链接">¶</a></h3>
 <p><code>--dataset.num_episodes=N</code> 一次采多集，集间在 <code>--dataset.reset_time_s</code> 内复位场景。键盘控制：</p>
