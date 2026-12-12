@@ -1,20 +1,20 @@
 # Quickstart
 
-From power-on to your first recorded episode. Before you start, make sure these five items are done:
+Before you start, confirm:
 
 - Hardware connected → [Leader gripper connection and use](../common/gripper.md#install)
-- Environment installed and active (`mamba activate xense-taccap` or the Docker container) → [Installation](install.md)
-- Collection PC configured: brltty removed, serial permissions, ModemManager kept off the ports (miss one and the gripper will not connect) → [Host setup · Required on first use](host-setup.md#first-use)
-- Every leader gripper calibrated (an uncalibrated leader is refused) → [Gripper calibration (zero + travel)](calibration.md#41)
-- Repo, SDK and gripper firmware all up to date → [You must upgrade to the latest versions](versions.md#required)
+- Collection environment active (`mamba activate xense-taccap` or the Docker container) → [Installation](install.md)
+- First-use host setup done (otherwise the gripper will not connect) → [Host setup · Required on first use](host-setup.md#first-use)
+- Every leader gripper calibrated → [Gripper calibration (zero + travel)](calibration.md#41)
+- Repo, SDK and gripper firmware up to date → [You must upgrade to the latest versions](versions.md#required)
 
 ## 1. Power on and connect {#power-on}
 
 1. Plug in the gripper USB.
-2. Connect the headset to the collection PC by cable and **turn off the collection PC's Wi-Fi**.
+2. Connect the headset to the PC by cable and **turn off the PC's Wi-Fi** (see [Network connection](../common/pico4.md#pico-network)).
 3. Turn on the headset and short-press the tracker power button until the LED is solid blue.
 4. Start the XenseVR PC Service: `/opt/apps/roboticsservice/runService.sh`
-5. **Facing the same direction as the robot**, open XTac UMI XR, choose "USB Network" as the connection and tap "Connect"; Status changes to "Connected".
+5. **Facing the same direction as the robot**, open XTac UMI XR, choose "USB Network" → "Connect"; Status shows "Connected".
 
 <div class="tc-pair" markdown>
 
@@ -30,12 +30,10 @@ From power-on to your first recorded episode. Before you start, make sure these 
 
 </div>
 
-!!! warning "Three common mistakes"
-    - Start the PC Service before opening the XR app, or it cannot connect.
-    - With a wired headset the collection PC's Wi-Fi must be off, or tracking is unstable. See [Network connection](../common/pico4.md#pico-network).
-    - Do not restart the XR app during collection: it resets the world origin, so poses within one dataset stop lining up.
+!!! warning "Do not restart XR during collection"
+    The world origin resets and poses within one dataset no longer align.
 
-Power off in reverse: stop recording and let the current episode save, quit the XR app, stop the PC Service, then unplug, in the order given in [Power and connection requirements](../common/gripper.md#power).
+To power off, stop recording and let the current episode save, then shut down in reverse order (unplugging order in [Power and connection requirements](../common/gripper.md#power)).
 
 ## 2. Self-check {#self-check}
 
@@ -44,11 +42,11 @@ python -c "from xense.taccap import scan_grippers
 for g in scan_grippers(): print(g.side.name, g.role.name, repr(g.firmware_sn))"
 ```
 
-One line per gripper, `role` is `Leader` or `Follower`, and the serial is not empty. If not, see [Troubleshooting](troubleshooting.md).
+One line per gripper with a non-empty serial. Otherwise see [Troubleshooting](troubleshooting.md).
 
 ## 3. Preview check
 
-Keep the trackers in the headset's view before starting; tracking is lost if they are occluded.
+Keep the trackers in the headset's view before starting.
 
 === "② With wrist pose"
 
@@ -74,17 +72,17 @@ Keep the trackers in the headset's view before starting; tracking is lost if the
 
     ![Rerun live preview: four visuotactile streams, headset stereo, both wrist cameras and action curves](../assets/dataset/rerun-xtac-umi-g1.webp)
 
-Move and open/close the grippers, check that every image, tactile stream and pose updates, then press Ctrl+C.
+Open and close the grippers, confirm images, tactile data and poses update, then press Ctrl+C.
 
 - ① Grippers only (no PC Service needed): add `--robot.enable_tracker=false` to the ② command.
 - Single gripper: `--robot.type=taccap_gripper`; with both grippers plugged in, add `--robot.side=left` or `right`.
-- `--robot.id` is required: the station number as a plain number (`0`, `1`, …), one per setup.
+- `--robot.id` is required: the station number (`0`, `1`, …).
 
-What each tier records and the item-by-item checklist are in [Preview before recording](recording.md#preview).
+Checklist: [Preview before recording](recording.md#preview).
 
 ## 4. Full recording
 
-Keep `--robot.type` (and whether you add `--robot.enable_tracker=false`) **the same as in the preview**; for ③ Full setup, change the type below to `xtac_umi_g1`.
+Keep the parameters **the same as in the preview**; for ③ Full setup, change the type to `xtac_umi_g1`.
 
 ```bash
 lerobot-record \
@@ -99,7 +97,7 @@ lerobot-record \
     --dataset.push_to_hub=false
 ```
 
-② records 6 image streams per frame (four visuotactile, both wrist cameras), plus gripper opening and gripper pose; ③ adds the headset stereo pair and the head pose, 8 streams in total:
+② records 6 image streams, gripper opening and gripper pose; ③ adds the headset stereo pair and head pose:
 
 <figure class="tc-shot tc-shot--narrow" markdown>
 ![The eight streams and their dataset keys](../assets/dataset/sensor-key-map.webp)

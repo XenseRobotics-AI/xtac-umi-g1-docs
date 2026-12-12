@@ -1,39 +1,39 @@
 # XHE data format {#xhe}
 
-XHE (Xense Human-Experience) is the default recording format from Collector 0.5.0: each recording is one `.xhe.mcap` file holding only the raw layer, the data as the devices gave it, with no alignment and nothing derived. This page is the complete definition of the raw layer for XTac UMI G1 (the UMI grippers), following XHE spec 0.3 as written by Collector 0.5.4. For how it differs from the LeRobot / Training MCAP exported from V1 projects, see [Projects, playback and export](projects-export.md).
+XHE (Xense Human-Experience) is the default recording format from Collector 0.5.0: each recording is one `.xhe.mcap` file holding only the raw layer (raw device data, no alignment, nothing derived). This page defines the raw layer for XTac UMI G1 (the UMI grippers) per XHE spec 0.3, as written by Collector 0.5.4. For how it differs from V1 export formats, see [Projects, playback and export](projects-export.md).
 
 - **Getting the files**: download a ZIP or upload to a remote backend from [task export](projects-export.md#export).
-- **Scope**: this page covers only the raw layer the collector writes. TCP pose, gripper opening, 30Hz alignment and other derived values are not in the file; compute them as in [Common conversions](#derive).
+- **Scope**: TCP pose, gripper opening, 30Hz alignment and other derived values are not in the file; compute them as in [Common conversions](#derive).
 
-## 1. File conventions {#file}
+## File conventions {#file}
 
 | Item | Convention |
 |---|---|
-| One file per episode | one recording (start to stop) is one MCAP; export and upload deliver this file as recorded (the original) |
-| File name | `<episode ID>.g1.xhe.mcap` on the device; still `<episode ID>.xhe.mcap` once uploaded to a remote backend |
-| Raw data only | whatever the device reports is recorded as reported. The only transform is remapping the headset SDK axes to `world`; no TCP pose, no opening, no alignment |
-| Native rates | cameras 30fps, visuotactile 60fps, gripper encoder 100Hz, gripper IMU 200Hz (200Hz with leader firmware 1.3.0 or later on the two-way clock sync, otherwise 100Hz), poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; video channel metadata `time_mapping: native` |
-| Message encoding | protobuf throughout, one type per topic. [Foxglove standard types](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction) where one exists, `xhe.*` otherwise (see [section 5](#messages)); the message definitions are stored in the file's MCAP schema records |
-| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. Wrist and visuotactile streams are encoded to H.264 by the collector, 2 seconds apart: every 60 frames for 30fps cameras, every 120 frames for 60fps visuotactile. Headset cameras may be encoded by the headset itself (Collector 0.5.4 offers H.264 only; written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec |
+| One file per episode | one recording (start to stop) is one MCAP; export and upload deliver the original file |
+| File name | `<episode ID>.g1.xhe.mcap` on the device; `<episode ID>.xhe.mcap` once uploaded to a remote backend |
+| Raw data only | recorded as the device reports it. The only transform is remapping the headset SDK axes to `world`; no TCP pose, no opening, no alignment |
+| Native rates | cameras 30fps, visuotactile 60fps, gripper encoder 100Hz, gripper IMU 200Hz (gripper firmware 1.3.3; two-way clock sync affects only clock alignment accuracy), poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; video channel metadata `time_mapping: native` |
+| Message encoding | protobuf throughout, one type per topic. [Foxglove standard types](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction) where available, `xhe.*` otherwise (see [Message definitions](#messages)); message definitions are stored in the MCAP schema records |
+| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. The collector encodes wrist and visuotactile streams to H.264 with keyframes 2 seconds apart (every 60 frames at 30fps, every 120 frames for 60fps visuotactile). Headset cameras may be encoded by the headset itself (Collector 0.5.4 offers H.264 only; written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec |
 | Compression | the file is not compressed |
-| Layer | every channel's metadata carries `layer`; in an XHE recording all channels are `raw` |
+| Layer | every channel's metadata carries `layer`; all are `raw` in an XHE recording |
 | Missing values | fields the device did not report are left unset (proto3 `optional`; check presence when reading); a missing sample has no message. No 0, -1 or NaN placeholders |
 
 <!-- TODO: the keyframe interval of headset-encoded streams is set by the headset's encoder and has not been measured; confirm it on a headset H.264/H.265 recording and add it to the "Video" row. -->
 
-## 2. Profiles {#profile}
+## Profiles {#profile}
 
-The devices used in a recording are given by the `profile` in the `xhe.schema` metadata record, which decides the topics the recording must carry; the same record has `version` `0.3` and `product` `xtac-umi-g1`. XTac UMI G1 is always soft-synchronized (`soft`).
+The `profile` in the `xhe.schema` metadata record names the devices used and determines the required topics; the same record has `version` `0.3` and `product` `xtac-umi-g1`. XTac UMI G1 is always soft-synchronized (`soft`).
 
 | Console capture mode | `profile` | Contents |
 |---|---|---|
-| Two grippers | `umi` | 2 grippers, each with 1 wrist fisheye + 2 visuotactile sensors + encoder + IMU; trackers located by the headset, no headset cameras recorded, headset pose optional |
-| Two grippers + headset stereo | `umi.pico-stereo` | `umi` + headset stereo cameras (1280×960 per eye) + headset pose |
-| Two grippers + headset right mono | `umi.pico-mono` | `umi` + headset right camera (1920×1440) + headset pose |
+| Dual gripper | `umi` | 2 grippers, each with 1 wrist fisheye + 2 visuotactile sensors + encoder + IMU; trackers located by the headset, no headset cameras recorded, headset pose optional |
+| Dual gripper + stereo headset | `umi.pico-stereo` | `umi` + headset stereo cameras (1280×960 per eye) + headset pose |
+| Dual gripper + headset right eye | `umi.pico-mono` | `umi` + headset right camera (1920×1440) + headset pose |
 
-## 3. Topics {#topics}
+## Topics {#topics}
 
-Topics are named `/<modality>/<position>/<part>/<stream>`. `{left,right}` means one topic per side; "Required" and "Optional" are per profile, and "—" means the profile does not carry the topic. The three profiles have 29 (`umi`), 38 (`umi.pico-stereo`) and 35 (`umi.pico-mono`) required topics, counting each stream's `…/calibration`, `…/frame_info` and `<topic>/sample_info`.
+Topics are named `/<modality>/<position>/<part>/<stream>`. `{left,right}` means one topic per side; "—" means the profile does not carry the topic. Required topics total 29 (`umi`), 38 (`umi.pico-stereo`) and 35 (`umi.pico-mono`), counting each stream's `…/calibration`, `…/frame_info` and `<topic>/sample_info`.
 
 **Cameras and visuotactile sensors**
 
@@ -52,7 +52,7 @@ Topics are named `/<modality>/<position>/<part>/<stream>`. `{left,right}` means 
 | Topic | Message type | `umi` | `pico-stereo` | `pico-mono` | Rate | Description |
 |---|---|---|---|---|---|---|
 | `/pose/{left,right}/tracker` | `foxglove.PoseInFrame` | Required | Required | Required | native | pose of the tracker body on the gripper, parent `world`, child `{left,right}_tracker`; not the TCP |
-| `/pose/{left,right}/tracker/tracking` | `xhe.TrackingState` | Required | Required | Required | as the pose | tracking state of each pose sample; the tracker confidence 0–4 is kept as `device_confidence` |
+| `/pose/{left,right}/tracker/tracking` | `xhe.TrackingState` | Required | Required | Required | as the pose | tracking state of each pose sample; tracker confidence 0–4 is in `device_confidence` |
 | `/pose/head` | `foxglove.PoseInFrame` | Optional | Required | Required | native | headset pose, parent `world`, child `head`; written under `umi` too when the headset reports it |
 | `/pose/head/tracking` | `xhe.TrackingState` | Optional | Required | Required | as the pose | tracking state of the headset pose |
 | `/velocity/{left,right}/tracker` | `xhe.Twist` | Optional | Optional | Optional | native | tracker linear and angular velocity, the headset SDK values remapped to `world` |
@@ -61,7 +61,7 @@ Topics are named `/<modality>/<position>/<part>/<stream>`. `{left,right}` means 
 | `/acceleration/head` | `xhe.Accel` | Optional | Optional | Optional | native | headset acceleration |
 | `/tf_static` | `foxglove.FrameTransforms` | Required | Required | Required | 1 per episode | all fixed extrinsics, see [Static transforms](#tf) |
 
-Velocities and accelerations are written as the headset SDK reported them: a component the SDK does not report is left unset (a vector of exact zeros counts as not reported, never filled with zeros), a sample with neither component has no message, and the device's `unavailable` lists the quantity (`velocity.linear`, `velocity.angular`, `acceleration.linear`, `acceleration.angular`). A headset app that sends no SDK motion data gives none of these topics, which is why they are optional.
+Velocities and accelerations are written as the headset SDK reports them: unreported components are left unset (an all-zero vector counts as unreported, never zero-filled); a sample with neither component has no message, and the device's `unavailable` lists the quantity (`velocity.linear`, `velocity.angular`, `acceleration.linear`, `acceleration.angular`). A headset app without SDK motion data produces none of these topics.
 
 **Grippers**
 
@@ -70,7 +70,7 @@ Velocities and accelerations are written as the headset SDK reported them: a com
 | `/gripper/{left,right}/state` | `foxglove.JointStates` | Required | Required | Required | 100Hz | encoder reading: one joint `{left,right}_gripper`, `position` (rad) and `velocity` (rad/s) as measured |
 | `/imu/{left,right}/gripper` | `xhe.Imu` | Required | Required | Required | 200Hz | gripper IMU, `frame_id = {left,right}_gripper_imu`; nominal rate in channel metadata `rate_hz` |
 
-**Sample companion topics**: every raw sensor topic has a `<topic>/sample_info` (`xhe.SampleInfo`), one message per message of the original topic, with the same timestamp, carrying the clock, counter and status bits the device reported for that sample.
+**Sample companion topics**: every raw sensor topic has a `<topic>/sample_info` (`xhe.SampleInfo`), one message per original message with the same timestamp, carrying the clock, counter and status bits the device reported for that sample.
 
 | Topic | Message type | `umi` | `pico-stereo` | `pico-mono` |
 |---|---|---|---|---|
@@ -85,30 +85,36 @@ Velocities and accelerations are written as the headset SDK reported them: a com
 | Topic | Message type | Rate | Description |
 |---|---|---|---|
 | `/devices/status` | `xhe.DeviceStatus` | on change | connection and battery of each device |
-| `/events/operator` | `xhe.Event` | sparse | operator marks: a single click on the right gripper's button while recording writes two events with the same time, `kind` `operator_tag` and `subtask_start` |
+| `/events/operator` | `xhe.Event` | sparse | operator marks: a single click on the right gripper's button while recording writes two events at the same time, `kind` `operator_tag` and `subtask_start` |
 | `/time/mapping/<domain>` | `xhe.ClockMapping` | sparse | the device-clock to host-time mapping the collector applied, one at record start and one whenever it changes; `<domain>` is `mcu_left`, `mcu_right` (gripper MCUs) and `pico` (the headset; `pico_wall` with older headset apps) |
 
 ### Camera intrinsics {#calibration}
 
-- **Wrist**: `fisheye62` (Foxglove's fisheye model, `D` = k1, k2, k3, k4, p1, p2; the gripper firmware stores an OpenCV fisheye calibration, k1–k4, written unchanged with p1 = p2 = 0, the same lens model). The image stays unrectified. The calibration stored in the gripper for the capture resolution is used (640×480 and 1920×1080 are stored separately and never converted into each other); when the gripper has none for that resolution, that side has no `…/calibration`, recorded as `unavailable: calibration.<capture size>` in `xhe.devices`. Whether the intrinsics are this unit's calibration (`per_unit`) or the model default (`model_default`) is in the channel metadata `source`. A calibration that is not a 4-term fisheye, or an image that was already rectified, also gets no intrinsics, with the reason in `unavailable`.
-- **Headset**: `kannala_brandt` (OpenCV fisheye: fx, fy, cx, cy, k1–k4). The headset reports PICO's equiDis62 model; the collector least-squares refits k1–k4 to its radial curve over the field of view the image covers and drops the two tangential terms. The reported model, coefficients and fit error stay in the channel metadata `reported_distortion_model`, `reported_distortion_coefficients` and `kannala_brandt_refit`, and the vendor parameters are attached. A reported model other than equiDis62 is written as reported. The order the four pinhole values were read in (`fx_fy_cx_cy` for fisheye images, `cx_cy_fx_fy` for undistorted images) is in `reported_intrinsics_order`.
+- **Wrist**: `fisheye62` (Foxglove's fisheye model, `D` = k1, k2, k3, k4, p1, p2). The gripper firmware's OpenCV fisheye calibration k1–k4 is written unchanged with p1 = p2 = 0; the lens model is the same. The image stays unrectified.
+    - The calibration stored in the gripper for the capture resolution is used (640×480 and 1920×1080 are stored separately and never converted). Without one for that resolution, that side has no `…/calibration`, and `xhe.devices` records `unavailable: calibration.<capture size>`.
+    - The channel metadata `source` says whether the intrinsics are a per-unit calibration (`per_unit`) or the model default (`model_default`).
+    - A calibration that is not a 4-term fisheye, or an already rectified image, also gets no intrinsics, with the reason in `unavailable`.
+- **Headset**: `kannala_brandt` (OpenCV fisheye: fx, fy, cx, cy, k1–k4).
+    - The headset reports PICO's equiDis62 model; the collector least-squares refits k1–k4 to its radial curve over the image's field of view and drops the two tangential terms. The reported model, coefficients and fit error are kept in the channel metadata `reported_distortion_model`, `reported_distortion_coefficients` and `kannala_brandt_refit`; the vendor parameters are attached.
+    - A reported model other than equiDis62 is written as reported.
+    - The read order of the four pinhole values (`fx_fy_cx_cy` for fisheye images, `cx_cy_fx_fy` for undistorted images) is in `reported_intrinsics_order`.
 - **Visuotactile**: the images are already rectified and have no `…/calibration`.
 
 ### Per-frame info {#timing}
 
 `…/frame_info` matches the video frame for frame, one message per frame:
 
-- **Wrist cameras and visuotactile sensors**: `frame_index` (source frame index, from 0), `capture_time` (the capture time fitted from the UVC timestamp onto the host time axis, equal to the image timestamp; unset for frames outside a fit), `receive_time` (host dequeue time), `device_time` (raw UVC timestamp), `time_source` (`device_pts` when fitted, `receive` when it falls back to the buffer time). When the camera was on a fixed manual exposure at record start (V4L2 `exposure_auto` = manual), every frame also carries that setting as `exposure_us`; otherwise UVC cameras report no per-frame exposure, it is not written, and the device's `unavailable` lists `exposure`.
-- **Headset cameras**: `frame_index`, `receive_time`, `device_time` (the capture time the headset reported), `time_source` (`device_two_way` or `receive`). When the capture time was mapped to the host through the two-way clock sync, `capture_time` is written too (equal to the image timestamp); when the sync failed at record start and the whole episode falls back to the receive time, there is no `capture_time`. Headset cameras have no per-frame exposure.
+- **Wrist cameras and visuotactile sensors**: `frame_index` (source frame index, from 0), `capture_time` (UVC timestamp fitted onto the host time axis, equal to the image timestamp; unset when the fit fails), `receive_time` (host dequeue time), `device_time` (raw UVC timestamp), `time_source` (`device_pts` when fitted, `receive` when it falls back to the buffer time). With a fixed manual exposure at record start (V4L2 `exposure_auto` = manual), every frame also carries that setting as `exposure_us`; otherwise UVC cameras report no per-frame exposure, so it is not written and the device's `unavailable` lists `exposure`.
+- **Headset cameras**: `frame_index`, `receive_time`, `device_time` (the capture time the headset reported), `time_source` (`device_two_way` or `receive`). When the capture time is mapped to the host through the two-way clock sync, `capture_time` is also written (equal to the image timestamp); if the sync failed at record start and the episode falls back to receive time, there is no `capture_time`. Headset cameras have no per-frame exposure.
 
-Which point of the exposure the timestamps stand for is in the channel metadata `exposure_reference`; for UMI it is always `midpoint`.
+The exposure point the timestamps refer to is in the channel metadata `exposure_reference`; for UMI it is always `midpoint`.
 
-## 4. Frames and static transforms {#frames}
+## Frames and static transforms {#frames}
 
 | Frame | Meaning |
 |---|---|
-| `world` | each recording's own world frame, Z up, right-handed: reset by the headset from the frame at which you press start recording (see [Coordinate frames](../common/coordinates.md#world)). Different recordings' `world` frames are not guaranteed to match |
-| `head` | child frame of the headset pose |
+| `world` | each recording's own world frame, Z up, right-handed; the headset resets it by gravity at the frame where recording starts (see [Coordinate frames](../common/coordinates.md#world)). Different recordings' `world` frames are not guaranteed to match |
+| `head` | child frame of the headset pose; origin and axes in [Local frames](../common/coordinates.md#local) |
 | `{left,right}_tracker` | body frame of the tracker on the gripper |
 | `{left,right}_tcp` | gripper tool center point (TCP) |
 | `{left,right}_gripper_imu` | gripper IMU sensor frame, axes as the sensor reports them |
@@ -119,12 +125,12 @@ Which point of the exposure the timestamps stand for is in the channel metadata 
 
 | Parent → child | `umi` | `pico-stereo` | `pico-mono` | Source |
 |---|---|---|---|---|
-| `{left,right}_tracker` → `{left,right}_tcp` | Required | Required | Required | each gripper's tracker-to-TCP extrinsic, as used at the start of the recording |
-| `{left,right}_tcp` → `{left,right}_wrist_optical` | Required | Required | Required | design values from the gripper model, with the origin at the lens optical centre, matching the [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) v0.4.0 models (see [Gripper models](../common/coordinates.md#gripper-model)); not a per-unit calibration |
+| `{left,right}_tracker` → `{left,right}_tcp` | Required | Required | Required | each gripper's tracker-to-TCP extrinsic, as at recording start |
+| `{left,right}_tcp` → `{left,right}_wrist_optical` | Required | Required | Required | gripper model design values (not per-unit calibration), origin at the lens optical centre, matching [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) v0.4.0 (see [Gripper models](../common/coordinates.md#gripper-model)) |
 | `head` → `head_{left,right}_optical` | — | Required | — | camera extrinsics reported by the headset, converted into `head` |
 | `head` → `head_optical` | — | — | Required | as above |
 
-## 5. Message definitions {#messages}
+## Message definitions {#messages}
 
 **Foxglove standard types**: `CompressedVideo`, `CameraCalibration`, `PoseInFrame`, `FrameTransforms`, `JointStates`; fields in the [Foxglove documentation](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction).
 
@@ -136,13 +142,13 @@ Which point of the exposure the timestamps stand for is in the channel metadata 
 |---|---|---|---|
 | 1 | `timestamp` | Timestamp | equals the image's timestamp |
 | 2 | `frame_index` | optional uint64 | 0-based index of the source frame in this stream's raw recording |
-| 3 | `capture_time` | optional Timestamp | capture time of the source frame on the host time axis; equals `timestamp`, unset when it could not be mapped |
+| 3 | `capture_time` | optional Timestamp | source frame capture time (host time axis), equal to `timestamp`; unset when it cannot be mapped |
 | 4 | `receive_time` | optional Timestamp | time the host received (dequeued) the source frame |
 | 5 | `device_time` | optional uint64 | raw device clock (UVC PTS, or the capture time the headset reported); clock and unit in channel metadata `device_clock` |
 | 6 | `repeated` | optional bool | this image repeats the previous image's source frame (re-timed channels only; not written by UMI) |
-| 7 | `trigger_index` | optional uint64 | index of the hardware sync pulse that triggered the exposure; UMI cameras are not on a hardware trigger, not written |
+| 7 | `trigger_index` | optional uint64 | index of the hardware sync pulse that triggered the exposure; UMI has no hardware trigger, not written |
 | 8 | `exposure_us` | optional uint32 | exposure time as the device reported it; written only for a fixed manual exposure |
-| 9 | `time_source` | optional string | how this message's time was obtained: `device_pts`, `device_two_way`, `receive` and so on |
+| 9 | `time_source` | optional string | time source: `device_pts`, `device_two_way`, `receive` and so on |
 
 `xhe.SampleInfo`: what the device reported about one sample, for timing provenance, one per message on `<topic>/sample_info`.
 
@@ -220,7 +226,7 @@ Count-to-unit factors are in the channel metadata (`accel_scale`, `gyro_scale` a
 | No. | Field | Type | Description |
 |---|---|---|---|
 | 1 | `timestamp` | Timestamp | host time from which this mapping applies |
-| 2 | `method` | string | how it was obtained: `two_way_min_rtt` (gripper MCU), `two_way_rtt_gated` (PICO) |
+| 2 | `method` | string | method: `two_way_min_rtt` (gripper MCU), `two_way_rtt_gated` (PICO) |
 | 3 | `offset_ns` | optional int64 | host time minus device time at the anchor |
 | 4 | `drift_ppb` | optional int64 | device clock rate error, ppb |
 | 5 | `reference_ns` | optional uint64 | device time (ns) that `offset_ns` and `drift_ppb` are anchored at |
@@ -234,7 +240,7 @@ The mapping is `host = reference_ns + offset_ns + (device − reference_ns) × (
 
 `xhe.Vector3i`: `x`, `y`, `z`, all sint32.
 
-## 6. Metadata records {#metadata}
+## Metadata records {#metadata}
 
 MCAP metadata records hold strings only; structured values are JSON strings (marked "JSON" below). The collector writes five records:
 
@@ -243,7 +249,7 @@ MCAP metadata records hold strings only; structured values are JSON strings (mar
 | Key | Required | Description |
 |---|---|---|
 | `version` | yes | spec version, `0.3` |
-| `profile` | yes | `umi`, `umi.pico-stereo` or `umi.pico-mono`, see [section 2](#profile) |
+| `profile` | yes | `umi`, `umi.pico-stereo` or `umi.pico-mono`, see [Profiles](#profile) |
 | `product` | yes | product name `xtac-umi-g1` |
 
 `xhe.episode`
@@ -251,12 +257,12 @@ MCAP metadata records hold strings only; structured values are JSON strings (mar
 | Key | Required | Description |
 |---|---|---|
 | `episode_id` | yes | unique ID of this recording |
-| `collector_device_id` | yes | the collection unit that recorded it: the `device_id` of the `host` entry in `xhe.devices` (its burned-in product serial number) |
+| `collector_device_id` | yes | the recording collection unit: the `device_id` of the `host` entry in `xhe.devices` (its burned-in product serial number) |
 | `project_id`, `task_id` | yes | the project and task it belongs to |
 | `started_at_ns`, `duration_ns` | yes | start time (Unix nanoseconds) and duration |
 | `task_name`, `prompt` | no | task name and instruction, when set |
 
-The collector writes only these keys; the spec's other optional keys (`operator_id`, `scene_id`, `success`, `primary_hand`, `quality_score`, `contact_frac_*` and so on) are not written by UMI.
+UMI does not write the spec's other optional keys (`operator_id`, `scene_id`, `success`, `primary_hand`, `quality_score`, `contact_frac_*` and so on).
 
 `xhe.capture`
 
@@ -268,8 +274,8 @@ The collector writes only these keys; the spec's other optional keys (`operator_
 | `settings_fingerprint` | yes | fingerprint of the capture settings |
 | `host_clock` | yes | JSON: the host time axis of this file — `offset_ns` (wall-clock offset added to the monotonic clock, fixed for the recording), `measured_at_ns` (when it was measured), `wall_source` (where the wall clock came from, `ntp` or `rtc`), `ntp_synced` (whether it was NTP-synced at that moment, may be null); every host time in the file = monotonic clock + `offset_ns` |
 | `settings` | no | JSON: the project capture settings the fingerprint is taken over, as applied |
-| `skipped_checks` | no | JSON list: record-start checks the operator chose to skip (`pico_tracking_state`, `pico_initial_pose`); an empty list means every check ran |
-| `camera_controls` | no | JSON: every V4L2 control of the wrist cameras and visuotactile sensors, read back once the stream is running, keyed by video topic, `{api: "v4l2", controls: {<control name>: {value, unit?, label?, auto?, inactive?}}}`; they cannot change while recording, so this is an episode-level record. Headset cameras read nothing back and have no entry |
+| `skipped_checks` | no | JSON list: record-start checks the operator skipped (`pico_tracking_state`, `pico_initial_pose`); an empty list means all checks ran |
+| `camera_controls` | no | JSON: every V4L2 control of the wrist cameras and visuotactile sensors, read back once the stream is running, keyed by video topic, `{api: "v4l2", controls: {<control name>: {value, unit?, label?, auto?, inactive?}}}`; they cannot change during recording, so this is episode-level. Headset cameras cannot be read back and have no entry |
 | `headset_mount`, `export_quality` | no | headset mounting, export quality |
 
 `xhe.devices`
@@ -280,9 +286,9 @@ The collector writes only these keys; the spec's other optional keys (`operator_
 
 Fields of each entry: `device_id` (required, serial number; channel metadata `device_id` points here), `kind` (required: `host`, `gripper`, `tracker`, `headset`, `camera`, `tactile_sensor`), `position` (`left`, `right`, `head`, `left_wrist`, `left_finger_left` and so on), `model` (required), `serial_number` (required), `firmware` (required, JSON: name → version), `software` (JSON), `parent`, `vendor`, `identity` (JSON), `bus` (JSON), `unavailable` (required fields the device does not expose).
 
-- **`model` is a model code, never the serial number**: the wrist fisheye is `IMX385` (named after its image sensor, when the USB device is the Sunplus bridge and the serial starts with `XC`), a visuotactile sensor is the model code its serial starts with (such as `GSPS01`), a gripper `xtac-umi-g1`, the headset `pico4u`, a tracker `left-tracker` / `right-tracker` from its serial number's parity, and the host the board model from the device tree (such as `Xense-3588Q`). Values that cannot be read go into `unavailable`, never as empty strings.
+- **`model` is a model code, never the serial number**: the wrist fisheye is `IMX385` (named after the image sensor when the USB device is a Sunplus bridge with a serial starting `XC`), a visuotactile sensor is the model code its serial starts with (such as `GSPS01`), a gripper `xtac-umi-g1`, the headset `pico4u`, a tracker `left-tracker` / `right-tracker` from its serial number's parity, and the host the board model from the device tree (such as `Xense-3588Q`). Values that cannot be read go into `unavailable`, never as empty strings.
 - **Every UMI recording lists**: 1 host, 2 grippers, 2 wrist cameras, 4 visuotactile sensors, 1 headset and 2 trackers.
-- **Firmware**: host `system_image`, `bsp`; gripper `gripper` (such as `1.3.1.0`); cameras and visuotactile sensors `usb_release` (the USB descriptor's `bcdDevice`, 4 hex digits without `0x`, such as `0394`); headset `system`, `pui`; trackers have no firmware requirement and an empty `firmware`.
+- **Firmware**: host `system_image`, `bsp`; gripper `gripper` (such as `1.3.3.0`); cameras and visuotactile sensors `usb_release` (the USB descriptor's `bcdDevice`, 4 hex digits without `0x`, such as `0394`); headset `system`, `pui`; trackers have no firmware requirement and an empty `firmware`.
 - **Software**: host `collector`, `collector_commit`, `taccap_core`, `os`, `kernel`, `rockchip_mpp`, `rga`; headset `capture_app`.
 - **`unavailable`** may list: `model`, `serial_number`, `firmware.<name>`, `software.<name>`, `calibration.<reason>` (no intrinsics for this stream, such as `calibration.1920x1080`), `exposure` (the camera reports no per-frame exposure), `velocity.linear` and so on (motion the SDK does not report).
 
@@ -290,8 +296,8 @@ Fields of each entry: `device_id` (required, serial number; channel metadata `de
 
 | Key | Required | Description |
 |---|---|---|
-| `grippers` | yes | JSON: one entry per side, `{side, gripper_open_rad, source}`; `gripper_open_rad` is the encoder travel from closed to fully open. The spec's `gripper_closed_rad` and `calibrated_at` are not written |
-| `tracker_to_tcp` | no | JSON: one entry per side, `{side, tracker, translation, rotation, source, version}` — the same extrinsic as the matching transform on `/tf_static` (`translation` in meters, `rotation` x, y, z, w); `tracker` is the `device_id` in `xhe.devices` of the tracker bound to that side, `version` the version of the extrinsic format. Read the value from `/tf_static` |
+| `grippers` | yes | JSON: one entry per side, `{side, gripper_open_rad, source}`; `gripper_open_rad` is the encoder travel from closed to fully open |
+| `tracker_to_tcp` | no | JSON: one entry per side, `{side, tracker, translation, rotation, source, version}` , identical to the matching `/tf_static` transform (`translation` in meters, `rotation` x, y, z, w); `tracker` is that side's tracker `device_id` in `xhe.devices`, `version` the extrinsic format version. Read the value from `/tf_static` |
 
 **Channel metadata** (string keys and values):
 
@@ -311,44 +317,42 @@ Fields of each entry: `device_id` (required, serial number; channel metadata `de
 
 **Attachments**:
 
-- `tactile/{left,right}/{finger_left,finger_right}/rectify.json`: the rectification parameters the collector applied to the visuotactile image.
+- `tactile/{left,right}/{finger_left,finger_right}/rectify.json`: rectification parameters the collector applied to the visuotactile image.
 - `tactile/{left,right}/{finger_left,finger_right}/color_grid.json`: the color-correction grid of the same stream.
-- `calibration/headset_camera_parameters.json`: written when headset camera parameters are available; the camera parameters the headset app reported, unchanged (intrinsics, extrinsics, distortion, raw keys); the `…/calibration` topics are their structured copy.
+- `calibration/headset_camera_parameters.json`: the camera parameters the headset app reported, unchanged (intrinsics, extrinsics, distortion, raw keys), when available; the `…/calibration` topics are their structured copy.
 
-## 7. Time and units {#conventions}
+## Time and units {#conventions}
 
 | Item | Convention |
 |---|---|
 | Timestamps | `log_time` = the message's `timestamp` = event time (host time axis, Unix nanoseconds); `publish_time` = when the message was written into the recording (kept from the native recording when converted from it); device clocks and receive times are in `…/frame_info` and `…/sample_info` |
-| Three times | the event time is the sample time or the exposure midpoint; the receive time `receive_time` is when the content was completely in the host process; the write time is `publish_time`. Normally `log_time` ≤ `receive_time` ≤ `publish_time` |
+| Three times | the event time is the sample time or exposure midpoint; `receive_time` is when the content was completely in the host process; the write time is `publish_time`. Normally `log_time` ≤ `receive_time` ≤ `publish_time` |
 | Units | m, rad, N, Nm, ns; except fields whose name carries a unit suffix (`_us`, `_mm` and so on) |
 | Quaternions | x, y, z, w |
 | Transforms | `T_parent_child` = the child frame's pose in the parent frame, p_parent = T · p_child; chained as `T_world_left_tcp = T_world_left_tracker · T_left_tracker_left_tcp` |
 | Device IDs | the host's burned-in product serial number (such as `TCGU01A44A0053B`); every other device by its own serial number |
 
-## 8. Collector 0.5.4 versus spec 0.3 {#collector-054}
+## Collector 0.5.4 versus spec 0.3 {#collector-054}
 
-Where files written by 0.5.4 differ from spec 0.3:
-
-- **No mapping record for a one-way gripper clock**: when a gripper falls back to the one-way mapping (firmware without the two-way clock sync, or no exchange mode), `/time/mapping/mcu_<side>` is not written and its samples have `time_source` `device_one_way`. Normal recordings on the two-way sync carry this record.
+- **No mapping record for a one-way gripper clock**: when a gripper falls back to the one-way mapping (firmware without two-way clock sync, or no exchange mode), `/time/mapping/mcu_<side>` is not written and its samples have `time_source` `device_one_way`; recordings on the two-way sync carry the record.
 - **Two gripper calibration keys missing**: `xhe.calibration.grippers` carries only `side`, `gripper_open_rad` and `source`; the spec's `gripper_closed_rad` and `calibrated_at` are not written.
-- **Three gripper IMU channel keys missing**: the channel metadata carries `accel_scale`, `gyro_scale`, `mag_scale`, `temperature_scale` and `rate_hz`, but not `accel_range`, `gyro_range` or `factory_calibration_applied`. `rate_hz` is the requested rate (200 or 100); the data shows the actual rate.
-- **No per-frame exposure on the wrist fisheye**: a device limit. Unless the exposure is fixed and manual, `exposure_us` is not written and the camera's `unavailable` lists `exposure`; the exposure mode and value at record start are in `xhe.capture.camera_controls`. Timestamps stand for the exposure midpoint (`exposure_reference: midpoint`), fitted from the UVC timestamps.
+- **Three gripper IMU channel keys missing**: `accel_range`, `gyro_range` and `factory_calibration_applied` are not written. `rate_hz` is the requested rate (200 or 100); the data shows the actual rate.
+- **No per-frame exposure on the wrist fisheye** (device limit): unless the exposure is fixed and manual, `exposure_us` is not written and the camera's `unavailable` lists `exposure`; the exposure mode and value at record start are in `xhe.capture.camera_controls`.
 
-Optional in the spec and not written by 0.5.4: `/time/clock/<domain>` (the one-way comparison is the `receive_time` and `device_time` in each companion topic, and the result of the two-way sync is `/time/mapping/<domain>`), `/imu/head` and `/imu/{left,right}/tracker` (marked not integrated in the spec), `/pose/head_<source>`, `/audio/head`, every stream's `…/image`, and the `xhe.episode` keys not listed in section 6.
+Optional in the spec and not written by 0.5.4: `/time/clock/<domain>` (use the companion topics' `receive_time` and `device_time` and `/time/mapping/<domain>` instead), `/imu/head` and `/imu/{left,right}/tracker` (marked not integrated in the spec), `/pose/head_<source>`, `/audio/head`, every stream's `…/image`, and the `xhe.episode` keys not listed under [Metadata records](#metadata).
 
 !!! warning "Remove device details and handle faces before sharing"
-    `xhe.devices` and the channel metadata carry device serial numbers, and the wrist and headset images are not face-masked. Remove or replace this information and process the images before passing files to third parties or publishing them.
+    `xhe.devices` and the channel metadata carry device serial numbers, and the wrist and headset images are not face-masked. Remove or replace this information and process the images before sharing files with third parties or publishing them.
 
-## 9. Common conversions {#derive}
+## Common conversions {#derive}
 
 - **Gripper opening** (0 = closed, 1 = fully open): `opening = position / gripper_open_rad`, with `position` from `/gripper/{side}/state` and `gripper_open_rad` from the same side's entry in `xhe.calibration`.
 - **TCP pose**: `T_world_tcp = T_world_tracker · T_tracker_tcp`, with `T_world_tracker` from `/pose/{side}/tracker` and `T_tracker_tcp` from the `{side}_tracker` → `{side}_tcp` entry in `/tf_static`. The TCP linear velocity is `v_tcp = v_tracker + ω × (p_tcp − p_tracker)`; the angular velocity equals the tracker's.
-- **Common grid**: the streams run at different rates; for a common grid such as 30Hz, interpolate or take the nearest frame by `log_time`.
+- **Common grid**: for a common grid such as 30Hz, interpolate or take the nearest frame by `log_time`.
 
-## 10. Reading the file {#read}
+## Reading the file {#read}
 
-**Foxglove**: open the `.xhe.mcap` directly; videos, poses and `/tf_static` are recognized. Choose `world` as the display frame.
+**Foxglove**: open the `.xhe.mcap` directly; videos, poses and `/tf_static` are recognized. Set the display frame to `world`.
 
 **Python**:
 

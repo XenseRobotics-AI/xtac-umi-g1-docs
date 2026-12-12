@@ -2,7 +2,7 @@
 
 ## The LeRobotDataset format at a glance {#61}
 
-Collection produces a standard **LeRobotDataset v3**: episodes merged into large Parquet/MP4 files, relational metadata locating episode boundaries, and native Hub streaming. Official documentation: [LeRobotDataset v3.0](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) (format, loading/streaming, migrating v2.1→v3.0), the [recording guide](https://huggingface.co/docs/lerobot/il_robots#record-a-dataset) and the [lerobot documentation home](https://huggingface.co/docs/lerobot).
+Collection produces a standard **LeRobotDataset v3.0**. Official docs: [LeRobotDataset v3.0](https://huggingface.co/docs/lerobot/lerobot-dataset-v3), the [recording guide](https://huggingface.co/docs/lerobot/il_robots#record-a-dataset), the [lerobot documentation home](https://huggingface.co/docs/lerobot).
 
 ```python
 from lerobot.datasets.lerobot_dataset import LeRobotDataset
@@ -11,7 +11,7 @@ ds = LeRobotDataset("<your_org>/<your_dataset>")
 sample = ds[0]          # one frame: observation + action, all torch tensors
 ```
 
-The default location is `~/.cache/huggingface/lerobot/<repo_id>/`; `--dataset.root <path>` moves it to a bigger or faster disk:
+Default path: `~/.cache/huggingface/lerobot/<repo_id>/`; change it with `--dataset.root <path>`:
 
 ```text
 <repo_id>/
@@ -20,25 +20,25 @@ The default location is `~/.cache/huggingface/lerobot/<repo_id>/`; `--dataset.ro
 └── meta/     # json/jsonl: info · episodes · stats · tasks · hardware
 ```
 
-- Key fields in `meta/info`: `fps`, `features`, `total_episodes`, `total_frames`, `robot_type`, `data_path`, `video_path`. `robot_type` is the `--robot.type` used for recording; right after it, `collection_stack` is always `"xense-taccap-lerobot"`, marking data recorded directly by this program.
-- Temporal queries: `delta_timestamps = {"observation.image": [-1, -0.5, -0.2, 0]}` returns the current frame plus the ones 1s, 0.5s and 0.2s before it in one call.
-- For the per-frame observation and action keys, see [What each frame records](recording.md#53).
-- `meta/hardware.json` is a separate hardware manifest written by this program (upstream `info` is untouched), see [`--robot.id` and the hardware manifest](recording.md#robot-id). Datasets derived with `lerobot-edit-dataset` (deleting or splitting episodes, removing features, 8 → 6 camera conversion) carry it along; **`merge` refuses outright**, because no single manifest could describe every episode's real sensors after a merge.
+- `meta/info`: `robot_type` is the recording's `--robot.type`; `collection_stack` is always `"xense-taccap-lerobot"`.
+- Observation and action keys: [What each frame records](recording.md#53).
+- `meta/hardware.json`: the hardware manifest, see [`--robot.id` and the hardware manifest](recording.md#robot-id). `lerobot-edit-dataset` keeps it when deleting or splitting episodes, removing features or converting 8 → 6 cameras; **`merge` is not supported**.
 
 <span id="stats-std"></span>
 
 !!! warning "Datasets recorded before 0.0.8: the image `std` statistic is 0"
-    The `std` of image and video features in `meta/stats.json` is always 0 (`mean`, `min`, `max` and quantiles are unaffected). If you normalize images by `std` during training, recompute the statistics first.
+    In `meta/stats.json`, image and video `std` is always 0. Recompute the statistics before normalizing by `std`.
 
 ## Naming {#naming}
 
-- `repo_id` has the form `<org>/<name>`: lower case with hyphens or underscores, no spaces or non-ASCII characters; as a team use `<org>/<task>_<variant>_<YYYYMMDD>`, e.g. `Xense/insert_plug_left_20260703`.
-- One dataset per task/variant; different tasks or clearly different variants get different `repo_id`s.
-- Use a stable, clear English sentence for `--dataset.single_task` and keep it identical within a dataset (written into `meta/tasks`).
+- `repo_id`: lower case, hyphens or underscores, no spaces or non-ASCII; suggested form `<org>/<task>_<variant>_<YYYYMMDD>`, e.g. `Xense/insert_plug_left_20260703`.
+- One dataset per task / variant; different tasks or variants get different `repo_id`s.
+- One task/variant per dataset.
+- Use a short English sentence for `--dataset.single_task`, identical within a dataset.
 
 ## Checking the data {#62}
 
-`lerobot-check-dataset` is installed with the collection program and works on both the Mamba and the Docker path:
+Check with `lerobot-check-dataset`:
 
 ```bash
 lerobot-check-dataset --repo-id <your_org>/<your_dataset> \
@@ -54,29 +54,24 @@ lerobot-check-dataset --repo-id <your_org>/<your_dataset> --episode-index 0 2 4
 | `root` | Local root directory (default `~/.cache/huggingface/lerobot`) |
 | `episode-index` | Check only these episodes (accepts several, e.g. `0 2 4`) |
 
-What it checks:
+It checks `meta/` completeness, Parquet row/index continuity and NaNs, and that video frame counts **exactly** match the declared counts. It also identifies the camera format: bimanual 6 cameras (four tactile + two wrist) or 8 (plus both headset eyes). Other combinations show a `not recognized` warning; other checks are unaffected.
 
-- `meta/` is complete and the episode count agrees.
-- Parquet row counts and indices are contiguous, with no NaNs.
-- Video files exist and their frame counts **exactly** match what is declared.
-- **Camera format**: a bimanual dataset is classified as 6 cameras (four tactile streams plus two wrist cameras) or 8 (plus the headset's two eyes); the two have different training input dimensions. Single-gripper datasets, and those with the wrist camera off or only one eye recorded, show `not recognized` with a warning; the other checks are unaffected.
-
-The result is summarized on the last line:
+The last line is a summary:
 
 ```text
 Summary: 0 error(s), 0 warning(s) | Camera format: 6-camera (no headset)
 ```
 
-A video frame-count mismatch is graded by direction:
+Video frame-count mismatches:
 
 | Case | Result | Meaning |
 |---|---|---|
-| **Fewer** than declared | error (`... frames but episodes declare ... (N missing ...)`) | Episodes reference frames the video does not have; decoding runs past the end of the stream |
-| **More** than declared | warning (`... more than the ... episodes declare -- unreferenced leftover frames`) | Leftover frames no episode refers to (e.g. after deleting episodes); the data is usable |
+| **Fewer** than declared | error (`... frames but episodes declare ... (N missing ...)`) | Episodes reference frames that do not exist |
+| **More** than declared | warning (`... more than the ... episodes declare -- unreferenced leftover frames`) | Extra frames (e.g. after deleting episodes); data is usable |
 
 ### Bimanual 8 cameras → 6 cameras {#8to6}
 
-A bimanual dataset recorded with the [head camera](recording.md#56) on is in the 8-camera format. It can be reduced to the 6-camera format, the same shape as a `bi_taccap_gripper` recording, and the recorded type becomes `bi_taccap_gripper`:
+A bimanual dataset with the [head camera](recording.md#56) can be converted to 6-camera format (`bi_taccap_gripper`):
 
 ```bash
 lerobot-edit-dataset \
@@ -85,23 +80,23 @@ lerobot-edit-dataset \
     --operation.type convert_8_to_6_cameras
 ```
 
-It drops the two headset eye image keys and the `head.*` dimensions from `action` / `observation.state`; **the source dataset is left untouched** and the result goes to `--new_repo_id`. A source that is already 6-camera, or whose camera keys are unexpected, is refused with an error.
+Headset images and `head.*` dimensions are removed; the result goes to `--new_repo_id` and **the source dataset is unchanged**.
 
-!!! warning "Double-check `--repo_id`"
-    If the dataset is not found locally this conversion fetches it from the Hugging Face Hub, and `--local_files_only` has no effect on it. Check the spelling, or point `--root` straight at the local dataset folder.
+!!! warning "Check the `--repo_id` spelling"
+    If not found locally, the dataset is downloaded from the Hub (`--local_files_only` has no effect). Use `--root` to point at the local folder.
 
 ## Replay and visualization {#replay}
 
-- Online: once on the Hub, browse each episode's video and data with the [LeRobot Dataset Visualizer](https://huggingface.co/spaces/lerobot/visualize_dataset).
-- 3D trajectory: add `--display_data=true` during the [pre-recording preview](recording.md#preview) to see the gripper pose and trajectory in Rerun.
-- Local, frame by frame: open the parquet + mp4 with the visualization script your local `lerobot` provides.
+- Online: after uploading, browse episodes in the [LeRobot Dataset Visualizer](https://huggingface.co/spaces/lerobot/visualize_dataset).
+- 3D trajectory: add `--display_data=true` during the [pre-recording preview](recording.md#preview) and view it in Rerun.
+- Local: the visualization script bundled with `lerobot`.
 
 ## Pushing to the Hugging Face Hub and backup {#64}
 
-Uploading serves as both an off-site backup and a way to deliver the dataset. Run `lerobot-check-dataset` first; back up the whole `<repo_id>/` before deleting or moving an important dataset.
+Run `lerobot-check-dataset` first. Back up the whole `<repo_id>/` before deleting or moving an important dataset.
 
 !!! warning "Log in to the Hub first"
-    Before uploading, run `hf auth login` (older versions also accept `huggingface-cli login`) or set `HF_TOKEN`; otherwise the push fails on authentication.
+    Run `hf auth login` (older versions: `huggingface-cli login`) or set `HF_TOKEN`; otherwise authentication fails.
 
 ```bash
 lerobot-push-dataset-to-hub \
@@ -115,15 +110,14 @@ lerobot-push-dataset-to-hub \
 | `--private` | Private repository |
 | `--no-videos` | Without video |
 
-- On success the dataset is available at `https://huggingface.co/datasets/<repo_id>`.
-- The upload generates a dataset card (README) and writes `assets/` (three card images, about 12MB in total) into the local dataset folder, uploading it too, even with `--no-videos`.
-- `--repo-id` and `--dataset-path` are both required; `--dataset-path` reads local files only, so a wrong path fails with `Cannot find dataset metadata in local directory` and nothing is downloaded from the Hub.
+- The uploaded dataset is at `https://huggingface.co/datasets/<repo_id>`.
+- A dataset card is generated, and `assets/` (about 12MB) is written to the dataset folder and uploaded.
+- Both arguments are required; a wrong path fails with `Cannot find dataset metadata in local directory`.
 
 ## Planning and estimating disk usage {#storage-planning}
 
-- A bimanual multi-camera setup can produce around **280MB/s** of raw video; that is not the encoded write rate, so do not estimate on-disk size from it.
-- Per episode ≈ average bitrate of each encoded video stream × duration + Parquet and metadata; camera count, resolution, scene content, `fps`, encoder, bitrate and `episode_time_s` all affect it.
-- Before a large run, record 2–3 representative episodes and run the integrity check, then extrapolate from the measured size to the planned episode count; during collection, watch the target disk with `df -h` so a run does not fill it mid-session:
+- Size depends mainly on video bitrate and duration. Raw throughput is about **280MB/s** and cannot be used to estimate disk usage.
+- Before a large run, record 2–3 episodes and multiply the measured size by the planned count; check free space regularly during collection:
 
 ```bash
 du -sh ~/.cache/huggingface/lerobot/<your_org>/<your_dataset>
@@ -132,7 +126,7 @@ df -h ~/.cache/huggingface/lerobot          # free space on the target disk
 
 ## Cleanup and maintenance
 
-Before deleting, confirm the data passed `lerobot-check-dataset` and is backed up or uploaded. Move it into a quarantine directory first, and delete it through the file manager once you are sure:
+Once the dataset is checked and backed up, move it to a quarantine directory first and delete it after confirming:
 
 ```bash
 mkdir -p /data/lerobot-trash
@@ -142,11 +136,11 @@ mv -- ~/.cache/huggingface/lerobot/<your_org>/<old_dataset> /data/lerobot-trash/
 ```
 
 !!! warning "Check the `realpath` output before moving"
-    It must be the single dataset directory you meant; never run a recursive delete against the cache root.
+    It must be a single dataset directory; never delete the cache root recursively.
 
 ## Collection record {#ledger}
 
-Log one row per dataset. Gripper and tactile SNs are already in `meta/hardware.json`; copying them here is only for offline lookup, and the dataset wins if they disagree. The tracker SN has to be written down by hand.
+Log one row per dataset. Gripper and tactile SNs are already in `meta/hardware.json`; enter the tracker SN by hand.
 
 | `repo_id` | Task description | Station number `--robot.id` | Gripper / tracker SN | Calibration date | Software version / commit | World-frame session | Integrity check | Episodes / episode length | Notes |
 |---|---|---|---|---|---|---|---|---|---|

@@ -1,66 +1,64 @@
 # Frequently asked questions
 
-Five kinds of questions come up most: coordinate frames, intrinsics and extrinsics, accuracy verification, export and upload, and playback. Each entry gives the answer and where it comes from; the details are in the linked pages. Wherever the two configurations ([Backpack Kit](../backpack/index.md) / [Developer Kit](../pc/index.md)) differ, they are written up separately.
+Each entry gives the answer and its source; where the [Backpack Kit](../backpack/index.md) and [Developer Kit](../pc/index.md) differ, they are covered separately.
 
 ## Coordinate frames {#frames}
 
-??? question "How is the world frame defined, and where is its origin?"
+??? question "How is the world frame defined?"
     Right-handed and gravity-aligned, established by the headset:
 
     | Axis | Direction |
     |---|---|
-    | Origin | Where the headset was when the frame was established (or reset) |
+    | Origin | Headset position when the frame was established (or reset) |
     | X | Forward, along the normal of the headset's front camera mounting face |
     | Y | Left |
     | Z | Up |
 
-    - **Backpack Kit**: each time you start recording, the headset rebuilds the world frame at its current position, oriented by gravity; every recording has its own world frame, and restarting XR does not affect the data.
-    - **Developer Kit**: established and frozen the moment XR starts; **restarting XR establishes a new frame**, so do not restart it while collecting one dataset.
+    - **Backpack Kit**: rebuilt at every recording start; restarting XR does not affect the data.
+    - **Developer Kit**: set when XR starts; **restarting XR creates a new frame**, so do not restart it while collecting a dataset.
 
     See [The world frame](../common/coordinates.md#world).
 
-??? question "Why do two recordings' pose values not line up?"
-    - **Backpack Kit**: export takes **the headset position at frame 0 of each recording** as the origin and that frame's horizontal heading as the X axis, with translation and yaw removed (pitch and roll kept). Pico's frame reset only zeroes heading and height, so the horizontal position can still be off by a few centimetres to tens of centimetres; zeroing each episode is what makes the starting point consistent within a dataset. "Dual gripper" mode records no headset pose and skips this transform. See [Origin of exported data](../common/coordinates.md#episode-origin).
-    - **Developer Kit**: it uses the world frame above directly, with **no** per-episode zeroing. If XR was restarted before recording, the two episodes are offset as a whole, and they can only be treated as separate datasets.
+??? question "Why do pose values differ between two recordings?"
+    - **Backpack Kit**: export zeroes each recording, using the frame-0 headset position as origin and its horizontal heading as X (pitch and roll kept). "Dual gripper" mode skips this. See [Origin of exported data](../common/coordinates.md#episode-origin).
+    - **Developer Kit**: **no** per-episode zeroing; episodes before and after an XR restart are offset as a whole and must be treated as a new dataset.
 
 ??? question "What is the 6-D rotation `r1..r6` in a pose?"
-    The **first two columns** of the rotation matrix R (world ← body), taken by column: `r1..r3` is the body X axis and `r4..r6` the body Y axis, both as directions in the world frame; the third column is the cross product of the two, which you can recompute yourself.
+    The **first two columns** of the rotation matrix R (world ← body): `r1..r3` is the body X axis, `r4..r6` the body Y axis; the third column is their cross product. Same for `tcp.*` and `head.*`.
 
-    The Backpack Kit's exported left-hand TCP is turned 180° about its own X axis under the `mirrored-v1` convention, so compared with the same-axes convention **`r4..r6` flip sign and `r1..r3` stay the same**. `tcp.*` and `head.*` are taken the same way. See [What each frame records](../pc/recording.md#53) and [Export formats](../backpack/projects-export.md#lerobot).
+    The Backpack Kit's left-hand TCP is rotated 180° about its own X axis under `mirrored-v1`, so **`r4..r6` flip sign and `r1..r3` are unchanged**. See [What each frame records](../pc/recording.md#53) and [Export formats](../backpack/projects-export.md#lerobot).
 
-??? question "What are `tcp.*` and `head.*`, and are they in the same world frame?"
-    - **`tcp.*`**: the gripper tip (the midpoint of the two fingers), converted from the tracker pose through the built-in tracker-to-tip transform. The Developer Kit dataset does not carry the raw tracker pose (the `tracker pose` in the Rerun panel is for inspection only); the Backpack Kit's raw MCAP records headset and tracker poses, and what gets exported is the converted `tcp.*`. The gripper's own frame, the tip definition and the tracker mounting position are set by the URDF / MJCF in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description); to change the transform, see [RobotConfig](../pc/recording.md#robotconfig).
-    - **`head.*`**: the headset pose, mapped into the same world frame through the same Pico→world transform, with the same layout. It is both an observation and an action: a policy can command the head's orientation just as it commands a gripper.
+??? question "What are `tcp.*` and `head.*`? Are they in the same world frame?"
+    - **`tcp.*`**: the gripper tip pose (midpoint of the two fingers), derived from the tracker pose through a built-in transform; datasets do not contain the raw tracker pose. Tip and tracker mounting follow the URDF / MJCF in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description); to change the transform, see [RobotConfig](../pc/recording.md#robotconfig).
+    - **`head.*`**: the headset pose, in the same world frame and layout as `tcp.*`; it is both an observation and an action.
 
 ## Intrinsics and extrinsics {#calibration}
 
-??? question "Where are the wrist fisheye camera's intrinsics, and can an uncalibrated gripper be used?"
-    The intrinsics live in **each gripper's own flash**. For a gripper that was never calibrated, the SDK falls back to a set of built-in reference intrinsics and prints a warning: rectification does not fail, but it is only good enough for viewing — to measure in pixels on the rectified image, write this gripper's calibration first.
+??? question "Where are the wrist fisheye intrinsics? Can an uncalibrated gripper be used?"
+    They are stored in **each gripper's flash**. If uncalibrated, the SDK falls back to reference intrinsics with a warning, suitable for viewing only; for pixel measurement, write this unit's calibration first.
 
     - Read: `g.calibration.resolve_fisheye()` returns `(cal, is_reference, reason)`; `read_intrinsics.py` exports them read-only.
     - Write: `fisheye_cal.py set-fisheye right --from-npz cam.npz` (add `--follower` for a follower gripper).
-    - When recording on the Developer Kit, `--robot.wrist_undistort=true` rectifies with this gripper's flash intrinsics before writing; falling back to the reference intrinsics warns and is recorded in `meta/hardware.json`. See [Wrist camera fisheye undistortion](../pc/recording.md#57).
+    - On the Developer Kit, `--robot.wrist_undistort=true` rectifies before writing; a fallback to reference intrinsics is recorded in `meta/hardware.json`. See [Wrist camera fisheye undistortion](../pc/recording.md#57).
 
-    How the parameters are stored in the file, and how to rebuild the rectification in OpenCV, is covered in the next two questions.
+??? question "How are undistortion parameters stored in an `.xhe.mcap`?"
+    From XHE 0.2 (Collector 0.5.3 and later; 0.5.4 writes 0.3), in two places:
 
-??? question "How are the undistortion parameters stored in an `.xhe.mcap`, and what does each field mean?"
-    From XHE 0.2 (Collector 0.5.3 and later; 0.5.4 writes 0.3) they are stored in two places:
-
-    - **Intrinsics**: one `/camera/{left|right}/wrist/calibration` channel per side (`foxglove.CameraCalibration`), written at record start. `distortion_model` is `fisheye62` and `D` = k1, k2, k3, k4, p1, p2: k1–k4 are the gripper's OpenCV fisheye coefficients written as they are, and p1 = p2 = 0. The channel metadata `source` says whether the intrinsics are `per_unit` (calibrated on this gripper) or `model_default` (model-level reference intrinsics). A side with no calibration for the capture resolution has no such channel, and the reason is recorded under `unavailable` in `xhe.devices`. See [XHE data format → Camera intrinsics](../backpack/xhe-format.md#calibration).
-    - **Undistortion recipe**: the file-level metadata record `xhe.capture` → key `settings` → `fisheye_rectify`, for example `{"enabled": false, "balance": 0.0, "edge_compression": 0.0}`.
+    - **Intrinsics**: one `/camera/{left|right}/wrist/calibration` channel per side (`foxglove.CameraCalibration`); `distortion_model` is `fisheye62`, `D` = k1, k2, k3, k4, p1, p2 (p1 = p2 = 0). `source` is `per_unit` (this unit's calibration) or `model_default` (reference intrinsics). A side without calibration for the capture resolution has no such channel; see `unavailable` in `xhe.devices`. See [XHE data format → Camera intrinsics](../backpack/xhe-format.md#calibration).
+    - **Undistortion recipe**: file-level metadata `xhe.capture` → key `settings` → `fisheye_rectify`, for example `{"enabled": false, "balance": 0.0, "edge_compression": 0.0}`.
 
     | Field | Meaning |
     |---|---|
-    | `width` / `height` | Width and height of the raw wrist frames in this file, which is also the resolution the intrinsics refer to |
+    | `width` / `height` | Raw wrist frame size, i.e. the resolution the intrinsics refer to |
     | `K` | 3×3 camera matrix: focal length `fx` / `fy` and principal point `cx` / `cy`, in pixels |
-    | First 4 entries of `D` | Kannala-Brandt radial distortion coefficients k1–k4 acting on the incidence angle θ; **resolution-independent** and never scaled |
-    | `enabled` | The project's undistortion switch; the wrist frames in an XHE recording are always the raw fisheye image |
+    | First 4 entries of `D` | Kannala-Brandt radial distortion coefficients k1–k4; **resolution-independent**, never scaled |
+    | `enabled` | Undistortion switch; XHE wrist frames are always the raw fisheye image |
     | `balance` | Framing 0–1: 0 = natural focal length cropped to no black border; 1 = 0.70 wide view keeping the full-frame border |
-    | `edge_compression` | Edge compression 0–1: 0 = standard pinhole projection; 1 = progressive edge compression, a wider usable view with less stretch |
+    | `edge_compression` | Edge compression 0–1: 0 = standard pinhole projection; 1 = progressive edge compression |
 
-    XHE 0.1, written by Collector 0.5.0–0.5.2, keeps all of this under `xhe.capture` → `taccap.recording` → `xumi.camera_calibration.v1`, keyed by camera topic `/camera/{left|right}/fisheye/h264` (fields `source_size`, `rectify_config` and `projection`). The script in the next entry reads both layouts.
+    XHE 0.1 (Collector 0.5.0–0.5.2) keeps this under `xhe.capture` → `taccap.recording` → `xumi.camera_calibration.v1`, keyed by camera topic `/camera/{left|right}/fisheye/h264` (fields `source_size`, `rectify_config`, `projection`).
 
-    The eight intrinsics are written into each gripper's flash by the production test tool; xhe only records the copy read at record start together with its calibration resolution, so the same remap table can be rebuilt on a machine without the device. The device uses the OpenCV fisheye (Kannala-Brandt) model:
+    The device uses the OpenCV fisheye (Kannala-Brandt) model:
 
     ```text
     f' = f × (1 − 0.30 · balance)          # balance 0 → natural focal; 1 → 0.70 wide
@@ -71,13 +69,13 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
     x  = cx + fx · (u − cx)/f'x · θd/r     # same for y
     ```
 
-    - **Valid pixels**: the source coordinate must lie inside the frame and inside a circle centred on the principal point with radius `0.99 × min(cx, W−1−cx, cy, H−1−cy)`. This lens's image circle is essentially inscribed in the frame height, so undistorting the whole frame leaves black borders all around.
-    - **Crop**: `balance = 0` takes the largest centred all-valid rectangle; `balance = 1` uses the full frame and keeps the black border; values in between interpolate linearly. The crop is then scaled back to `source_size`, so the shape matches the raw frames.
-    - **The two intrinsics slots are not interchangeable**: 640×480 and 1920×1080 are different crops, so `fx` / `cx` cannot be scaled per axis. Only a 4:3 capture can reuse the 640×480 intrinsics by scaling; a 16:9 capture must use the 1080p slot, otherwise the recording is flagged with a size mismatch and recording is refused while correction is on.
-    - **In Foxglove / Rerun**: the `/camera/{side}/wrist/calibration` channel (`foxglove.CameraCalibration`, with the model reported as `fisheye62`) renders the undistorted view directly.
+    - **Valid pixels**: the source coordinate lies inside the frame and inside a circle centred on the principal point with radius `0.99 × min(cx, W−1−cx, cy, H−1−cy)`.
+    - **Crop**: `balance = 0` takes the largest centred all-valid rectangle, `balance = 1` uses the full frame (black border kept), with linear interpolation in between; the crop is scaled back to `source_size`.
+    - **The two intrinsics slots are not interchangeable**: 640×480 and 1920×1080 are different crops. A 4:3 capture can reuse the 640×480 intrinsics by scaling; a 16:9 capture must use the 1080p slot, or recording is refused while correction is on.
+    - **Foxglove / Rerun**: the calibration channel renders the undistorted view directly.
 
-??? question "How do I rectify the wrist fisheye, crop the black border and save it with OpenCV?"
-    The script below reads the calibration and the wrist video, decodes one frame, undistorts and crops it with the device's recipe, and saves the result. It has been run against `.xhe.mcap` files written by Collector 0.5.0–0.5.4 (XHE 0.1, 0.2 and 0.3; 1920×1080, both sides).
+??? question "How do I rectify and crop the wrist fisheye with OpenCV?"
+    Undistorts, crops and saves with the device's recipe; works on `.xhe.mcap` files from Collector 0.5.0–0.5.4 (XHE 0.1–0.3).
 
     ```bash
     pip install numpy opencv-python-headless mcap
@@ -320,32 +318,38 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
     saved: left.png output shape: (1080, 1920, 3)
     ```
 
-    - The output has the same size as the raw frame (the crop is scaled back); to see the bare crop only, drop `cv2.resize` from the `return` and return the crop directly.
-    - If you already have a single frame as an image, drop `read_frame` and use `cv2.imread` instead.
-    - Do not run it on a file with `rectified: true`; and do not change `cx` to centre the image.
-    - Long recordings write the whole stream to a temporary file (as much space as the recording); to look at only the opening frames, `break` out of the loop early.
+    - Output matches the raw frame size (the crop is scaled back); add `--no-resize` to see the bare crop.
+    - If you already have a single frame as an image, read it with `cv2.imread` and call `process(frame, m, True)` directly instead of going through `iter_frames`.
+    - Do not process files with `rectified: true`; do not change `cx` to centre the image.
+    - The script writes the whole stream to a temporary file (as large as the recording).
 
-??? question "Where do the tactile intrinsics / rectification parameters come from?"
-    They are fixed by the sensor model; nothing is calibrated on site. The reference image is each episode's first frame of the `rectify` stream, and at export it is geometrically rectified in the orientation chosen for the project (700×400 by default, or 400×700 with a further 90° counterclockwise). Recording always keeps the raw image; rectification happens only at export. See [Wrist fisheye rectification](../backpack/system.md#undistort) and [Export formats](../backpack/projects-export.md#lerobot).
+??? question "Where do the tactile rectification parameters come from?"
+    Fixed by the sensor model; no calibration needed. Recording keeps the raw image; export rectifies in the project's chosen orientation (700×400 by default, or 400×700). See [Choosing a project and task](../backpack/monitor-record.md#project-task) and [Export formats](../backpack/projects-export.md#lerobot).
 
 ??? question "Do I need to calibrate the tracker-to-gripper-tip extrinsics myself?"
-    No: there is one built-in transform per side. Check it yourself:
+    No, it is built in. Self-check:
 
     ```bash
     python -m lerobot.robots.taccap_gripper.check_tracker --side right
     ```
 
-    It prints `raw` (the tracker's own pose) and `ee` (the tip pose) at 10Hz. **Pivot check**: rest the midpoint of the two fingers on a fixed point and turn the handle; `ee xyz` should barely move while `raw xyz` changes widely — if not, the tracker is mounted wrong. See [Pico4U tracker self-check](../pc/calibration.md).
+    Rest the finger midpoint on a fixed point and turn the handle: `ee xyz` should barely move while `raw xyz` changes widely, otherwise the tracker is mounted wrong. See [Pico4 Ultra tracker self-check](../pc/calibration.md).
 
-??? question "Which extrinsics come with the exported data?"
-    The Backpack Kit's exported LeRobot dataset carries `meta/taccap_extrinsics.json`, which records **per episode** `tracker_bindings` (which tracker is bound to which side), `tracker_to_ee` (the tracker-to-tip transform used for that episode, including its version number) and `gripper_open_rad` (each gripper's full opening travel read at record start, used to normalise the encoder readings); data exported under an earlier rule also carries `legacy_extrinsics` / `legacy_world_pose` flags. `meta/xumi_collection_devices.json` records which device set and which version exported each recording. See [Export formats](../backpack/projects-export.md#lerobot).
+??? question "Which extrinsics are included in exported data?"
+    In Backpack Kit LeRobot datasets, `meta/taccap_extrinsics.json` records **per episode**:
 
-??? question "How do I get the headset stereo cameras' intrinsics and extrinsics?"
-    XTac UMI XR delivers them along with the camera parameters, referenced to **the headset body (head pose)**:
+    - `tracker_bindings`: which tracker is bound to which side
+    - `tracker_to_ee`: the tracker-to-tip transform (with version number)
+    - `gripper_open_rad`: full opening travel, used to normalise encoder readings
 
-    - Extrinsics: the main field `cameraExtrinsics` is already the head pose extrinsics (`cameraExtrinsicsReferenceFrame=native_pico_head_pose`), so **the receiving side must not multiply by `T_H_I` again**; the SDK's original values are in `cameraExtrinsicsSdk`.
-    - Intrinsics: computed for each reopened capture from the per-eye width and height and the FOV.
-    - Only `640x480` (default), `1024x768` and `1280x960` are supported, all 4:3; any other value, or a first frame whose size disagrees, is an error.
+    `meta/xumi_collection_devices.json` records the exporting device and version. See [Export formats](../backpack/projects-export.md#lerobot).
+
+??? question "How do I get the headset stereo camera intrinsics and extrinsics?"
+    XTac UMI XR sends them with the video, referenced to **the headset body (head pose)**:
+
+    - Extrinsics: `cameraExtrinsics` is already head pose extrinsics; **do not multiply by `T_H_I` again**. SDK original values are in `cameraExtrinsicsSdk`.
+    - Intrinsics: computed from the per-eye width, height and FOV.
+    - Only `640x480` (default), `1024x768` and `1280x960`; other values are an error.
 
     Developer Kit parameters are in [Optional: head camera](../pc/recording.md#56).
 
@@ -357,50 +361,47 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
     | Positioning | < 3mm |
     | Multi-device time sync | 5ms |
     | Visuotactile force accuracy / deformation accuracy | 0.2N / 0.1mm |
-    | Headset pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) sends the headset pose to the collection unit |
-    | Tactile video and gripper IMU | XHE records tactile video at 60fps and the gripper IMU at 200Hz (leader firmware 1.3.0 or later; 100Hz on earlier firmware). Through the SDK, gripper firmware 1.3.1 can report accelerometer and gyroscope at up to 1125Hz, magnetometer up to 100Hz |
+    | Headset pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) |
+    | Tactile video and gripper IMU | Tactile 60fps; IMU 200Hz, up to 1125Hz via the SDK (gripper firmware 1.3.3) |
 
-    These are system specifications, not a per-unit factory report; real accuracy depends on the tracker's field of view, mounting and site lighting. You can verify it yourself in three steps:
+    These are system specifications; real accuracy depends on tracker field of view, mounting and lighting. To verify:
 
-    1. **Stillness for drift**: leave the gripper on the table without moving it; the pose should fluctuate at the millimetre level, not wander steadily.
-    2. **Pivot check**: rest the midpoint of the two fingers on a fixed point and turn; `ee xyz` should barely move. This one catches wrong mounting, reversed bindings and a wrong transform at once.
-    3. **Trajectory review**: under `--display_data=true` the gripper is drawn as a triad at `tcp.*` with a trail; lying flat, it should read X forward / Y left / Z up. See [The pose view during collection](../common/coordinates.md#world-view).
+    1. **Static drift**: with the gripper still, the pose should fluctuate only at the millimetre level.
+    2. **Pivot check**: rest the finger midpoint on a fixed point and turn; `ee xyz` should barely move.
+    3. **Trajectory review**: with `--display_data=true`, a gripper lying flat should show X forward / Y left / Z up. See [The pose view during collection](../common/coordinates.md#world-view).
 
     Source: [Technical specifications](specs.md#tracking).
 
-??? question "How do I verify that a dataset itself is complete?"
-    - **Developer Kit**: `lerobot-check-dataset --repo-id <org>/<name>` checks that `meta/` is complete, the episode count agrees, parquet row counts and indices are contiguous, and there are no NaNs; video frame counts must be exactly equal. Run it before uploading or sharing. See [Checking the data](../pc/dataset.md#62).
-    - **Developer Kit visualization**: the Doctor panel in [`xense-lerobot-viewer`](https://github.com/XenseRobotics-AI/xense-lerobot-viewer) runs 13 read-only checks, and can replay against the 3D URDF for comparison.
-    - **Backpack Kit**: a quality check runs automatically on stopping and marks the episode "data suspect" if any of these hits (too short, a camera channel with zero frames, tracking lost for more than 20%, a missing tactile rectification recipe, a frame rate below nominal for more than 5%); there is also a [precheck](../backpack/projects-export.md#export) before export. See [After stopping](../backpack/monitor-record.md#record-stop).
+??? question "How do I verify dataset integrity?"
+    - **Developer Kit**: run `lerobot-check-dataset --repo-id <org>/<name>` before uploading, see [Checking the data](../pc/dataset.md#62); for visual checks use the Doctor panel in [`xense-lerobot-viewer`](https://github.com/XenseRobotics-AI/xense-lerobot-viewer).
+    - **Backpack Kit**: an automatic check on stop marks problems as "data suspect"; export also runs a [precheck](../backpack/projects-export.md#export). See [After stopping](../backpack/monitor-record.md#record-stop).
 
-??? question "How do I check that the gripper opening reading is correct?"
-    Closed, `gripper.pos` should read about 0; fully open, it reaches 1.0. If it clearly falls short of 1.0 at full open, that unit is badly calibrated and needs recalibrating; on the Developer Kit, a gripper that was never calibrated is refused at connect. See [Confirm it took effect](../pc/calibration.md#413).
+??? question "How do I check the gripper opening reading?"
+    About 0 closed, 1.0 fully open. If full open clearly falls short of 1.0, recalibrate; the Developer Kit refuses uncalibrated grippers. See [Confirm it took effect](../pc/calibration.md#413).
 
-    This is **travel (opening) calibration**, a different thing from the fisheye intrinsics: an uncalibrated fisheye falls back to the reference intrinsics and collection carries on as normal, while an uncalibrated opening makes the reading untrustworthy or refuses the connection.
-
-??? question "How valuable is tactile data for training? Does a grasp that touches nothing hurt?"
-    Tactile is the core modality. In a grasp that touches nothing the tactile image shows no contact deformation, so that frame carries almost no information; while collecting, watch the preview to confirm the grasp makes real contact, see [Collection standards](../pc/recording.md#practice). Raw tactile is 640×480 at up to 120Hz, and it is rectified according to the project settings at export.
+??? question "How valuable is tactile data for training? Do empty grasps matter?"
+    Tactile is the core modality; an empty grasp shows no contact deformation and carries almost no information. Watch the preview to confirm real contact, see [Collection standards](../pc/recording.md#practice).
 
 ## Export and upload {#export}
 
-??? question "What can the Backpack Kit export, and where can it be uploaded?"
-    - **Formats**: XHE projects download a ZIP per task or upload the original `.xhe.mcap`; V1 projects export **LeRobotDataset v3.0** (`meta/` + `data/` + `videos/`, 30fps) or **Training MCAP** (`.train.mcap`, aligned to 30Hz). New projects default to XHE; choose V1 when creating a project whose downstream needs LeRobot or Training MCAP. See [Export formats](../backpack/projects-export.md#formats).
-    - **Destination**: download the archive to a tablet / computer, or upload to ModelScope, S3, Tencent Cloud COS, FTP / FTPS or NFS (STS supports MCAP only). The file list is shown before uploading, and the transfer starts only after you confirm. See [Upload to remote](../backpack/projects-export.md#upload).
+??? question "What can the Backpack Kit export, and where can it upload?"
+    - **Formats**: XHE projects download a ZIP or upload the original `.xhe.mcap`; V1 projects export **LeRobotDataset v3.0** (30fps) or **Training MCAP** (`.train.mcap`, 30Hz). Choose V1 at project creation if you need LeRobot. See [Export formats](../backpack/projects-export.md#formats).
+    - **Destination**: download, or upload to ModelScope, S3, Tencent Cloud COS, FTP / FTPS or NFS (STS supports MCAP only); see [Upload to remote](../backpack/projects-export.md#upload).
 
 ??? question "Why is disk space not freed after uploading?"
-    Local files are kept by default. To free space you have to **archive** separately (tick "Automatically archive after upload" when uploading, or archive by hand later). Archiving deletes the raw files, after which the recording cannot be replayed, re-exported or downloaded as raw MCAP. See [Archive](../backpack/projects-export.md#archive).
+    Local files are kept until **archived** (or tick "Automatically archive after upload"). Archived recordings cannot be replayed, re-exported or downloaded as raw MCAP. See [Archive](../backpack/projects-export.md#archive).
 
 ??? question "Why does it ask for a re-export after an upgrade?"
-    The first export after upgrading to 0.5.0 rebuilds the old export cache. Historical changes: 0.4.6 changed the pose origin and the left-hand convention, and 0.4.7 changed to taking each camera's nearest frame independently and interpolating pose and opening at the frame timestamp. Recordings whose raw files are still kept can be re-exported following the [export version notes](../backpack/troubleshooting.md#export).
+    The first export after upgrading to 0.5.0 rebuilds the old cache. Recordings with raw files can be re-exported per the [export version notes](../backpack/troubleshooting.md#export).
 
 ??? question "Can Backpack Kit and Developer Kit data be merged for training?"
-    Yes: both are LeRobotDataset v3. But camera key names and field layout differ, so compare each side's `meta/info.json` before merging; for the Backpack Kit also use `tcp_frame_convention` (currently `mirrored-v1`) to distinguish the left- and right-hand conventions. See [How the two differ](editions.md).
+    Yes. Compare each `meta/info.json` before merging; for Backpack Kit data, use `tcp_frame_convention` (currently `mirrored-v1`) to tell the left- and right-hand conventions apart. See [How the two differ](editions.md).
 
 ??? question "How large is one dataset?"
-    A Backpack Kit LeRobot dataset is about **0.5GB per hour**, set mainly by the project's "Export quality" (High quality / Standard / Compact, chosen when the project is created and not changeable afterwards). See [LeRobot dataset size](../backpack/troubleshooting.md#export). For the Developer Kit see [storage planning](../pc/dataset.md#storage-planning).
+    Backpack Kit: about **0.5GB per hour**, depending on the "Export quality" chosen at project creation; see [LeRobot dataset size](../backpack/troubleshooting.md#export). Developer Kit: see [storage planning](../pc/dataset.md#storage-planning).
 
 ??? question "How is data delivered on the Developer Kit?"
-    Recordings live under `$HF_LEROBOT_HOME`; uploading is both an off-site backup and the delivery:
+    Upload to the Hugging Face Hub:
 
     ```bash
     lerobot-push-dataset-to-hub \
@@ -408,22 +409,22 @@ Five kinds of questions come up most: coordinate frames, intrinsics and extrinsi
         --dataset-path ~/.cache/huggingface/lerobot/<your_org>/<your_dataset>
     ```
 
-    Optional `--private`, `--upload-large-folder` and `--no-videos`; run `hf auth login` before uploading, and run `lerobot-check-dataset` once. See [Pushing to the Hugging Face Hub and backup](../pc/dataset.md#64).
+    Optional: `--private`, `--upload-large-folder`, `--no-videos`. Run `hf auth login` and `lerobot-check-dataset` first. See [Pushing to the Hugging Face Hub and backup](../pc/dataset.md#64).
 
 ??? question "How does a raw recording differ from an exported MCAP?"
-    XHE writes `.xhe.mcap` directly, retains native stream rates and sensor readings, and opens in Foxglove; a V1 export produces `.train.mcap` aligned to 30Hz, with images corrected according to project settings. Legacy V1 engineering mode also supports downloading individual raw recordings for analysis. See [MCAP](../backpack/projects-export.md#mcap).
+    `.xhe.mcap` keeps native rates and sensor readings and opens in Foxglove; a V1 `.train.mcap` is aligned to 30Hz with rectified images. See [MCAP](../backpack/projects-export.md#mcap).
 
 ## Replay {#replay}
 
-??? question "How do I watch a recording?"
-    - **Backpack Kit**: once an XHE recording is finalized, click "Playback" on its row on the console's Project page; archived recordings cannot be replayed. Playback cannot run alongside live preview or an export, see [Playback](../backpack/projects-export.md#playback).
-    - **Developer Kit while recording**: `--display_data=true` opens Rerun for the live views, scalars and the `/world` 3D trajectory (trail about 3 seconds).
-    - **Developer Kit after recording**: open it locally with `xense-lerobot-viewer`; the video and telemetry timelines are synced, and 3D URDF replay treats the pose as the end-effector TCP by default; you can also upload and view it online in the LeRobot Dataset Visualizer. See [Replay and visualization](../pc/dataset.md#replay).
+??? question "How do I view a recording?"
+    - **Backpack Kit**: click "Playback" on the row on the console's Project page; archived recordings cannot be replayed, and preview and export are unavailable during playback. See [Playback](../backpack/projects-export.md#playback).
+    - **Developer Kit while recording**: `--display_data=true` opens Rerun.
+    - **Developer Kit after recording**: replay locally in `xense-lerobot-viewer`, or upload and use the LeRobot Dataset Visualizer. See [Replay and visualization](../pc/dataset.md#replay).
 
-??? question "Can `lerobot-replay` play recorded actions back onto real hardware?"
-    **Not with XTac UMI's gripper types**: `send_action()` on `taccap_gripper` / `bi_taccap_gripper` / `xtac_umi_g1` is a no-op — the collection grippers are passive demonstration devices whose motors are not commanded by the program, and the opening is moved by hand. Replaying these datasets therefore neither drives the gripper nor raises an error.
+??? question "Can `lerobot-replay` play recorded actions back on real hardware?"
+    **Not with XTac UMI grippers**: `send_action()` on `taccap_gripper` / `bi_taccap_gripper` / `xtac_umi_g1` is a no-op; replay neither drives the gripper nor raises an error.
 
-    To execute on real hardware, implement a `send_action()` adapter on **your own robot**, then point `lerobot-replay` at that robot type.
+    To execute on real hardware, implement `send_action()` for **your own robot**.
 
 ??? question "The 3D trajectory does not match the video on replay?"
-    First confirm that the video and the data are from the same episode (switch episodes in the viewer), then that the dataset has not been edited (`lerobot-edit-dataset` re-encodes the video). Pose jumps usually mean a tracker was lost (on the Developer Kit, also that XR was restarted) during collection; see [Pose anomalies on the monitor page](../backpack/troubleshooting.md#tracker).
+    Confirm it is the same episode and that the dataset was not edited with `lerobot-edit-dataset` (it re-encodes video). Pose jumps usually mean a lost tracker or, on the Developer Kit, an XR restart; see [Pose anomalies on the monitor page](../backpack/troubleshooting.md#tracker).

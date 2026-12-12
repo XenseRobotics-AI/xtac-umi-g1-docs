@@ -68,10 +68,10 @@ hide:
 
 <div class="tc-feature__text" markdown>
 
-- **Visuotactile fusion**: tri-color fingertip sensors capture contact location, grasp stability and slip
-- **Close to the hand**: the wearable leader handles grasping, insertion and thin-part picking
+- **Visuotactile fusion**: contact location, grasp stability and slip
+- **Close to the hand**: grasping, insertion and thin-part picking
 - **Precise sync**: 5ms multi-device time sync, < 3mm positioning
-- **Open formats**: LeRobot / MCAP output, compatible with mainstream data ecosystems
+- **Open formats**: LeRobot / MCAP, compatible with mainstream data ecosystems
 
 [More highlights](product/g1.md#highlights){ .md-button .md-button--primary }
 
@@ -81,7 +81,7 @@ hide:
 
 ## Two editions for different settings
 
-Both editions use the same grippers and headset and produce the same data. The Backpack Kit is a turnkey unit whose collection software is not open source; the Developer Kit's collection software and gripper SDK are open source under Apache-2.0, with the repositories listed in [Developer Kit open-source repositories](pc/index.md#repos).
+Same hardware, same data. The Developer Kit is open source under Apache-2.0; see [Developer Kit open-source repositories](pc/index.md#repos).
 
 <div class="grid cards xu-cards" markdown>
 
@@ -93,10 +93,10 @@ Both editions use the same grippers and headset and produce the same data. The B
 
     ---
 
-    - The backpack runs all collection; no computer needed
+    - No computer needed
     - A tablet browser is the console; gripper buttons start and stop recording
-    - One person wears it, suited to field work and long sessions
-    - Upload datasets to ModelScope in one click, as MCAP or LeRobotDataset v3
+    - Worn by one person; suited to field work and long sessions
+    - One-click upload to ModelScope, as MCAP or LeRobotDataset v3
 
     Turnkey, closed-source collection software; for large-scale collection teams and data factories
     { .xu-card__fit }
@@ -113,9 +113,9 @@ Both editions use the same grippers and headset and produce the same data. The B
 
     ---
 
-    - Grippers and headset connect straight to your collection PC
+    - Grippers and headset connect directly to your workstation
     - Built on open-source LeRobot; recording produces a LeRobotDataset
-    - Open-source collection software and gripper SDK, free to customize
+    - Open-source collection software and gripper SDK
     - Supports the follower gripper for executing and replaying motions on a robot
 
     For research and algorithm teams with their own training pipelines
@@ -156,13 +156,13 @@ Both editions use the same grippers and headset and produce the same data. The B
 
 <div class="tc-feature__text" markdown>
 
-Visuotactile manipulation data collected with XTac UMI G1 grippers, released as LeRobotDataset v3 under CC BY-SA 4.0 in ongoing batches, ready to download and train on.
+Visuotactile manipulation data collected with XTac UMI G1, in LeRobotDataset v3 format under CC BY-SA 4.0, released in ongoing batches.
 
 - **150+ tasks** in 20 task families across office, home and workbench scenes
 - **75,000+ demonstrations**: 1,400+ hours, 150M+ frames
-- **Two-handed touch**: four tactile streams, two wrist views and gripper poses per frame; a subset adds the headset stereo views and head pose
+- **Two-handed touch**: four tactile streams, two wrist views and gripper poses; some tasks add headset views and head pose
 
-Downloads need one access request on the Hugging Face dataset page, approved automatically; 13 ungated [samples](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7) are available for a first look.
+Downloads require an access request on Hugging Face (approved automatically); 13 [samples](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7) need no request and are available for preview.
 
 [Hugging Face](https://huggingface.co/datasets/TacVerse/TacVerse){ .md-button .md-button--primary }
 [ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Opendata){ .md-button }

@@ -1,66 +1,64 @@
 # 常见问题
 
-五类高频问题：坐标系、内外参、精度验证、导出上传、回放。每条给结论和出处，细节在链接的页面里。两种配置（[背包版](../backpack/index.md) / [PC 版](../pc/index.md)）不同的地方分开写。
+每条给结论与出处；[背包版](../backpack/index.md)与 [PC 版](../pc/index.md)不同之处分开写。
 
 ## 坐标系 {#frames}
 
-??? question "世界坐标系怎么定义的？原点在哪？"
+??? question "世界坐标系如何定义？"
     右手系、重力对齐，由头显建立：
 
     | 轴 | 方向 |
     |---|---|
-    | 原点 | 建立（或重置）那一刻头显所在的位置 |
+    | 原点 | 建立（或重置）时头显所在位置 |
     | X | 前，沿头显前部相机安装面法线 |
     | Y | 左 |
     | Z | 上 |
 
-    - **背包版**：每次开始录制时，头显以当下位置为原点、按重力方向重新建立世界系；每条录制各有自己的世界系，重启 XR 不影响数据。
-    - **PC 版**：XR 启动那一刻建立并冻结，**重启 XR 会重新建系**，同一数据集采集期间不要重启。
+    - **背包版**：每次开录重新建立，重启 XR 不影响数据。
+    - **PC 版**：XR 启动时建立，**重启 XR 会重新建系**，采集同一数据集期间不要重启。
 
-    详见[世界坐标系](../common/coordinates.md#world)。
+    见[世界坐标系](../common/coordinates.md#world)。
 
-??? question "为什么两条录制的位姿数值对不上？"
-    - **背包版**：导出时以每条录制第 0 帧的头显位置为原点、该帧水平朝向为 X 轴，去掉平移与偏航（俯仰、侧倾保留）。Pico 复位坐标系只归零朝向和高度，水平位置会残留几厘米到几十厘米，逐条归零后同一数据集起点才一致。「双爪」模式不录头显位姿，不做这个变换。见[导出数据的原点](../common/coordinates.md#episode-origin)。
-    - **PC 版**：直接用世界系，**没有**逐集归零；开录前重启过 XR，前后两集就会整体错开，只能当作新数据集。
+??? question "两条录制的位姿数值为何对不上？"
+    - **背包版**：导出时逐条归零，以第 0 帧头显位置为原点、水平朝向为 X 轴（保留俯仰、侧倾）。「双爪」模式不做此变换。见[导出数据的原点](../common/coordinates.md#episode-origin)。
+    - **PC 版**：**不**逐集归零；中途重启过 XR 的前后两集会整体错开，只能作为新数据集。
 
 ??? question "位姿的 6D 旋转 `r1..r6` 是什么？"
-    旋转矩阵 R（世界 ← 本体）的**前两列**，按列取：`r1..r3` 是本体 X 轴、`r4..r6` 是本体 Y 轴在世界系下的方向，第三列是两者的叉积，可自行算回。
+    旋转矩阵 R（世界 ← 本体）的**前两列**：`r1..r3` 为本体 X 轴、`r4..r6` 为本体 Y 轴，第三列为两者叉积。`tcp.*` 与 `head.*` 相同。
 
-    背包版导出的左手 TCP 在 `mirrored-v1` 下绕自身 X 轴转了 180°，所以相比同轴约定 **`r4..r6` 反号、`r1..r3` 不变**。`tcp.*` 与 `head.*` 同一取法。见[每帧记录内容](../pc/recording.md#53)与[导出格式](../backpack/projects-export.md#lerobot)。
+    背包版左手 TCP 在 `mirrored-v1` 下绕自身 X 轴转 180°，即 **`r4..r6` 反号、`r1..r3` 不变**。见[每帧记录内容](../pc/recording.md#53)与[导出格式](../backpack/projects-export.md#lerobot)。
 
-??? question "`tcp.*` 和 `head.*` 分别是什么？在同一个世界系吗？"
-    - **`tcp.*`**：夹爪末端（两指中点）位姿，由追踪器位姿经内置的追踪器→末端变换换算得到。PC 版数据集不落追踪器原始位姿（Rerun 里的 `tracker pose` 仅供查看）；背包版原始 MCAP 记录头显与追踪器位姿，导出的才是换算后的 `tcp.*`。夹爪本体坐标系、末端定义与追踪器安装位置以 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) 的 URDF / MJCF 为准；要改换算关系见 [RobotConfig](../pc/recording.md#robotconfig)。
-    - **`head.*`**：头显位姿，经同一套 Pico→world 变换映射进同一个世界系，布局也相同。它同时是观测和动作，策略可以像命令夹爪一样命令头部朝向。
+??? question "`tcp.*` 和 `head.*` 是什么？是否在同一世界系？"
+    - **`tcp.*`**：夹爪末端（两指中点）位姿，由追踪器位姿经内置变换得到；数据集不含追踪器原始位姿。末端与追踪器安装位置以 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) 的 URDF / MJCF 为准；修改换算见 [RobotConfig](../pc/recording.md#robotconfig)。
+    - **`head.*`**：头显位姿，与 `tcp.*` 在同一世界系、布局相同，既是观测也是动作。
 
 ## 内外参 {#calibration}
 
-??? question "腕部鱼眼相机的内参在哪？没标定过能用吗？"
-    内参存在**每只夹爪自己的 flash** 里。没标定过时 SDK 回退到内置参考内参并告警，矫正不会失败，但只适合看画面；要在矫正图上按像素测量，先给这台写入标定。
+??? question "腕部鱼眼内参在哪？未标定能用吗？"
+    存在**每只夹爪的 flash** 中。未标定时 SDK 回退到参考内参并告警，只适合看画面；需要像素级测量须先写入本台标定。
 
     - 读：`g.calibration.resolve_fisheye()` 返回 `(cal, is_reference, reason)`；`read_intrinsics.py` 只读导出。
     - 写：`fisheye_cal.py set-fisheye right --from-npz cam.npz`（从夹爪加 `--follower`）。
-    - PC 版录制时 `--robot.wrist_undistort=true` 用本夹爪内参在写入前矫正，回退参考内参时会告警并记进 `meta/hardware.json`。见[鱼眼矫正](../pc/recording.md#57)。
+    - PC 版录制加 `--robot.wrist_undistort=true` 在写入前矫正；回退参考内参会记入 `meta/hardware.json`。见[鱼眼矫正](../pc/recording.md#57)。
 
-    参数在文件里怎么存、怎么用 OpenCV 重建，见下面两条。
+??? question "去畸变参数在 `.xhe.mcap` 中如何存储？"
+    XHE 0.2 起（Collector 0.5.3 起；0.5.4 写 0.3）分两处：
 
-??? question "去畸变参数在 `.xhe.mcap` 里是怎么存的？每个字段什么意思？"
-    XHE 0.2 起（Collector 0.5.3 起；0.5.4 写的是 0.3）分两处存：
-
-    - **内参**：每侧一条 `/camera/{left|right}/wrist/calibration`（`foxglove.CameraCalibration`），开录时写入。`distortion_model` 为 `fisheye62`，`D` = k1、k2、k3、k4、p1、p2：k1–k4 是夹爪里的 OpenCV 鱼眼系数原样写入，p1 = p2 = 0。通道元数据 `source` 注明内参是 `per_unit`（本台标定）还是 `model_default`（机型级参考内参）。没有该分辨率标定的一侧没有这个通道，原因记在 `xhe.devices` 的 `unavailable`。详见 [XHE 数据格式 → 相机内参](../backpack/xhe-format.md#calibration)。
-    - **去畸变配方**：文件级 metadata 记录 `xhe.capture` → 键 `settings` → `fisheye_rectify`，例如 `{"enabled": false, "balance": 0.0, "edge_compression": 0.0}`。
+    - **内参**：每侧一条 `/camera/{left|right}/wrist/calibration`（`foxglove.CameraCalibration`），`distortion_model` 为 `fisheye62`，`D` = k1、k2、k3、k4、p1、p2（p1 = p2 = 0）。`source` 为 `per_unit`（本台标定）或 `model_default`（参考内参）。缺该分辨率标定的一侧无此通道，原因见 `xhe.devices` 的 `unavailable`。见 [XHE 数据格式 → 相机内参](../backpack/xhe-format.md#calibration)。
+    - **去畸变配方**：文件级 metadata `xhe.capture` → 键 `settings` → `fisheye_rectify`，例如 `{"enabled": false, "balance": 0.0, "edge_compression": 0.0}`。
 
     | 字段 | 含义 |
     |---|---|
-    | `width` / `height` | 文件里腕部原始画面的宽高，也是内参的基准分辨率 |
+    | `width` / `height` | 腕部原始画面宽高，即内参基准分辨率 |
     | `K` | 3×3 相机矩阵：焦距 `fx` / `fy` 与主点 `cx` / `cy`（像素） |
-    | `D` 前 4 项 | Kannala-Brandt 径向畸变系数 k1–k4，作用于入射角 θ，**与分辨率无关**、不参与缩放 |
-    | `enabled` | 项目设置里的去畸变开关；XHE 录制的腕部画面始终是原始鱼眼图 |
+    | `D` 前 4 项 | Kannala-Brandt 径向畸变系数 k1–k4，**与分辨率无关**，不参与缩放 |
+    | `enabled` | 去畸变开关；XHE 腕部画面始终为原始鱼眼图 |
     | `balance` | 取景 0–1：0 = 自然焦距 + 裁到无黑边；1 = 0.70 宽视野 + 保留全幅黑边 |
-    | `edge_compression` | 边缘压缩 0–1：0 = 标准直线投影；1 = 边缘渐进压缩，视野更大、拉伸更少 |
+    | `edge_compression` | 边缘压缩 0–1：0 = 标准直线投影；1 = 边缘渐进压缩 |
 
-    Collector 0.5.0–0.5.2 写的 XHE 0.1 把这些都放在 `xhe.capture` → `taccap.recording` → `xumi.camera_calibration.v1` 里，按 topic `/camera/{left|right}/fisheye/h264` 分相机（字段 `source_size`、`rectify_config`、`projection`）。下一条的脚本两种都能读。
+    XHE 0.1（Collector 0.5.0–0.5.2）将以上内容放在 `xhe.capture` → `taccap.recording` → `xumi.camera_calibration.v1`，按 topic `/camera/{left|right}/fisheye/h264` 分相机（字段 `source_size`、`rectify_config`、`projection`）。
 
-    8 个内参由产测工具写进夹爪 flash，xhe 只是把开录时读到的那份连同标定分辨率记下来，所以没有设备的机器也能重建同一张表。设备用的就是 OpenCV 鱼眼（Kannala-Brandt）模型：
+    设备使用 OpenCV 鱼眼（Kannala-Brandt）模型：
 
     ```text
     f' = f × (1 − 0.30 · balance)          # balance 0 → 自然焦距；1 → 0.70 宽视野
@@ -71,13 +69,13 @@
     x  = cx + fx · (u − cx)/f'x · θd/r     # y 同理
     ```
 
-    - **有效像素**：源坐标在画幅内，且在光心为圆心、半径 `0.99 × min(cx, W−1−cx, cy, H−1−cy)` 的圆内。这套镜头成像圆基本内切于画幅高度，按整幅去畸变会在四周留黑边。
-    - **裁边**：`balance = 0` 取最大居中全有效矩形，`balance = 1` 用整幅留黑边，中间线性插值；裁完缩回 `source_size`，形状与原始帧一致。
-    - **两档内参不能互换**：640×480 与 1920×1080 是不同取景，`fx` / `cx` 不能按轴分别缩放；4:3 采集才能缩放复用 640×480 内参，16:9 必须用 1080p 槽，否则记录标记尺寸不匹配、开矫正时拒绝开录。
-    - **Foxglove / Rerun**：`/camera/{side}/wrist/calibration` 通道（`foxglove.CameraCalibration`，模型写作 `fisheye62`）可直接画去畸变画面。
+    - **有效像素**：源坐标在画幅内，且在以光心为圆心、半径 `0.99 × min(cx, W−1−cx, cy, H−1−cy)` 的圆内。
+    - **裁边**：`balance = 0` 取最大居中全有效矩形，`balance = 1` 用整幅（留黑边），中间线性插值；裁完缩回 `source_size`。
+    - **两档内参不能互换**：640×480 与 1920×1080 取景不同。4:3 采集可缩放复用 640×480 内参，16:9 必须用 1080p 槽，否则开矫正时拒绝开录。
+    - **Foxglove / Rerun**：可直接用 calibration 通道显示去畸变画面。
 
-??? question "怎么用 OpenCV 自己把腕部鱼眼矫正、裁掉黑边再保存？"
-    读标定和腕部视频，解出一帧，按设备配方去畸变、裁边、保存。已在 Collector 0.5.0–0.5.4 写的 `.xhe.mcap`（XHE 0.1、0.2、0.3，1920×1080，左右两侧）上跑通。
+??? question "如何用 OpenCV 矫正腕部鱼眼并裁边保存？"
+    按设备配方去畸变、裁边后保存，兼容 Collector 0.5.0–0.5.4 写的 `.xhe.mcap`（XHE 0.1–0.3）。
 
     ```bash
     pip install numpy opencv-python-headless mcap
@@ -318,87 +316,90 @@
     saved: left.png output shape: (1080, 1920, 3)
     ```
 
-    - 输出与原始帧同尺寸（裁完缩回）；只想看裁边效果，把 `return` 里的 `cv2.resize` 去掉、直接返回裁剪结果。
-    - 已有单帧图片时删掉 `read_frame`，改用 `cv2.imread`。
-    - `rectified: true` 的文件不要再跑；也不要为了让画面居中改 `cx`。
-    - 长录制会把整条码流写到临时文件（占用与录制相当），只看开头几帧可在循环里提前 `break`。
+    - 输出与原始帧同尺寸（裁完缩回）；只看裁边效果加 `--no-resize`。
+    - 已有单帧图片时，用 `cv2.imread` 读入后直接调用 `process(frame, m, True)`，不经 `iter_frames`。
+    - `rectified: true` 的文件不要再处理；不要为居中画面而改 `cx`。
+    - 脚本会把整条码流写入临时文件（大小与录制相当）。
 
-??? question "触觉的内参 / 矫正参数从哪来？"
-    由传感器型号决定，不需要现场标定：参考图是每个 episode 的第一帧 `rectify` 流，导出时按项目所选方向做几何矫正（默认 700×400，可逆时针 90° 得 400×700）。录制保存原始画面，矫正只在导出时做。见[腕部鱼眼矫正](../backpack/system.md#undistort)与[导出格式](../backpack/projects-export.md#lerobot)。
+??? question "触觉矫正参数从哪来？"
+    由传感器型号决定，无需标定。录制保存原始画面，导出时按项目所选方向矫正（默认 700×400，可选 400×700）。见[选项目与任务](../backpack/monitor-record.md#project-task)与[导出格式](../backpack/projects-export.md#lerobot)。
 
-??? question "追踪器到夹爪末端的外参要自己标吗？"
-    不用，左右各一套内置变换。自检：
+??? question "追踪器到夹爪末端的外参需要自己标定吗？"
+    不需要，已内置。自检：
 
     ```bash
     python -m lerobot.robots.taccap_gripper.check_tracker --side right
     ```
 
-    以 10Hz 打印 `raw`（追踪器自身位姿）与 `ee`（末端位姿）。**支点检查**：两指中点抵住固定点转动握柄，`ee xyz` 应基本不动、`raw xyz` 大幅变化，否则追踪器装错了。见[追踪器自检](../pc/calibration.md)。
+    转动握柄时两指中点抵住固定点，`ee xyz` 应基本不动、`raw xyz` 大幅变化，否则追踪器装错。见[追踪器自检](../pc/calibration.md)。
 
-??? question "导出数据里带了哪些外参？"
-    背包版 LeRobot 数据集附 `meta/taccap_extrinsics.json`，**逐集**记录 `tracker_bindings`（哪只追踪器绑在哪侧）、`tracker_to_ee`（当集使用的追踪器→末端变换，含版本号）、`gripper_open_rad`（开录时每只夹爪的满开行程，用于归一化编码器读数）；更早规则导出的数据另有 `legacy_extrinsics` / `legacy_world_pose` 标记。`meta/xumi_collection_devices.json` 记录每条数据由哪套设备、哪个版本导出。见[导出格式](../backpack/projects-export.md#lerobot)。
+??? question "导出数据包含哪些外参？"
+    背包版 LeRobot 数据集的 `meta/taccap_extrinsics.json` **逐集**记录：
 
-??? question "头显双目相机的内参和外参怎么拿？"
-    XTac UMI XR 随相机参数一起下发，参考系是**头显本体（head pose）**：
+    - `tracker_bindings`：追踪器与左右侧的绑定
+    - `tracker_to_ee`：追踪器→末端变换（含版本号）
+    - `gripper_open_rad`：满开行程，用于归一化编码器读数
 
-    - 外参：主字段 `cameraExtrinsics` 已是 head pose 外参（`cameraExtrinsicsReferenceFrame=native_pico_head_pose`），**接收端不要再乘 `T_H_I`**；SDK 原值在 `cameraExtrinsicsSdk`。
-    - 内参：每次重开捕获时按单眼宽高与 FOV 计算。
-    - 分辨率只有 `640x480`（默认）、`1024x768`、`1280x960` 三档，都是 4:3；填别的或首帧尺寸不符直接报错。
+    `meta/xumi_collection_devices.json` 记录导出设备与版本。见[导出格式](../backpack/projects-export.md#lerobot)。
+
+??? question "如何获取头显双目相机的内外参？"
+    由 XTac UMI XR 随画面下发，参考系为**头显本体（head pose）**：
+
+    - 外参：`cameraExtrinsics` 已是 head pose 外参，**接收端不要再乘 `T_H_I`**；SDK 原值在 `cameraExtrinsicsSdk`。
+    - 内参：按单眼宽高与 FOV 计算。
+    - 分辨率仅 `640x480`（默认）、`1024x768`、`1280x960`；其他值报错。
 
     PC 版参数见[可选：头显相机](../pc/recording.md#56)。
 
 ## 精度与验证 {#accuracy}
 
-??? question "标称精度多少？怎么验证位姿链路？"
+??? question "标称精度多少？如何验证位姿链路？"
     | 指标 | 标称 |
     |---|---|
     | 空间定位 | < 3mm |
     | 多设备时间同步 | 5ms |
     | 视触觉合力精度 / 变形场精度 | 0.2N / 0.1mm |
-    | 头显位姿上报 | 由 [XTac UMI XR](../common/pico4.md#pico-app) 发送至采集单元 |
-    | 触觉与夹爪 IMU | XHE 记录触觉 60fps、夹爪 IMU 200Hz（主夹爪固件 1.3.0 及以上，更低版本 100Hz）；固件 1.3.1 经 SDK 可把 IMU 加速度与角速度提到最高 1125Hz，磁力计最高 100Hz |
+    | 头显位姿上报 | [XTac UMI XR](../common/pico4.md#pico-app) |
+    | 触觉与夹爪 IMU | 触觉 60fps；IMU 200Hz，经 SDK 最高 1125Hz（夹爪固件 1.3.3） |
 
-    这是系统规格，不是逐台出厂报告；实际精度受追踪器视野、安装与现场光照影响。自己验证三步：
+    以上为系统规格，实际精度受追踪器视野、安装与光照影响。验证：
 
-    1. **静止看漂移**：夹爪放桌上不动，位姿应在毫米级波动、不持续游走。
-    2. **支点检查**：两指中点抵住固定点转动，`ee xyz` 基本不动，可同时抓出装错、绑定反了和变换用错。
-    3. **轨迹复核**：`--display_data=true` 下夹爪以三轴画在 `tcp.*` 处并拖尾；平放时应是 X 前 / Y 左 / Z 上。见[采集时的位姿视图](../common/coordinates.md#world-view)。
+    1. **静止漂移**：夹爪静置，位姿应只有毫米级波动。
+    2. **支点检查**：两指中点抵住固定点转动，`ee xyz` 应基本不动。
+    3. **轨迹复核**：`--display_data=true` 下平放夹爪，三轴应为 X 前 / Y 左 / Z 上。见[采集时的位姿视图](../common/coordinates.md#world-view)。
 
     出处：[技术参数](specs.md#tracking)。
 
-??? question "怎么验证数据集本身是完整的？"
-    - **PC 版**：`lerobot-check-dataset --repo-id <org>/<name>` 检查 `meta/` 齐全、集数一致、parquet 行数与索引连续、无 NaN；视频帧数严格相等。上传或共用前先跑一遍。见[数据校验](../pc/dataset.md#62)。
-    - **PC 版可视化**：[`xense-lerobot-viewer`](https://github.com/XenseRobotics-AI/xense-lerobot-viewer) 的 Doctor 面板做 13 项只读检查，并可 3D URDF 回放对照。
-    - **背包版**：停录自动质检，命中即标「数据可疑」（时长过短、某路零帧、追踪失效超 20%、触觉配方缺失、帧率偏低超 5%），导出前还有[预检](../backpack/projects-export.md#export)。见[停止后](../backpack/monitor-record.md#record-stop)。
+??? question "如何验证数据集完整性？"
+    - **PC 版**：上传前运行 `lerobot-check-dataset --repo-id <org>/<name>`，见[数据校验](../pc/dataset.md#62)；可视化检查用 [`xense-lerobot-viewer`](https://github.com/XenseRobotics-AI/xense-lerobot-viewer) 的 Doctor 面板。
+    - **背包版**：停录后自动质检，异常标「数据可疑」；导出前另有[预检](../backpack/projects-export.md#export)。见[停止后](../backpack/monitor-record.md#record-stop)。
 
-??? question "夹爪开度读数对不对怎么查？"
-    闭合时 `gripper.pos` 约为 0，张开到 1.0。张到底明显够不到 1.0 就是没标好，重新标定；PC 版没标过的夹爪直接拒绝连接。见[确认标定生效](../pc/calibration.md#413)。
+??? question "如何检查夹爪开度读数？"
+    闭合约 0，全开 1.0。全开明显达不到 1.0 须重新标定；PC 版未标定的夹爪拒绝连接。见[确认标定生效](../pc/calibration.md#413)。
 
-    这是**开合行程标定**，与鱼眼内参是两件事：鱼眼没标定会回退参考内参照常采集，开合没标定则读数不可信或拒绝连接。
-
-??? question "触觉数据在训练里有多大价值？空抓会不会影响？"
-    触觉是核心模态。空抓时触觉图没有接触形变，这一帧几乎不提供信息；采集时看预览确认抓取有真实接触，见[采集规范](../pc/recording.md#practice)。触觉原始 640×480、最高 120Hz，导出时按项目设置矫正。
+??? question "触觉数据对训练有多大价值？空抓有影响吗？"
+    触觉是核心模态；空抓无接触形变，几乎无信息。采集时通过预览确认真实接触，见[采集规范](../pc/recording.md#practice)。
 
 ## 导出与上传 {#export}
 
-??? question "背包版能导出什么、传到哪？"
-    - **格式**：XHE 项目按任务下载 ZIP 或上传原始 `.xhe.mcap`；V1 项目导出 **LeRobotDataset v3.0**（`meta/` + `data/` + `videos/`，30fps）或 **Training MCAP**（`.train.mcap`，30Hz 对齐）。新建项目默认 XHE，下游要 LeRobot 或 Training MCAP 时建项目请选 V1。见[导出格式](../backpack/projects-export.md#formats)。
-    - **去向**：下载压缩包到平板 / 电脑，或上传到 ModelScope、S3、腾讯云 COS、FTP / FTPS、NFS（STS 仅 MCAP）。上传前列出文件清单，确认后才开始。见[上传到远端](../backpack/projects-export.md#upload)。
+??? question "背包版能导出哪些格式、上传到哪里？"
+    - **格式**：XHE 项目下载 ZIP 或上传原始 `.xhe.mcap`；V1 项目导出 **LeRobotDataset v3.0**（30fps）或 **Training MCAP**（`.train.mcap`，30Hz）。需要 LeRobot 时建项目选 V1。见[导出格式](../backpack/projects-export.md#formats)。
+    - **去向**：下载，或上传到 ModelScope、S3、腾讯云 COS、FTP / FTPS、NFS（STS 仅 MCAP），见[上传到远端](../backpack/projects-export.md#upload)。
 
-??? question "上传完为什么磁盘没释放？"
-    默认保留本地文件。要释放空间得另外**归档**（上传时勾「上传完成后自动归档」，或事后手动归档）；归档后原始文件已删，不能回放、重新导出或下载原始 MCAP。见[归档](../backpack/projects-export.md#archive)。
+??? question "上传后磁盘为何没有释放？"
+    本地文件默认保留，需**归档**才释放（可勾选「上传完成后自动归档」）。归档后不能回放、重新导出或下载原始 MCAP。见[归档](../backpack/projects-export.md#archive)。
 
-??? question "升级后为什么提示重新导出？"
-    0.5.0 升级后首次导出会重建旧缓存。历史变化：0.4.6 改了位姿原点与左手约定，0.4.7 改为各路相机各取最近帧、位姿与开合度按帧时刻插值。仍保留原始文件的录制可按[导出版本说明](../backpack/troubleshooting.md#export)重新导出。
+??? question "升级后为何提示重新导出？"
+    升级到 0.5.0 后首次导出会重建旧缓存。保留原始文件的录制可按[导出版本说明](../backpack/troubleshooting.md#export)重新导出。
 
 ??? question "背包版和 PC 版的数据能合并训练吗？"
-    能，两边都是 LeRobotDataset v3。但相机键名与字段布局不同，合并前对照各自的 `meta/info.json`；背包版还要用 `tcp_frame_convention`（当前 `mirrored-v1`）区分左右手约定。见[两种配置的差别](editions.md)。
+    能。合并前对照各自的 `meta/info.json`；背包版用 `tcp_frame_convention`（当前 `mirrored-v1`）区分左右手约定。见[两种配置的差别](editions.md)。
 
 ??? question "一份数据集有多大？"
-    背包版 LeRobot 数据集约 **0.5GB / 小时**，主要由「导出质量」决定（高质量 / 标准 / 紧凑，建项目时选定、之后不能改）。见[LeRobot 数据集体积](../backpack/troubleshooting.md#export)。PC 版见[存储规划](../pc/dataset.md#storage-planning)。
+    背包版约 **0.5GB / 小时**，取决于建项目时选定的「导出质量」，见[LeRobot 数据集体积](../backpack/troubleshooting.md#export)。PC 版见[存储规划](../pc/dataset.md#storage-planning)。
 
-??? question "PC 版怎么交付数据？"
-    录在 `$HF_LEROBOT_HOME` 下，上传即异地备份：
+??? question "PC 版如何交付数据？"
+    上传到 Hugging Face Hub：
 
     ```bash
     lerobot-push-dataset-to-hub \
@@ -406,22 +407,22 @@
         --dataset-path ~/.cache/huggingface/lerobot/<your_org>/<your_dataset>
     ```
 
-    可选 `--private`、`--upload-large-folder`、`--no-videos`；上传前 `hf auth login` 并跑一遍 `lerobot-check-dataset`。见[上传与备份](../pc/dataset.md#64)。
+    可选 `--private`、`--upload-large-folder`、`--no-videos`；先 `hf auth login` 并运行 `lerobot-check-dataset`。见[上传与备份](../pc/dataset.md#64)。
 
-??? question "原始录制和导出的 MCAP 有什么区别？"
-    XHE 直接写 `.xhe.mcap`，保留原生采集频率与传感器读数，可用 Foxglove 打开；V1 导出的 `.train.mcap` 按 30Hz 对齐、图像按项目设置矫正。旧版 V1 的工程模式还能下载单条原始录制用于分析。见[MCAP](../backpack/projects-export.md#mcap)。
+??? question "原始录制和导出的 MCAP 有何区别？"
+    `.xhe.mcap` 保留原生频率与传感器读数，可用 Foxglove 打开；V1 导出的 `.train.mcap` 按 30Hz 对齐、图像已矫正。见[MCAP](../backpack/projects-export.md#mcap)。
 
 ## 回放 {#replay}
 
-??? question "录完怎么看？"
-    - **背包版**：XHE 录制封存后在控制台「项目」页点条目「回放」；已归档的不能回放。回放与实时预览、导出互斥，见[回放](../backpack/projects-export.md#playback)。
-    - **PC 版录的时候**：`--display_data=true` 开 Rerun，实时看画面、标量和 `/world` 3D 轨迹（拖尾约 3 秒）。
-    - **PC 版录完**：`xense-lerobot-viewer` 本地打开，视频与遥测时间轴同步，3D URDF 回放默认把位姿当作末端 TCP；也可上传后用 LeRobot Dataset Visualizer 在线看。见[回放与可视化](../pc/dataset.md#replay)。
+??? question "录完如何查看？"
+    - **背包版**：控制台「项目」页点条目「回放」；已归档的不能回放，回放时不能预览或导出。见[回放](../backpack/projects-export.md#playback)。
+    - **PC 版录制中**：`--display_data=true` 打开 Rerun。
+    - **PC 版录制后**：`xense-lerobot-viewer` 本地回放，或上传后用 LeRobot Dataset Visualizer 在线查看。见[回放与可视化](../pc/dataset.md#replay)。
 
-??? question "能用 `lerobot-replay` 把录的动作重新播放到真机上吗？"
-    **对 XTac UMI 的夹爪类型不行**：`taccap_gripper` / `bi_taccap_gripper` / `xtac_umi_g1` 的 `send_action()` 是空实现——数采夹爪是被动示范设备，电机不由程序命令，开合由人手动带动。所以回放这些数据集不会驱动夹爪，也不会报错。
+??? question "能用 `lerobot-replay` 在真机上回放录制的动作吗？"
+    **XTac UMI 夹爪不行**：`taccap_gripper` / `bi_taccap_gripper` / `xtac_umi_g1` 的 `send_action()` 是空实现，回放既不驱动夹爪也不报错。
 
-    要在真机上执行，需要在**你自己的机器人**上实现 `send_action()` 适配，再让 `lerobot-replay` 指向该机器人类型。
+    要在真机上执行，须在**你自己的机器人**上实现 `send_action()`。
 
 ??? question "回放的 3D 轨迹和视频对不上？"
-    先确认是同一集（viewer 里按集切换），再确认数据集没被编辑过（`lerobot-edit-dataset` 会重新编码视频）。位姿跳变多半是追踪器丢失（PC 版还可能采集中重启过 XR），见[监控页位姿异常](../backpack/troubleshooting.md#tracker)。
+    确认是同一集，且数据集未经 `lerobot-edit-dataset` 编辑（会重新编码视频）。位姿跳变通常是追踪器丢失或 PC 版中途重启过 XR，见[监控页位姿异常](../backpack/troubleshooting.md#tracker)。
