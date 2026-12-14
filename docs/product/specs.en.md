@@ -1,6 +1,6 @@
 # Technical specifications
 
-Wiring is in [Gripper connection and serial numbers](../common/gripper.md); choosing between the editions is in [Product line and configuration comparison](editions.md).
+Wiring: [Gripper connection and serial numbers](../common/gripper.md). Editions: [Product line and configuration comparison](editions.md).
 
 ## Leader gripper {#specs}
 
@@ -13,14 +13,14 @@ Wiring is in [Gripper connection and serial numbers](../common/gripper.md); choo
 | Opening travel | 0–150mm (each unit's calibrated value applies) |
 | Visuotactile sensors | 2 (one per finger), see [Visuotactile sensor](#sensor) |
 | Wrist fisheye camera | 190° field of view, 640×480 and 1920×1080, both at 30fps |
-| IMU | 9-axis: accelerometer and gyroscope (6 axes) up to 1125Hz, magnetometer 100Hz (firmware 1.3.1). See the [SDK](../sdk/index.md#migrate). The Backpack Kit records at 200Hz (leader firmware 1.3.0 or later; 100Hz on earlier firmware) |
+| IMU | 9-axis: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz (via the [SDK](../sdk/index.md#migrate)); the Backpack Kit records at 200Hz. Requires gripper firmware 1.3.3 |
 | Opening encoder | 100Hz |
 | Connector and power | USB Type-C (locking), DC 5V / 500mA bus power, no internal battery |
 | Operating temperature | 0–50°C |
 
 ### Visuotactile sensor {#sensor}
 
-The fingertip sensor is Xense's GS-PS visuotactile sensor; see the [product page](https://www.xenserobotics.com/product/367/detail/23).
+Xense GS-PS visuotactile sensor; see the [product page](https://www.xenserobotics.com/product/367/detail/23).
 
 | Parameter | Specification |
 |---|---|
@@ -34,35 +34,31 @@ The fingertip sensor is Xense's GS-PS visuotactile sensor; see the [product page
 | Deformation accuracy | 0.1mm |
 | Modalities | 3D shape, 6-axis force, 3D force distribution, slip detection |
 
-The frame rate used during collection can be set as needed: Backpack Kit XHE recordings store the 700×400 image rectified and color-corrected on the device, at 60fps; the Developer Kit records tactile at 30fps by default.
+Backpack Kit XHE records the rectified, color-corrected 700×400 image at 60fps; aligned LeRobot datasets are 30fps.
 
 ## Follower gripper {#follower}
 
-There are two follower models: **RS00** (current) and **EL05** (earlier, still supported for existing units). They differ in the finger motor and in the SDK and firmware they need; everything else is the same.
+| Parameter | Specification |
+|---|---|
+| Structure | Two-finger gripper, mounted on the robot's end effector |
+| Dimensions | See [Gripper models](../common/coordinates.md#gripper-model) |
+| Motor | RobStride RS00 |
+| Continuous stall torque | 3.6N·m |
+| Left / right | Left and right are different models (gear train mirror-mounted) |
+| Opening angle | 0–70° |
+| Control | Impedance control (default), force-position control |
+| Connector and power | USB Type-C for communication + 24V power adapter (24V 2.5A) |
+| SDK and gripper firmware | TacCap-Gripper SDK 0.5.2, firmware 1.3.3 |
+| Operating temperature | 0–50°C |
 
-| Parameter | RS00 follower (current) | EL05 follower (earlier) |
-|---|---|---|
-| Structure | Two-finger gripper, mounted on the robot's end effector | Same |
-| Dimensions | Slightly longer than the EL05; see [Gripper models](../common/coordinates.md#gripper-model) | 200 × 157 × 111mm (L × W × H), see the drawing below |
-| Motor | RobStride RS00 | RobStride EL05 |
-| Continuous stall torque | 3.6N·m | 1.1N·m |
-| Left / right | The left and right units are different models (gear train mirror-mounted) | Either side |
-| Opening angle | 0–70° | Same |
-| Control | Impedance control (default), force-position control | Same |
-| Connector and power | USB Type-C for communication + 24V power adapter (24V 2.5A) | Same |
-| SDK and gripper firmware | TacCap-Gripper SDK 0.5.2, firmware 1.3.3 | TacCap-Gripper SDK 0.5.1, firmware 1.3.1 |
-| Operating temperature | 0–50°C | Same |
-
-![EL05 follower gripper dimensions (mm)](../assets/product/follower-dimensions.webp){ width="760" }
-
-How to use it is in [Follower gripper](../follower/index.md); the flange interface, frames and 3D models are in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description), and the model differences between the RS00 and EL05 followers are in [Gripper models](../common/coordinates.md#gripper-model).
+Usage: [Follower gripper](../follower/index.md). Flange interface, frames and 3D models: [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description).
 
 ## Tracking and synchronization {#tracking}
 
 | Parameter | Specification |
 |---|---|
 | Pose source | Pico4 Ultra Enterprise headset + trackers, 6-DoF |
-| Pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) (0.4.6 or later) sends headset and tracker poses to the collection unit |
+| Pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) (0.4.6 or later) |
 | Headset video specifications (from Collector 0.5.0) | Stereo (per eye): 1280×960 @ 30fps<br>Right eye only: 1920×1440 @ 30fps |
 | Positioning accuracy | < 3mm |
 | Multi-device time sync | 5ms |
@@ -75,15 +71,15 @@ The Backpack Kit's collection unit; see [The XTac UMI Backpack](../backpack/inde
 | Parameter | Specification |
 |---|---|
 | Processor | RK3588 |
-| Storage | eMMC system disk + 1TB NVMe data disk; recordings and exports live on the data disk |
-| Disk-full rule | From Collector 0.5.0, new recordings are blocked when the recording disk reaches 70% usage |
-| Exported data size | About 0.5GB per hour of exported LeRobot dataset |
+| Storage | eMMC system disk + 1TB NVMe data disk (recordings and exports) |
+| Disk-full rule | New recordings are blocked at 70% data-disk usage |
+| Exported data size | LeRobot dataset about 0.5GB per hour |
 | Power | 12V 3A power adapter, or a 20000mAh power bank through a 12V PD power cable |
 | Power draw | About 20W |
 | Power-bank runtime | About 3–3.5 hours |
 | Network | Ethernet; Wi-Fi (5GHz); built-in 5GHz hotspot |
-| Ports | `UMI-L` / `UMI-R` for the leader grippers, `PICO` for the headset, `DC IN` for power, `HOST1` / `HOST2` USB host ports, plus Ethernet, TF slot, `HDMI` and headphone jack, see [Connectors](../backpack/unbox-connect.md#ports) |
+| Ports | `UMI-L` / `UMI-R` (leader grippers), `PICO` (headset), `DC IN`, `HOST1` / `HOST2` (USB), Ethernet, TF slot, `HDMI`, headphone jack; see [Connectors](../backpack/unbox-connect.md#ports) |
 | Operating temperature | 0–40°C |
-| Environment | Indoor use; not waterproof, keep away from rain, splashes and heavy dust |
+| Environment | Indoor; not waterproof, avoid rain, splashes and dust |
 
-The serial number, hotspot name and password on the body label are explained in [Identifying the unit: by its label, not by IP](../backpack/network.md#label).
+Body label: see [Identifying the unit: by its label, not by IP](../backpack/network.md#label).

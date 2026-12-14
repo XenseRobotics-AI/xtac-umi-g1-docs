@@ -1,6 +1,6 @@
 # 夹爪连接与序列号
 
-两种配置夹爪相同，仅「线接到哪、识别怎么核」分「背包版 / PC 版」标签页写。规格见[技术参数](../product/specs.md#specs)，安全要求见[安全与合规](../product/safety.md#gripper)，传感器清洁与拆装见[维护保养](maintenance.md)，背包版按键见[夹爪按键、指示灯与语音](../backpack/gripper.md)。
+两种形态夹爪相同。另见[技术参数](../product/specs.md#specs)、[安全与合规](../product/safety.md#gripper)、[维护保养](maintenance.md)、[夹爪按键、指示灯与语音](../backpack/gripper.md)（背包版）。
 
 ## 主夹爪连接与使用 {#install}
 
@@ -12,20 +12,18 @@
 
     ![右主夹爪示意图](../assets/hardware/master-right.webp){ width="360" }
 
-主夹爪供电与通信都走 USB Type-C。
-
 ### 连接前检查
 
-- 备齐左 / 右主夹爪、两根 USB 锁紧线、数采终端（数采背包或数采主机，主机见[采集主机配置要求](../pc/install.md#host-spec)）。
-- 未用 9V/12V 快充适配器直连主夹爪。
-- Type-C 锁紧端完好、接口内无异物。
-- 视触觉传感器表面无污渍、划伤、松动、异物。
+- 左 / 右主夹爪、两根 USB 锁紧线、数采终端（数采背包或数采主机，见[采集主机配置要求](../pc/install.md#host-spec)）。
+- 不用 9V/12V 快充适配器直连主夹爪。
+- Type-C 锁紧端完好，接口内无异物。
+- 视触觉传感器表面无污渍、划伤。
 
 ### 连接步骤
 
 ![主夹爪连接关系简图](../assets/hardware/master-connection.webp){ width="560" }
 
-1. USB Type-C 通讯线接主夹爪本体 Type-C 口，**旋紧锁紧螺钉**。
+1. Type-C 通讯线接主夹爪本体，**旋紧锁紧螺钉**。
 2. 另一端接数采终端：背包版左爪接 `UMI-L`、右爪接 `UMI-R`；PC 版接数采主机 Type-C 或 Type-A 口。
 
 ![主夹爪连接](../assets/hardware/master-connect.webp){ width="480" }
@@ -35,9 +33,7 @@
 === "背包版"
 
     - 指示灯绿色常亮（待机）。
-    - 控制台顶栏右上角「路相机」在线数等于总数，夹爪侧共 6 路（2 路腕相机 + 4 路视触觉）。
-    - 「实时监控」页有左右鱼眼与四路触觉画面。
-    - 离线相机在 系统 → 设备信息 页标「（离线）」。
+    - 控制台右上角「路相机」在线数等于总数（夹爪侧 6 路：2 路腕相机 + 4 路视触觉）；离线相机在 系统 → 设备信息 页标为「（离线）」。
 
 === "PC 版"
 
@@ -56,27 +52,27 @@
     | `Xense Robotics ... GSPS01…` | 视触觉传感器 | 2 个 |
     | `Sunplus ... XCA…` | 腕部鱼眼相机 | 1 个 |
 
-    - **分左右**：看序列号末位（单左双右，见[序列号与左右识别](#sn)），图中 `…0069`/`…0071` 是左，`…0070`/`…0072` 是右。
-    - **数量不对**：查线缆锁紧与 USB 口接触，仍不对见[硬件异常](../pc/troubleshooting.md#hardware)。
+    - **分左右**：看序列号末位（见[序列号与左右识别](#sn)）；图中 `…0069`/`…0071` 是左，`…0070`/`…0072` 是右。
+    - **数量不对**：检查锁紧与 USB 接触，仍不对见[硬件异常](../pc/troubleshooting.md#hardware)。
 
-主夹爪须先做开合标定才有归一化开度：
+主夹爪须先标定才能输出归一化开度：
 
 - **背包版**：控制台 系统 → 夹爪配置 页（闭合写零点 → 全开写最大行程）。
-- **PC 版**：见[夹爪标定](../pc/calibration.md#41)，未标定会被拒连，双夹爪两侧都要标。
+- **PC 版**：见[夹爪标定](../pc/calibration.md#41)；未标定会被拒连，两侧都要标。
 - 固件、SDK 与仓库版本须配套，见[必须升级到最新版本](../pc/versions.md#required)。
 
 ## 从夹爪安装与连接 {#follower-install}
 
 ![从夹爪示意图](../assets/hardware/follower-gripper.webp){ width="360" }
 
-从夹爪装在机器人末端，不分左右；注意法兰方向、走线与运动空间。
+从夹爪装在机器人末端，不分左右。
 
 ### 安装前检查
 
-- 机器人已停机、处于安全姿态。
-- 法兰尺寸、螺钉规格、安装方向、末端负载符合项目要求。
+- 机器人已停机并处于安全姿态。
+- 法兰、螺钉、安装方向、负载符合要求。
 - 24V 适配器、Type-C 通信线与锁紧结构完好。
-- 走线避开关节 / 夹爪运动区 / 障碍物并留足余量，运动中不会被拉扯 / 弯折 / 缠绕。
+- 走线避开关节、运动区和障碍物，留足余量。
 
 ### 法兰安装
 
@@ -88,7 +84,7 @@
 
     ![从夹爪法兰安装尺寸](../assets/hardware/follower-flange-2.webp){ width="420" }
 
-转接件孔位、安装坐标系与夹爪模型（URDF / MJCF / USD）见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)；RS00 与 EL05 两款从夹爪的区别见[夹爪模型](coordinates.md#gripper-model)。
+转接件孔位、安装坐标系与模型（URDF / MJCF / USD）见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)；RS00 从夹爪见[夹爪模型](coordinates.md#gripper-model)。
 
 ### 电源与通信连接
 
@@ -96,8 +92,8 @@
 
 1. 接本体端 24V 电源适配器。
 2. Type-C 锁紧线带螺钉端接本体，**旋紧锁紧螺钉**。
-3. 另一端接数采终端，在软件里确认通信正常。
-4. 运动前先按[从夹爪 → 安装与自检](../follower/setup.md#install)自检；首次运行先低速测试，确认无干涉。
+3. 另一端接数采终端，在软件中确认通信。
+4. 运动前按[从夹爪 → 安装与自检](../follower/setup.md#install)自检，首次低速运行。
 
 ![从夹爪连接](../assets/hardware/follower-connect.webp){ width="480" }
 
@@ -105,19 +101,20 @@
 
 | 项目 | 主夹爪 | 从夹爪 |
 |---|---|---|
-| 供电 | USB Type-C 总线供电，DC 5V/500mA，无需单独电源 | 24V 电源适配器，Type-C 只做通信 |
+| 供电 | USB Type-C 总线供电，DC 5V/500mA | 24V 电源适配器，Type-C 只做通信 |
 | 线缆 | 配套锁紧线：夹爪端 Type-C，另一端 Type-C 或 Type-A | Type-C 通信线 + 24V 电源线 |
-| 接线锁紧顺序 | 先接夹爪端并旋紧锁紧螺钉，再接数采终端 | 先接 24V 电源，再接 Type-C 并旋紧锁紧螺钉 |
+| 接线顺序 | 先接夹爪端并旋紧螺钉，再接数采终端 | 先接 24V 电源，再接 Type-C 并旋紧螺钉 |
 | 拔线顺序 | 先拔数采终端端，再松螺钉拔夹爪端 | 先拔数采终端端，再断 24V，最后松螺钉拔夹爪端 Type-C |
 
-- 拔线前先停采集 / 录制 / 机器人运动 / 回放。
-- 整套系统上下电：背包版见[接线与拔线顺序](../backpack/unbox-connect.md#order)，PC 版见[上电与下电顺序](../pc/quickstart.md#power-on)。
+- 拔线前停止采集、录制、机器人运动和回放。
+- 整机上下电：背包版见[接线与拔线顺序](../backpack/unbox-connect.md#order)，PC 版见[上电与下电顺序](../pc/quickstart.md#power-on)。
 - 异常重启或无法识别时立即停止，见[硬件异常](../pc/troubleshooting.md#hardware)。
 
 ## 序列号与左右识别 {#sn}
 
 序列号流水号末位**单数 = 左，双数 = 右**。
 
-- 适用于夹爪、视触觉传感器、腕相机与 Pico 追踪器。
-- **PC 版**：采集软件自动分侧（见[设备发现规则](../pc/host-setup.md#33)），手动核对跑 `lsusb` 看末位。
-- **背包版**：控制台 系统 → 设备信息 页有各夹爪的左右徽章与 SN。
+适用于夹爪、视触觉传感器、腕相机与 Pico 追踪器。
+
+- **PC 版**：自动分侧（见[设备发现规则](../pc/host-setup.md#33)），手动核对用 `lsusb`。
+- **背包版**：控制台 系统 → 设备信息 页显示各夹爪的左右徽章与 SN。

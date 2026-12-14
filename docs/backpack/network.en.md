@@ -1,57 +1,34 @@
 # Network and console access
 
-This page explains how to open the XTac UMI Collector console (below, "the console"). The recommended way is to connect the bundled tablet to the backpack hotspot; you can also cable the tablet to the backpack, which can put the backpack and the tablet on the site Wi-Fi together.
+For everyday use, open the XTac UMI Collector console (below, "the console") by joining the backpack hotspot from a tablet or computer; the site LAN is the next option. The [tablet over USB](#tablet) is not recommended for everyday use.
 
 ## Identifying the unit: by its label, not by IP {#label}
 
 ![The body label: SN, Wi-Fi name, password, IP and mDNS address](../assets/product/backpack-label.webp){ width="420" }
 
-The body label shows the device's SN, hotspot name and password, IP and mDNS address. Keep in mind:
+The body label shows the SN, hotspot name and password, IP and mDNS address.
 
-- **Hotspot IP**: the IP on the label (`192.168.44.1`) is the hotspot's fixed address, usable only while connected to this unit's own hotspot.
-- **Site network IP**: once on a site network, every unit's IP differs and changes; never write it into a fixed procedure or configuration file.
-- **Identifying a unit**: always by SN (see System → [Device information](system.md#device-info)) and hotspot name.
+- **Hotspot IP**: `192.168.44.1`, usable only on this unit's own hotspot.
+- **Site network IP**: differs per unit and changes; never write it into a fixed procedure or configuration file.
+- **Identifying a unit**: by SN (System → [Device information](system.md#device-info)) and hotspot name.
 
 ## Recommended: the backpack hotspot {#softap}
 
-Connect the bundled tablet (or a phone or computer) to the backpack hotspot:
-
-1. Join the backpack hotspot; its name and password are on the body label.
+1. Join the backpack hotspot from the bundled tablet (or a phone or computer); its name and password are on the body label.
 2. Open `http://192.168.44.1` in a browser.
 
-!!! note "From Collector 0.5.0, the hotspot is enabled during initial network setup"
-    Use "Turn on hotspot" in System → [Network / Setup](system.md#wifi); the device remembers it. You can reach the console with the [tablet over USB](#tablet) first to turn it on. The hotspot is 5GHz only; 2.4GHz-only devices will not see it.
-
-- **iOS / Safari**: type the full `http://` prefix in the address bar.
+- The hotspot is on by default (Collector 0.5.0 and later). If it was turned off, turn it on again in System → [Network / Setup](system.md#wifi); the setting is remembered.
+- The hotspot is 5GHz only; 2.4GHz-only devices will not see it.
+- **iOS / Safari**: type the full `http://` prefix.
 - **Several backpacks**: check the hotspot name against the body label before joining.
-- **No network hopping**: turn off auto-join for other saved networks so the device does not switch away mid-collection.
-
-## Alternative: the tablet over USB {#tablet}
-
-Cable the tablet to the backpack's front `HOST1` or `HOST2` port and unlock the tablet. Once connected, the backpack opens System → Network / Setup on the tablet by itself, with no Wi-Fi to join and no address to type.
-
-![The Network / Setup page the tablet opens over USB](../assets/backpack/tablet-usb-network-settings-en.webp)
-
-- **Plug and play**: the bundled tablet is authorized on the production line and works as soon as USB is plugged in.
-- **Re-authorizing**: after a factory reset of the tablet or revoked USB debugging authorization it no longer opens; re-authorize it as in [Troubleshooting](troubleshooting.md#tablet-adb).
-
-### Putting the backpack on Wi-Fi from the tablet {#tablet-wifi}
-
-Pick the site's 5GHz Wi-Fi on this page and enter its password: the backpack and the tablet **join that network together**. Once the backpack is confirmed on the same network, the tablet switches to the backpack's Wi-Fi address automatically and you can unplug the USB cable.
-
-## Device name {#mdns}
-
-On the same network, use the `http://xense-xxxxxx.local` on the label's last line instead of remembering an IP. Rename or turn it off in System → [Network / Setup](system.md#wifi).
-
-!!! note
-    Windows and some Android phones cannot resolve `.local` names; use the IP from the [network drop-down](#status) instead.
+- Turn off auto-join for other saved networks.
 
 ## Joining a site network {#lan}
 
 ### Wired {#wired}
 
-- Connect the backpack's Ethernet port to a router LAN port and it works; computers on the same router use the wired IP in the [network drop-down](#status) or the device name.
-- **Ubuntu computers**: turn on the Wired switch in the system settings:
+- Connect the backpack's Ethernet port to a router LAN port; computers on the same router use the wired IP in the [network drop-down](#status) or the device name.
+- **Ubuntu computers**: turn on the Wired switch in the system settings.
 
 ![The Ubuntu wired network switch](../assets/backpack/ubuntu-wired.webp){ width="480" }
 
@@ -59,16 +36,28 @@ Set a static IP only when there is no DHCP (backpack cabled straight to a comput
 
 ### Site Wi-Fi {#site-wifi}
 
-- **Easiest**: [Wi-Fi setup from the tablet over USB](#tablet-wifi), which joins both together.
-- **Backpack alone**: System → [Joining site Wi-Fi](system.md#wifi-site).
-- **Band**: the backpack only supports 5GHz Wi-Fi.
+The backpack only supports 5GHz Wi-Fi. Configure it in System → [Joining site Wi-Fi](system.md#wifi-site); if the console is unreachable, use [Wi-Fi setup from the tablet over USB](#tablet-wifi).
+
+## Device name {#mdns}
+
+On the same network, use the `http://xense-xxxxxx.local` on the label's last line; rename or turn it off in System → [Network / Setup](system.md#wifi). Windows and some Android phones cannot resolve `.local`; use the IP from the [network drop-down](#status) instead.
+
+## Tablet over USB (not recommended) {#tablet}
+
+Use only when neither the hotspot nor a LAN is available, for initial network setup, or for recovery. Cable the tablet to the backpack's front `HOST1` or `HOST2` port and unlock it; the backpack opens System → Network / Setup on the tablet by itself.
+
+![The Network / Setup page the tablet opens over USB](../assets/backpack/tablet-usb-network-settings-en.webp)
+
+- The bundled tablet is authorized on the production line and works as soon as it is plugged in.
+- After a tablet factory reset or revoked USB debugging authorization, the page no longer opens; re-authorize as in [Troubleshooting](troubleshooting.md#tablet-adb).
+
+### Putting the backpack on Wi-Fi from the tablet {#tablet-wifi}
+
+Pick the site's 5GHz Wi-Fi on this page and enter its password; the backpack and the tablet **join it together**. Once the backpack is on the network, the tablet switches to the backpack's Wi-Fi address and you can unplug the USB cable.
 
 ## Checking the current network state {#status}
 
-The IP drop-down at the left of the top bar gathers every way into this unit. After a network change, when you are unsure which address to use, look here first.
-
-- **Contents**: the wired IP, the wireless IP and the hotspot it is joined to, its own hotspot's SSID / password / gateway, and the mDNS device name.
-- **Collapsed**: shows only the address you should use right now, the first available of wired > wireless > hotspot; click to see them all.
+The IP drop-down at the left of the top bar lists every way into this unit; check it first after a network change: wired IP, wireless IP and the network it joined, its own hotspot's SSID / password / gateway, and the mDNS device name. Collapsed, it shows only the first available address in the order wired > wireless > hotspot.
 
 ![The top-bar network drop-down](../assets/backpack/network-dropdown-live-en.webp){ width="320" }
 
@@ -76,15 +65,15 @@ The IP drop-down at the left of the top bar gathers every way into this unit. Af
 
 | Scenario | Recommended method |
 |---|---|
-| Everyday collection with the bundled tablet | [Plug the tablet into USB](#tablet); the backpack opens the console for you |
+| Everyday collection with the bundled tablet | Join the backpack [hotspot](#softap) |
+| Customer site, uncontrolled network | Join the backpack [hotspot](#softap) |
 | Lab or fixed workstation with your own router | [Wired](#wired) to a router LAN port, then use the address in the [network drop-down](#status) |
-| Customer site, uncontrolled network | [Tablet over USB](#tablet), or turn on the [hotspot](#softap) |
-| Site has 5GHz Wi-Fi and several people need access | Use the tablet to [put the backpack on the site Wi-Fi](#site-wifi); PCs on that network reach it directly |
+| Site has 5GHz Wi-Fi and several people need access | Put the backpack [on the site Wi-Fi](#site-wifi); PCs on that network reach it directly |
 | Backpack wired directly to a laptop, no router | A [static IP](#wired) on the same subnet at each end |
 
 ## Still cannot connect {#ssh}
 
 !!! warning "Do not log in to the device back end or change the system configuration yourself"
-    The console cannot show those changes, and a bad configuration can lock you out of the device, even through the hotspot.
+    The console cannot show those changes, and a bad configuration can lock you out, even through the hotspot.
 
-If you have worked through this page and [Troubleshooting](troubleshooting.md#connect) and still cannot connect, give [technical support](../common/reference.md#support) the body-label SN, which way in you used (hotspot / device name / wired IP), the addresses in the [network drop-down](#status) and a screenshot of the error.
+If you still cannot connect after this page and [Troubleshooting](troubleshooting.md#connect), send [technical support](../common/reference.md#support) the body-label SN, the way in you used (hotspot / device name / wired IP), the addresses in the [network drop-down](#status) and a screenshot of the error.

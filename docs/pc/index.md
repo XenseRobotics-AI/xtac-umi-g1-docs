@@ -1,6 +1,6 @@
 # PC 版：XTac UMI G1 开发套件
 
-PC 版把采集交给您自己的 x86 工作站：夹爪和头显用线直连工作站，基于开源 LeRobot 录制，直接得到 LeRobotDataset v3，可推送到 Hugging Face Hub。采集软件与夹爪 SDK 开源，适合科研与算法团队二次开发。想在现场用平板操作选[背包版](../backpack/index.md)，对比见[产品线与配置对比](../product/editions.md)。
+PC 版在您自己的 x86 工作站上用开源 LeRobot 录制 LeRobotDataset v3，软件与夹爪 SDK 开源，便于二次开发。现场平板操作请选[背包版](../backpack/index.md)，见[产品线与配置对比](../product/editions.md)。
 
 ## 采集全流程 {#workflow}
 
@@ -59,11 +59,11 @@ PC 版把采集交给您自己的 x86 工作站：夹爪和头显用线直连工
 
 </div>
 
-<p class="tc-flow__more" markdown>把从夹爪装到机器人上、用程序控制开合与夹持，见[从夹爪](../follower/index.md)；直接调用夹爪 SDK，见[SDK 与二次开发](../sdk/index.md)。</p>
+<p class="tc-flow__more" markdown>从夹爪上机与控制见[从夹爪](../follower/index.md)；直接调用夹爪 SDK 见[SDK 与二次开发](../sdk/index.md)。</p>
 
 ## 数采系统组成 {#system}
 
-整套采集在数采电脑上的一个 `lerobot-record` 进程里完成。把鼠标移到（手机上点按）任一模块，查看它的数据从哪来、到哪去；上方按钮切换三档。
+采集在一个 `lerobot-record` 进程中完成。悬停或点按模块查看数据流向。
 
 <div class="tc-arch"><script type="application/json">
 {
@@ -173,11 +173,11 @@ PC 版把采集交给您自己的 x86 工作站：夹爪和头显用线直连工
 }
 </script></div>
 
-三档用 `--robot.type` 选择，各档的开关、所需设备与命令见[开录前预览](recording.md#preview)。
+三档用 `--robot.type` 选择，见[开录前预览](recording.md#preview)。
 
 ## 每帧记录什么 {#frame}
 
-以双夹爪为例，数据集的每一行由第 t-1 帧的**观测**和第 t 帧的**动作**组成。悬停或点按任一项查看它从哪来、存到哪。
+每一行由第 t-1 帧的**观测**和第 t 帧的**动作**组成（以双夹爪为例）。
 
 <div class="tc-arch" data-diagram="frame"><script type="application/json">
 {
@@ -212,19 +212,17 @@ PC 版把采集交给您自己的 x86 工作站：夹爪和头显用线直连工
 }
 </script></div>
 
-- 三档的维数：① 观测状态与动作各 2 维、6 路画面；② 各 20 维、6 路画面；③ 各 29 维、8 路画面。
-- 单夹爪（`--robot.type=taccap_gripper`）的键名不带 `left_` / `right_` 前缀，腕部相机叫 `wrist_cam`。
+- 维数：① 观测状态与动作各 2 维、6 路画面；② 各 20 维、6 路画面；③ 各 29 维、8 路画面。
+- 单夹爪（`--robot.type=taccap_gripper`）键名无 `left_` / `right_` 前缀，腕部相机为 `wrist_cam`。
 
-字段明细见[每帧记录内容](recording.md#53)，数据集格式见[数据集](dataset.md)。
+明细见[每帧记录内容](recording.md#53)与[数据集](dataset.md)。
 
 ## PC 版开源仓库 {#repos}
 
-除 `xensesdk`（许可证未声明）外均开源。背包版的采集软件不开源，不在此列。
-
 | 仓库 / 包 | 许可证 | 备注 |
 |---|---|---|
-| [`xense-taccap-lerobot`](https://github.com/XenseRobotics-AI/xense-taccap-lerobot) | Apache-2.0 | 数采主仓库，基于 lerobot 0.5.1 定制 |
-| [`xense.taccap`](https://github.com/XenseRobotics-AI/taccap-gripper) | Apache-2.0 | 夹爪 SDK，数采仓库以子模块引入；[开发文档](../sdk/index.md) |
-| [`xensevr_pc_service_sdk`](https://github.com/XenseRobotics-AI/xensevr-pc-service) | Apache-2.0 | Pico4 Ultra 企业版 PC 服务，以 `.deb` 安装 |
-| [`xensesdk`](https://github.com/XenseRobotics/xensesdk) | 未声明 | 视触觉传感器 SDK，由安装脚本安装；[开发文档](https://docs.xenserobotics.com/) |
-| [`xense-lerobot-viewer`](https://github.com/XenseRobotics-AI/xense-lerobot-viewer) | Apache-2.0 | 开源的本地可视化工具，在浏览器里查看本地 LeRobot 数据集 |
+| [`xense-taccap-lerobot`](https://github.com/XenseRobotics-AI/xense-taccap-lerobot) | Apache-2.0 | 数采主仓库，基于 lerobot 0.5.1 |
+| [`xense.taccap`](https://github.com/XenseRobotics-AI/taccap-gripper) | Apache-2.0 | 夹爪 SDK；[开发文档](../sdk/index.md) |
+| [`xensevr_pc_service_sdk`](https://github.com/XenseRobotics-AI/xensevr-pc-service) | Apache-2.0 | 头显 PC 服务（`.deb`） |
+| [`xensesdk`](https://github.com/XenseRobotics/xensesdk) | 未声明 | 视触觉传感器 SDK；[开发文档](https://docs.xenserobotics.com/) |
+| [`xense-lerobot-viewer`](https://github.com/XenseRobotics-AI/xense-lerobot-viewer) | Apache-2.0 | 在浏览器中查看本地 LeRobot 数据集 |
