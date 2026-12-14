@@ -2066,7 +2066,7 @@
 <p>头显本体坐标系（XHE 中的 <code>head</code>）三轴约定同世界系。原点是 PICO SDK 定义的 Head 点，位于两只前置 RGB 相机连线中点正后方约 6.9cm。实测 Pico4 Ultra 企业版前置相机约在左 (6.9, 3.2, −0.2)cm、右 (6.9, −3.2, −0.2)cm；各台略有差异，以 XHE 中 <code>head</code> → <code>head_{left,right}_optical</code> 的实际值为准。</p>
 <p>夹爪局部坐标系、末端（EEF）、追踪器安装位置与从夹爪法兰以 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> 为准，见<a href="#gripper-model">夹爪模型</a>。PC 版 <code>tcp.*</code> 即该定义下的夹爪末端，自定义见 <a href="../../pc/recording/#robotconfig">RobotConfig 配置项</a>。</p>
 <h2 id="gripper-model">夹爪模型<a class="headerlink" href="#gripper-model" title="锚点链接">¶</a></h2>
-<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.0</strong> 提供主夹爪（左 / 右）与 RS00 从夹爪的 URDF、Xacro、MJCF、USD 模型。RS00 从夹爪：</p>
+<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.1</strong> 提供主夹爪（左 / 右）与 RS00 从夹爪的 URDF、Xacro、MJCF、USD 模型。RS00 从夹爪：</p>
 <ul>
 <li>指部电机为 RobStride RS00，持续堵转力矩 3.6N·m。</li>
 <li>左右分别建模，每个接口都要指定 <code>side</code>。</li>
@@ -2076,15 +2076,15 @@
 <p>其他要点：</p>
 <ul>
 <li>主夹爪的 <code>&lt;side&gt;_follower_link</code> 与从夹爪的 <code>taccap_base_link</code> 重合；带转接件的模型以 <code>taccap_mount_link</code> 为根。</li>
-<li><strong>腕部相机原点</strong>：所有型号均为镜头光心，位于球罩窗口轴线上、窗口圈后方 22.7mm。</li>
-<li>质量、末端（EEF）、铰链位置等参数见<a href="https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.0/docs/TACCAP_FLANGE_FRAMES-zh.md">坐标系、法兰与命名说明</a>。</li>
+<li><strong>腕部相机</strong>：<code>*_camera_link</code> 为相机安装基准，位于球罩窗口轴线上、窗口圈后方 22.7mm；<code>*_camera_optical_link</code> 为镜窗外表面顶点，即相机视点。相机外参和仿真相机使用 <code>*_camera_optical_link</code>，背包版 XHE 录制的腕部相机外参与它一致；渲染器若在其前方另加视点偏移，设为 0。</li>
+<li>质量、末端（EEF）、铰链位置等参数见<a href="https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.1/docs/TACCAP_FLANGE_FRAMES-zh.md">坐标系、法兰与命名说明</a>。</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">RS00 从夹爪与主夹爪不对齐</p>
 <p>遥操作把主夹爪位姿重定向到 RS00 从夹爪时，必须补偿两者末端与腕部相机的位置偏差，数值见上面的说明文档。</p>
 </div>
 <p><strong>安装</strong>。只用 Python 时不需要 ROS：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.1
 </span></code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">taccap_description</span><span class="w"> </span><span class="kn">import</span> <span class="n">master</span><span class="p">,</span> <span class="n">slave_rs00</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -2093,7 +2093,7 @@
 </span></code></pre></div>
 <p><code>slave_rs00</code> 还提供 <code>get_xacro_path()</code>、<code>get_mjcf_path(side=...)</code>、<code>get_usd_path(side=...)</code> 与 <code>get_config_path(side=...)</code>。</p>
 <p>ROS 2（Humble / Jazzy）：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/ws/src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.4.0<span class="w"> </span>https://github.com/XenseRobotics-AI/xtac-umi-description.git
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/ws/src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.4.1<span class="w"> </span>https://github.com/XenseRobotics-AI/xtac-umi-description.git
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>~/ws<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>-y
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>colcon<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ros2<span class="w"> </span>launch<span class="w"> </span>taccap_slave_rs00_description<span class="w"> </span>display.launch.py<span class="w"> </span>side:<span class="o">=</span>left<span class="w"> </span>with_mount:<span class="o">=</span><span class="nb">true</span>
