@@ -164,7 +164,7 @@ XTac UMI G1 采集的视触觉操作数据，LeRobotDataset v3 格式，CC BY-SA
 下载需在 Hugging Face 提交访问申请（自动通过）；13 个[样例](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)免申请，可先预览。
 
 [Hugging Face](https://huggingface.co/datasets/TacVerse/TacVerse){ .md-button .md-button--primary }
-[ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Opendata){ .md-button }
+[ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse){ .md-button }
 
 </div>
 

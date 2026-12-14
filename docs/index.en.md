@@ -165,7 +165,7 @@ Visuotactile manipulation data collected with XTac UMI G1, in LeRobotDataset v3 
 Downloads require an access request on Hugging Face (approved automatically); 13 [samples](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7) need no request and are available for preview.
 
 [Hugging Face](https://huggingface.co/datasets/TacVerse/TacVerse){ .md-button .md-button--primary }
-[ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Opendata){ .md-button }
+[ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse){ .md-button }
 
 </div>
 
