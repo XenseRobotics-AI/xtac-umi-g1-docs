@@ -161,7 +161,7 @@ XTac UMI G1 采集的视触觉操作数据，LeRobotDataset v3 格式，CC BY-SA
 - **75,000+ 条人类示范**：共 1,400+ 小时、1.5 亿+ 帧
 - **双手视触觉**：四路触觉、两路腕部画面与夹爪位姿；部分任务含头显画面与头部位姿
 
-下载需在 Hugging Face 提交访问申请（自动通过）；13 个[样例](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)免申请，可先预览。
+下载需提交访问申请：Hugging Face 自动通过，ModelScope 同样需申请；13 个[样例](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7)免申请，可先预览。
 
 [Hugging Face](https://huggingface.co/datasets/TacVerse/TacVerse){ .md-button .md-button--primary }
 [ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse){ .md-button }

@@ -162,7 +162,7 @@ Visuotactile manipulation data collected with XTac UMI G1, in LeRobotDataset v3 
 - **75,000+ demonstrations**: 1,400+ hours, 150M+ frames
 - **Two-handed touch**: four tactile streams, two wrist views and gripper poses; some tasks add headset views and head pose
 
-Downloads require an access request on Hugging Face (approved automatically); 13 [samples](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7) need no request and are available for preview.
+Downloads require an access request: approved automatically on Hugging Face, also required on ModelScope; 13 [samples](https://huggingface.co/collections/TacVerse/tacverse-samples-6a97cf6d157fe67e799a1bc7) need no request and are available for preview.
 
 [Hugging Face](https://huggingface.co/datasets/TacVerse/TacVerse){ .md-button .md-button--primary }
 [ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse){ .md-button }
