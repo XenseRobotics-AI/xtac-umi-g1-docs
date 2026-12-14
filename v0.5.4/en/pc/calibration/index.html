@@ -1285,10 +1285,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#when-you-need-it" class="md-nav__link">
+  <a href="#when-to-calibrate" class="md-nav__link">
     <span class="md-ellipsis">
       
-        When you need it
+        When to calibrate
       
     </span>
   </a>
@@ -1296,10 +1296,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#how-to-calibrate" class="md-nav__link">
+  <a href="#calibration-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How to calibrate
+        Calibration steps
       
     </span>
   </a>
@@ -1323,10 +1323,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pico4u-tracker-self-check" class="md-nav__link">
+  <a href="#pico4-ultra-enterprise-tracker-self-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pico4U tracker self-check
+        Pico4 Ultra Enterprise tracker self-check
       
     </span>
   </a>
@@ -1976,36 +1976,33 @@
 
 
 <h1 id="calibration-and-self-check">Calibration and self-check<a class="headerlink" href="#calibration-and-self-check" title="锚点链接">¶</a></h1>
-<p>Two one-off jobs: calibrating the leader gripper's zero and travel, and confirming the Pico4U tracker chain is live.</p>
+<p>Calibrate the leader gripper's zero and travel and confirm the tracker link; each is a one-time job.</p>
 <h2 id="41">Gripper calibration (zero + travel)<a class="headerlink" href="#41" title="锚点链接">¶</a></h2>
-<p><code>gripper.pos</code> is a normalized opening: <code>0.0</code> is fully closed (the encoder zero latched in calibration step 1) and <code>1.0</code> is fully open (the travel maximum written in step 2). Both values live in MCU flash and survive power cycles and collection PC changes.</p>
+<p><code>gripper.pos</code> is the normalized opening: <code>0.0</code> fully closed, <code>1.0</code> fully open. Calibration is stored in MCU flash and survives power cycles and host changes.</p>
 <ul>
-<li><strong>Leader only</strong>: the follower rejects the command; since V1.9 it auto-calibrates at power-on (close to stall for the zero, open to stall for the travel maximum), and its <code>gripper.pos</code> is normalized by <code>gripper_open_rad</code>.</li>
-<li><strong>Firmware</strong>: command set ≥ V2.1 (that is leader ≥ 1.2.0 / follower ≥ 1.1.0, <a href="../versions/#v21">the difference</a>).</li>
+<li><strong>Leader only</strong>: the follower calibrates itself at power-on; its <code>gripper.pos</code> is normalized by <code>gripper_open_rad</code>.</li>
+<li><strong>Firmware</strong>: command set ≥ V2.1 (leader ≥ 1.2.0 / follower ≥ 1.1.0, <a href="../versions/#v21">the difference</a>).</li>
 </ul>
-<h3 id="when-you-need-it">When you need it<a class="headerlink" href="#when-you-need-it" title="锚点链接">¶</a></h3>
+<h3 id="when-to-calibrate">When to calibrate<a class="headerlink" href="#when-to-calibrate" title="锚点链接">¶</a></h3>
 <table>
 <thead>
 <tr>
 <th>Situation</th>
-<th>How it shows</th>
-<th>Who catches it</th>
+<th>Symptom</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Never calibrated</td>
-<td>The collection program <strong>refuses to connect</strong> to the leader gripper, with the calibration command in the error</td>
-<td>The program; you cannot miss it</td>
+<td>The collection program <strong>refuses to connect</strong> to the leader gripper; the error includes the calibration command</td>
 </tr>
 <tr>
-<td>Calibrated, but the stored value no longer matches the real travel (the encoder was refitted, a mechanical limit moved, or the firmware was erased)</td>
-<td>It connects, but <code>gripper.pos</code> does not reach <code>1.0</code> at the mechanical limit</td>
-<td>Only you, in the preview; see <a href="#413">Confirm it took effect</a></td>
+<td>Out of calibration (encoder refitted, mechanical limit changed, firmware erased)</td>
+<td>Connects, but <code>gripper.pos</code> does not reach <code>1.0</code> when fully open; <a href="#413">check in the preview</a></td>
 </tr>
 </tbody>
 </table>
-<p>The first case's error:</p>
+<p>Error when uncalibrated:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>This leader gripper has no encoder-max calibration, so its jaw travel is unknown
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>and gripper.pos cannot be computed (...).
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -2014,32 +2011,32 @@
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    python third_party/taccap-gripper/python/examples/calibrate.py &lt;left|right&gt;
 </span></code></pre></div>
 <div class="admonition danger">
-<p class="admonition-title">Calibrating one side of a bimanual setup is worse than calibrating neither</p>
-<p>Calibrating one side leaves <code>left_gripper.pos</code> and <code>right_gripper.pos</code> on different scales: the same grip reads differently on each side, and the data does not show it. If you calibrate, calibrate both sides.</p>
+<p class="admonition-title">Calibrate both sides of a bimanual setup</p>
+<p>Calibrating one side puts the left and right <code>gripper.pos</code> on different scales, with no sign of it in the data.</p>
 </div>
-<h3 id="how-to-calibrate">How to calibrate<a class="headerlink" href="#how-to-calibrate" title="锚点链接">¶</a></h3>
-<p>Run once per unit (the path is relative to the xense-taccap-lerobot workspace; in the SDK repository it is <code>python/examples/calibrate.py</code>):</p>
+<h3 id="calibration-steps">Calibration steps<a class="headerlink" href="#calibration-steps" title="锚点链接">¶</a></h3>
+<p>Run once per unit (in the SDK repository the path is <code>python/examples/calibrate.py</code>):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>third_party/taccap-gripper/python/examples/calibrate.py<span class="w"> </span>left
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>third_party/taccap-gripper/python/examples/calibrate.py<span class="w"> </span>right
 </span></code></pre></div>
 <ul>
-<li><strong>Side</strong>: read from the firmware SN (via <code>Cmd::GetSn</code>, not the CH343 chip serial), the same rule collection uses. The script prints the resolved firmware SN and every gripper the scan saw; two units on the same side raise an error listing both SNs.</li>
-<li><strong>Pin a unit</strong>: pass its firmware SN directly (<code>calibrate.py TCGU01A28Z0024m</code>; that SN is an example).</li>
+<li><strong>Side</strong>: determined by the firmware SN; two units on one side raise an error.</li>
+<li><strong>Pin a unit</strong>: pass its firmware SN, e.g. <code>calibrate.py TCGU01A28Z0024m</code>.</li>
 </ul>
-<p>On firmware that is too old, the script exits and changes nothing; flash first per <a href="../versions/#ota">Firmware OTA upgrade</a>:</p>
+<p>If the firmware is too old, the script exits without changes; <a href="../versions/#ota">upgrade the firmware</a> first:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>✗ encoder-max calibration needs command set &gt;= V2.1 (leader &gt;= 1.2.0); this gripper reports 1.1.0.
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  Nothing was changed. Flash it first: ...
 </span></code></pre></div>
-<p>Once the version passes, the script prints the current reading (raw and clamped); follow the two prompts:</p>
+<p>Follow the two prompts:</p>
 <ol>
-<li>Fully closed → Enter. It sends <code>SetEncoderZero</code> to latch the zero, then re-reads to verify the residual (tolerance ±0.01rad).</li>
-<li>Fully open to the mechanical limit → Enter. The angle goes straight into <code>EncoderMaxCal</code> in MCU flash, with no second confirmation; a 10Hz live readout follows for checking.</li>
+<li>Fully closed → Enter to latch the zero (tolerance ±0.01rad).</li>
+<li>Fully open to the mechanical limit → Enter; the travel maximum is written to flash with no second confirmation.</li>
 </ol>
 <div class="admonition warning">
-<p class="admonition-title">Get the fingers in position first, then press Enter</p>
-<p>The firmware latches the raw count the instant it receives the command; moving the fingers afterwards invalidates the calibration.</p>
+<p class="admonition-title">Position first, then press Enter</p>
+<p>The firmware latches the reading the instant it receives the command.</p>
 </div>
-<p>Output looks like (a previously calibrated unit gets an extra <code>existing span: … — will be overwritten</code> header line):</p>
+<p>Example output (a previously calibrated unit shows an extra <code>existing span: … — will be overwritten</code> line):</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>================================================================
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  TacCap leader-gripper encoder calibration
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>================================================================
@@ -2060,37 +2057,34 @@
 </span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>  fully-open reading: +1.1486 rad  (+65.81°)
 </span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>  ✓ stored: max_rad = 1.1486 rad (65.81°)
 </span></code></pre></div>
-<ul>
-<li><strong>Closed is always 0</strong>: there is no <code>gripper_closed_rad</code> config; negative drift is clamped to 0 (the raw value stays in <code>raw_position_rad</code>), and beyond -0.1rad it triggers a rate-limited warning.</li>
-<li><strong>Fields</strong>: <code>position_rad</code> is still raw radians; normalization only adds a <code>position</code> field.</li>
-</ul>
+<p>Negative drift is clamped to 0 (raw value in <code>raw_position_rad</code>), with a rate-limited warning beyond -0.1rad; <code>position_rad</code> stays in raw radians and the normalized value is in <code>position</code>.</p>
 <h3 id="413">Confirm it took effect<a class="headerlink" href="#413" title="锚点链接">¶</a></h3>
 <ol>
 <li>
-<p>The startup log prints this as each side connects:</p>
+<p>The startup log prints for each side:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[left]  Jaw normalised by the firmware's encoder-max calibration
 </span></code></pre></div>
 </li>
 <li>
-<p>In the <a href="../recording/#preview">preview</a>, run with <code>--display_data=true</code> and find <code>gripper.pos</code> in the Rerun scalar panel: fully open reaches <strong>1.0</strong>, fully closed drops to <strong>0.0</strong>.</p>
+<p>In the <a href="../recording/#preview">preview</a>, add <code>--display_data=true</code> and check in Rerun that <code>gripper.pos</code> is <strong>1.0</strong> open and <strong>0.0</strong> closed.</p>
 </li>
 </ol>
 <div class="admonition warning">
-<p class="admonition-title">Well below 1.0 when fully open → recalibrate that unit</p>
-<p>If fully open fingers only reach around <code>0.8</code>, the travel maximum in flash no longer matches the real travel, and the program does not report an error. Recalibrate with the same command.</p>
+<p class="admonition-title">Recalibrate if fully open is well below 1.0</p>
+<p>A reading around <code>0.8</code> means the travel maximum is off; the program reports no error.</p>
 </div>
-<h2 id="pico4u-tracker-self-check">Pico4U tracker self-check<a class="headerlink" href="#pico4u-tracker-self-check" title="锚点链接">¶</a></h2>
-<p>The tracker needs no calibration, and its side is matched from the SN; binding is in <a href="../../common/pico4/#pico-tracker-bind">Binding the tracker to the headset</a>. The command below only reads: it prints the pose to confirm the chain and the assembly.</p>
+<h2 id="pico4-ultra-enterprise-tracker-self-check">Pico4 Ultra Enterprise tracker self-check<a class="headerlink" href="#pico4-ultra-enterprise-tracker-self-check" title="锚点链接">¶</a></h2>
+<p>Trackers need no calibration; the side is matched by SN. Binding: <a href="../../common/pico4/#pico-tracker-bind">Binding the tracker to the headset</a>. These commands are read-only:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>lerobot.robots.taccap_gripper.check_tracker
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># Pin a specific tracker SN (like PC2310MLL3200496G):</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>-m<span class="w"> </span>lerobot.robots.taccap_gripper.check_tracker<span class="w"> </span>&lt;tracker<span class="w"> </span>SN&gt;
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># Convert to that side's gripper tip:</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>python<span class="w"> </span>-m<span class="w"> </span>lerobot.robots.taccap_gripper.check_tracker<span class="w"> </span>--side<span class="w"> </span>right
 </span></code></pre></div>
-<p>Prints <code>raw</code> (the tracker's own pose) and <code>ee</code> (the gripper tip pose) at 10Hz. Wave the gripper: <code>raw xyz</code> should change smoothly and the SN should match (<a href="../../common/pico4/#pico-tracker-sn">Reading a tracker SN</a>).</p>
+<p>Prints <code>raw</code> (tracker pose) and <code>ee</code> (gripper tip pose; needs <code>--side</code>, otherwise equal to <code>raw</code>) at 10Hz.</p>
 <ul>
-<li><strong>Mount transform</strong>: the tracker-to-gripper-tip transform is built in, one per side, with nothing to set; <code>--side</code> picks which side to apply, and without it <code>ee</code> equals <code>raw</code>.</li>
-<li><strong>Pivot check</strong>: rest the midpoint of the two fingers on a fixed point and turn the handle; <code>ee xyz</code> should barely move while <code>raw xyz</code> changes widely.</li>
+<li>Wave the gripper: <code>raw xyz</code> changes smoothly and the SN matches (<a href="../../common/pico4/#pico-tracker-sn">Reading a tracker SN</a>).</li>
+<li>Pivot check: rest the finger midpoint on a fixed point and turn the handle; <code>ee xyz</code> should barely move.</li>
 </ul>
 
 

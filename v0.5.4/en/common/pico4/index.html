@@ -1756,7 +1756,7 @@
   <a href="#pico-system" class="md-nav__link">
     <span class="md-ellipsis">
       
-        System settings: developer mode and power policy
+        Developer mode and power policy
       
     </span>
   </a>
@@ -2020,82 +2020,104 @@
 
 
 <h1 id="34">Pico4 headset and tracker setup<a class="headerlink" href="#34" title="锚点链接">¶</a></h1>
-<p>The standalone tracker that ships with the Pico4 Ultra Enterprise mounts on top of the gripper and provides the 6-DoF pose; XTac UMI XR (the VR client app) on the headset sends it to the collection unit. Steps that differ between the Backpack Kit and the Developer Kit are split into tabs.</p>
+<p>The tracker on top of the gripper provides the 6-DoF pose; XTac UMI XR on the headset sends it to the collection unit.</p>
 <ul>
-<li><strong>Factory-configured</strong>: developer mode, power policy, app, tracker binding and tracking mode survive power cycles (redo them only after a factory reset or a headset swap); start at <a href="#pico-network">Network connection</a>.</li>
-<li><strong>Every session</strong>: plug in, short-press the tracker's power button until the blue light comes on, <a href="#pico-toolkit-ui">connect in the app</a>, <a href="#pico-frame">align at startup</a>.</li>
+<li><strong>Factory-configured</strong>: developer mode, power policy, XR, tracker binding and tracking mode. Redo them only after a factory reset or a headset swap; day to day, start at <a href="#pico-network">Network connection</a>.</li>
+<li><strong>Every session</strong>: plug in → short-press the tracker's power button until the blue light comes on → <a href="#pico-toolkit-ui">connect</a> in XR → <a href="#pico-frame">align the frame</a>.</li>
 </ul>
 <h2 id="pico-unbox">Unboxing and the system update<a class="headerlink" href="#pico-unbox" title="锚点链接">¶</a></h2>
 <ol>
 <li>
-<p>Unbox: peel off the front-panel sticker, the controller tape and the lens stickers, then hold the power button to switch on.</p>
+<p>Peel off the front-panel sticker, the controller tape and the lens stickers, then hold the power button to switch on.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/unbox-film.webp" data-desc-position="bottom"><img alt="Protective sticker on the front sensor bar" src="../../../assets/pico4/unbox-film.webp" width="560"></a></p>
 </li>
 <li>
-<p>Update the system: a new unit ships on an older build and must be updated before you pair trackers or install the app. Join a Wi-Fi network with internet access, go to Settings → "System Update" and tap "Download and Install" to reach Pico OS <strong>5.15.8 or later</strong> (required; about 1.9GB).</p>
+<p>Join Wi-Fi and update to Pico OS <strong>5.15.8 or later</strong> in Settings → "System Update" (about 1.9GB). Bind trackers and install XR only after the update.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/system-update-en.webp" data-desc-position="bottom"><img alt="System update screen (the screenshot shows the earlier 5.15.5.U)" src="../../../assets/pico4/system-update-en.webp" width="560"></a></p>
 </li>
 </ol>
-<h2 id="pico-system">System settings: developer mode and power policy<a class="headerlink" href="#pico-system" title="锚点链接">¶</a></h2>
+<h2 id="pico-system">Developer mode and power policy<a class="headerlink" href="#pico-system" title="锚点链接">¶</a></h2>
 <ol>
 <li>
-<p>Enable developer mode: Settings → About → tap "Software Version" several times (with the controller, pull the index trigger repeatedly while pointing at it) → "Developer" appears on the left → turn on "USB Debug".</p>
+<p><strong>Developer mode</strong>: Settings → About, tap "Software Version" repeatedly, then turn on "USB Debug" under the "Developer" entry that appears.</p>
 <div class="tc-pair" markdown="">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/devmode-tap-version-en.webp" data-desc-position="bottom"><img alt="Tap the software version repeatedly" src="../../../assets/pico4/devmode-tap-version-en.webp"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/devmode-usb-debug-en.webp" data-desc-position="bottom"><img alt="Developer → turn on USB Debug" src="../../../assets/pico4/devmode-usb-debug-en.webp"></a></p>
 </div>
 </li>
 <li>
-<p>Disable sleep and screen-off: Developer → "Business Settings" → "System" → "Power Management" (Enterprise edition only; the consumer edition cannot set "Never"). By default, the screen turns off after 30s, the system sleeps after 5min, and the battery icon is hidden. Change them in order:</p>
+<p><strong>Power policy</strong> (Enterprise edition only): Developer → "Business Settings" → "System" → "Power Management", set in order:</p>
 <ol>
-<li>"System Goes to Sleep After" = "Never";</li>
-<li>"Turn Off Screen After" = "Never";</li>
-<li>"Battery and Charging Status Icons" at the bottom = "Always show", to check the charge mid-session.</li>
+<li>"System Goes to Sleep After": "Never"</li>
+<li>"Turn Off Screen After": "Never"</li>
+<li>"Battery and Charging Status Icons": "Always show"</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/power-step4-final-en.webp" data-desc-position="bottom"><img alt="Final power policy settings" src="../../../assets/pico4/power-step4-final-en.webp" width="480"></a></p>
 </li>
 </ol>
 <div class="admonition warning">
-<p class="admonition-title">Sleep first, screen-off second; the order cannot be reversed</p>
-<p>Screen-off ("Turn Off Screen After") is bounded by system sleep ("System Goes to Sleep After"): while sleep is still at its default, screen-off's "Never" is clamped back to a finite value, so it looks set but is not in effect. Leave Settings and come back to confirm both read "Never".</p>
+<p class="admonition-title">Set sleep first, then screen-off</p>
+<p>While sleep is at its default, screen-off's "Never" does not take effect. Re-enter Settings to confirm both read "Never". Otherwise sleep suspends XR: the Backpack Kit interrupts the current recording, and the Developer Kit resets its world frame.</p>
 </div>
-<p>Otherwise, screen-off or sleep between episodes (also triggered by taking the headset off and setting it down) suspends or kills XTac UMI XR: on the Backpack Kit the recording in progress is interrupted, and on the Developer Kit a restart resets the world frame (see <a href="#pico-frame">Frame alignment</a>).</p>
 <h2 id="pico-app">Installing XTac UMI XR<a class="headerlink" href="#pico-app" title="锚点链接">¶</a></h2>
-<p>XTac UMI XR must be <strong>0.4.6 or later</strong>; the latest release is <strong>0.4.9</strong>. Obtain the latest APK from <a href="../reference/#support">technical support</a> and use the headset's file manager to install or upgrade it. Update the headset app separately; for the Backpack Kit, upgrade the backpack to Collector 0.5.4 first, then upgrade XTac UMI XR.</p>
-<p>From Collector 0.5.0 there are two headset video modes only: stereo at <strong>1280×960</strong> per eye and right eye only at <strong>1920×1440</strong>, both at 30fps. See <a href="../../backpack/monitor-record/#project-task">project settings</a>. These features need XTac UMI XR 0.4.6 or later.</p>
-<p>From Collector 0.5.4, XHE projects can have the headset encode its own video as H.264, recorded as received. This needs XTac UMI XR <strong>0.4.9</strong> or later. Collector 0.5.4 offers H.264 only, not H.265 from the headset. Older headset app versions still work, and the backpack keeps encoding the headset video.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum</td>
+<td><strong>0.4.6</strong></td>
+</tr>
+<tr>
+<td>Current</td>
+<td><strong>0.4.9</strong></td>
+</tr>
+<tr>
+<td>Headset-encoded H.264 (from Collector 0.5.4, XHE projects only)</td>
+<td><strong>0.4.9</strong> or later</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Get the APK from <a href="../reference/#support">technical support</a>. On the Backpack Kit, upgrade the backpack to Collector 0.5.4 first, then XR.</li>
+<li>Headset video (from Collector 0.5.0): stereo at <strong>1280×960</strong> per eye or right eye only at <strong>1920×1440</strong>, both at 30fps; see <a href="../../backpack/monitor-record/#project-task">project settings</a>.</li>
+<li>Headset encoding: the headset encodes H.264 itself and it is recorded as received; 0.5.4 does not offer H.265. Older XR versions still work, with the backpack encoding.</li>
+</ul>
 <p>To install or upgrade:</p>
 <ol>
 <li>
-<p>Connect the headset to the computer over USB and copy the APK from technical support into the headset's <code>Download/</code> directory. The screenshot shows an earlier APK filename as an example.</p>
+<p>Connect the headset to the computer over USB and copy the APK into the headset's <code>Download/</code> directory.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/install-step1-copy.webp" data-desc-position="bottom"><img alt="Copy the apk into the Pico's Download folder" src="../../../assets/pico4/install-step1-copy.webp" width="480"></a></p>
 </li>
 <li>
-<p>Put the headset on, open the file manager from the taskbar, go to "All Files" and open "Download".</p>
+<p>On the headset, open the file manager → "Download".</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/install-step2-filemanager-en.webp" data-desc-position="bottom"><img alt="File Manager → Download" src="../../../assets/pico4/install-step2-filemanager-en.webp" width="480"></a></p>
 </li>
 <li>
-<p>Tap the APK and tap "Install" in the installation prompt; XTac UMI XR then appears in the "Library".</p>
+<p>Tap the APK → "Install"; it then appears in the "Library".</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/install-step3-confirm-en.webp" data-desc-position="bottom"><img alt="Confirming the install" src="../../../assets/pico4/install-step3-confirm-en.webp" width="480"></a></p>
 </li>
 </ol>
-<p><strong>Headset app release history</strong></p>
+<p><strong>Release history</strong></p>
 <ul>
-<li><strong>0.4.9 (2026-12-10)</strong>. Works with Collector 0.5.4 so that XHE projects can have the headset encode its own video as H.264. When network bandwidth is short, pose data goes first and video gives way. The floor boundary confirmation no longer appears at startup (from the next boot after the first launch of 0.4.9). The display refresh rate is fixed at 90Hz; at very low battery the system keeps 72Hz.</li>
-<li><strong>0.4.6</strong>. Improved the stability of headset pose data streaming.</li>
-<li><strong>0.4.4 (2026-11-26)</strong>. Improved headset pose and IMU capture and time synchronization between trackers and the headset. This release reported IMU and pose data at approximately 60Hz.</li>
+<li><strong>0.4.9 (2026-12-10)</strong>: headset-encoded H.264; pose data takes priority when bandwidth is short; no floor boundary confirmation at startup; refresh rate fixed at 90Hz (72Hz at low battery).</li>
+<li><strong>0.4.6</strong>: more stable pose streaming.</li>
+<li><strong>0.4.4 (2026-11-26)</strong>: improved pose and IMU capture and tracker time sync; reporting rate about 60Hz.</li>
 </ul>
 <h2 id="pico-network">Network connection<a class="headerlink" href="#pico-network" title="锚点链接">¶</a></h2>
-<p>Tracking data goes to the XenseVR pose service on the collection unit. The Backpack Kit is <strong>wired only</strong>; the Developer Kit is wired by default. A direct Type-C connection gives the headset a dedicated link with stable latency.</p>
+<p>The Backpack Kit is wired only; the Developer Kit is wired by default, with wireless for debugging only.</p>
 <div class="admonition warning">
-<p class="admonition-title">On the Developer Kit, wireless is for quick debugging only, never for real collection</p>
-<p>Over Wi-Fi the headset competes for the channel with everything on site, so pose data arrives late: at best stutter and jitter, at worst dropped frames. None of it shows while recording and it is hard to tell from other causes afterwards, so the whole batch has to be recollected.</p>
+<p class="admonition-title">Do not use wireless for real collection</p>
+<p>Wi-Fi latency causes pose stutter, jitter and dropped frames that cannot be diagnosed afterwards.</p>
 </div>
-<p>On both editions, set up USB and networking on the headset first:</p>
+<p>Headset settings (same on both kits):</p>
 <ul>
-<li><strong>Network settings</strong>: set the headset as the Host device (Developer → "Business Settings" → "Basic Settings" → scroll to the bottom → "Network Settings").</li>
-<li><strong>Settings path</strong>: Settings → Developer → enable "USB Debug" → set "USB Connection" to "File Transfer".</li>
-<li><strong>Re-check after re-plugging</strong>: "USB Connection" reverts to its default whenever the cable is reconnected; if you cannot select it, reboot the Pico.</li>
+<li><strong>Network settings</strong>: Developer → "Business Settings" → "Basic Settings" → "Network Settings", set as the Host device.</li>
+<li><strong>USB connection</strong>: Developer → set "USB Connection" to "File Transfer". Reselect it after re-plugging the cable; if it cannot be selected, reboot the headset.</li>
 </ul>
 <div class="tc-pair">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/network-host.webp" data-desc-position="bottom"><img alt="Business Settings → Basic Settings → Network Settings: the headset set as the Host device" src="../../../assets/pico4/network-host.webp"></a></p>
@@ -2105,28 +2127,28 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
-<li>Run the headset cable (Pico → Pack, Type-C to Type-C) from the headset's side Type-C port to the backpack's <code>PICO</code> port; see <a href="../../backpack/unbox-connect/#order">Unboxing, cabling and power</a>. The connection is the same whether the backpack runs on the adapter or a power bank.</li>
-<li>Power on the backpack; the pose service built into XTac UMI Collector starts with it.</li>
-<li>Open XTac UMI XR; it connects to the backpack automatically (connection "XTac" by default, address fixed at <code>192.168.100.1</code>).</li>
+<li>Connect the headset's side Type-C port to the backpack's <code>PICO</code> port with the headset cable (Type-C to Type-C); see <a href="../../backpack/unbox-connect/#order">Unboxing, cabling and power</a>.</li>
+<li>Power on the backpack; the pose service starts with Collector.</li>
+<li>Open XTac UMI XR; it connects to the backpack automatically (connection "XTac", <code>192.168.100.1</code>).</li>
 </ol>
 </div>
 <div class="tabbed-block">
 <ol>
-<li>Before every session, start the service on the collection PC first with <code>runService.sh</code> (see <a href="../../pc/host-setup/#35">Start the XenseVR PC Service</a>); otherwise the app cannot connect.</li>
-<li>Connect the headset directly to the collection PC with a Type-C cable; the headset assigns the collection PC an IP.</li>
-<li>Open XTac UMI XR, choose "USB Network" as the connection and tap "Connect": the app connects to the collection PC (<code>192.168.58.1</code>) by itself and Status changes to "Connected" (see <a href="#pico-toolkit-ui">The app's screen</a>).</li>
+<li>Before every session, start <code>runService.sh</code> on the PC; see <a href="../../pc/host-setup/#35">Start the XenseVR PC Service</a>.</li>
+<li>Connect the headset directly to the collection PC with a Type-C cable.</li>
+<li>Open XTac UMI XR, choose "USB Network" → "Connect"; Status shows "Connected" (host <code>192.168.58.1</code>; see <a href="#pico-toolkit-ui">The app's screen</a>).</li>
 </ol>
-<p>Over Wi-Fi: put the headset and the collection PC on the same network, choose "WiFi Network", tap "PC IP", enter the collection PC's IP and save, then tap "Connect".</p>
+<p>Wireless debugging: put the headset and the PC on the same network, choose "WiFi Network", enter the PC's IP in "PC IP" and connect.</p>
 <div class="admonition warning">
-<p class="admonition-title">On the wired link, turn the collection PC's Wi-Fi off</p>
-<p>The wired shared network contends with other networks on the collection PC (Wi-Fi above all) for routing and interfaces, leaving the tracker unreachable or its pose unstable; keep only the headset's shared network.</p>
+<p class="admonition-title">Turn off the PC's Wi-Fi on the wired link</p>
+<p>The PC's Wi-Fi contends with the headset's shared network for routing, leaving the tracker unreachable or its pose unstable.</p>
 </div>
 </div>
 </div>
 </div>
 <h2 id="pico-tracker-bind">Binding the tracker to the headset<a class="headerlink" href="#pico-tracker-bind" title="锚点链接">¶</a></h2>
-<p>On first use, or after swapping a tracker, bind the PICO Motion Tracker to this headset first; otherwise the headset cannot track it and neither XTac UMI XR nor the collection unit will discover its SN.</p>
-<p>Before pairing, scan the QR code on the back of the tracker with your phone for its full SN, and mount it odd-left / even-right (see <a href="../gripper/#sn">Serial numbers and side identification</a>). The six digits in the red box are the number shown in the "My Motion Trackers" list after pairing (e.g. <code>Tracker 150311</code>).</p>
+<p>On first use or after swapping a tracker, bind the PICO Motion Tracker to the headset.</p>
+<p>Before pairing, scan the QR code on the back of the tracker for its full SN and mount it odd-left / even-right (see <a href="../gripper/#sn">Serial numbers and side identification</a>).</p>
 <table>
 <thead>
 <tr>
@@ -2143,58 +2165,55 @@
 </table>
 <ol>
 <li>
-<p>Open the "PICO Motion Tracker" app from the Library and tap the top-right icon on the main screen to enter pairing.</p>
+<p>Open the "PICO Motion Tracker" app and tap the top-right icon to enter pairing.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/tracker-pair-entry-en.webp" data-desc-position="bottom"><img alt="The top-right icon opens the pairing screen" src="../../../assets/pico4/tracker-pair-entry-en.webp" width="440"></a></p>
 </li>
 <li>
-<p>Hold the tracker's power button for about 6 seconds, until the indicator alternates blue and red (Bluetooth pairing mode).</p>
+<p>Hold the tracker's power button for about 6 seconds, until the indicator alternates blue and red.</p>
 </li>
-<li>Tap "Start Pairing". The headset beeps on success and the tracker appears in "My Motion Trackers" with its battery level and number (e.g. <code>Tracker 150399</code>), marked "Connected".</li>
+<li>Tap "Start Pairing". On success the tracker appears in "My Motion Trackers", marked "Connected".</li>
 <li>
-<p>Bind one per gripper; the top of the list should read "2 Motion Trackers paired".</p>
+<p>With both paired, the list reads "2 Motion Trackers paired".</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/tracker-bind-en.webp" data-desc-position="bottom"><img alt="PICO Motion Tracker app: 2 Motion Trackers paired" src="../../../assets/pico4/tracker-bind-en.webp" width="440"></a></p>
 </li>
 <li>
-<p><strong>Power-on is a short press; only pairing needs the hold</strong>: everyday power-on is a short press until the blue light comes on; that is not pairing mode and the app will not find it.</p>
+<p><strong>Short press to power on, hold to pair</strong>: after an everyday short press, the app cannot find the tracker.</p>
 </li>
-<li><strong>Re-binding</strong>: the binding is stored on the headset and survives power cycles and app restarts. After swapping trackers, moving to another headset, a factory reset or pairing the wrong one, unpair from the ⓘ on the right of the list entry, then bind the new one.</li>
+<li><strong>Re-binding</strong>: needed only after swapping a tracker or headset, a factory reset or a wrong pairing; unpair first from the ⓘ on the list entry.</li>
 </ol>
 <div class="admonition warning">
-<p class="admonition-title">In independent tracking mode the tracker must stay in the headset's view</p>
-<p>A tracker occluded for long by your body, the desk edge or the other hand loses tracking (pose jumps or a frozen pose).</p>
+<p class="admonition-title">Keep the trackers in the headset's view</p>
+<p>Long occlusion by your body, the desk edge or the other hand loses tracking; the pose jumps or freezes.</p>
 </div>
 <h3 id="pico-tracker-sn">Reading a tracker SN<a class="headerlink" href="#pico-tracker-sn" title="锚点链接">¶</a></h3>
-<ul>
-<li><strong>Purpose</strong>: it sets the side (the digit before the <code>G</code>, odd-left / even-right) and is how the collection unit identifies a tracker.</li>
-<li><strong>From the QR code</strong>: the full SN (shaped like <code>PC2310MLL3200496G</code>) comes from the QR code on the back of the tracker; the "PICO Motion Tracker" app only shows a short number (e.g. <code>Tracker 150399</code>), and the SN on XTac UMI XR's Network panel (e.g. <code>PA9410MGL…</code>) is the headset's own.</li>
-</ul>
+<p>The full SN (e.g. <code>PC2310MLL3200496G</code>) sets the side and identifies the tracker, and can only be read from the QR code on the back. The short number in the "PICO Motion Tracker" app (e.g. <code>Tracker 150399</code>) and the SN on the XR Network panel (the headset's own) are not it.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Backpack Kit</label><label for="__tabbed_2_2">Developer Kit</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>The SN comes only from the QR code; there is no command-line interface. Once connected, shake one gripper at a time in the pose view of the console's "Live monitor" page to confirm the sides are not swapped.</p>
+<p>Once connected, shake one gripper at a time on the console's "Live monitor" page to confirm the sides are not swapped.</p>
 </div>
 <div class="tabbed-block">
-<p>Read it with the PC Service's Python interface:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">xensevr_pc_service_sdk</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xrt</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">xrt</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">xrt</span><span class="o">.</span><span class="n">get_motion_tracker_serial_numbers</span><span class="p">())</span>   <span class="c1"># e.g. ['PC2310MLL3200496G', ...]</span>
 </span></code></pre></div>
 <ul>
-<li><strong>Prerequisites</strong>: tracker bound and on → XTac UMI XR <a href="#pico-toolkit-ui">"Connected"</a> → <a href="../../pc/host-setup/#35">PC Service</a> running on the collection PC; miss one and you get an empty list.</li>
-<li><strong>Pin the SN</strong>: <code>--robot.tracker_serial=&lt;SN&gt;</code> skips <a href="../../pc/host-setup/#33">auto-matching</a>; shake one gripper at a time to confirm which SN is which hand before writing it into your config.</li>
+<li>Requires the tracker on, XR showing <a href="#pico-toolkit-ui">"Connected"</a> and the <a href="../../pc/host-setup/#35">PC Service</a> running; otherwise the list is empty.</li>
+<li><code>--robot.tracker_serial=&lt;SN&gt;</code> pins the SN and skips <a href="../../pc/host-setup/#33">auto-matching</a>.</li>
 </ul>
 </div>
 </div>
 </div>
 <h2 id="pico-tracker">Tracking mode<a class="headerlink" href="#pico-tracker" title="锚点链接">¶</a></h2>
-<p>Once bound, open "PICO Motion Tracker" on the headset → Settings → "Tracking Mode", select "Object Tracking" and tap "Confirm"; the row should read "Object Tracking". The factory default "Full-Body Tracking" treats the trackers as body parts and fits them to a human body model; "Object Tracking" reports each tracker's own 6-DoF pose. The trackers are mounted on the grippers and the gripper pose is what is needed, so "Object Tracking" is required.</p>
+<p>On the headset, open "PICO Motion Tracker" → Settings → "Tracking Mode", select "Object Tracking" and confirm.</p>
+<p>The factory default "Full-Body Tracking" outputs a full-body pose; "Object Tracking" outputs each tracker's (that is, each gripper's) 6-DoF pose and is required by this system.</p>
 <div class="tc-pair">
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/tracker-mode1-setting-en.webp" data-desc-position="bottom"><img alt="Motion tracking settings: Tracking mode" src="../../../assets/pico4/tracker-mode1-setting-en.webp"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/tracker-mode2-pick-en.webp" data-desc-position="bottom"><img alt="Select Object Tracking and confirm" src="../../../assets/pico4/tracker-mode2-pick-en.webp"></a></p>
 </div>
 <h2 id="pico-toolkit-ui">The app's screen<a class="headerlink" href="#pico-toolkit-ui" title="锚点链接">¶</a></h2>
-<p>With the headset on, open XTac UMI XR from the Library to reach the "XENSE XR Console". Connecting only uses these items on the left:</p>
+<p>Open XTac UMI XR from the Library to reach the "XENSE XR Console"; the connection settings are on the left:</p>
 <table>
 <thead>
 <tr>
@@ -2205,7 +2224,7 @@
 <tbody>
 <tr>
 <td>Tracker Mode</td>
-<td>Should read "object tracking" (Pico's "Object Tracking" mode); if not, redo <a href="#pico-tracker">Tracking mode</a></td>
+<td>Should read "object tracking"; see <a href="#pico-tracker">Tracking mode</a></td>
 </tr>
 <tr>
 <td>Pico Hardware</td>
@@ -2213,65 +2232,61 @@
 </tr>
 <tr>
 <td>Status</td>
-<td>Until "Connected", the collection unit reads no pose</td>
+<td>The collection unit receives poses only once it reads "Connected"</td>
 </tr>
 <tr>
 <td>Connection</td>
-<td>"XTac": Backpack Kit (<code>192.168.100.1</code>, selected by default on first launch); "USB Network": Developer Kit wired (<code>192.168.58.1</code>); "WiFi Network": Developer Kit wireless. Cannot be changed while connected or connecting</td>
+<td>"XTac": Backpack Kit (<code>192.168.100.1</code>, default); "USB Network": Developer Kit wired (<code>192.168.58.1</code>); "WiFi Network": Developer Kit wireless. Cannot be changed while connected</td>
 </tr>
 <tr>
 <td>PC IP</td>
-<td>Under "XTac" it shows the backpack's address and cannot be edited; under "WiFi Network" tap it, enter the collection PC's IP and save; under "USB Network" nothing to enter</td>
+<td>Enter the PC's IP; "WiFi Network" only</td>
 </tr>
 <tr>
 <td>Connect / Disconnect</td>
-<td>Tap "Connect"; once connected the button turns into "Disconnect"</td>
+<td>Turns into "Disconnect" once connected</td>
 </tr>
 </tbody>
 </table>
-<p>From then on XR reconnects automatically with the last connection each time it opens; after you tap "Disconnect" it stops reconnecting until you tap "Connect" again.</p>
+<p>XR reconnects with the last connection at the next launch; after a manual disconnect, tap "Connect" again.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/pico4/xr-console-xtac-en.webp" data-desc-position="bottom"><img alt="XTac UMI XR console: XTac selected, Connected" src="../../../assets/pico4/xr-console-xtac-en.webp" width="560"></a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Backpack Kit</label><label for="__tabbed_3_2">Developer Kit</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ul>
-<li><strong>Panel icon</strong>: appears when tracker accuracy degrades or the link to the backpack drops.</li>
-<li><strong>Check the poses</strong>: the pose view on the console's "Live monitor" page should show the headset and both gripper poses.</li>
-<li><strong>Record button not ready</strong>: it states the reason; both can appear together:<ul>
-<li>"Pico not ready": headset disconnected or timed out, pose data or clock synchronization missing or timed out;</li>
+<li><strong>Check the poses</strong>: the console's "Live monitor" page should show the headset and both grippers.</li>
+<li><strong>Record button not ready</strong>:<ul>
+<li>"Pico not ready": headset not connected, or pose or clock-sync data missing or timed out;</li>
 <li>"Tracker not ready": tracker out of view or stationary for over 5 seconds.</li>
 </ul>
 </li>
-<li><strong>Disconnect while recording</strong>: the recording stops at once, see <a href="../../backpack/monitor-record/#pico-disconnect">Headset disconnects while recording</a>.</li>
+<li><strong>Disconnect while recording</strong>: recording stops at once; see <a href="../../backpack/monitor-record/#pico-disconnect">Headset disconnects while recording</a>.</li>
 </ul>
 </div>
 <div class="tabbed-block">
 <ul>
-<li><strong>Never connects</strong>: usually the <a href="#pico-network">network</a> is not up or the collection PC's Wi-Fi is still on.</li>
-<li><strong>Confirm the collection PC gets data</strong>: "Connected" on the headset does not mean the collection PC receives data; confirm a pose with an <code>sn</code> comes through via <code>ConsoleDemo</code> in <code>/opt/apps/roboticsservice/</code> or <code>python -m lerobot.robots.taccap_gripper.check_tracker</code>.</li>
+<li><strong>Cannot connect</strong>: check the <a href="#pico-network">network</a> cabling and turn off the PC's Wi-Fi.</li>
+<li><strong>Confirm the PC receives data</strong>: <code>ConsoleDemo</code> in <code>/opt/apps/roboticsservice/</code> or <code>python -m lerobot.robots.taccap_gripper.check_tracker</code> should read poses with an <code>sn</code>.</li>
 </ul>
 </div>
 </div>
 </div>
 <h2 id="pico-frame">Startup and frame alignment<a class="headerlink" href="#pico-frame" title="锚点链接">¶</a></h2>
-<p>Every pose is referenced to the world frame; the definition and diagram are in <a href="../coordinates/">Coordinate frames</a>. The two kits establish it at different times:</p>
+<p>Poses are referenced to the world frame; see <a href="../coordinates/">Coordinate frames</a>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Backpack Kit</label><label for="__tabbed_4_2">Developer Kit</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Each time you press start recording, the backpack has the headset reset the world frame from that frame's gravity direction; recording is refused if the reset fails. Every recording has its own world frame, so restarting XTac UMI XR during collection does not affect the data.</p>
+<p>Each time recording starts, the headset resets the world frame from gravity, so every recording is independent; if the reset fails, recording is refused. Restarting XR during collection does not affect the data.</p>
 <ul>
 <li><strong>Face straight ahead at the work area when you start recording</strong>: the headset's heading at that moment is the recording's forward direction.</li>
 <li>For the origin of exported data, see <a href="../coordinates/#episode-origin">Coordinate frames · Origin of exported data</a>.</li>
 </ul>
 </div>
 <div class="tabbed-block">
-<p>Face the robot's front when you launch XTac UMI XR, then <a href="#pico-toolkit-ui">connect in the app</a>. The world frame's origin and orientation freeze at launch.</p>
+<p>Face the robot's front, launch XTac UMI XR, then <a href="#pico-toolkit-ui">connect</a>. The world frame is fixed at launch.</p>
 <div class="admonition danger">
-<p class="admonition-title">Face the same direction as the robot at launch; do not restart XTac UMI XR between episodes</p>
-<ul>
-<li><strong>Same direction</strong>: this aligns world X with the robot's forward direction; only your heading matters, not where you stand.</li>
-<li><strong>Do not restart</strong>: a restart changes the origin and orientation, leaving poses inside one dataset in different frames, with nothing in the data to show it.</li>
-</ul>
+<p class="admonition-title">Face the robot's front at launch; do not restart XR within a dataset</p>
+<p>World X is set by your heading at launch. A restart changes the origin and orientation, leaving one dataset in inconsistent frames with nothing in the data to show it.</p>
 </div>
 </div>
 </div>
