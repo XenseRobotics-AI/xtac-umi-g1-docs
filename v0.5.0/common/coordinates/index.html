@@ -2064,7 +2064,7 @@
 <p>头显本体坐标系的三轴与世界系同一约定：X 前（前部相机安装面法线方向）、Y 左、Z 上，右手系。<!-- 待补：原点定义 --></p>
 <p>夹爪的局部坐标系、末端（EEF）定义、追踪器安装位置与从夹爪法兰接口，以 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> 为准（URDF / MJCF / USD 与坐标系说明），型号与要点见下方<a href="#gripper-model">夹爪模型</a>。PC 版落盘的 <code>tcp.*</code> 即该定义下的夹爪末端；需要自定义时见 <a href="../../pc/recording/#robotconfig">RobotConfig 配置项</a>。</p>
 <h2 id="gripper-model">夹爪模型<a class="headerlink" href="#gripper-model" title="锚点链接">¶</a></h2>
-<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.0</strong> 提供主夹爪（左 / 右）与从夹爪的 URDF、Xacro、MJCF、USD 模型。从夹爪有两款，链接与关节名相同：</p>
+<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.1</strong> 提供主夹爪（左 / 右）与从夹爪的 URDF、Xacro、MJCF、USD 模型。从夹爪有两款，链接与关节名相同：</p>
 <table>
 <thead>
 <tr>
@@ -2121,40 +2121,43 @@
 <p class="admonition-title">RS00 从夹爪与主夹爪不对齐</p>
 <p>在 <code>&lt;side&gt;_follower_link</code> 下（从夹爪减主夹爪），RS00 从夹爪的 EEF 偏 (−1.725, 0, +8.336) mm，腕部相机偏 (−1.80, 0, +8.35) mm。遥操作把主夹爪位姿重定向到 RS00 从夹爪时必须补偿这段偏差。EL05 从夹爪与主夹爪对齐，不需要补偿。</p>
 </div>
-<p><strong>腕部相机原点</strong>：v0.4.0 起所有型号统一为镜头光心，位于球罩窗口轴线上、窗口圈后方 22.7mm（镜头外表面后方 25.7mm）。</p>
+<p><strong>腕部相机坐标系</strong>：</p>
+<ul>
+<li><code>*_camera_link</code>：相机安装基准，位于球罩窗口轴线上、窗口圈后方 22.7mm。</li>
+<li><code>*_camera_optical_link</code>：镜窗外表面顶点，即相机的真实视点，沿光轴位于 <code>*_camera_link</code> 前方 25.7mm（窗口圈 22.7mm + 镜窗拱高 3.0mm）。相机外参和仿真相机都用这个坐标系；背包版 XHE 录制里的腕部相机外参与它一致。渲染器若在它前方另加视点偏移，设为 0。</li>
+</ul>
 <table>
 <thead>
 <tr>
 <th>型号</th>
 <th>父系</th>
-<th>v0.4.0 起（米）</th>
-<th>v0.4.0 之前（米）</th>
+<th><code>camera_link</code>（米）</th>
+<th><code>camera_optical_link</code>（米）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>RS00 从夹爪 <code>taccap_camera_link</code></td>
+<td>RS00 从夹爪</td>
 <td><code>taccap_base_link</code></td>
 <td><code>[-0.02465, 0, 0.06685]</code></td>
-<td>—（v0.4.0 新增）</td>
+<td><code>[-0.02465, 0, 0.09255]</code></td>
 </tr>
 <tr>
-<td>EL05 从夹爪 <code>taccap_camera_link</code></td>
+<td>EL05 从夹爪</td>
 <td><code>taccap_base_link</code></td>
 <td><code>[-0.02275, 0, 0.0585]</code></td>
-<td><code>[-0.02275, 0, 0.06125]</code></td>
+<td><code>[-0.02275, 0, 0.0842]</code></td>
 </tr>
 <tr>
-<td>主夹爪 <code>&lt;side&gt;_camera_link</code></td>
+<td>主夹爪</td>
 <td><code>&lt;side&gt;_base_link</code></td>
 <td><code>[-0.02285, 0, 0.047]</code></td>
-<td><code>[-0.02285, 0, 0.04975]</code></td>
+<td><code>[-0.02285, 0, 0.0727]</code></td>
 </tr>
 </tbody>
 </table>
-<p>EL05 从夹爪和主夹爪的相机原点都沿 −Z 移动了 2.75mm，光学系跟着移动，轴向不变。旧位置是相机电路板上的占位点。只有 URDF / MJCF / USD 里的坐标系移动了：背包版 XHE 录制里的腕部相机外参（<code>{left,right}_tcp</code> → <code>{left,right}_wrist_optical</code>）一直使用镜头光心这个点，已录数据不需要修正；在真实相机上标定的外参也不受影响。</p>
 <p><strong>安装</strong>。只用 Python 时不需要 ROS：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.1
 </span></code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">taccap_description</span><span class="w"> </span><span class="kn">import</span> <span class="n">master</span><span class="p">,</span> <span class="n">slave</span><span class="p">,</span> <span class="n">slave_rs00</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -2164,7 +2167,7 @@
 </span></code></pre></div>
 <p><code>slave_rs00</code> 还提供 <code>get_xacro_path()</code>、<code>get_mjcf_path(side=...)</code>、<code>get_usd_path(side=...)</code> 与 <code>get_config_path(side=...)</code>。</p>
 <p>ROS 2（Humble / Jazzy）：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/ws/src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.4.0<span class="w"> </span>https://github.com/XenseRobotics-AI/xtac-umi-description.git
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/ws/src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.4.1<span class="w"> </span>https://github.com/XenseRobotics-AI/xtac-umi-description.git
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>~/ws<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>-y
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>colcon<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ros2<span class="w"> </span>launch<span class="w"> </span>taccap_slave_rs00_description<span class="w"> </span>display.launch.py<span class="w"> </span>side:<span class="o">=</span>left<span class="w"> </span>with_mount:<span class="o">=</span><span class="nb">true</span>
