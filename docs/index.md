@@ -155,14 +155,14 @@ hide:
 
 <div class="tc-feature__text" markdown>
 
-用 XTac UMI G1 双夹爪采集的视触觉操作数据，以 LeRobotDataset v3 格式按 CC BY-SA 4.0 协议开放，可直接下载训练。
+用 XTac UMI G1 双夹爪采集的视触觉操作数据，以 LeRobotDataset v3 格式按 CC BY-SA 4.0 协议开放，下载需在数据集页提交访问申请。
 
 - **122 个任务**：覆盖办公、家庭、工作台三类场景
 - **17,690 条人类示范**：共 370 小时、约 4,000 万帧
 - **双手视触觉**：每帧四路触觉、两路腕部画面与夹爪位姿
 
 [Hugging Face](https://huggingface.co/TacVerse){ .md-button .md-button--primary }
-[ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Opendata){ .md-button }
+[ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse){ .md-button }
 
 </div>
 

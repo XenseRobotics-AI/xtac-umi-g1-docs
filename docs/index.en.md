@@ -156,14 +156,14 @@ Both editions use the same grippers and headset and produce the same data. The B
 
 <div class="tc-feature__text" markdown>
 
-Visuotactile manipulation data collected with XTac UMI G1 grippers, released as LeRobotDataset v3 under CC BY-SA 4.0 and ready to download and train on.
+Visuotactile manipulation data collected with XTac UMI G1 grippers, released as LeRobotDataset v3 under CC BY-SA 4.0; downloads require an access request on the dataset page.
 
 - **122 tasks** across office, home and workbench scenes
 - **17,690 demonstrations**: 370 hours, about 40 million frames
 - **Two-handed touch**: four tactile streams, two wrist views and gripper poses per frame
 
 [Hugging Face](https://huggingface.co/TacVerse){ .md-button .md-button--primary }
-[ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse-Opendata){ .md-button }
+[ModelScope](https://modelscope.cn/datasets/XenseRobotics/TacVerse){ .md-button }
 
 </div>
 
