@@ -63,7 +63,7 @@ The gripper's local frames, end-effector (EEF) definition, tracker mounting posi
 
 ## Gripper models {#gripper-model}
 
-[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.0** provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the follower gripper. There are two follower models, with the same link and joint names:
+[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.1** provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the follower gripper. There are two follower models, with the same link and joint names:
 
 | | RS00 follower (current) | EL05 follower (earlier, still supported for existing units) |
 |---|---|---|
@@ -83,20 +83,21 @@ The gripper's local frames, end-effector (EEF) definition, tracker mounting posi
 !!! warning "The RS00 follower is not aligned with the leader"
     In `<side>_follower_link` (follower minus leader), the RS00 follower's EEF is offset by (−1.725, 0, +8.336) mm and its wrist camera by (−1.80, 0, +8.35) mm. Teleoperation that retargets leader poses to an RS00 follower must compensate for these offsets. The EL05 follower is aligned with the leader and needs no compensation.
 
-**Wrist camera origin**: from v0.4.0, every model puts it at the lens optical centre, on the dome-window axis, 22.7mm behind the window ring (25.7mm behind the lens outer surface).
+**Wrist camera frames**:
 
-| Model | Parent | From v0.4.0 (m) | Before v0.4.0 (m) |
+- `*_camera_link`: the camera mount datum, on the dome-window axis 22.7mm behind the window ring.
+- `*_camera_optical_link`: the outer apex of the lens window, the camera's real viewpoint, 25.7mm ahead of `*_camera_link` along the optical axis (window ring 22.7mm + window dome 3.0mm). Use this frame for camera extrinsics and simulated cameras; the wrist-camera extrinsics in Backpack Kit XHE recordings match it. If a renderer adds its own viewpoint offset in front of it, set that offset to 0.
+
+| Model | Parent | `camera_link` (m) | `camera_optical_link` (m) |
 |---|---|---|---|
-| RS00 follower `taccap_camera_link` | `taccap_base_link` | `[-0.02465, 0, 0.06685]` | — (new in v0.4.0) |
-| EL05 follower `taccap_camera_link` | `taccap_base_link` | `[-0.02275, 0, 0.0585]` | `[-0.02275, 0, 0.06125]` |
-| Leader `<side>_camera_link` | `<side>_base_link` | `[-0.02285, 0, 0.047]` | `[-0.02285, 0, 0.04975]` |
-
-On the EL05 follower and the leader, the camera origin moves 2.75mm along −Z; the optical frames move with it and the axes are unchanged. The old point was a placeholder on the camera PCB. Only the frames in URDF / MJCF / USD moved: the wrist-camera extrinsics in Backpack Kit XHE recordings (`{left,right}_tcp` → `{left,right}_wrist_optical`) have always used the lens optical centre, so recorded data needs no correction, and extrinsics calibrated on the real camera are unaffected.
+| RS00 follower | `taccap_base_link` | `[-0.02465, 0, 0.06685]` | `[-0.02465, 0, 0.09255]` |
+| EL05 follower | `taccap_base_link` | `[-0.02275, 0, 0.0585]` | `[-0.02275, 0, 0.0842]` |
+| Leader | `<side>_base_link` | `[-0.02285, 0, 0.047]` | `[-0.02285, 0, 0.0727]` |
 
 **Installation**. Python only, no ROS needed:
 
 ```bash
-pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
+pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.1
 ```
 
 ```python
@@ -112,7 +113,7 @@ master.get_urdf_path(side="right")
 ROS 2 (Humble / Jazzy):
 
 ```bash
-cd ~/ws/src && git clone --branch v0.4.0 https://github.com/XenseRobotics-AI/xtac-umi-description.git
+cd ~/ws/src && git clone --branch v0.4.1 https://github.com/XenseRobotics-AI/xtac-umi-description.git
 cd ~/ws && rosdep install --from-paths src --ignore-src -y
 colcon build && source install/setup.bash
 ros2 launch taccap_slave_rs00_description display.launch.py side:=left with_mount:=true

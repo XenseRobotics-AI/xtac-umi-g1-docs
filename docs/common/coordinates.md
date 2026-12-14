@@ -63,7 +63,7 @@
 
 ## 夹爪模型 {#gripper-model}
 
-[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.0** 提供主夹爪（左 / 右）与从夹爪的 URDF、Xacro、MJCF、USD 模型。从夹爪有两款，链接与关节名相同：
+[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.1** 提供主夹爪（左 / 右）与从夹爪的 URDF、Xacro、MJCF、USD 模型。从夹爪有两款，链接与关节名相同：
 
 | | RS00 从夹爪（当前款） | EL05 从夹爪（早期款，现有设备继续支持） |
 |---|---|---|
@@ -83,20 +83,21 @@
 !!! warning "RS00 从夹爪与主夹爪不对齐"
     在 `<side>_follower_link` 下（从夹爪减主夹爪），RS00 从夹爪的 EEF 偏 (−1.725, 0, +8.336) mm，腕部相机偏 (−1.80, 0, +8.35) mm。遥操作把主夹爪位姿重定向到 RS00 从夹爪时必须补偿这段偏差。EL05 从夹爪与主夹爪对齐，不需要补偿。
 
-**腕部相机原点**：v0.4.0 起所有型号统一为镜头光心，位于球罩窗口轴线上、窗口圈后方 22.7mm（镜头外表面后方 25.7mm）。
+**腕部相机坐标系**：
 
-| 型号 | 父系 | v0.4.0 起（米） | v0.4.0 之前（米） |
+- `*_camera_link`：相机安装基准，位于球罩窗口轴线上、窗口圈后方 22.7mm。
+- `*_camera_optical_link`：镜窗外表面顶点，即相机的真实视点，沿光轴位于 `*_camera_link` 前方 25.7mm（窗口圈 22.7mm + 镜窗拱高 3.0mm）。相机外参和仿真相机都用这个坐标系；背包版 XHE 录制里的腕部相机外参与它一致。渲染器若在它前方另加视点偏移，设为 0。
+
+| 型号 | 父系 | `camera_link`（米） | `camera_optical_link`（米） |
 |---|---|---|---|
-| RS00 从夹爪 `taccap_camera_link` | `taccap_base_link` | `[-0.02465, 0, 0.06685]` | —（v0.4.0 新增） |
-| EL05 从夹爪 `taccap_camera_link` | `taccap_base_link` | `[-0.02275, 0, 0.0585]` | `[-0.02275, 0, 0.06125]` |
-| 主夹爪 `<side>_camera_link` | `<side>_base_link` | `[-0.02285, 0, 0.047]` | `[-0.02285, 0, 0.04975]` |
-
-EL05 从夹爪和主夹爪的相机原点都沿 −Z 移动了 2.75mm，光学系跟着移动，轴向不变。旧位置是相机电路板上的占位点。只有 URDF / MJCF / USD 里的坐标系移动了：背包版 XHE 录制里的腕部相机外参（`{left,right}_tcp` → `{left,right}_wrist_optical`）一直使用镜头光心这个点，已录数据不需要修正；在真实相机上标定的外参也不受影响。
+| RS00 从夹爪 | `taccap_base_link` | `[-0.02465, 0, 0.06685]` | `[-0.02465, 0, 0.09255]` |
+| EL05 从夹爪 | `taccap_base_link` | `[-0.02275, 0, 0.0585]` | `[-0.02275, 0, 0.0842]` |
+| 主夹爪 | `<side>_base_link` | `[-0.02285, 0, 0.047]` | `[-0.02285, 0, 0.0727]` |
 
 **安装**。只用 Python 时不需要 ROS：
 
 ```bash
-pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
+pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.1
 ```
 
 ```python
@@ -112,7 +113,7 @@ master.get_urdf_path(side="right")
 ROS 2（Humble / Jazzy）：
 
 ```bash
-cd ~/ws/src && git clone --branch v0.4.0 https://github.com/XenseRobotics-AI/xtac-umi-description.git
+cd ~/ws/src && git clone --branch v0.4.1 https://github.com/XenseRobotics-AI/xtac-umi-description.git
 cd ~/ws && rosdep install --from-paths src --ignore-src -y
 colcon build && source install/setup.bash
 ros2 launch taccap_slave_rs00_description display.launch.py side:=left with_mount:=true
