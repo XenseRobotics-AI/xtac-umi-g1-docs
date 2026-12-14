@@ -11,7 +11,7 @@ Matching: Collector 0.5.4, XR 0.4.9, SDK 0.5.2 (firmware 1.3.3), collection v0.1
 - The Backpack Kit records the gripper IMU at 200Hz (gripper firmware 1.3.3); XHE projects can record H.264 encoded by the headset (needs XTac UMI XR 0.4.9).
 - The FAQ's xhe undistortion script follows the XHE 0.3 storage layout and also reads 0.1 and 0.2 recordings.
 - Troubleshooting adds entries on unavailable WebGL, the COS factory SN and S3 bucket names.
-- Gripper models follow XTac-UMI-Description v0.4.0: RS00 follower (separate left and right models; its offset from the leader is compensated in teleoperation); wrist camera origin (lens optical centre) documented; see [Gripper models](coordinates.md#gripper-model).
+- Gripper models follow XTac-UMI-Description v0.4.1: RS00 follower (separate left and right models; its offset from the leader is compensated in teleoperation); wrist camera frames documented (mount datum and lens-window viewpoint); see [Gripper models](coordinates.md#gripper-model).
 - Backpack Kit gripper firmware baseline moves to 1.3.3; Developer Kit moves to SDK 0.5.2 / firmware 1.3.3, with submodule upgrade steps added.
 - Native tactile frame rate unified at 60Hz.
 - Recommended backpack access changed to hotspot first.

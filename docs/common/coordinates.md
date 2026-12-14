@@ -65,7 +65,7 @@
 
 ## 夹爪模型 {#gripper-model}
 
-[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.0** 提供主夹爪（左 / 右）与 RS00 从夹爪的 URDF、Xacro、MJCF、USD 模型。RS00 从夹爪：
+[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.1** 提供主夹爪（左 / 右）与 RS00 从夹爪的 URDF、Xacro、MJCF、USD 模型。RS00 从夹爪：
 
 - 指部电机为 RobStride RS00，持续堵转力矩 3.6N·m。
 - 左右分别建模，每个接口都要指定 `side`。
@@ -75,8 +75,8 @@
 其他要点：
 
 - 主夹爪的 `<side>_follower_link` 与从夹爪的 `taccap_base_link` 重合；带转接件的模型以 `taccap_mount_link` 为根。
-- **腕部相机原点**：所有型号均为镜头光心，位于球罩窗口轴线上、窗口圈后方 22.7mm。
-- 质量、末端（EEF）、铰链位置等参数见[坐标系、法兰与命名说明](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.0/docs/TACCAP_FLANGE_FRAMES-zh.md)。
+- **腕部相机**：`*_camera_link` 为相机安装基准，位于球罩窗口轴线上、窗口圈后方 22.7mm；`*_camera_optical_link` 为镜窗外表面顶点，即相机视点。相机外参和仿真相机使用 `*_camera_optical_link`，背包版 XHE 录制的腕部相机外参与它一致；渲染器若在其前方另加视点偏移，设为 0。
+- 质量、末端（EEF）、铰链位置等参数见[坐标系、法兰与命名说明](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.1/docs/TACCAP_FLANGE_FRAMES-zh.md)。
 
 !!! warning "RS00 从夹爪与主夹爪不对齐"
     遥操作把主夹爪位姿重定向到 RS00 从夹爪时，必须补偿两者末端与腕部相机的位置偏差，数值见上面的说明文档。
@@ -84,7 +84,7 @@
 **安装**。只用 Python 时不需要 ROS：
 
 ```bash
-pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.0
+pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.1
 ```
 
 ```python
@@ -99,7 +99,7 @@ master.get_urdf_path(side="right")
 ROS 2（Humble / Jazzy）：
 
 ```bash
-cd ~/ws/src && git clone --branch v0.4.0 https://github.com/XenseRobotics-AI/xtac-umi-description.git
+cd ~/ws/src && git clone --branch v0.4.1 https://github.com/XenseRobotics-AI/xtac-umi-description.git
 cd ~/ws && rosdep install --from-paths src --ignore-src -y
 colcon build && source install/setup.bash
 ros2 launch taccap_slave_rs00_description display.launch.py side:=left with_mount:=true
