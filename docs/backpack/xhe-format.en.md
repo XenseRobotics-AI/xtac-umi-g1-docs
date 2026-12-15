@@ -1,6 +1,6 @@
 # XHE data format {#xhe}
 
-XHE (Xense Human-Experience) is the default recording format from Collector 0.5.0: each recording is one `.xhe.mcap` file holding only the raw layer (raw device data, no alignment, nothing derived). This page defines the raw layer for XTac UMI G1 (the UMI grippers) per XHE spec 0.3, as written by Collector 0.5.4. For how it differs from V1 export formats, see [Projects, playback and export](projects-export.md).
+XHE (Xense Human-Experience) is the default recording format from Collector 0.5.0: each recording is one `.xhe.mcap` file holding only the raw layer (raw device data, no alignment, nothing derived). This page defines the raw layer for XTac UMI G1 (the UMI grippers) per XHE spec 0.3, as written by Collector 0.6.0-rc.1. For how it differs from V1 export formats, see [Projects, playback and export](projects-export.md).
 
 - **Getting the files**: download a ZIP or upload to a remote backend from [task export](projects-export.md#export).
 - **Scope**: TCP pose, gripper opening, 30Hz alignment and other derived values are not in the file; compute them as in [Common conversions](#derive).
@@ -10,14 +10,27 @@ XHE (Xense Human-Experience) is the default recording format from Collector 0.5.
 | Item | Convention |
 |---|---|
 | One file per episode | one recording (start to stop) is one MCAP; export and upload deliver the original file |
-| File name | `<episode ID>.g1.xhe.mcap` on the device; `<episode ID>.xhe.mcap` once uploaded to a remote backend |
+| File name | `<episode ID>.g1.xhe.mcap` on the device; `<episode ID>.xhe.mcap` once uploaded to a remote backend. For encrypted recordings see [below](#encrypted) |
 | Raw data only | recorded as the device reports it. The only transform is remapping the headset SDK axes to `world`; no TCP pose, no opening, no alignment |
 | Native rates | cameras 30fps, visuotactile 60fps, gripper encoder 100Hz, gripper IMU 200Hz (gripper firmware 1.3.3; two-way clock sync affects only clock alignment accuracy), poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; video channel metadata `time_mapping: native` |
 | Message encoding | protobuf throughout, one type per topic. [Foxglove standard types](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction) where available, `xhe.*` otherwise (see [Message definitions](#messages)); message definitions are stored in the MCAP schema records |
-| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. The collector encodes wrist and visuotactile streams to H.264 with keyframes 2 seconds apart (every 60 frames at 30fps, every 120 frames for 60fps visuotactile). Headset cameras may be encoded by the headset itself (Collector 0.5.4 offers H.264 only; written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec |
+| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. The collector encodes wrist and visuotactile streams to H.264 with keyframes 2 seconds apart (every 60 frames at 30fps, every 120 frames for 60fps visuotactile). Headset cameras may be encoded by the headset itself (H.264 or H.265, per the project's "Headset video codec"; written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec |
 | Compression | the file is not compressed |
 | Layer | every channel's metadata carries `layer`; all are `raw` in an XHE recording |
 | Missing values | fields the device did not report are left unset (proto3 `optional`; check presence when reading); a missing sample has no message. No 0, -1 or NaN placeholders |
+
+### Encrypted recordings {#encrypted}
+
+On devices with [recording encryption](system.md#encryption) on, the XHE file is encrypted in chunks (AES-256-GCM) before it is written to disk; no plaintext is kept on the device:
+
+| File | Content |
+|---|---|
+| `<episode ID>.xhe.encrypt.mcap` | Encrypted file; decrypts to the XHE file defined on this page |
+| `<episode ID>.manifest.json` | Device-signed manifest, used by the platform to verify origin and integrity |
+
+Both files must go to the platform together for decryption.
+
+<!-- TODO(0.6.0): 解密脚本（Python）与使用说明发布后补链接 -->
 
 <!-- TODO: the keyframe interval of headset-encoded streams is set by the headset's encoder and has not been measured; confirm it on a headset H.264/H.265 recording and add it to the "Video" row. -->
 
@@ -79,6 +92,17 @@ Velocities and accelerations are written as the headset SDK reports them: unrepo
 | `/velocity/{left,right}/tracker/sample_info`, `/acceleration/{left,right}/tracker/sample_info` | `xhe.SampleInfo` | Optional | Optional | Optional |
 | `/pose/head/sample_info` | `xhe.SampleInfo` | Optional | Required | Required |
 | `/velocity/head/sample_info`, `/acceleration/head/sample_info` | `xhe.SampleInfo` | Optional | Optional | Optional |
+
+**Headset microphone**
+
+| Topic | Message type | `umi` | `pico-stereo` | `pico-mono` | Rate | Description |
+|---|---|---|---|---|---|---|
+| `/audio/head` | `foxglove.CompressedAudio` | Optional | Optional | Optional | 1 per packet | headset microphone; Opus packets written as received (`format = opus`), not decoded; timestamp is the time of the packet's first sample |
+| `/audio/head/sample_info` | `xhe.SampleInfo` | Optional | Optional | Optional | same | headset clock time, first sample index, receive time and time source |
+
+- **When present**: written for XHE recordings when the headset app supports audio; absent with older headset apps or when audio start is refused (for example, no microphone permission), with the reason in `audio` of `xhe.capture`.
+- **Stream parameters**: in channel metadata: `sample_rate`, `channels`, `frame_samples`, `bitrate`, `input`; the current headset app uses 48kHz mono, 960 samples per packet (20ms), 32kbps.
+- **Timing**: the headset monotonic clock is mapped to the host time axis by the same two-way conversion as the headset cameras (`time_source = device_two_way`); when the mapping is unavailable, the receive time is used (`receive`).
 
 **Other optional topics**
 
@@ -276,6 +300,7 @@ UMI does not write the spec's other optional keys (`operator_id`, `scene_id`, `s
 | `settings` | no | JSON: the project capture settings the fingerprint is taken over, as applied |
 | `skipped_checks` | no | JSON list: record-start checks the operator skipped (`pico_tracking_state`, `pico_initial_pose`); an empty list means all checks ran |
 | `camera_controls` | no | JSON: every V4L2 control of the wrist cameras and visuotactile sensors, read back once the stream is running, keyed by video topic, `{api: "v4l2", controls: {<control name>: {value, unit?, label?, auto?, inactive?}}}`; they cannot change during recording, so this is episode-level. Headset cameras cannot be read back and have no entry |
+| `audio` | no | JSON keyed by `/audio/head`; the value holds `source` (`pico_microphone`), `packets`, `lost_packets`, `samples`, `end_received`, `complete`, the headset-reported `device_samples`, `device_sent_packets`, `device_dropped_packets`, `device_error`, and `start_error` if audio failed to start; `complete` true means everything was received with no lost packets |
 | `headset_mount`, `export_quality` | no | headset mounting, export quality |
 
 `xhe.devices`
@@ -332,14 +357,18 @@ Fields of each entry: `device_id` (required, serial number; channel metadata `de
 | Transforms | `T_parent_child` = the child frame's pose in the parent frame, p_parent = T · p_child; chained as `T_world_left_tcp = T_world_left_tracker · T_left_tracker_left_tcp` |
 | Device IDs | the host's burned-in product serial number (such as `TCGU01A44A0053B`); every other device by its own serial number |
 
-## Collector 0.5.4 versus spec 0.3 {#collector-054}
+## Collector 0.6.0-rc.1 versus spec 0.3 {#collector-060}
+
+<span id="collector-054"></span>
+
+- **Headset microphone written ahead of the spec**: `/audio/head` is written as `foxglove.CompressedAudio`, a type spec 0.3 does not yet include.
 
 - **No mapping record for a one-way gripper clock**: when a gripper falls back to the one-way mapping (firmware without two-way clock sync, or no exchange mode), `/time/mapping/mcu_<side>` is not written and its samples have `time_source` `device_one_way`; recordings on the two-way sync carry the record.
 - **Two gripper calibration keys missing**: `xhe.calibration.grippers` carries only `side`, `gripper_open_rad` and `source`; the spec's `gripper_closed_rad` and `calibrated_at` are not written.
 - **Three gripper IMU channel keys missing**: `accel_range`, `gyro_range` and `factory_calibration_applied` are not written. `rate_hz` is the requested rate (200 or 100); the data shows the actual rate.
 - **No per-frame exposure on the wrist fisheye** (device limit): unless the exposure is fixed and manual, `exposure_us` is not written and the camera's `unavailable` lists `exposure`; the exposure mode and value at record start are in `xhe.capture.camera_controls`.
 
-Optional in the spec and not written by 0.5.4: `/time/clock/<domain>` (use the companion topics' `receive_time` and `device_time` and `/time/mapping/<domain>` instead), `/imu/head` and `/imu/{left,right}/tracker` (marked not integrated in the spec), `/pose/head_<source>`, `/audio/head`, every stream's `…/image`, and the `xhe.episode` keys not listed under [Metadata records](#metadata).
+Optional in the spec and not written by 0.6.0-rc.1: `/time/clock/<domain>` (use the companion topics' `receive_time` and `device_time` and `/time/mapping/<domain>` instead), `/imu/head` and `/imu/{left,right}/tracker` (marked not integrated in the spec), `/pose/head_<source>`, every stream's `…/image`, and the `xhe.episode` keys not listed under [Metadata records](#metadata).
 
 !!! warning "Remove device details and handle faces before sharing"
     `xhe.devices` and the channel metadata carry device serial numbers, and the wrist and headset images are not face-masked. Remove or replace this information and process the images before sharing files with third parties or publishing them.

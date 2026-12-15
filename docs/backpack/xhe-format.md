@@ -1,6 +1,6 @@
 # XHE 数据格式 {#xhe}
 
-XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：每条录制一个 `.xhe.mcap` 文件，只含原始层（设备原始数据，不对齐、不推算）。本页定义 XTac UMI G1（UMI 夹爪）的原始层，依据 XHE 规格 0.3，对应 Collector 0.5.4。与 V1 项目导出格式的区别见[项目、回放与导出](projects-export.md)。
+XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：每条录制一个 `.xhe.mcap` 文件，只含原始层（设备原始数据，不对齐、不推算）。本页定义 XTac UMI G1（UMI 夹爪）的原始层，依据 XHE 规格 0.3，对应 Collector 0.6.0-rc.1。与 V1 项目导出格式的区别见[项目、回放与导出](projects-export.md)。
 
 - **获取**：在[任务导出](projects-export.md#export)中下载 ZIP 或上传到远端。
 - **范围**：TCP 位姿、开合度、30Hz 对齐等派生量不在文件中，按[常用换算](#derive)自行计算。
@@ -10,14 +10,27 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | 项目 | 约定 |
 |---|---|
 | 一集一个文件 | 一次录制（开始到停止）一个 MCAP，导出和上传交付的即是原件 |
-| 文件名 | 本机为 `<录制编号>.g1.xhe.mcap`；上传到远端为 `<录制编号>.xhe.mcap` |
+| 文件名 | 本机为 `<录制编号>.g1.xhe.mcap`；上传到远端为 `<录制编号>.xhe.mcap`。加密录制见[下文](#encrypted) |
 | 只记原始数据 | 按设备上报原样记录。唯一的变换是把头显 SDK 坐标轴换到 `world`；不计算 TCP 位姿和开合度，不做对齐 |
 | 原生频率 | 相机 30fps、视触觉 60fps、夹爪编码器 100Hz、夹爪 IMU 200Hz（夹爪固件 1.3.3；双向对时只影响时钟对齐精度）、位姿按头显上报频率；一个样本一条消息，不丢、不补、不重采样，视频通道元数据 `time_mapping: native` |
 | 消息编码 | 一律 protobuf，每个话题一种类型。优先用 [Foxglove 标准类型](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction)，其余用 `xhe.*`（见[消息定义](#messages)）；消息定义存于 MCAP schema 记录 |
-| 视频 | H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧为带参数集的关键帧（IDR），之后按固定帧数间隔，相邻关键帧不超过 2 秒。腕部与视触觉由采集端编码为 H.264，间隔 2 秒（30fps 相机每 60 帧，60fps 视触觉每 120 帧）。头显相机可由头显自行编码（Collector 0.5.4 只开放 H.264，码流原样写入），此时 `xhe.capture.streams` 中该路带 `encoded_by`，通道元数据 `codec` 为实际编码 |
+| 视频 | H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧为带参数集的关键帧（IDR），之后按固定帧数间隔，相邻关键帧不超过 2 秒。腕部与视触觉由采集端编码为 H.264，间隔 2 秒（30fps 相机每 60 帧，60fps 视触觉每 120 帧）。头显相机可由头显自行编码（H.264 或 H.265，按项目的「头显视频编码」，码流原样写入），此时 `xhe.capture.streams` 中该路带 `encoded_by`，通道元数据 `codec` 为实际编码 |
 | 压缩 | 文件整体不压缩 |
 | 层 | 每个通道的元数据都有 `layer`，XHE 录制中均为 `raw` |
 | 缺失值 | 设备未报的字段不设（proto3 `optional`，读取时查 presence）；整条样本缺失则无该消息。不用 0、-1、NaN 占位 |
+
+### 加密录制 {#encrypted}
+
+[启用录制加密](system.md#encryption)的设备上，XHE 文件在写盘前分块加密（AES-256-GCM），设备上不保留明文：
+
+| 文件 | 内容 |
+|---|---|
+| `<录制编号>.xhe.encrypt.mcap` | 密文，解密后即本页定义的 XHE 文件 |
+| `<录制编号>.manifest.json` | 设备签名的清单，用于平台验证来源和完整性 |
+
+两份文件须一起交给平台解密。
+
+<!-- TODO(0.6.0): 解密脚本（Python）与使用说明发布后补链接 -->
 
 <!-- TODO: 头显直出码流的关键帧间隔由头显的编码器决定，没有实测数据；拿到一集头显 H.264/H.265 录制后确认实际间隔，再补进“视频”一行。 -->
 
@@ -79,6 +92,17 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | `/velocity/{left,right}/tracker/sample_info`、`/acceleration/{left,right}/tracker/sample_info` | `xhe.SampleInfo` | 可选 | 可选 | 可选 |
 | `/pose/head/sample_info` | `xhe.SampleInfo` | 可选 | 必有 | 必有 |
 | `/velocity/head/sample_info`、`/acceleration/head/sample_info` | `xhe.SampleInfo` | 可选 | 可选 | 可选 |
+
+**头显麦克风**
+
+| 话题 | 消息类型 | `umi` | `pico-stereo` | `pico-mono` | 频率 | 说明 |
+|---|---|---|---|---|---|---|
+| `/audio/head` | `foxglove.CompressedAudio` | 可选 | 可选 | 可选 | 每包 1 条 | 头显麦克风，Opus 包原样写入（`format = opus`），不解码；时间戳为包内首个采样的时刻 |
+| `/audio/head/sample_info` | `xhe.SampleInfo` | 可选 | 可选 | 可选 | 同上 | 头显时钟时间、首个采样序号、接收时间与时间来源 |
+
+- **何时有**：XHE 录制且头显应用支持录音时写入；旧版头显应用或开录被拒（如无麦克风权限）时没有，原因记在 `xhe.capture` 的 `audio` 中。
+- **流参数**：在通道元数据中，`sample_rate`、`channels`、`frame_samples`、`bitrate`、`input`；当前头显应用为 48kHz 单声道、每包 960 个采样（20ms）、32kbps。
+- **时间**：头显单调时钟经与头显相机相同的双向换算到主机时间轴（`time_source = device_two_way`）；换算不可用时用接收时刻（`receive`）。
 
 **其他可选话题**
 
@@ -276,6 +300,7 @@ UMI 不写规格中的 `operator_id`、`scene_id`、`success`、`primary_hand`�
 | `settings` | 否 | JSON：`settings_fingerprint` 所据的项目采集设置，按实际生效的值写 |
 | `skipped_checks` | 否 | JSON 列表：操作员跳过的开录检查（`pico_tracking_state`、`pico_initial_pose`）；空列表表示全部已执行 |
 | `camera_controls` | 否 | JSON：腕部相机与视触觉开流后读回的全部 V4L2 控制项，键为视频话题，值为 `{api: "v4l2", controls: {<控制名>: {value, unit?, label?, auto?, inactive?}}}`；录制中不可改，因此为集级别记录。头显相机无法读回，无条目 |
+| `audio` | 否 | JSON：键为 `/audio/head`，值含 `source`（`pico_microphone`）、`packets`、`lost_packets`、`samples`、`end_received`、`complete`，以及头显上报的 `device_samples`、`device_sent_packets`、`device_dropped_packets`、`device_error` 和开录失败时的 `start_error`；`complete` 为 true 表示全部收到、无丢包 |
 | `headset_mount`、`export_quality` | 否 | 头显佩戴方式、导出质量 |
 
 `xhe.devices`
@@ -332,14 +357,18 @@ UMI 不写规格中的 `operator_id`、`scene_id`、`success`、`primary_hand`�
 | 变换 | `T_parent_child` = 子系在父系中的位姿，p_parent = T · p_child；链式 `T_world_left_tcp = T_world_left_tracker · T_left_tracker_left_tcp` |
 | 设备 ID | 主机为烧录的产品序列号（如 `TCGU01A44A0053B`）；其余设备为各自序列号 |
 
-## Collector 0.5.4 与规格 0.3 的差异 {#collector-054}
+## Collector 0.6.0-rc.1 与规格 0.3 的差异 {#collector-060}
+
+<span id="collector-054"></span>
+
+- **头显麦克风先于规格写入**：`/audio/head` 按 `foxglove.CompressedAudio` 写入，规格 0.3 尚未收录该类型。
 
 - **夹爪单向对时无换算记录**：夹爪退回单向换算（固件不支持双向对时或未进入交换模式）时不写 `/time/mapping/mcu_<side>`，样本 `time_source` 为 `device_one_way`；双向对时的录制有此记录。
 - **夹爪标定少两个键**：`xhe.calibration.grippers` 只写 `side`、`gripper_open_rad`、`source`，不写规格中的 `gripper_closed_rad`、`calibrated_at`。
 - **夹爪 IMU 通道元数据少三个键**：不写 `accel_range`、`gyro_range`、`factory_calibration_applied`。`rate_hz` 为请求的采样率（200 或 100），实际频率以数据为准。
 - **腕部鱼眼无逐帧曝光**（设备限制）：非固定手动曝光时不写 `exposure_us`，相机 `unavailable` 中列 `exposure`；开录时的曝光模式和值见 `xhe.capture.camera_controls`。
 
-规格中可选、0.5.4 不写的内容：`/time/clock/<domain>`（用伴随话题的 `receive_time`、`device_time` 与 `/time/mapping/<domain>` 代替）、`/imu/head` 与 `/imu/{left,right}/tracker`（规格中标为未接入）、`/pose/head_<source>`、`/audio/head`、每路的 `…/image`，以及 `xhe.episode` 中[元数据记录](#metadata)未列出的键。
+规格中可选、0.6.0-rc.1 不写的内容：`/time/clock/<domain>`（用伴随话题的 `receive_time`、`device_time` 与 `/time/mapping/<domain>` 代替）、`/imu/head` 与 `/imu/{left,right}/tracker`（规格中标为未接入）、`/pose/head_<source>`、每路的 `…/image`，以及 `xhe.episode` 中[元数据记录](#metadata)未列出的键。
 
 !!! warning "对外分享前去掉设备信息、处理人脸"
     `xhe.devices` 与通道元数据含设备序列号，腕部与头显画面未做人脸打码。提供给第三方或公开发布前，删除或替换这些信息并处理画面。

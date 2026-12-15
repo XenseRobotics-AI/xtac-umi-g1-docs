@@ -10,6 +10,8 @@ Open "System" from the console's top bar. On first deployment, complete gripper 
 | [Upload configurations](#upload) | Remote upload accounts | Before uploading data |
 | [Network / Setup](#wifi) | Hotspot switch, site Wi-Fi, wired IP | Changing venue, multi-user access |
 | [Camera parameter packages](#camera-profiles) | Import or restore camera parameters | Technical support provides a new pack |
+| [Recording encryption](#encryption) | View encryption status and key fingerprints | Checking whether the device encrypts |
+| [TF card](#tf-card) | Copy progress, safely eject | Backing up recordings to a TF card |
 | [System update](#update) | Upgrade | When a new version is available |
 
 **Interface language**{#language}: follows the browser, Chinese or English (other languages fall back to English); switch temporarily in the System page sidebar or the mobile settings; reloading restores it.
@@ -164,6 +166,55 @@ Camera parameter packages (`.xpack`) are built in at the factory; import one onl
 3. If the image looks wrong or you need factory settings: "Restore defaults".
 
 If an import fails, the device keeps its previous parameters.
+
+## Recording encryption {#encryption}
+
+On devices with a preinstalled platform public key, every XHE recording is encrypted as it is written to disk; there is no switch. Devices without the key record unencrypted, as before. Technical support installs the key before delivery.
+
+The "System → Recording encryption" page is read-only:
+
+| Status | Meaning |
+|---|---|
+| On | Every recording is stored encrypted and can only be decrypted on the platform |
+| Off | No platform public key installed; recordings are not encrypted |
+| Unavailable, recording is blocked | The public key is missing or corrupted, or the device key is unavailable; to avoid storing plaintext the device refuses to record. Contact technical support |
+
+The page also shows the platform key fingerprint, the device key fingerprint and the device public key. The platform uses the device public key to confirm that recordings come from this device; it can be shared and cannot decrypt anything.
+
+With encryption on:
+
+- Only XHE projects can record; V1 projects are refused.
+- Each recording is stored as the encrypted file `<episode ID>.xhe.encrypt.mcap` and the device-signed manifest `<episode ID>.manifest.json`; both must go to the platform together.
+- Encrypted recordings cannot be replayed or exported on the device; you can download or upload the encrypted files, or copy them to a TF card; see [Encrypted recordings](projects-export.md#encrypted).
+- System updates and Collector upgrades do not remove the public key.
+
+<!-- TODO(0.6.0): 解密脚本（Python）与使用说明随正式版对外提供，届时补链接 -->
+
+## TF card {#tf-card}
+
+For XHE projects with "Copy to TF card after recording" on, recordings are copied to the card in the rear-panel TF slot about 10 seconds after recording stops; the originals on the built-in M.2 drive are kept.
+
+!!! danger "Requires backpack system V1.3.1-rc.2"
+    This system is preinstalled only on new devices; existing devices (V1.2.3) do not support TF card copy yet. The V1.2.3 system repartitions and formats unrecognized cards as ext4, so **do not insert cards holding data into these devices**.
+
+- **Turning it on**: when creating an XHE project, tick "Copy to TF card after recording" under advanced options; for existing projects, turn it on in "Edit → Upload backend". Not available for V1 projects.
+- **Path**: `taccap/<project>/<task>/<original file name>` on the card.
+- **Verification**: after writing, the data is read back from the card and compared byte by byte; only a match counts as copied. Removing or ejecting the card midway leaves no incomplete file on it. Recordings not yet copied are never cleaned up from disk.
+- **Encrypted recordings**: the encrypted file and manifest are copied as stored, manifest first.
+- **Card format**: exFAT recommended, readable directly on Windows / macOS; FAT32 cannot hold files over 4GB, so longer recordings fail to copy; ext4 cannot be read on Windows / macOS. The device never formats cards.
+
+<!-- TODO(0.6.0): 补「系统 → TF 卡」与「系统 → 录制加密」页截图 -->
+
+The "System → TF card" page (under "Settings" in the mobile version) shows card status, capacity, copy progress and recent entries:
+
+| Status | Action |
+|---|---|
+| No TF card inserted | Mounted automatically once a card is inserted |
+| The TF card is not mounted. Tap Mount to start copying. | Tap "Mount" |
+| TF card ready / Copying to the TF card | Normal |
+| Safely ejected. You can remove the TF card now. | Remove the card |
+
+Before removing the card, tap "Safely eject" and wait for "Safely ejected". Ejecting during a copy stops the current recording's copy; it is copied again the next time a card is inserted. For card problems see [Troubleshooting](troubleshooting.md#tf-card).
 
 ## System update {#update}
 

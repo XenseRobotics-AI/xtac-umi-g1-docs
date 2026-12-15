@@ -18,7 +18,7 @@ Box contents are listed in [Product line and configuration comparison](../produc
 |---|---|---|---|
 | ① | `DC IN` | Rear panel | 12V power input: the supplied 12V 3A adapter or the power bank |
 | ② | Ethernet | Rear panel | Wired network, DHCP by default, static IP settable on the System page |
-| ③ | TF | Rear panel | TF card slot, not used day to day |
+| ③ | TF | Rear panel | TF card slot for backing up recordings to a TF card (requires system V1.3.1-rc.2); see [TF card](system.md#tf-card) |
 | ④ | `HDMI` | Rear panel | Video out, not used day to day |
 | ⑤ | Headphone | Rear panel | 3.5mm headphone jack |
 | ⑥ | `UMI-L` | Left side | Left leader gripper, Type-C locking cable, also powers the gripper |

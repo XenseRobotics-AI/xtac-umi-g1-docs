@@ -13,7 +13,7 @@ The hierarchy is **project → task → recording**. Each recording shows frames
 | Page header | New project, search by project / task name (case-insensitive), filter by status |
 | Project row | Capture configuration, New task, Edit (rename / upload backend / delete permanently) |
 | Task row | Set as target (new recordings go into this task), Export, Edit (edit task / delete task permanently) |
-| Recording | Playback, Delete |
+| Recording | Playback, Delete; encrypted recordings show "Download encrypted", "Download manifest" and "Upload encrypted"; see [Encrypted recordings](#encrypted) |
 
 The fields for new projects and tasks are in [Picking a project and task](monitor-record.md#project-task).
 
@@ -67,7 +67,8 @@ Click Export on a task row to open "Export task data":
 3. **Pick the destination**: "Download to device" or "Upload to remote".
 4. **Pick the format**: XHE projects use original XHE; for LeRobot or Training MCAP, select V1 when creating the project. MCAP file names follow the format.
 5. **Start**: click "Download …" or "Upload …". Progress runs precheck → transcode → build → pack / upload → done, and continues if you close the dialog.
-6. **Export notice**: episodes that started with a hand outside the [starting range](monitor-record.md#initial-pose) are listed under "N recordings start with a hand outside the configured range"; the export still completes.
+6. **Encrypted recordings**: not included in exports; the precheck reports how many were excluded; see [Encrypted recordings](#encrypted).
+7. **Export notice**: episodes that started with a hand outside the [starting range](monitor-record.md#initial-pose) are listed under "N recordings start with a hand outside the configured range"; the export still completes.
 
 ### Download to device {#download}
 
@@ -200,6 +201,23 @@ Original XHE files come from [task export](#export); see [XHE data format](xhe-f
 
 - Only recordings that are ready, or uploaded with the local source retained; download before [archiving](#archive).
 - The download is the original file on the device, with no transcoding, rectification or 30Hz resampling.
+
+## Encrypted recordings {#encrypted}
+
+On devices with [recording encryption](system.md#encryption) on, each recording is stored as the encrypted file `<episode ID>.xhe.encrypt.mcap` and the device-signed manifest `<episode ID>.manifest.json`. The device does not decrypt; files can only be taken off as stored:
+
+| Action | Notes |
+|---|---|
+| Download encrypted / Download manifest | Buttons on the recording row; a recording counts as downloaded only when both are downloaded |
+| Upload encrypted | Uploads the encrypted file and manifest as stored to the project's upload backend; STS is not supported |
+| Copy to TF card | Copied automatically when the project has "Copy to TF card after recording" on; see [TF card](system.md#tf-card) |
+
+- No playback, and no LeRobot or MCAP export; task exports include only unencrypted recordings.
+- Not uploaded automatically; upload or download them one by one on the Project page.
+- Hand the encrypted file and manifest to the platform together for decryption; without the manifest, a recording's origin cannot be confirmed.
+- Archiving and deleting remove the manifest together with the encrypted file.
+
+<!-- TODO(0.6.0): 解密脚本与使用说明发布后补链接 -->
 
 ## Archive {#archive}
 

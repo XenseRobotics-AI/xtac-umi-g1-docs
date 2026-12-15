@@ -4,15 +4,15 @@ Go by the versions read on the device: the collection unit and gripper firmware 
 
 ## Version baseline {#baseline}
 
-Baseline for XTac UMI Collector 0.5.4; check it after upgrading any component.
+Baseline for XTac UMI Collector 0.6.0-rc.1 (release candidate); check it after upgrading any component.
 
 | Component | Version and compatibility | Where to check or update |
 |---|---|---|
 | Tablet OS (REDMI Pad 2 SE) | 3.0.303 or later recommended | Tablet Settings → My device |
-| Backpack system firmware | RK3588 V1.2.3 | Factory-installed. See [System image](#system-image) |
-| XTac UMI Collector (collection unit) | 0.5.4 | Console System → [Device information](system.md#device-info). See [Importing an upgrade bundle](#bundle) |
+| Backpack system firmware | RK3588 V1.2.3; TF card copy requires **V1.3.1-rc.2** (preinstalled on new devices only) | Factory-installed. See [System image](#system-image) |
+| XTac UMI Collector (collection unit) | 0.6.0-rc.1 | Console System → [Device information](system.md#device-info). See [Importing an upgrade bundle](#bundle) |
 | Pico OS | **5.15.8** or later (required) | Headset Settings → General → About. See [Pico4 headset and tracker setup](../common/pico4.md#pico-system) |
-| XTac UMI XR (headset app) | **0.4.6** or later; **0.4.9** or later for H.264 directly from the headset in XHE projects | Headset app library. See [Installing or upgrading XTac UMI XR](../common/pico4.md#pico-app) |
+| XTac UMI XR (headset app) | **0.4.6** or later; **0.4.9** or later for H.264 directly from the headset in XHE projects; headset microphone audio and headset H.265 need the newer XR (to be released) | Headset app library. See [Installing or upgrading XTac UMI XR](../common/pico4.md#pico-app) |
 | Leader gripper firmware | **1.3.3** or later | Console System → [Device information](system.md#device-info). See [Gripper firmware](#gripper-firmware) |
 | Follower gripper firmware | **1.3.3** or later | See [Follower firmware](../follower/firmware.md#check-version) |
 
@@ -35,7 +35,7 @@ The three file types are not interchangeable:
 
 1. Stop recording, upload or export all recordings and verify the copies.
 2. Check gripper firmware against the [version baseline](#baseline); if below it, [upgrade it](#gripper-firmware) first.
-3. [Import the Collector 0.5.4 OTA bundle](#bundle). Managed mode needs a coordinated Core upgrade; confirm the version with technical support first. Downstream systems that call the device API should review the [API changes](#api-compatibility) first.
+3. [Import the Collector OTA bundle](#bundle). Managed mode needs a coordinated Core upgrade; confirm the version with technical support first. Downstream systems that call the device API should review the [API changes](#api-compatibility) first.
 
 The legacy `v2` format name from older clients maps to XHE.
 
@@ -62,7 +62,7 @@ If verification fails, the device rejects the bundle, shows the reason under "La
 
 ### Backpack system image {#system-image}
 
-The backpack system stays on **V1.2.3**; upgrade Collector with the [application OTA](#bundle), no image flash needed. The full-device image (`.img`, for the XENSE-3588Q) is obtained from and flashed with technical support.
+Existing devices stay on backpack system **V1.2.3**; upgrade Collector with the [application OTA](#bundle), no image flash needed. New devices ship with **V1.3.1-rc.2**, which supports [TF card copy](system.md#tf-card); existing devices cannot be upgraded to it yet. The full-device image (`.img`, for the XENSE-3588Q) is obtained from and flashed with technical support.
 
 - The console's "Upload firmware package" accepts only `.tar.zst`; **do not upload an `.img` there**.
 - Back up data off the device before flashing; image flashing keeps no data and has no automatic fallback.
@@ -86,6 +86,18 @@ With gripper firmware 1.3.3 the IMU runs at 200Hz; see [Technical specifications
 ## Version highlights {#history}
 
 Only recent versions are listed; earlier changes are shown on the device the first time you open the console after upgrading.
+
+### 0.6.0-rc.1 (2026-12-11, release candidate) {#v060-rc1}
+
+!!! warning "Check before upgrading"
+    - **Rollback not verified**: 0.6.0 adds fields to the device database; rolling back to 0.5.4 after upgrading is not guaranteed.
+    - **TF card**: TF card copy requires backpack system V1.3.1-rc.2, preinstalled on new devices only. The V1.2.3 system repartitions and formats unrecognized cards as ext4; do not insert cards holding data into these devices.
+
+1. **Recording encryption**: on devices with a preinstalled platform public key, every XHE recording is encrypted as it is written; encrypted files can only be downloaded, uploaded or copied on the device, not replayed or exported, and only XHE projects can be used. Devices without the key work as before. See [Recording encryption](system.md#encryption).
+2. **Headset microphone**: XHE recordings capture the headset microphone automatically (Opus, written as received to `/audio/head`); requires the newer XR (to be released). Older XR versions record no audio; everything else works as before. See [XHE data format](xhe-format.md#topics).
+3. **Headset H.265**: when creating an XHE project, choose H.264 or H.265 for "Headset video codec" under advanced options.
+4. **TF card copy**: XHE projects can turn on "Copy to TF card after recording"; copies are verified by reading back, and "Safely eject" is supported. See [TF card](system.md#tf-card).
+5. **Video color**: recorded and exported H.264 / H.265 now carry color description metadata, fixing color shifts in browsers, VLC and other players.
 
 ### 0.5.4 (2026-12-10) {#v054}
 

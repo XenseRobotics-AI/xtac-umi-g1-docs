@@ -75,7 +75,7 @@
     - **Foxglove / Rerun**：可直接用 calibration 通道显示去畸变画面。
 
 ??? question "如何用 OpenCV 矫正腕部鱼眼并裁边保存？"
-    按设备配方去畸变、裁边后保存，兼容 Collector 0.5.0–0.5.4 写的 `.xhe.mcap`（XHE 0.1–0.3）。
+    按设备配方去畸变、裁边后保存，兼容 Collector 0.5.0 起写的明文 `.xhe.mcap`（XHE 0.1–0.3）；加密录制须先解密。
 
     ```bash
     pip install numpy opencv-python-headless mcap

@@ -75,7 +75,7 @@ Each entry gives the answer and its source; where the [Backpack Kit](../backpack
     - **Foxglove / Rerun**: the calibration channel renders the undistorted view directly.
 
 ??? question "How do I rectify and crop the wrist fisheye with OpenCV?"
-    Undistorts, crops and saves with the device's recipe; works on `.xhe.mcap` files from Collector 0.5.0–0.5.4 (XHE 0.1–0.3).
+    Undistorts, crops and saves with the device's recipe; works on unencrypted `.xhe.mcap` files from Collector 0.5.0 onwards (XHE 0.1–0.3); encrypted recordings must be decrypted first.
 
     ```bash
     pip install numpy opencv-python-headless mcap

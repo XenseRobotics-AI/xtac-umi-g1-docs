@@ -2,6 +2,15 @@
 
 各文档版本的配套软件与主要改动。软件变更见[背包版版本](../backpack/versions.md#history)、[PC 版版本](../pc/versions.md#whats-new)与 [SDK 迁移](../sdk/index.md#migrate)。
 
+## v0.1.6（预览，对应 Collector 0.6.0-rc.1） {#v016}
+
+配套：Collector 0.6.0-rc.1（候选版）、XR 新版（待发布）、SDK 0.5.2（固件 1.3.3）、数采 v0.1.6。
+
+- 新增[录制加密](../backpack/system.md#encryption)与[加密录制](../backpack/projects-export.md#encrypted)的取出方式。
+- 新增 [TF 卡复制](../backpack/system.md#tf-card)（需背包系统 V1.3.1-rc.2）。
+- XHE 录制加入头显麦克风（`/audio/head`），头显直出支持 H.265；[XHE 数据格式](../backpack/xhe-format.md)同步。
+- 版本基线、项目设置、开录门槛与故障排查按 0.6.0-rc.1 更新。
+
 ## v0.1.5（2026-12-11） {#v015}
 
 配套：Collector 0.5.4、XR 0.4.9、SDK 0.5.2（固件 1.3.3）、数采 v0.1.6。

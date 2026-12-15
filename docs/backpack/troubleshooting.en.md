@@ -126,6 +126,16 @@ Find the cause and fix by symptom, using the voice announcement, the [gripper LE
     - **No gripper MCU online**: check the gripper cables, see [Power and connectors](#power).
     - **Other messages**: see the entries below.
 
+??? failure "Recording refused: “Recording encryption is unavailable, so recording is blocked”"
+    **Cause:** the device had a platform public key installed, but the key is missing, corrupted or replaced, or the device key is unavailable. To avoid storing plaintext, the device refuses to record.
+
+    **Fix:** check the status under System → [Recording encryption](system.md#encryption) and contact technical support to reinstall the key.
+
+??? failure "Recording refused: “Recording encryption is on: only projects that record in the XHE format can record”"
+    **Cause:** encrypted devices do not support V1 projects.
+
+    **Fix:** create an XHE project to record; see [Picking a project and task](monitor-record.md#project-task).
+
 ??? failure "Recording refused: “… gripper firmware version … is too old; this Collector version requires … or later”"
     **Cause:** gripper firmware below 1.3.3; see the [version baseline](versions.md#baseline).
 
@@ -226,6 +236,11 @@ Find the cause and fix by symptom, using the voice announcement, the [gripper LE
 
 ## Replay, export and data {#export}
 
+??? failure "Message: “Encrypted: no on-device playback”, or export says encrypted recordings are not included"
+    **Cause:** the device has [recording encryption](system.md#encryption) on and cannot decrypt on the device.
+
+    **Fix:** download or upload the encrypted file and manifest from the Project page and hand them to the platform for decryption; see [Encrypted recordings](projects-export.md#encrypted).
+
 ??? failure "Playback refused because live preview or an export is using the device"
     **Cause:** playback, live preview and export share the hardware codec and exclude each other.
 
@@ -275,6 +290,34 @@ Find the cause and fix by symptom, using the voice announcement, the [gripper LE
     **Cause:** export rules changed (pose origin and left-hand TCP convention from 0.4.6, time alignment from 0.4.7), so old exports are marked stale.
 
     **Fix:** re-export recordings whose raw files remain. Do not mix old and new exports in one dataset; tell them apart by `tcp_frame_convention` in `meta/info.json`, see [Export formats](projects-export.md#lerobot).
+
+## TF card {#tf-card}
+
+??? failure "Message: “The TF card's file system is not recognized or not supported”"
+    **Cause:** the card is unformatted or uses an unsupported file system. The device never formats cards.
+
+    **Fix:** format it as exFAT on a computer and insert it again.
+
+??? failure "Message: “The TF card is read-only” or “The TF card is mounted but cannot be written to”"
+    **Cause:** the card's write-protect switch is on, or the card is damaged.
+
+    **Fix:** turn off the write-protect switch and reinsert the card; if that does not help, replace the card.
+
+??? failure "Copy failed: “the recording is larger than 4 GB, which a FAT32 card cannot hold”"
+    **Cause:** FAT32 cannot hold files over 4GB.
+
+    **Fix:** format the card as exFAT. Recordings not yet copied stay on the device and are copied again automatically once the card is back.
+
+??? failure "Copy failed: “the data read back did not match”"
+    **Cause:** the card may be damaged. No file for this recording is left on the card.
+
+    **Fix:** replace the card. The device retries automatically later.
+
+??? failure "Message: “Could not eject the TF card. Do not remove it yet.” or “The TF card is in use”"
+    **Fix:** tap "Safely eject" again later and remove the card after "Safely ejected" appears.
+
+??? failure "Message: “The TF card mount helper is unavailable”"
+    **Fix:** restart the backpack. If it still appears, contact technical support.
 
 ## Upgrades {#update}
 

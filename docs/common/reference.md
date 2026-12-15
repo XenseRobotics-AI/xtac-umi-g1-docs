@@ -8,7 +8,7 @@ PC 版 `RobotConfig` 见 [RobotConfig 配置项](../pc/recording.md#robotconfig)
 |---|---|
 | **XTac UMI G1** | 穿戴式 UMI 数采夹爪，两种形态共用；见[认识 XTac UMI G1](../product/g1.md) |
 | **数采背包** | 背包版的采集单元：RK3588 计算节点，运行 XTac UMI Collector；见[认识数采背包](../backpack/index.md) |
-| **XTac UMI Collector** | 数采背包上的采集软件；当前发布版 0.5.4 |
+| **XTac UMI Collector** | 数采背包上的采集软件；当前发布版 0.5.4，本文档对应候选版 0.6.0-rc.1 |
 | **控制台** | Collector 的浏览器界面，连上背包后在平板、手机或电脑上打开 |
 | **项目 / 任务 / episode** | 背包版数据层级：项目下建任务（带语言指令），一次开录到停录为一条 episode |
 | **MCAP** | 按 topic 存时序数据的文件格式：XHE 项目原始录制 `.xhe.mcap`，V1 项目导出 `.train.mcap` |
@@ -66,6 +66,7 @@ PC 版 `RobotConfig` 见 [RobotConfig 配置项](../pc/recording.md#robotconfig)
 
 | 文档版本 | xense-taccap-lerobot（PC 版数采） | XTac UMI XR（头显应用） | XTac UMI Collector（背包版采集单元） | TacCap-Gripper SDK（夹爪 SDK） |
 |---|---|---|---|---|
+| v0.1.6 | v0.1.6 | 新版（待发布） | 0.6.0 | 0.5.2 |
 | v0.1.5 | v0.1.6 | 0.4.9 | 0.5.4 | 0.5.2 |
 | v0.1.4 | v0.1.6 | 0.4.6 | 0.5.0 | 0.5.1 |
 | v0.1.3 | v0.1.6 | 0.3.9 | 0.4.7 | 0.4.6 |

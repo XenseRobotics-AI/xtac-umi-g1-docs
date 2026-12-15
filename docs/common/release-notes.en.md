@@ -2,6 +2,15 @@
 
 Matching software and main changes for each documentation version. Software changes are in [Backpack Kit versions](../backpack/versions.md#history), [Developer Kit versions](../pc/versions.md#whats-new) and [SDK migration](../sdk/index.md#migrate).
 
+## v0.1.6 (preview, for Collector 0.6.0-rc.1) {#v016}
+
+Matching: Collector 0.6.0-rc.1 (release candidate), newer XR (to be released), SDK 0.5.2 (firmware 1.3.3), collection v0.1.6.
+
+- Added [recording encryption](../backpack/system.md#encryption) and how to retrieve [encrypted recordings](../backpack/projects-export.md#encrypted).
+- Added [TF card copy](../backpack/system.md#tf-card) (requires backpack system V1.3.1-rc.2).
+- XHE recordings add the headset microphone (`/audio/head`), and headset-encoded video supports H.265; [XHE data format](../backpack/xhe-format.md) updated accordingly.
+- Version baseline, project settings, recording checks and troubleshooting updated for 0.6.0-rc.1.
+
 ## v0.1.5 (2026-12-11) {#v015}
 
 Matching: Collector 0.5.4, XR 0.4.9, SDK 0.5.2 (firmware 1.3.3), collection v0.1.6.

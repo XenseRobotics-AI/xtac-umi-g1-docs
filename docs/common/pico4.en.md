@@ -44,10 +44,12 @@ The tracker on top of the gripper provides the 6-DoF pose; XTac UMI XR on the he
 | Minimum | **0.4.6** |
 | Current | **0.4.9** |
 | Headset-encoded H.264 (from Collector 0.5.4, XHE projects only) | **0.4.9** or later |
+| Headset microphone audio, headset-encoded H.265 (from Collector 0.6.0, XHE projects only) | Newer version (to be released) |
 
-- Get the APK from [technical support](reference.md#support). On the Backpack Kit, upgrade the backpack to Collector 0.5.4 first, then XR.
+- Get the APK from [technical support](reference.md#support). On the Backpack Kit, upgrade the backpack first, then XR.
 - Headset video (from Collector 0.5.0): stereo at **1280×960** per eye or right eye only at **1920×1440**, both at 30fps; see [project settings](../backpack/monitor-record.md#project-task).
-- Headset encoding: the headset encodes H.264 itself and it is recorded as received; 0.5.4 does not offer H.265. Older XR versions still work, with the backpack encoding.
+- Headset encoding: the headset encodes the video itself and it is recorded as received; the codec follows the project's "Headset video codec" (H.264 / H.265), and the backpack encodes when the headset does not support the selected codec.
+- Headset microphone: XHE recordings capture audio automatically; XR must be allowed to use the microphone. Older XR versions record no audio; everything else works as before.
 
 To install or upgrade:
 

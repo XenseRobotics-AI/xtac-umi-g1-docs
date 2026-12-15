@@ -71,7 +71,7 @@ The Backpack Kit's collection unit; see [The XTac UMI Backpack](../backpack/inde
 | Parameter | Specification |
 |---|---|
 | Processor | RK3588 |
-| Storage | eMMC system disk + 1TB NVMe data disk (recordings and exports) |
+| Storage | eMMC system disk + 1TB NVMe data disk (recordings and exports); the TF card slot can back up recordings automatically (requires system V1.3.1-rc.2); see [TF card](../backpack/system.md#tf-card) |
 | Disk-full rule | New recordings are blocked at 70% data-disk usage |
 | Exported data size | LeRobot dataset about 0.5GB per hour |
 | Power | 12V 3A power adapter, or a 20000mAh power bank through a 12V PD power cable |

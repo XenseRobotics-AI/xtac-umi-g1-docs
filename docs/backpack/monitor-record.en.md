@@ -32,7 +32,9 @@ Recordings are organized as "project → task". Pick them in the drop-downs at t
 
 A project's **capture config is frozen at creation**; for different settings, create a new project. The System page shows it [read-only](system.md#capture-mode). Project names, and task names within a project, must be unique.
 
-- **Recording format**: Default XHE, writing video to `.xhe.mcap` and exporting only the original MCAP; choose V1 for LeRobot or Training MCAP. With a [compatible newer headset app](../common/pico4.md#pico-app), the headset encodes its own H.264. Streaming encoding applies only to V1 and is off by default.
+- **Recording format**: Default XHE, writing video to `.xhe.mcap` and exporting only the original MCAP; choose V1 for LeRobot or Training MCAP. Streaming encoding applies only to V1 and is off by default. Devices with [recording encryption](system.md#encryption) on can only use XHE.
+- **Headset video codec** (XHE, advanced option): H.264 or H.265, encoded by the headset and stored as is; H.265 gives better quality at the same size. If the headset does not support the selected codec, the backpack encodes instead; see [Headset app](../common/pico4.md#pico-app).
+- **Headset microphone**: XHE recordings capture the headset microphone automatically, with no setting; requires the [newer headset app](../common/pico4.md#pico-app). V1 does not record audio.
 - **Capture mode**: Dual gripper, Dual gripper + stereo headset, or Dual gripper + headset right eye; default dual grippers with stereo headset fisheye.
 - **PICO resolution**: set by capture mode, 1280×960 per eye for stereo, 1920×1440 for right eye only, both at 30fps.
 - **PICO image source**: fisheye or undistorted images.
@@ -41,6 +43,7 @@ A project's **capture config is frozen at creation**; for different settings, cr
 - **Tactile rectified image export orientation**: 700 × 400 by default, or 400 × 700.
 - **Wrist images**: 640×480 or 1920×1080; 1080p needs matching fisheye calibration. V1 can [rectify distortion](system.md#undistort) on export.
 - **Upload backend**: bind one from [System → Upload configurations](system.md#upload), or pick at upload time.
+- **Copy to TF card after recording** (XHE, advanced option; for existing projects turn it on in "Edit → Upload backend"): after recording stops, the recording is copied to the TF card and verified; see [TF card](system.md#tf-card).
 
 ![Creating a project](../assets/backpack/new-project-en.webp){ width="360" }
 
@@ -82,6 +85,8 @@ Checked in order at record start; the first failure refuses recording, with an "
 8. The headset resets its world frame; otherwise "Failed to reset Pico coordinates before recording".
 9. Trackers not swapped.
 10. Hands in the starting range (headset modes), see below.
+
+Devices with [recording encryption](system.md#encryption) on also require encryption to be available and the project to be XHE; otherwise you see "Recording encryption is unavailable, so recording is blocked" or "Recording encryption is on: only projects that record in the XHE format can record".
 
 When the target is met: "Task '…' has reached its cumulative collection target (N/M); recording refused. To keep collecting, raise the task's target count or delete recordings that should not count towards the target."
 
