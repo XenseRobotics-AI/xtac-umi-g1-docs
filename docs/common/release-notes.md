@@ -10,6 +10,7 @@
 - 新增 [TF 卡复制](../backpack/system.md#tf-card)（需背包系统 V1.3.1-rc.2）。
 - XHE 录制加入头显麦克风（`/audio/head`），头显直出支持 H.265；[XHE 数据格式](../backpack/xhe-format.md)同步。
 - 版本基线、项目设置、开录门槛与故障排查按 0.6.0-rc.1 更新。
+- 夹爪模型对齐 XTac-UMI-Description v0.4.2：主夹爪与 RS00 从夹爪新增 IMU 参考坐标系（`<side>_imu_link` / `taccap_imu_link`）；见[夹爪模型](coordinates.md#gripper-model)。
 
 ## v0.1.5（2026-12-11） {#v015}
 

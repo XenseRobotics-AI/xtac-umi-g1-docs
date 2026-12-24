@@ -10,6 +10,7 @@ Matching: Collector 0.6.0-rc.1 (release candidate), newer XR (to be released), S
 - Added [TF card copy](../backpack/system.md#tf-card) (requires backpack system V1.3.1-rc.2).
 - XHE recordings add the headset microphone (`/audio/head`), and headset-encoded video supports H.265; [XHE data format](../backpack/xhe-format.md) updated accordingly.
 - Version baseline, project settings, recording checks and troubleshooting updated for 0.6.0-rc.1.
+- Gripper models follow XTac-UMI-Description v0.4.2: IMU reference frames added to the leader and RS00 follower grippers (`<side>_imu_link` / `taccap_imu_link`); see [Gripper models](coordinates.md#gripper-model).
 
 ## v0.1.5 (2026-12-11) {#v015}
 
