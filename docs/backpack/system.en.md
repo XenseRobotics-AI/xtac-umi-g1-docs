@@ -10,6 +10,7 @@ Open "System" from the console's top bar. On first deployment, complete gripper 
 | [Upload configurations](#upload) | Remote upload accounts | Before uploading data |
 | [Network / Setup](#wifi) | Hotspot switch, site Wi-Fi, wired IP | Changing venue, multi-user access |
 | [Camera parameter packages](#camera-profiles) | Import or restore camera parameters | Technical support provides a new pack |
+| [Config code](#config-code) | Generate or paste a config code to set up projects, tasks and upload configurations | Uniform setup across devices |
 | [Recording encryption](#encryption) | View encryption status and key fingerprints | Checking whether the device encrypts |
 | [TF card](#tf-card) | Copy progress, safely eject | Backing up recordings to a TF card |
 | [System update](#update) | Upgrade | When a new version is available |
@@ -25,7 +26,7 @@ Open "System" from the console's top bar. On first deployment, complete gripper 
 
 Read-only: Collector version and device SN, headset status and serial number, each gripper's SN and firmware version, and the camera list (offline ones marked "(Offline)"). When reporting a fault, note the device SN and headset serial number, not the IP.
 
-**Export diagnostics**: click "Export diagnostics" to download an encrypted ZIP (application logs, dmesg, logs from the two previous boots, version information) and send it to technical support unchanged. Other information to include is in [Support and feedback](../common/reference.md#support).
+**Export diagnostics**: click "Export diagnostics" to download an encrypted ZIP (application logs, dmesg, logs from the two previous boots, the network service log of this boot and version information; `network.txt` lists addresses, routes, DNS and Wi-Fi signal) and send it to technical support unchanged. Other information to include is in [Support and feedback](../common/reference.md#support).
 
 **Clean up leftover data**: click "Scan data" to list leftover files and empty folders, tick items and click "Delete selected". Deletion cannot be undone; cleanup is refused while recording or processing data; if told the list has expired, scan again.
 
@@ -61,7 +62,7 @@ Read-only; chosen when you [create the project](monitor-record.md#project-task) 
 | Dual gripper + stereo headset | 2 grippers | PICO stereo pair | 8 |
 | Dual gripper + headset right eye | 2 grippers | PICO right eye | 7 |
 
-For the other items, see [Picking a project and task](monitor-record.md#project-task). Selecting a project syncs its settings to the headset automatically; this requires a newer [headset app](../common/pico4.md#pico-app).
+For the other items, see [Picking a project and task](monitor-record.md#project-task). Selecting a project syncs its settings to the headset automatically; this requires the native 5.1 [headset app](../common/pico4.md#pico-app).
 
 ### Wrist fisheye rectification {#undistort}
 
@@ -155,6 +156,10 @@ Defaults to DHCP. Change it only for a direct cable to a computer or when IT req
 !!! warning "Changing the wired IP can drop the current page"
     If connected over wired, reopen the console at the new address. If it goes wrong, get in via the hotspot and switch back to "Automatic (DHCP)".
 
+### Wired preferred {#wired-first}
+
+When Ethernet and Wi-Fi are both connected, internet traffic (uploads, DNS, time sync) goes over Ethernet; LAN access from the tablet still prefers Wi-Fi. Unplugging the cable switches back to Wi-Fi automatically. When a cable is plugged in but internet traffic is not going over it, the "Auto-upload when wired" card says so; check that the wired network reaches the internet.
+
 ## Camera parameter packages {#camera-profiles}
 
 ![Camera parameter packages page](../assets/backpack/camera-profiles-en.webp)
@@ -184,11 +189,21 @@ The page also shows the platform key fingerprint, the device key fingerprint and
 With encryption on:
 
 - Only XHE projects can record; V1 projects are refused.
-- Each recording is stored as the encrypted file `<episode ID>.xhe.encrypt.mcap` and the device-signed manifest `<episode ID>.manifest.json`; both must go to the platform together.
-- Encrypted recordings cannot be replayed or exported on the device; you can download or upload the encrypted files, or copy them to a TF card; see [Encrypted recordings](projects-export.md#encrypted).
+- Each recording is stored as the encrypted file `<episode ID>.g1.xhe.mcap.encrypt` and the device-signed manifest `<episode ID>.manifest.json`; both must go to the platform together. Removing `.encrypt` gives the decrypted file name. Older recordings named `<episode ID>.xhe.encrypt.mcap` still download and upload as they are, without renaming.
+- When a project is created, the device fixes it as encrypted or plain according to the current encryption state; the History page marks encrypted projects and tasks with a lock. Existing projects are not migrated; on an encrypted device, create a new project for encrypted recordings.
+- Encrypted recordings cannot be replayed or exported on the device; you can download the encrypted files (per episode, or several at once as a ZIP from task export), upload them (manually, or automatically when wired auto-upload is on), or copy them to a TF card; see [Encrypted recordings](projects-export.md#encrypted).
 - System updates and Collector upgrades do not remove the public key.
+- Decrypt with the offline decryptor, see [Decrypting encrypted recordings](projects-export.md#decrypt).
 
-<!-- TODO(0.6.0): 解密脚本（Python）与使用说明随正式版对外提供，届时补链接 -->
+## Config code {#config-code}
+
+On "System → Config code", generate one code from the projects, tasks and upload configurations set up on one device; paste it on another device to set them up. Useful for keeping several backpacks identically configured.
+
+- **Generate**: tick the projects to export (with their tasks and the upload configurations they use) and device settings (auto upload, recording quality check, voice prompts), click "Generate" and copy the text starting with `XTAC1.`. Send it only to people who need it.
+- **Apply**: paste the code on the target device, click "Check" to see whether each item will be "new", "modified", "unchanged" or "conflict"; when there are no conflicts, click "Apply".
+- **Conflicts**: the same name with different capture settings or upload destination blocks the whole code and nothing on the device changes. Matching is by name; codes only create and modify, never delete.
+- **Not included**: device bindings, calibration, serial numbers, the recording encryption key and Wi-Fi settings.
+- The code contains upload credentials, encoded but not encrypted: anyone who has it can use those credentials. Do not post it in group chats.
 
 ## TF card {#tf-card}
 

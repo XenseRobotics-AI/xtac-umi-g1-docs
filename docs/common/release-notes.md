@@ -2,14 +2,16 @@
 
 各文档版本的配套软件与主要改动。软件变更见[背包版版本](../backpack/versions.md#history)、[PC 版版本](../pc/versions.md#whats-new)与 [SDK 迁移](../sdk/index.md#migrate)。
 
-## v0.1.6（预览，对应 Collector 0.6.0-rc.1） {#v016}
+## v0.1.6（对应 Collector 0.6.0） {#v016}
 
-配套：Collector 0.6.0-rc.1（候选版）、XR 新版（待发布）、SDK 0.5.2（固件 1.3.3）、数采 v0.1.6。
+配套：Collector 0.6.0、XTac UMI XR 原生 5.1、SDK 0.5.2（固件 1.3.3）、数采 v0.1.6。
 
-- 新增[录制加密](../backpack/system.md#encryption)与[加密录制](../backpack/projects-export.md#encrypted)的取出方式。
-- 新增 [TF 卡复制](../backpack/system.md#tf-card)（需背包系统 V1.3.1-rc.2）。
-- XHE 录制加入头显麦克风（`/audio/head`），头显直出支持 H.265；[XHE 数据格式](../backpack/xhe-format.md)同步。
-- 版本基线、项目设置、开录门槛与故障排查按 0.6.0-rc.1 更新。
+- 新增[录制加密](../backpack/system.md#encryption)与[加密录制](../backpack/projects-export.md#encrypted)的取出方式、打包下载、任务导出上传与离线[解密工具](../backpack/projects-export.md#decrypt)。
+- 新增[TF 卡复制](../backpack/system.md#tf-card)（需背包系统 V1.3.1-rc.2）与[配置码](../backpack/system.md#config-code)。
+- 新增[原生头显应用 5.1](../common/pico4.md#pico-native)：全屏透视与操作面板、起始位姿引导、面板内 OTA；头显可选每眼 2560×1920 / 3248×2464 与 60fps。
+- XHE 录制加入头显四路麦克风（`/audio/head`，PCM 或 Opus）、头显 200Hz IMU、夹爪原生 IMU 1125Hz、夹爪 IMU 安装位姿与 1.3.4.6 轴向变化；[XHE 数据格式](../backpack/xhe-format.md)同步。
+- 上传改为逐条记账，远端文件名与本地一致（`<录制编号>.g1.xhe.mcap`）；外网流量有线优先。
+- 版本基线、项目设置、开录门槛与故障排查按 0.6.0 更新。
 - 夹爪模型对齐 XTac-UMI-Description v0.4.2：主夹爪与 RS00 从夹爪新增 IMU 参考坐标系（`<side>_imu_link` / `taccap_imu_link`）；见[夹爪模型](coordinates.md#gripper-model)。
 
 ## v0.1.5（2026-12-11） {#v015}

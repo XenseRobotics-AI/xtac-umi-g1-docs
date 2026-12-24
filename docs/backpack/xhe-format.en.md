@@ -1,6 +1,6 @@
 # XHE data format {#xhe}
 
-XHE (Xense Human-Experience) is the default recording format from Collector 0.5.0: each recording is one `.xhe.mcap` file holding only the raw layer (raw device data, no alignment, nothing derived). This page defines the raw layer for XTac UMI G1 (the UMI grippers) per XHE spec 0.3, as written by Collector 0.6.0-rc.1. For how it differs from V1 export formats, see [Projects, playback and export](projects-export.md).
+XHE (Xense Human-Experience) is the default recording format from Collector 0.5.0: each recording is one `.xhe.mcap` file holding only the raw layer (raw device data, no alignment, nothing derived). This page defines the raw layer for XTac UMI G1 (the UMI grippers) per XHE spec 0.3, as written by Collector 0.6.0. For how it differs from V1 export formats, see [Projects, playback and export](projects-export.md).
 
 - **Getting the files**: download a ZIP or upload to a remote backend from [task export](projects-export.md#export).
 - **Scope**: TCP pose, gripper opening, 30Hz alignment and other derived values are not in the file; compute them as in [Common conversions](#derive).
@@ -10,11 +10,11 @@ XHE (Xense Human-Experience) is the default recording format from Collector 0.5.
 | Item | Convention |
 |---|---|
 | One file per episode | one recording (start to stop) is one MCAP; export and upload deliver the original file |
-| File name | `<episode ID>.g1.xhe.mcap` on the device; `<episode ID>.xhe.mcap` once uploaded to a remote backend. For encrypted recordings see [below](#encrypted) |
+| File name | `<episode ID>.g1.xhe.mcap` on the device, in downloads and in uploads (uploads before 0.6.0 used `<episode ID>.xhe.mcap`). For encrypted recordings see [below](#encrypted) |
 | Raw data only | recorded as the device reports it. The only transform is remapping the headset SDK axes to `world`; no TCP pose, no opening, no alignment |
-| Native rates | cameras 30fps, visuotactile 60fps, gripper encoder 100Hz, gripper IMU 200Hz (gripper firmware 1.3.3; two-way clock sync affects only clock alignment accuracy), poses at the headset's report rate; one message per sample, nothing dropped, filled in or resampled; video channel metadata `time_mapping: native` |
+| Native rates | cameras 30fps (60fps optional in XHE), visuotactile 60fps, gripper encoder 100Hz, gripper IMU 200Hz (gripper firmware 1.3.3; from gripper firmware 1.3.4 the chip FIFO is recorded natively, default 1125Hz, see [Gripper IMU](#imu-gripper)), headset and tracker velocity/acceleration 200Hz (native headset app 5.1 writes every reading as its own message; older headset apps write one per pose frame), poses at the headset's report rate (100Hz with the native headset app); one message per sample, nothing dropped, filled in or resampled; video channel metadata `time_mapping: native` |
 | Message encoding | protobuf throughout, one type per topic. [Foxglove standard types](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction) where available, `xhe.*` otherwise (see [Message definitions](#messages)); message definitions are stored in the MCAP schema records |
-| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. The collector encodes wrist and visuotactile streams to H.264 with keyframes 2 seconds apart (every 60 frames at 30fps, every 120 frames for 60fps visuotactile). Headset cameras may be encoded by the headset itself (H.264 or H.265, per the project's "Headset video codec"; written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec |
+| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. The collector encodes wrist and visuotactile streams to H.264 with keyframes 2 seconds apart (every 60 frames at 30fps, every 120 frames for 60fps visuotactile). Headset cameras may be encoded by the headset itself (H.264 or H.265, per the project's "Headset video codec"; written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec. Headset image sizes follow the project: stereo 1280×960 per eye (XHE also 2560×1920, 3248×2464), right eye only 1920×1440 (XHE also 2560×1920, 3248×2464), at 30 or 60fps (XHE; 3248×2464 only at 30fps) |
 | Compression | the file is not compressed |
 | Layer | every channel's metadata carries `layer`; all are `raw` in an XHE recording |
 | Missing values | fields the device did not report are left unset (proto3 `optional`; check presence when reading); a missing sample has no message. No 0, -1 or NaN placeholders |
@@ -25,12 +25,10 @@ On devices with [recording encryption](system.md#encryption) on, the XHE file is
 
 | File | Content |
 |---|---|
-| `<episode ID>.xhe.encrypt.mcap` | Encrypted file; decrypts to the XHE file defined on this page |
+| `<episode ID>.g1.xhe.mcap.encrypt` | Encrypted file; decrypts to the XHE file defined on this page (recordings made by 0.6.0-rc.3 and earlier are `<episode ID>.xhe.encrypt.mcap`, still supported) |
 | `<episode ID>.manifest.json` | Device-signed manifest, used by the platform to verify origin and integrity |
 
-Both files must go to the platform together for decryption.
-
-<!-- TODO(0.6.0): 解密脚本（Python）与使用说明发布后补链接 -->
+Both files must go to the platform together; decrypt with the offline decryptor, see [Decrypting encrypted recordings](projects-export.md#decrypt).
 
 <!-- TODO: the keyframe interval of headset-encoded streams is set by the headset's encoder and has not been measured; confirm it on a headset H.264/H.265 recording and add it to the "Video" row. -->
 
@@ -41,8 +39,8 @@ The `profile` in the `xhe.schema` metadata record names the devices used and det
 | Console capture mode | `profile` | Contents |
 |---|---|---|
 | Dual gripper | `umi` | 2 grippers, each with 1 wrist fisheye + 2 visuotactile sensors + encoder + IMU; trackers located by the headset, no headset cameras recorded, headset pose optional |
-| Dual gripper + stereo headset | `umi.pico-stereo` | `umi` + headset stereo cameras (1280×960 per eye) + headset pose |
-| Dual gripper + headset right eye | `umi.pico-mono` | `umi` + headset right camera (1920×1440) + headset pose |
+| Dual gripper + stereo headset | `umi.pico-stereo` | `umi` + headset stereo cameras (1280×960 per eye, XHE also 2560×1920 or 3248×2464) + headset pose |
+| Dual gripper + headset right eye | `umi.pico-mono` | `umi` + headset right camera (1920×1440, XHE also 2560×1920 or 3248×2464) + headset pose |
 
 ## Topics {#topics}
 
@@ -53,8 +51,8 @@ Topics are named `/<modality>/<position>/<part>/<stream>`. `{left,right}` means 
 | Topic | Message type | `umi` | `pico-stereo` | `pico-mono` | Rate | Description |
 |---|---|---|---|---|---|---|
 | `/camera/{left,right}/wrist/video` | `foxglove.CompressedVideo` | Required | Required | Required | 30fps | wrist fisheye, unrectified; 640×480 or 1920×1080 as set in the project |
-| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | Required | — | 30fps | headset stereo fisheye, 1280×960 per eye |
-| `/camera/head/video` | `foxglove.CompressedVideo` | — | — | Required | 30fps | headset right fisheye, 1920×1440 |
+| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | Required | — | 30 or 60fps | headset stereo fisheye, 1280×960 per eye (XHE also 2560×1920, 3248×2464) |
+| `/camera/head/video` | `foxglove.CompressedVideo` | — | — | Required | 30 or 60fps | headset right fisheye, 1920×1440 (XHE also 2560×1920, 3248×2464) |
 | `…/calibration` for every camera | `foxglove.CameraCalibration` | Required | Required | Required | 1 per episode | intrinsics, see [Camera intrinsics](#calibration) |
 | `…/frame_info` for every camera | `xhe.FrameInfo` | Required | Required | Required | one per video frame | per-frame info, see [Per-frame info](#timing) |
 | `/tactile/{left,right}/{finger_left,finger_right}/video` | `foxglove.CompressedVideo` | Required | Required | Required | 60fps | visuotactile image, rectified and color-corrected by the collector, 700×400 by default; no intrinsics |
@@ -81,7 +79,23 @@ Velocities and accelerations are written as the headset SDK reports them: unrepo
 | Topic | Message type | `umi` | `pico-stereo` | `pico-mono` | Rate | Description |
 |---|---|---|---|---|---|---|
 | `/gripper/{left,right}/state` | `foxglove.JointStates` | Required | Required | Required | 100Hz | encoder reading: one joint `{left,right}_gripper`, `position` (rad) and `velocity` (rad/s) as measured |
-| `/imu/{left,right}/gripper` | `xhe.Imu` | Required | Required | Required | 200Hz | gripper IMU, `frame_id = {left,right}_gripper_imu`; nominal rate in channel metadata `rate_hz` |
+| `/imu/{left,right}/gripper` | `xhe.Imu` | Required | Required | Required | 200Hz or native 1125Hz | gripper IMU, `frame_id = {left,right}_gripper_imu`; nominal rate in channel metadata `rate_hz`, see [Gripper IMU](#imu-gripper) |
+
+### Gripper IMU {#imu-gripper}
+
+The gripper IMU runs in one of two modes depending on gripper firmware capability; both write `/imu/{left,right}/gripper` (`xhe.Imu`, `frame_id = {left,right}_gripper_imu`):
+
+| | Fixed rate (gripper firmware 1.3.3) | Native (gripper firmware 1.3.4 onwards) |
+|---|---|---|
+| Samples | firmware picks 200Hz worth from the 1125Hz chip FIFO | every FIFO record is reported once |
+| Rate | 200Hz | 1125Hz / divider (1–11, default 1, i.e. 1125Hz); channel metadata `rate_hz` is nominal, each sample's time is authoritative |
+| Low-pass | about 197 / 246Hz (gyro / accel) | same at divider 1; narrower at larger dividers |
+| Lost samples | not counted | counted in `quality.imu_lost_samples` / `quality.encoder_lost_samples`, see below |
+
+- **When enabled**: decided by the firmware's capability reply, not the version number; older firmware stays at 200Hz. The collector reopens the stream on errors and falls back to 200Hz if that stays unstable.
+- **Sample count**: in native mode each gripper IMU yields about 1125 samples per second (about 5.6 times as many); `quality.imu_lost_samples` is the estimated number lost from gaps in capture time, shown on the History page as "Gripper IMU lost N samples". It is a warning, not a failed recording.
+- **Axes**: from gripper firmware **1.3.4.6 the IMU axes changed**; the collector writes readings as reported, without conversion. Convert an old-firmware reading `(x, y, z)` to the new axes as `(−z, −x, y)`; tell old and new recordings apart by the gripper firmware version in the device information. Flash both grippers with the same firmware.
+- **Mount**: only with gripper firmware 1.3.4.6 or later and an IMU stream on that side does `/tf_static` include `{side}_tcp → {side}_gripper → {side}_gripper_imu` (URDF design values, not per-unit calibration); earlier firmware reports the chip's own axes, for which the transform would be wrong, so it is omitted. See [Static transforms](#tf).
 
 **Sample companion topics**: every raw sensor topic has a `<topic>/sample_info` (`xhe.SampleInfo`), one message per original message with the same timestamp, carrying the clock, counter and status bits the device reported for that sample.
 
@@ -97,11 +111,14 @@ Velocities and accelerations are written as the headset SDK reports them: unrepo
 
 | Topic | Message type | `umi` | `pico-stereo` | `pico-mono` | Rate | Description |
 |---|---|---|---|---|---|---|
-| `/audio/head` | `foxglove.CompressedAudio` | Optional | Optional | Optional | 1 per packet | headset microphone; Opus packets written as received (`format = opus`), not decoded; timestamp is the time of the packet's first sample |
+| `/audio/head` | `foxglove.RawAudio` (four microphones) or `foxglove.CompressedAudio` (older headset apps) | Optional | Optional | Optional | 1 per block (20ms) | headset microphone, written as received, not decoded; timestamp is the time of the block's first sample. The two types never appear in one recording |
 | `/audio/head/sample_info` | `xhe.SampleInfo` | Optional | Optional | Optional | same | headset clock time, first sample index, receive time and time source |
 
 - **When present**: written for XHE recordings when the headset app supports audio; absent with older headset apps or when audio start is refused (for example, no microphone permission), with the reason in `audio` of `xhe.capture`.
-- **Stream parameters**: in channel metadata: `sample_rate`, `channels`, `frame_samples`, `bitrate`, `input`; the current headset app uses 48kHz mono, 960 samples per packet (20ms), 32kbps.
+- **Four microphones** (native headset app 5.1): the headset records each of the four microphones (`UNPROCESSED`) as raw sound, 48kHz, 16 bit, 4-channel interleaved PCM per 20ms block (`format = pcm-s16`), in `foxglove.RawAudio` with `number_of_channels = 4`. Which channel maps to which microphone on the headset is undefined; there is no automatic gain, so voices are quieter than mono; about 23 MB more per minute. Handle the two message types separately when reading.
+- **Mono Opus** (older headset apps, or when the four channels cannot be opened): Opus packets are written as received in `foxglove.CompressedAudio` (`format = opus`), 48kHz mono, 960 samples per packet (20ms), 32kbps.
+- A recording never mixes the two message types.
+- **Stream parameters**: in channel metadata: `sample_rate`, `channels`, `frame_samples`, `bitrate` (Opus only), `input`; for the four-channel PCM, `channels = 4`, `frame_samples = 960`.
 - **Timing**: the headset monotonic clock is mapped to the host time axis by the same two-way conversion as the headset cameras (`time_source = device_two_way`); when the mapping is unavailable, the receive time is used (`receive`).
 
 **Other optional topics**
@@ -151,6 +168,7 @@ The exposure point the timestamps refer to is in the channel metadata `exposure_
 |---|---|---|---|---|
 | `{left,right}_tracker` → `{left,right}_tcp` | Required | Required | Required | each gripper's tracker-to-TCP extrinsic, as at recording start |
 | `{left,right}_tcp` → `{left,right}_wrist_optical` | Required | Required | Required | gripper model design values (not per-unit calibration), origin at the outer apex of the lens window (the camera viewpoint), matching `*_camera_optical_link` in [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) v0.4.2 (see [Gripper models](../common/coordinates.md#gripper-model)) |
+| `{left,right}_tcp` → `{left,right}_gripper` → `{left,right}_gripper_imu` | Optional | Optional | Optional | gripper URDF design values; written only with gripper firmware 1.3.4.6 or later and an IMU stream on that side, see [Gripper IMU](#imu-gripper) |
 | `head` → `head_{left,right}_optical` | — | Required | — | camera extrinsics reported by the headset, converted into `head` |
 | `head` → `head_optical` | — | — | Required | as above |
 
@@ -300,7 +318,7 @@ UMI does not write the spec's other optional keys (`operator_id`, `scene_id`, `s
 | `settings` | no | JSON: the project capture settings the fingerprint is taken over, as applied |
 | `skipped_checks` | no | JSON list: record-start checks the operator skipped (`pico_tracking_state`, `pico_initial_pose`); an empty list means all checks ran |
 | `camera_controls` | no | JSON: every V4L2 control of the wrist cameras and visuotactile sensors, read back once the stream is running, keyed by video topic, `{api: "v4l2", controls: {<control name>: {value, unit?, label?, auto?, inactive?}}}`; they cannot change during recording, so this is episode-level. Headset cameras cannot be read back and have no entry |
-| `audio` | no | JSON keyed by `/audio/head`; the value holds `source` (`pico_microphone`), `packets`, `lost_packets`, `samples`, `end_received`, `complete`, the headset-reported `device_samples`, `device_sent_packets`, `device_dropped_packets`, `device_error`, and `start_error` if audio failed to start; `complete` true means everything was received with no lost packets |
+| `audio` | no | JSON keyed by `/audio/head`; the value holds `source` (`pico_microphone`), `packets`, `lost_packets`, `samples`, `end_received`, `complete`, the headset-reported `device_samples`, `device_sent_packets`, `device_dropped_packets`, `device_error`, and `start_error` if audio failed to start; `complete` true means everything was received with no lost packets. The same structure is used for four-channel PCM; `samples` is the number of sample blocks expected |
 | `headset_mount`, `export_quality` | no | headset mounting, export quality |
 
 `xhe.devices`
@@ -357,18 +375,19 @@ Fields of each entry: `device_id` (required, serial number; channel metadata `de
 | Transforms | `T_parent_child` = the child frame's pose in the parent frame, p_parent = T · p_child; chained as `T_world_left_tcp = T_world_left_tracker · T_left_tracker_left_tcp` |
 | Device IDs | the host's burned-in product serial number (such as `TCGU01A44A0053B`); every other device by its own serial number |
 
-## Collector 0.6.0-rc.1 versus spec 0.3 {#collector-060}
+## Collector 0.6.0 versus spec 0.3 {#collector-060}
 
 <span id="collector-054"></span>
 
-- **Headset microphone written ahead of the spec**: `/audio/head` is written as `foxglove.CompressedAudio`, a type spec 0.3 does not yet include.
+- **Headset microphone written ahead of the spec**: `/audio/head` is written as `foxglove.CompressedAudio` (mono Opus) or `foxglove.RawAudio` (four-channel PCM); spec 0.3 includes neither type yet.
 
 - **No mapping record for a one-way gripper clock**: when a gripper falls back to the one-way mapping (firmware without two-way clock sync, or no exchange mode), `/time/mapping/mcu_<side>` is not written and its samples have `time_source` `device_one_way`; recordings on the two-way sync carry the record.
 - **Two gripper calibration keys missing**: `xhe.calibration.grippers` carries only `side`, `gripper_open_rad` and `source`; the spec's `gripper_closed_rad` and `calibrated_at` are not written.
-- **Three gripper IMU channel keys missing**: `accel_range`, `gyro_range` and `factory_calibration_applied` are not written. `rate_hz` is the requested rate (200 or 100); the data shows the actual rate.
+- **Three gripper IMU channel keys missing**: `accel_range`, `gyro_range` and `factory_calibration_applied` are not written. `rate_hz` is the requested rate (200, or 1125 / divider in native mode); the data shows the actual rate.
+- **Gripper IMU mount is written to `/tf_static` only from firmware 1.3.4.6**: earlier firmware omits it, see [Gripper IMU](#imu-gripper).
 - **No per-frame exposure on the wrist fisheye** (device limit): unless the exposure is fixed and manual, `exposure_us` is not written and the camera's `unavailable` lists `exposure`; the exposure mode and value at record start are in `xhe.capture.camera_controls`.
 
-Optional in the spec and not written by 0.6.0-rc.1: `/time/clock/<domain>` (use the companion topics' `receive_time` and `device_time` and `/time/mapping/<domain>` instead), `/imu/head` and `/imu/{left,right}/tracker` (marked not integrated in the spec), `/pose/head_<source>`, every stream's `…/image`, and the `xhe.episode` keys not listed under [Metadata records](#metadata).
+Optional in the spec and not written by 0.6.0: `/time/clock/<domain>` (use the companion topics' `receive_time` and `device_time` and `/time/mapping/<domain>` instead), `/imu/head` and `/imu/{left,right}/tracker` (marked not integrated in the spec), `/pose/head_<source>`, every stream's `…/image`, and the `xhe.episode` keys not listed under [Metadata records](#metadata).
 
 !!! warning "Remove device details and handle faces before sharing"
     `xhe.devices` and the channel metadata carry device serial numbers, and the wrist and headset images are not face-masked. Remove or replace this information and process the images before sharing files with third parties or publishing them.

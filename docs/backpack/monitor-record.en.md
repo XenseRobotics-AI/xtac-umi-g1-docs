@@ -34,9 +34,10 @@ A project's **capture config is frozen at creation**; for different settings, cr
 
 - **Recording format**: Default XHE, writing video to `.xhe.mcap` and exporting only the original MCAP; choose V1 for LeRobot or Training MCAP. Streaming encoding applies only to V1 and is off by default. Devices with [recording encryption](system.md#encryption) on can only use XHE.
 - **Headset video codec** (XHE, advanced option): H.264 or H.265, encoded by the headset and stored as is; H.265 gives better quality at the same size. If the headset does not support the selected codec, the backpack encodes instead; see [Headset app](../common/pico4.md#pico-app).
-- **Headset microphone**: XHE recordings capture the headset microphone automatically, with no setting; requires the [newer headset app](../common/pico4.md#pico-app). V1 does not record audio.
+- **Headset microphone**: XHE recordings capture the headset microphone automatically, with no setting; requires the 5.1 [headset app](../common/pico4.md#pico-app). The new headset app records each of the four microphones as raw PCM (48kHz, 16 bit, no noise suppression), about 23 MB more per minute, and voices are quieter than mono; the older headset app records mono. V1 does not record audio.
 - **Capture mode**: Dual gripper, Dual gripper + stereo headset, or Dual gripper + headset right eye; default dual grippers with stereo headset fisheye.
-- **PICO resolution**: set by capture mode, 1280×960 per eye for stereo, 1920×1440 for right eye only, both at 30fps.
+- **PICO resolution**: set by capture mode, 1280×960 per eye for stereo, 1920×1440 for right eye only, both at 30fps. XHE projects may choose a higher size (encoded by the headset as H.264 / H.265, needs the 5.1 [headset app](../common/pico4.md#pico-app)): 2560×1920 or 3248×2464 per eye.
+- **PICO capture rate** (XHE): 30fps (default) or 60fps; 3248×2464 only supports 30fps, V1 only supports 30fps. The console preview always shows 30fps; recordings keep the full rate.
 - **PICO image source**: fisheye or undistorted images.
 - **Headset mount**: On head (default) or Around neck; sets the range for the [starting-pose check](#initial-pose). One mount per dataset.
 - **Export quality and video encoding**: Default High; Standard and Compact available. V1 offers H.264 (default), H.265 or MJPEG; XHE does not transcode.
@@ -78,7 +79,7 @@ Checked in order at record start; the first failure refuses recording, with an "
 1. Disk usage below 70%.
 2. A [project and task](#project-task) are selected and the target is not met.
 3. Gripper MCU online, with leader and follower firmware 1.3.3 or later (see the [version baseline](versions.md#baseline)); 1080p wrist projects need matching fisheye calibration.
-4. Headset connected with pose and clock sync working; in headset modes, the selected eye's video works at **28fps** or more.
+4. Headset connected with pose and clock sync working; in headset modes, the selected eye's video works at about 90% of the project's frame rate or more (**28fps** for 30fps projects, 56 frames for 60fps projects).
 5. Trackers tracking normally in view and not still for more than 5 seconds.
 6. Headset video parameters (mono / stereo, resolution, image source) match the project.
 7. Headset video time not more than 1 second ahead of receive time; otherwise "headset … eye video time sync abnormal" (a headset app issue).
@@ -115,6 +116,7 @@ Movement after record start is not limited.
 - The status line shows "Recording" with a timer.
 - The recording card counts "Bad frames N", "Disconnects N" and "Tracker out of view X s" in red. With every camera green, out-of-view is the only clue; consider re-recording.
 - "Low FPS" appears when a camera stays below 90% of nominal for 3 seconds; if it persists, stop, check the cable and re-record.
+- When gripper IMU or encoder samples are lost, after recording stops the [Quality](projects-export.md#quality) column shows "Gripper IMU lost N samples" / "Gripper encoder lost N samples" (native IMU, gripper firmware 1.3.4; the recording is kept, not marked failed).
 - You cannot delete episodes or change the task while recording.
 
 ### USB device disconnects while recording {#usb-disconnect}

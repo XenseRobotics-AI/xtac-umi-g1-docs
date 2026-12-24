@@ -8,7 +8,7 @@ PC 版 `RobotConfig` 见 [RobotConfig 配置项](../pc/recording.md#robotconfig)
 |---|---|
 | **XTac UMI G1** | 穿戴式 UMI 数采夹爪，两种形态共用；见[认识 XTac UMI G1](../product/g1.md) |
 | **数采背包** | 背包版的采集单元：RK3588 计算节点，运行 XTac UMI Collector；见[认识数采背包](../backpack/index.md) |
-| **XTac UMI Collector** | 数采背包上的采集软件；当前发布版 0.5.4，本文档对应候选版 0.6.0-rc.1 |
+| **XTac UMI Collector** | 数采背包上的采集软件；当前发布版 0.6.0，本文档对应 0.6.0 |
 | **控制台** | Collector 的浏览器界面，连上背包后在平板、手机或电脑上打开 |
 | **项目 / 任务 / episode** | 背包版数据层级：项目下建任务（带语言指令），一次开录到停录为一条 episode |
 | **MCAP** | 按 topic 存时序数据的文件格式：XHE 项目原始录制 `.xhe.mcap`，V1 项目导出 `.train.mcap` |
@@ -23,7 +23,7 @@ PC 版 `RobotConfig` 见 [RobotConfig 配置项](../pc/recording.md#robotconfig)
 | **单左双右** | 序列号末位奇→左、偶→右，见[序列号与左右识别](gripper.md#sn) |
 | **GSPS** | 视触觉传感器（左右指各一），序列号 `GSPS01...` |
 | **XC** | 腕部 UVC 相机，序列号 `XC...` |
-| **XTac UMI XR** | Pico4 头显上的 APP（原名 XenseVR-Toolkit），把位姿发给采集单元；见 [Pico4 头显与追踪器配置](pico4.md) |
+| **XTac UMI XR** | Pico4 头显上的 APP（原名 XenseVR-Toolkit），把位姿发给采集单元；5.1 起为原生头显应用，见 [Pico4 头显与追踪器配置](pico4.md) |
 | **XenseVR PC Service / 运行时** | 采集单元上接收位姿的服务：PC 版需手动启动，背包版内置于 Collector |
 | **tcp** | Tool Center Point，末端位姿（`tcp.x/y/z` + `r1..r6`），见[坐标系](coordinates.md) |
 | **6D rotation** | 旋转矩阵 R（世界 ← 本体）的**前两列**：`r1..r3` = 本体 X 轴，`r4..r6` = Y 轴；第三列为叉积 → [约定详解](../pc/recording.md#53) |
@@ -62,11 +62,11 @@ PC 版 `RobotConfig` 见 [RobotConfig 配置项](../pc/recording.md#robotconfig)
 
 ## 文档版本与配套软件 {#doc-version}
 
-文档版本号标在页脚，独立于软件版本；改动见[文档更新记录](release-notes.md)。当前最新发布版： Collector 0.5.4、XTac UMI XR 0.4.9、TacCap SDK 0.5.2（随附主从夹爪固件 1.3.3）、`xense-taccap-lerobot` 0.1.6 与 `lerobot-xense` 0.5.1。升级前核对[背包版兼容要求](../backpack/versions.md#baseline)或 [PC 版兼容要求](../pc/versions.md#required)。
+文档版本号标在页脚，独立于软件版本；改动见[文档更新记录](release-notes.md)。当前最新发布版：Collector 0.6.0、XTac UMI XR 原生 5.1、TacCap SDK 0.5.2（随附主从夹爪固件 1.3.3）、`xense-taccap-lerobot` 0.1.6 与 `lerobot-xense` 0.5.1。升级前核对[背包版兼容要求](../backpack/versions.md#baseline)或 [PC 版兼容要求](../pc/versions.md#required)。
 
 | 文档版本 | xense-taccap-lerobot（PC 版数采） | XTac UMI XR（头显应用） | XTac UMI Collector（背包版采集单元） | TacCap-Gripper SDK（夹爪 SDK） |
 |---|---|---|---|---|
-| v0.1.6 | v0.1.6 | 新版（待发布） | 0.6.0 | 0.5.2 |
+| v0.1.6 | v0.1.6 | 5.1（原生） | 0.6.0 | 0.5.2 |
 | v0.1.5 | v0.1.6 | 0.4.9 | 0.5.4 | 0.5.2 |
 | v0.1.4 | v0.1.6 | 0.4.6 | 0.5.0 | 0.5.1 |
 | v0.1.3 | v0.1.6 | 0.3.9 | 0.4.7 | 0.4.6 |

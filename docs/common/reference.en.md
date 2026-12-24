@@ -8,7 +8,7 @@ For the Developer Kit's `RobotConfig`, see [RobotConfig options](../pc/recording
 |---|---|
 | **XTac UMI G1** | The wearable UMI data-collection gripper, shared by both kits; see [XTac UMI G1](../product/g1.md) |
 | **Backpack** | The Backpack Kit's collection unit : an RK3588 compute node running XTac UMI Collector; see [The XTac UMI Backpack](../backpack/index.md) |
-| **XTac UMI Collector** | The collection software on the backpack; current release 0.5.4; this documentation covers release candidate 0.6.0-rc.1 |
+| **XTac UMI Collector** | The collection software on the backpack; current release 0.6.0; this documentation covers 0.6.0 |
 | **Console** | Collector's browser UI, opened on a tablet, phone or PC connected to the backpack |
 | **Project / task / episode** | The Backpack Kit's data hierarchy: tasks (with a language instruction) under a project; one start-to-stop recording is one episode |
 | **MCAP** | A file format storing time series by topic: `.xhe.mcap` raw recordings in XHE projects, exported `.train.mcap` in V1 projects |
@@ -62,11 +62,11 @@ Apart from the gripper models, all belong to the Developer Kit; all are open sou
 
 ## Documentation version and matching software {#doc-version}
 
-The documentation version is shown in the page footer and is independent of software versions; for changes, see the [Release notes](release-notes.md). Latest releases: Collector 0.5.4, XTac UMI XR 0.4.9, TacCap SDK 0.5.2 (bundling leader and follower firmware 1.3.3), `xense-taccap-lerobot` 0.1.6, and `lerobot-xense` 0.5.1. Before upgrading, check the [Backpack Kit compatibility requirements](../backpack/versions.md#baseline) or [Developer Kit requirements](../pc/versions.md#required).
+The documentation version is shown in the page footer and is independent of software versions; for changes, see the [Release notes](release-notes.md). Latest releases: Collector 0.6.0, XTac UMI XR native 5.1, TacCap SDK 0.5.2 (bundling leader and follower firmware 1.3.3), `xense-taccap-lerobot` 0.1.6, and `lerobot-xense` 0.5.1. Before upgrading, check the [Backpack Kit compatibility requirements](../backpack/versions.md#baseline) or [Developer Kit requirements](../pc/versions.md#required).
 
 | Docs version | xense-taccap-lerobot (Developer Kit collection) | XTac UMI XR (headset app) | XTac UMI Collector (Backpack Kit collection unit) | TacCap-Gripper SDK (gripper SDK) |
 |---|---|---|---|---|
-| v0.1.6 | v0.1.6 | Newer version (to be released) | 0.6.0 | 0.5.2 |
+| v0.1.6 | v0.1.6 | 5.1 (native) | 0.6.0 | 0.5.2 |
 | v0.1.5 | v0.1.6 | 0.4.9 | 0.5.4 | 0.5.2 |
 | v0.1.4 | v0.1.6 | 0.4.6 | 0.5.0 | 0.5.1 |
 | v0.1.3 | v0.1.6 | 0.3.9 | 0.4.7 | 0.4.6 |

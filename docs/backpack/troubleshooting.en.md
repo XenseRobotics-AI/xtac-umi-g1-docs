@@ -43,6 +43,16 @@ Find the cause and fix by symptom, using the voice announcement, the [gripper LE
 
     **Fix:** check against [Reading a tracker SN](../common/pico4.md#pico-tracker-sn) and swap them back.
 
+??? failure "Recording fails or headset settings do not apply after installing or updating the headset app"
+    **Reason**: The native 5.1 headset app reports camera settings that need Collector 0.6.0-rc.3 or later; older collectors reject them.
+
+    **Fix**: Upgrade the backpack Collector to 0.6.0 first, then install or update the headset app, see [Native headset app](../common/pico4.md#pico-native).
+
+??? failure "The old “XENSE XR console” or its connection controls are missing on the headset"
+    **Reason**: From native 5.1 the app opens straight into full-screen passthrough; connection and settings are in the operation panel in the view.
+
+    **Fix**: Point the right controller at the panel and pick the "XTac 背包" connection mode, then tap "连接". The app configures 6DoF, independent tracking and 60Hz tracking by itself. See [Native headset app](../common/pico4.md#pico-native).
+
 ## Connecting and reaching the console {#connect}
 
 <span id="tablet-adb"></span>
@@ -136,6 +146,26 @@ Find the cause and fix by symptom, using the voice announcement, the [gripper LE
 
     **Fix:** create an XHE project to record; see [Picking a project and task](monitor-record.md#project-task).
 
+??? failure "The History page marks encrypted recordings with a lock, or says the project and device encryption states differ"
+    **Reason**: A device with recording encryption on can only use encrypted projects; a project is fixed as encrypted or plain when created, and existing plain projects are not migrated.
+
+    **Fix**: Create a new project (it will be encrypted), see [Recording encryption](system.md#encryption). The History page marks encrypted projects and tasks "Encrypted".
+
+??? failure "Message: “A cable is connected, but internet traffic is not using Ethernet”"
+    **Reason**: The cable is connected but the wired network does not reach the internet, or routing has not switched to Ethernet.
+
+    **Fix**: Check that the wired network reaches the internet. Uploads and time sync switch to Ethernet automatically; LAN access from the tablet still uses Wi-Fi, see [Wired preferred](system.md#wired-first).
+
+??? failure "Encrypted file names differ, or the decryptor does not recognize them"
+    **Reason**: From 0.6.0-rc.4 the encrypted file is named `<episode ID>.g1.xhe.mcap.encrypt`; the new decryptor reads the old name `<episode ID>.xhe.encrypt.mcap` too.
+
+    **Fix**: Use the new offline decryptor, see [Decrypting encrypted recordings](projects-export.md#decrypt).
+
+??? failure "A tactile camera feed appears on the wrong camera, or a camera reports an error at record start"
+    **Reason**: Camera node numbers swap after re-enumeration; versions before 0.6.0-rc.4 opened the old node.
+
+    **Fix**: Upgrade to Collector 0.6.0; if a camera changes node while starting to record, recording is refused—retry.
+
 ??? failure "Recording refused: “… gripper firmware version … is too old; this Collector version requires … or later”"
     **Cause:** gripper firmware below 1.3.3; see the [version baseline](versions.md#baseline).
 
@@ -193,6 +223,11 @@ Find the cause and fix by symptom, using the voice announcement, the [gripper LE
     **Cause:** usually a USB cable, port or bandwidth issue.
 
     **Fix:** replug the cable, confirm the frame rate is back, then delete the episode and re-record.
+
+??? failure "After stopping, an episode is marked “Gripper IMU lost N samples” or “Gripper encoder lost N samples”"
+    **Reason**: With the native IMU (gripper firmware 1.3.4 and later, 1125Hz), any gap in capture time is counted; encoder firmware before 1.3.4.5 occasionally skipped sequence numbers.
+
+    **Fix**: The episode is still usable and not marked failed. If it happens often, check the gripper cable and power; for encoder losses upgrade gripper firmware to 1.3.4.5 or later. See [XHE data format · Gripper IMU](xhe-format.md#imu-gripper).
 
 ??? failure "About 5 seconds of lost data after a leader gripper is powered up again"
     **Cause:** known issue; the Collector reconnects automatically.

@@ -41,15 +41,15 @@ The tracker on top of the gripper provides the 6-DoF pose; XTac UMI XR on the he
 
 | Item | Version |
 |---|---|
-| Minimum | **0.4.6** |
-| Current | **0.4.9** |
-| Headset-encoded H.264 (from Collector 0.5.4, XHE projects only) | **0.4.9** or later |
-| Headset microphone audio, headset-encoded H.265 (from Collector 0.6.0, XHE projects only) | Newer version (to be released) |
+| Current (native headset app) | **5.1** |
+| Large resolutions (2560×1920 / 3248×2464 per eye), 60fps, headset 200Hz IMU, headset microphone, headset H.265 (from Collector 0.6.0) | **5.1** |
+| Legacy UE app (0.4.9 is the standard version) | Still works on older collectors; none of the above |
 
-- Get the APK from [technical support](reference.md#support). On the Backpack Kit, upgrade the backpack first, then XR.
-- Headset video (from Collector 0.5.0): stereo at **1280×960** per eye or right eye only at **1920×1440**, both at 30fps; see [project settings](../backpack/monitor-record.md#project-task).
+- Get the APK from [technical support](reference.md#support). On the Backpack Kit, upgrade the backpack first, then XR: native 5.1 needs Collector 0.6.0-rc.3 or later, and older collectors reject the camera settings it reports.
+- Native 5.1 installs as `com.xense.xtacumi`; it can coexist with the legacy UE app. Use the native app.
+- Headset video (from Collector 0.5.0): stereo at **1280×960** per eye or right eye only at **1920×1440**, at 30fps; XHE projects may choose 2560×1920 or 3248×2464 per eye and 60fps, see [project settings](../backpack/monitor-record.md#project-task).
 - Headset encoding: the headset encodes the video itself and it is recorded as received; the codec follows the project's "Headset video codec" (H.264 / H.265), and the backpack encodes when the headset does not support the selected codec.
-- Headset microphone: XHE recordings capture audio automatically; XR must be allowed to use the microphone. Older XR versions record no audio; everything else works as before.
+- Headset microphone: XHE recordings capture audio automatically; XR must be allowed to use the microphone. Native 5.1 records each of the four microphones as raw PCM (48kHz, 16 bit).
 
 To install or upgrade:
 
@@ -65,13 +65,14 @@ To install or upgrade:
 
     ![Confirming the install](../assets/pico4/install-step3-confirm-en.webp){ width="480" }
 
+Native 5.1 can also be updated over the air with "Check for updates" in its panel, see [Native headset app](#pico-native).
+
 **Release history**
 
-- **0.4.9 (2026-12-10)**: headset-encoded H.264; pose data takes priority when bandwidth is short; no floor boundary confirmation at startup; refresh rate fixed at 90Hz (72Hz at low battery).
-- **0.4.6**: more stable pose streaming.
-- **0.4.4 (2026-11-26)**: improved pose and IMU capture and tracker time sync; reporting rate about 60Hz.
-
-## Network connection {#pico-network}
+- **5.1 (Dec 2026, native headset app)**: replaces the UE app. Four microphones, headset 200Hz IMU, 2560×1920 / 3248×2464 per eye and 60fps, encoder bitrate cap 60 Mbps per eye, starting-pose guide, in-panel OTA updates. See [Native headset app](#pico-native).
+- **0.4.9 (2026-12-10, UE app)**: headset-encoded H.264; pose data takes priority when bandwidth is short; no floor boundary confirmation at startup; refresh rate fixed at 90Hz (72Hz at low battery).
+- **0.4.6**: steadier pose reporting.
+- **0.4.4 (2026-11-26)**: improved pose and IMU capture and tracker time sync; report rate about 60Hz.
 
 The Backpack Kit is wired only; the Developer Kit is wired by default, with wireless for debugging only.
 
@@ -184,6 +185,17 @@ Open XTac UMI XR from the Library to reach the "XENSE XR Console"; the connectio
 XR reconnects with the last connection at the next launch; after a manual disconnect, tap "Connect" again.
 
 ![XTac UMI XR console: XTac selected, Connected](../assets/pico4/xr-console-xtac-en.webp){ width="560" }
+
+## Native headset app (5.1) {#pico-native}
+
+From 5.1, XTac UMI XR is a native PICO app. It opens straight into a full-screen passthrough view with no 2D settings page. A permanent status bar and an operation panel are overlaid; point with the right controller ray and trigger. The legacy UE 0.4.9 "XENSE XR console" is no longer needed.
+
+- **Status bar**: stays at the top of the view and shows render, camera, streaming, tracker count and battery, and headset battery; tap it to collapse / expand the panel below.
+- **Panel**: leave the connection mode at "XTac 背包" (backpack, default, `192.168.100.1`) and tap "连接"; it turns into "断开" once connected. "USB 网络" and "指定 IP" are for the Developer Kit or debugging. After connecting, check "已连接", the camera count and that trackers read "独立追踪".
+- **Starting-pose guide**: each hand shows a 6D range box and a gripper ghost. When both hands are inside the box with the gripper oriented like the ghost, box and ghost turn green; out of range is amber, no pose is grey. The "头显" card in the panel turns "起始位姿" on or off; during a recording (XHE projects) the guide hides automatically and shows "起始位姿·录制中". The box uses the same position range as the backpack's [starting-pose check](../backpack/monitor-record.md#initial-pose); orientation is guided on the headset only.
+- **System settings**: the app sets and keeps: never sleep, never screen-off; tracker mode "independent"; tracking frequency 60Hz; head 6DoF on; safety boundary off by default (the "安全边界" switch on the panel's "头显" card). These are system-level settings and persist after the app exits.
+- **In-panel updates**: bottom-right "检查更新" → download, verify → "安装 vX"; the app reopens after installing. While connected to the backpack, tap twice to confirm; updating is blocked during a recording.
+- **Compatibility**: needs Collector 0.6.0-rc.3 or later; upgrade the backpack before installing or updating the headset app.
 
 === "Backpack Kit"
 

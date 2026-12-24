@@ -13,7 +13,7 @@ Wiring: [Gripper connection and serial numbers](../common/gripper.md). Editions:
 | Opening travel | 0–150mm (each unit's calibrated value applies) |
 | Visuotactile sensors | 2 (one per finger), see [Visuotactile sensor](#sensor) |
 | Wrist fisheye camera | 190° field of view, 640×480 and 1920×1080, both at 30fps |
-| IMU | 9-axis: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz (via the [SDK](../sdk/index.md#migrate)); the Backpack Kit records at 200Hz. Requires gripper firmware 1.3.3 |
+| IMU | 9-axis: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz (via the [SDK](../sdk/index.md#migrate)); the Backpack Kit records at 200Hz (gripper firmware 1.3.3), and from gripper firmware 1.3.4 the native IMU records every sample at 1125Hz by default |
 | Opening encoder | 100Hz |
 | Connector and power | USB Type-C (locking), DC 5V / 500mA bus power, no internal battery |
 | Operating temperature | 0–50°C |
@@ -58,8 +58,8 @@ Usage: [Follower gripper](../follower/index.md). Flange interface, frames and 3D
 | Parameter | Specification |
 |---|---|
 | Pose source | Pico4 Ultra Enterprise headset + trackers, 6-DoF |
-| Pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) (0.4.6 or later) |
-| Headset video specifications (from Collector 0.5.0) | Stereo (per eye): 1280×960 @ 30fps<br>Right eye only: 1920×1440 @ 30fps |
+| Pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) native 5.1 (100Hz; trackers 100Hz, SDK IMU 200Hz) |
+| Headset video specifications (from Collector 0.5.0) | Stereo (per eye): 1280×960 @ 30fps<br>Right eye only: 1920×1440 @ 30fps<br>XHE also 2560×1920 per eye @ 30/60fps, 3248×2464 @ 30fps (needs native 5.1) |
 | Positioning accuracy | < 3mm |
 | Multi-device time sync | 5ms |
 | Coordinate frame | X forward, Y left, Z up, see [Coordinate frames](../common/coordinates.md) |

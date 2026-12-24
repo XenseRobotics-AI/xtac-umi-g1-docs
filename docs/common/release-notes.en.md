@@ -2,14 +2,16 @@
 
 Matching software and main changes for each documentation version. Software changes are in [Backpack Kit versions](../backpack/versions.md#history), [Developer Kit versions](../pc/versions.md#whats-new) and [SDK migration](../sdk/index.md#migrate).
 
-## v0.1.6 (preview, for Collector 0.6.0-rc.1) {#v016}
+## v0.1.6 (for Collector 0.6.0) {#v016}
 
-Matching: Collector 0.6.0-rc.1 (release candidate), newer XR (to be released), SDK 0.5.2 (firmware 1.3.3), collection v0.1.6.
+Matching: Collector 0.6.0, XTac UMI XR native 5.1, SDK 0.5.2 (firmware 1.3.3), collection v0.1.6.
 
-- Added [recording encryption](../backpack/system.md#encryption) and how to retrieve [encrypted recordings](../backpack/projects-export.md#encrypted).
-- Added [TF card copy](../backpack/system.md#tf-card) (requires backpack system V1.3.1-rc.2).
-- XHE recordings add the headset microphone (`/audio/head`), and headset-encoded video supports H.265; [XHE data format](../backpack/xhe-format.md) updated accordingly.
-- Version baseline, project settings, recording checks and troubleshooting updated for 0.6.0-rc.1.
+- Added [recording encryption](../backpack/system.md#encryption), ways to retrieve [encrypted recordings](../backpack/projects-export.md#encrypted) (packaged download, ticked upload from task export) and the offline [decryptor](../backpack/projects-export.md#decrypt).
+- Added [TF card copy](../backpack/system.md#tf-card) (requires backpack system V1.3.1-rc.2) and [config codes](../backpack/system.md#config-code).
+- Added the [native headset app 5.1](../common/pico4.md#pico-native): full-screen passthrough and operation panel, starting-pose guide, in-panel OTA; headset sizes of 2560×1920 / 3248×2464 per eye and 60fps.
+- XHE recordings add the headset's four microphones (`/audio/head`, PCM or Opus), headset 200Hz IMU, native gripper IMU at 1125Hz, the gripper IMU mount and the 1.3.4.6 axis change; [XHE data format](../backpack/xhe-format.md) updated accordingly.
+- Uploads commit one recording at a time, with remote names matching local names (`<episode ID>.g1.xhe.mcap`); internet traffic prefers Ethernet.
+- Version baseline, project settings, recording checks and troubleshooting updated for 0.6.0.
 - Gripper models follow XTac-UMI-Description v0.4.2: IMU reference frames added to the leader and RS00 follower grippers (`<side>_imu_link` / `taccap_imu_link`); see [Gripper models](coordinates.md#gripper-model).
 
 ## v0.1.5 (2026-12-11) {#v015}
