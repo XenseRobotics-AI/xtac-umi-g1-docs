@@ -65,7 +65,7 @@ The gripper's local frames, end effector (EEF), tracker mounting position and fo
 
 ## Gripper models {#gripper-model}
 
-[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.1** provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the RS00 follower gripper. The RS00 follower:
+[XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description) **v0.4.2** provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the RS00 follower gripper. The RS00 follower:
 
 - Finger motor: RobStride RS00, 3.6N·m continuous stall torque.
 - Separate left and right models; every entry point takes `side`.
@@ -76,7 +76,8 @@ Other points:
 
 - The leader's `<side>_follower_link` coincides with the follower's `taccap_base_link`; models with the adapter are rooted at `taccap_mount_link`.
 - **Wrist camera**: `*_camera_link` is the camera mount datum, on the dome-window axis 22.7mm behind the window ring; `*_camera_optical_link` is the outer apex of the lens window, the camera's viewpoint. Use `*_camera_optical_link` for camera extrinsics and simulated cameras; the wrist-camera extrinsics in Backpack Kit XHE recordings match it. If a renderer adds its own viewpoint offset in front of it, set that offset to 0.
-- Mass, end effector (EEF), hinge positions and other parameters are in [Frames, flanges and naming](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.1/docs/TACCAP_FLANGE_FRAMES.md).
+- **IMU**: masters provide `<side>_imu_link` and the RS00 follower provides `taccap_imu_link`, fixed to their bases with the same axes as the EEF; the adapter leaves the base-relative pose unchanged.
+- Mass, end effector (EEF), hinge positions and other parameters are in [Frames, flanges and naming](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.2/docs/TACCAP_FLANGE_FRAMES.md).
 
 !!! warning "The RS00 follower is not aligned with the leader"
     Teleoperation that retargets leader poses to an RS00 follower must compensate for the position offsets of the end effector and the wrist camera between the two; the values are in the document above.
@@ -84,7 +85,7 @@ Other points:
 **Installation**. Python only, no ROS needed:
 
 ```bash
-pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.1
+pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.2
 ```
 
 ```python
@@ -99,7 +100,7 @@ master.get_urdf_path(side="right")
 ROS 2 (Humble / Jazzy):
 
 ```bash
-cd ~/ws/src && git clone --branch v0.4.1 https://github.com/XenseRobotics-AI/xtac-umi-description.git
+cd ~/ws/src && git clone --branch v0.4.2 https://github.com/XenseRobotics-AI/xtac-umi-description.git
 cd ~/ws && rosdep install --from-paths src --ignore-src -y
 colcon build && source install/setup.bash
 ros2 launch taccap_slave_rs00_description display.launch.py side:=left with_mount:=true
