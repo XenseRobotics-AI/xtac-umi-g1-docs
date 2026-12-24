@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -58,7 +58,7 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2066,7 +2066,7 @@
 <p>The headset body frame (<code>head</code> in XHE) uses the world frame's axis convention. Its origin is the PICO SDK Head point, about 6.9cm straight behind the midpoint between the two front RGB cameras. Measured on a Pico4 Ultra Enterprise, the front cameras sit at about (6.9, 3.2, −0.2)cm (left) and (6.9, −3.2, −0.2)cm (right); units differ slightly, so use the actual <code>head</code> → <code>head_{left,right}_optical</code> values in the XHE recording.</p>
 <p>The gripper's local frames, end effector (EEF), tracker mounting position and follower flange are defined in <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>; see <a href="#gripper-model">Gripper models</a>. The Developer Kit's <code>tcp.*</code> is the gripper tip under that definition; to customize it, see <a href="../../pc/recording/#robotconfig">RobotConfig options</a>.</p>
 <h2 id="gripper-model">Gripper models<a class="headerlink" href="#gripper-model" title="锚点链接">¶</a></h2>
-<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.1</strong> provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the RS00 follower gripper. The RS00 follower:</p>
+<p><a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> <strong>v0.4.2</strong> provides URDF, Xacro, MJCF and USD models of the leader gripper (left / right) and the RS00 follower gripper. The RS00 follower:</p>
 <ul>
 <li>Finger motor: RobStride RS00, 3.6N·m continuous stall torque.</li>
 <li>Separate left and right models; every entry point takes <code>side</code>.</li>
@@ -2077,14 +2077,15 @@
 <ul>
 <li>The leader's <code>&lt;side&gt;_follower_link</code> coincides with the follower's <code>taccap_base_link</code>; models with the adapter are rooted at <code>taccap_mount_link</code>.</li>
 <li><strong>Wrist camera</strong>: <code>*_camera_link</code> is the camera mount datum, on the dome-window axis 22.7mm behind the window ring; <code>*_camera_optical_link</code> is the outer apex of the lens window, the camera's viewpoint. Use <code>*_camera_optical_link</code> for camera extrinsics and simulated cameras; the wrist-camera extrinsics in Backpack Kit XHE recordings match it. If a renderer adds its own viewpoint offset in front of it, set that offset to 0.</li>
-<li>Mass, end effector (EEF), hinge positions and other parameters are in <a href="https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.1/docs/TACCAP_FLANGE_FRAMES.md">Frames, flanges and naming</a>.</li>
+<li><strong>IMU</strong>: masters provide <code>&lt;side&gt;_imu_link</code> and the RS00 follower provides <code>taccap_imu_link</code>, fixed to their bases with the same axes as the EEF; the adapter leaves the base-relative pose unchanged.</li>
+<li>Mass, end effector (EEF), hinge positions and other parameters are in <a href="https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.2/docs/TACCAP_FLANGE_FRAMES.md">Frames, flanges and naming</a>.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">The RS00 follower is not aligned with the leader</p>
 <p>Teleoperation that retargets leader poses to an RS00 follower must compensate for the position offsets of the end effector and the wrist camera between the two; the values are in the document above.</p>
 </div>
 <p><strong>Installation</strong>. Python only, no ROS needed:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.1
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/XenseRobotics-AI/xtac-umi-description.git@v0.4.2
 </span></code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">taccap_description</span><span class="w"> </span><span class="kn">import</span> <span class="n">master</span><span class="p">,</span> <span class="n">slave_rs00</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -2093,7 +2094,7 @@
 </span></code></pre></div>
 <p><code>slave_rs00</code> also offers <code>get_xacro_path()</code>, <code>get_mjcf_path(side=...)</code>, <code>get_usd_path(side=...)</code> and <code>get_config_path(side=...)</code>.</p>
 <p>ROS 2 (Humble / Jazzy):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/ws/src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.4.1<span class="w"> </span>https://github.com/XenseRobotics-AI/xtac-umi-description.git
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/ws/src<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.4.2<span class="w"> </span>https://github.com/XenseRobotics-AI/xtac-umi-description.git
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>~/ws<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>-y
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>colcon<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ros2<span class="w"> </span>launch<span class="w"> </span>taccap_slave_rs00_description<span class="w"> </span>display.launch.py<span class="w"> </span>side:<span class="o">=</span>left<span class="w"> </span>with_mount:<span class="o">=</span><span class="nb">true</span>
