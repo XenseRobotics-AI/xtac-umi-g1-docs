@@ -57,7 +57,7 @@ PC 版 `RobotConfig` 见 [RobotConfig 配置项](../pc/recording.md#robotconfig)
 | 夹爪 SDK `TacCap-Gripper` | <https://github.com/XenseRobotics-AI/taccap-gripper> | 子模块 `third_party/taccap-gripper/`；SDK 文档在 `docs/` |
 | 追踪器 PC 服务 `XenseVR-PC-Service` | <https://github.com/XenseRobotics-AI/xensevr-pc-service> | 非子模块，以 `.deb` 安装到 `/opt/apps/roboticsservice`，见[一键安装](../pc/install.md#24) |
 | 视触觉传感器 SDK `xensesdk` | <https://github.com/XenseRobotics/xensesdk> | [文档站](https://docs.xenserobotics.com/) |
-| 夹爪模型 `XTac-UMI-Description` | <https://github.com/XenseRobotics-AI/xtac-umi-description> | 主夹爪（左 / 右）与从夹爪（RS00）的 URDF、Xacro、MJCF、USD 模型；当前 v0.4.1，见[夹爪模型](coordinates.md#gripper-model) |
+| 夹爪模型 `XTac-UMI-Description` | <https://github.com/XenseRobotics-AI/xtac-umi-description> | 主夹爪（左 / 右）与从夹爪（RS00）的 URDF、Xacro、MJCF、USD 模型；当前 v0.4.2，见[夹爪模型](coordinates.md#gripper-model) |
 | 本地可视化工具 `xense-lerobot-viewer` | <https://github.com/XenseRobotics-AI/xense-lerobot-viewer> | 在浏览器中查看本地 LeRobot 数据集 |
 
 ## 文档版本与配套软件 {#doc-version}
