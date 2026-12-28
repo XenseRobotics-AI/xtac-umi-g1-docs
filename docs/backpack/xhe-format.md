@@ -96,6 +96,19 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 - **样本数量**：原生模式下每个夹爪 IMU 约每秒 1125 条（约 5.6 倍），录制后统计 `quality.imu_lost_samples` 为按采集时间缺口估算的丢失条数，历史页显示「夹爪 IMU 丢样 N 条」。该项是告警，不判录制失败。
 - **轴向**：夹爪固件 **1.3.4.6 起 IMU 三轴方向改变**，采集端照原样写入、不换算。旧固件读数 `(x, y, z)` 换成新方向为 `(−z, −x, y)`；新旧录制用设备信息中的夹爪固件版本区分。左右夹爪须刷同一版固件。
 - **安装位置**：只有夹爪固件 1.3.4.6 及以上且该侧有 IMU 时，`/tf_static` 才写入 `{side}_tcp → {side}_gripper → {side}_gripper_imu`（URDF 设计值，非逐台标定）；此前固件的 IMU 轴向是芯片自身轴向，写这份变换会错，因此不写。见[静态变换](#tf)。
+- **标定元数据**：夹爪固件支持时，通道元数据 `calibration` 记录录制开始时的夹爪 IMU 标定（连上夹爪、开流之前读一次，开录时冻结）。夹爪固件 1.3.3 没有该命令，不写这个键，录制照旧；读不到只告警，不影响连接和开录。JSON 结构见下。
+
+`calibration` 的 JSON：
+
+| 键 | 说明 |
+|---|---|
+| `revision` | 设备存储标定的修订号；**0 不代表没有标定**，是否有用户标定看 `offset.valid` |
+| `offset` | `{gyro, accel, valid}`：`gyro`、`accel` 为零偏（芯片轴，芯片零偏寄存器的有符号字）；`valid` 为存储的用户零偏标定有效，否则只有芯片出厂 trim |
+| `mag` | `{hard_iron, soft_iron}`：硬铁、软铁补偿（设备轴）；只有磁标定有效时写 |
+| `model` | `{flags, bias, slope, temperature, matrix}`：残差补偿模型（设备轴、SI）；`flags` 列出有模型的项（`accel`、`gyro`、`temperature`），有 `temperature` 时另有 `slope` 与温度范围 `temperature: [low, high]`；没有残差项时不写 |
+
+- **补偿是否已生效**：零偏与磁力计补偿已经作用在样本里，读取时不要再补一次；残差补偿（`model`）**没有**作用在样本里。
+- **重新标定**：重新标定后要重新连接夹爪才会读到新值。
 
 **样本伴随话题**：每个原始传感器话题都有 `<话题>/sample_info`（`xhe.SampleInfo`），与原话题逐条对应、时间戳相同，记录设备对该样本上报的时钟、计数和状态位。
 
@@ -170,6 +183,9 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | `{left,right}_tcp` → `{left,right}_gripper` → `{left,right}_gripper_imu` | 可选 | 可选 | 可选 | 夹爪 URDF 设计值；仅夹爪固件 1.3.4.6 及以上且该侧有 IMU 时写，见[夹爪 IMU](#imu-gripper) |
 | `head` → `head_{left,right}_optical` | — | 必有 | — | 头显上报的相机外参，换算到 `head` 系 |
 | `head` → `head_optical` | — | — | 必有 | 同上 |
+
+!!! note "0.6.0-rc.6 之前的录制"
+    `{left,right}_tcp → {left,right}_wrist_optical` 在 0.6.0-rc.6 改为上面 v0.4.1 的值：原点从 TCP 后方 14.0 cm 移到 11.7 cm，朝向和高度不变。0.6.0-rc.5 及更早录制的相机位置比新录制靠后 **2.3 cm**，旧录制不改写。与旧录制一起用时把平移 `(−0.1396717, 0, 0.059425)` m 换成 `(−0.1167217, 0, 0.059425)` m，未改写的旧录制以文件中的 `/tf_static` 为准。
 
 ## 消息定义 {#messages}
 
@@ -350,7 +366,7 @@ UMI 不写规格中的 `operator_id`、`scene_id`、`success`、`primary_hand`�
 | 相机与视触觉的 `…/frame_info` | `device_id`、`device_clock`、`exposure_reference`（UMI 恒为 `midpoint`）、`capture_time_source`；固定手动曝光时另有 `exposure_source` |
 | 相机内参 | `source`；头显相机另有 `reported_intrinsics_order`、`reported_distortion_model`、`reported_distortion_coefficients`、`kannala_brandt_refit` |
 | 原始传感器通道及其 `…/sample_info` | `device_id`（必填，对应 `xhe.devices`）、`device_clock`、`flags`、`query_clock` |
-| IMU | `accel_scale`、`gyro_scale`、`mag_scale`、`temperature_scale`、`rate_hz` |
+| IMU | `accel_scale`、`gyro_scale`、`mag_scale`、`temperature_scale`、`rate_hz`；夹爪 IMU 另有 `calibration`（JSON，见[夹爪 IMU](#imu-gripper)） |
 | 位姿 | `source`、`primary`、`world_frame`（恒为 `world`）、`child_frame` |
 | 速度与加速度 | `source` |
 | 跟踪状态 | `state_map`（JSON：设备码 → `TrackingState.State`；只有追踪器有） |
@@ -384,6 +400,7 @@ UMI 不写规格中的 `operator_id`、`scene_id`、`success`、`primary_hand`�
 - **夹爪标定少两个键**：`xhe.calibration.grippers` 只写 `side`、`gripper_open_rad`、`source`，不写规格中的 `gripper_closed_rad`、`calibrated_at`。
 - **夹爪 IMU 通道元数据少三个键**：不写 `accel_range`、`gyro_range`、`factory_calibration_applied`。`rate_hz` 为请求的采样率（200，或原生模式的 1125 / 分频），实际频率以数据为准。
 - **夹爪 IMU 安装位姿只在固件 1.3.4.6 及以上写入 `/tf_static`**：更早固件不写，见[夹爪 IMU](#imu-gripper)。
+- **夹爪 IMU 标定元数据 `calibration`**：写 `/imu/{side}/gripper` 的通道元数据 `calibration`（JSON，结构见[夹爪 IMU](#imu-gripper)），规格 0.3 未列该键；夹爪固件不支持 0x6B 时不写。
 - **腕部鱼眼无逐帧曝光**（设备限制）：非固定手动曝光时不写 `exposure_us`，相机 `unavailable` 中列 `exposure`；开录时的曝光模式和值见 `xhe.capture.camera_controls`。
 
 规格中可选、0.6.0 不写的内容：`/time/clock/<domain>`（用伴随话题的 `receive_time`、`device_time` 与 `/time/mapping/<domain>` 代替）、`/imu/head` 与 `/imu/{left,right}/tracker`（规格中标为未接入）、`/pose/head_<source>`、每路的 `…/image`，以及 `xhe.episode` 中[元数据记录](#metadata)未列出的键。

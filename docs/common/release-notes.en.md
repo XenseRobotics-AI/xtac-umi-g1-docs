@@ -13,6 +13,9 @@ Matching: Collector 0.6.0, XTac UMI XR native 5.1, SDK 0.5.2 (firmware 1.3.3), c
 - Uploads commit one recording at a time, with remote names matching local names (`<episode ID>.g1.xhe.mcap`); internet traffic prefers Ethernet.
 - Version baseline, project settings, recording checks and troubleshooting updated for 0.6.0.
 - Gripper models follow XTac-UMI-Description v0.4.2: IMU reference frames added to the leader and RS00 follower grippers (`<side>_imu_link` / `taccap_imu_link`); see [Gripper models](coordinates.md#gripper-model).
+- Gripper IMU calibration metadata `calibration` and updated wrist camera extrinsics (URDF v0.4.1, 14.0 → 11.7 cm behind TCP; old recordings are not rewritten); see [Gripper IMU](../backpack/xhe-format.md#imu-gripper) and [Static transforms](../backpack/xhe-format.md#tf).
+- Trackers: fixes being unable to record after a tracker swap; adds the "Tracker not connected" message, see [Troubleshooting](../backpack/troubleshooting.md#tracker).
+- Adds the engineering-mode [production self-test](../backpack/system.md#selftest): whole-device hardware check, TF card read/write test, item retests and a JSON report.
 
 ## v0.1.5 (2026-12-11) {#v015}
 

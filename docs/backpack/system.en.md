@@ -14,6 +14,7 @@ Open "System" from the console's top bar. On first deployment, complete gripper 
 | [Recording encryption](#encryption) | View encryption status and key fingerprints | Checking whether the device encrypts |
 | [TF card](#tf-card) | Copy progress, safely eject | Backing up recordings to a TF card |
 | [System update](#update) | Upgrade | When a new version is available |
+| [Production self-test](#selftest) (engineering mode) | Whole-device hardware self-test with a report | After flashing or assembly |
 
 **Interface language**{#language}: follows the browser, Chinese or English (other languages fall back to English); switch temporarily in the System page sidebar or the mobile settings; reloading restores it.
 
@@ -234,3 +235,45 @@ Before removing the card, tap "Safely eject" and wait for "Safely ejected". Ejec
 ## System update {#update}
 
 See [Versions and upgrades](versions.md#upgrade).
+
+
+## Production self-test (engineering mode) {#selftest}
+
+In engineering mode the System page shows "Production self-test", which checks the whole device's hardware after flashing or assembly and saves a downloadable JSON report (API `/api/selftest`). Engineering mode is enabled with guidance from technical support. The self-test cannot run during recording; if project configuration sync is using the cameras, the self-test waits up to 20 seconds before starting.
+
+**Options before a run** (this expected configuration is recorded in the report):
+
+| Option | Default | Description |
+|---|---|---|
+| Gripper configuration | Dual gripper | Dual gripper, left gripper only or right gripper only |
+| Require Pico | On | Turn off for the configuration without a headset |
+| Require SoftAP | On | Turn off when not testing the hotspot |
+| Hotspot connection test | On | During the self-test connect a phone or tablet to the hotspot; it passes once a device connects within 90 seconds and fails on timeout; unavailable with "Require SoftAP" off |
+| Require TF card | On | When off, the TF card read/write test is skipped |
+
+Click "Start production self-test" to run the whole round; each item shows "Passed", "Failed" or "Skipped". Camera items capture in parallel, so a whole round takes about 8 seconds (excluding the hotspot connection wait).
+
+**Check items**:
+
+| Item | id | Content |
+|---|---|---|
+| Device identity | `identity` | Device SN, CPU serial, node ID, mode |
+| Data drive mount and capacity | `disk-mount` | `/data` is a separately mounted data drive; also checks free space |
+| TF card read/write | `tf-card` | See below |
+| Camera enumeration | `cameras-enumerate` | Count of fisheye and visuotactile cameras |
+| Frame capture | `camera-capture:<serial>` | Measured frame rate and frames per camera; passes at 90% of nominal or more |
+| Gripper MCU | `mcu` | Gripper calibration mask is non-zero |
+| Telemetry freshness | `telemetry-freshness` | Sensor telemetry has new data within 1 second |
+| MPP hardware encode | `mpp-encode` | Feeds real camera frames to the production encoder |
+| OpenCL rectification | `opencl-rectify:<serial>` | Each camera runs the production rectification and encode path with its flash calibration, keeping a source / rectified image pair |
+| SoftAP setup hotspot | `softap` | Hotspot `ap0` is up with an IP |
+| SoftAP connection test | `softap-client` | A phone or tablet connects to the hotspot during the self-test |
+| Camera parameter packages | `xpacks` | Camera parameter packages are present |
+| Pico headset | `pico` | Headset pose data is fresh |
+
+- **TF card read/write test**: writes 64 MB to the card, reads it back for a byte-for-byte check and measures speed, then deletes it; it does not format the card or touch existing files. No card fails the item; a read or write below 10 MB/s fails; the test times out at 180 seconds.
+- **Camera item ids use the camera serial number** (`camera-capture:<serial>`, `opencl-rectify:<serial>`), so they do not follow `/dev/videoN`; the device node is used only when a camera has no serial or serials collide. Parse report JSON by these ids.
+- **Retest**: each item can be retested alone, or use "Retest all failed items". Retest results are merged into the latest report, and replaced results are recorded in its `retests`; if cameras were swapped, the whole camera group reruns automatically; after a service restart, rerun the whole round.
+- **Partial run**: reports that ran only some items carry `partial: true` and are marked "Partial run"; their "Passed" does not mean the whole device passed, and a run where nothing was checked is not passed.
+- **Report**: "Download JSON report" downloads the whole report (expected configuration, item results and details); "Report history" keeps the latest 50, and clicking a date opens it. Rectification comparison images are kept on the device with the report.
+- **Device sticker information**: the bottom of the page lists the device SN, Wi-Fi hotspot name and password, and access URLs; the device label can be printed from it.

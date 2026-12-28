@@ -24,14 +24,20 @@ Find the cause and fix by symptom, using the voice announcement, the [gripper LE
 
 ## Headset and trackers {#tracker}
 
-??? failure "The pose card's status dot is yellow, with “Tracker out of view” or “Pose stale”"
-    **Cause:** the tracker pose is invalid (out of view, tracking fault, not powered on or not paired). "Pico offline" means the headset is not connected to the backpack.
+??? failure "The pose card's status dot is yellow, with “Tracker out of view”, “Tracker not connected” or “Pose stale”"
+    **Cause:** the tracker pose is invalid (out of view, tracking fault, not powered on or not paired). "Tracker not connected" means the backpack is not receiving that tracker (not powered on, not paired, or not connected to the headset); "Pico offline" means the headset is not connected to the backpack.
 
     **Fix:**
 
     - Move the grippers back into the headset's view.
     - Confirm the trackers show blue, are [paired to the headset](../common/pico4.md#pico-tracker-bind) and are in independent tracking mode.
+    - For "Tracker not connected", confirm the tracker is powered on and paired, then check the headset-to-backpack connection.
     - For "Pico offline", check the XTac UMI XR connection; see [The app's screen](../common/pico4.md#pico-toolkit-ui).
+
+??? failure "Cannot start recording after swapping a tracker during a session"
+    **Cause:** 0.6.0-rc.6 and earlier remember every tracker seen in the session and require all of them online; after a swap they never all come back, and swapping the original back does not recover it.
+
+    **Fix:** upgrade to 0.6.0-rc.7 or later. An old tracker that has been offline for 3 seconds is removed from the list once enough trackers are online; before upgrading, reconnect the headset. A tracker dropping out during recording still stops recording as before.
 
 ??? failure "The pose is online, but the 3D model does not move"
     **Cause:** the tracker app in the headset has not fully started.

@@ -75,7 +75,7 @@ The gripper's local frames, end effector (EEF), tracker mounting position and fo
 Other points:
 
 - The leader's `<side>_follower_link` coincides with the follower's `taccap_base_link`; models with the adapter are rooted at `taccap_mount_link`.
-- **Wrist camera**: `*_camera_link` is the camera mount datum, on the dome-window axis 22.7mm behind the window ring; `*_camera_optical_link` is the outer apex of the lens window, the camera's viewpoint. Use `*_camera_optical_link` for camera extrinsics and simulated cameras; the wrist-camera extrinsics in Backpack Kit XHE recordings match it. If a renderer adds its own viewpoint offset in front of it, set that offset to 0.
+- **Wrist camera**: `*_camera_link` is the camera mount datum, on the dome-window axis 22.7mm behind the window ring; `*_camera_optical_link` is the outer apex of the lens window, the camera's viewpoint. Use `*_camera_optical_link` for camera extrinsics and simulated cameras; the wrist-camera extrinsics in Backpack Kit XHE recordings match it (recordings before 0.6.0-rc.6 hold the earlier values; see [XHE data format](../backpack/xhe-format.md#tf)). If a renderer adds its own viewpoint offset in front of it, set that offset to 0.
 - **IMU**: masters provide `<side>_imu_link` and the RS00 follower provides `taccap_imu_link`, fixed to their bases with the same axes as the EEF; the adapter leaves the base-relative pose unchanged.
 - Mass, end effector (EEF), hinge positions and other parameters are in [Frames, flanges and naming](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.2/docs/TACCAP_FLANGE_FRAMES.md).
 

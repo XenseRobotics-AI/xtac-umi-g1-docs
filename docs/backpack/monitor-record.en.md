@@ -19,7 +19,7 @@ Do not start recording if any item is wrong:
 | What to look at | Expected | If wrong |
 |---|---|---|
 | Every view | "Cameras" matches the capture mode (6 / 6 for "Dual gripper", 8 / 8 for "Dual gripper + stereo headset", 7 / 7 for "Dual gripper + headset right eye"); fisheye sharp; visuotactile contact area changes when pressed | Blurred fisheye: turn the focus ring. Wrong count: check [System → Capture settings](system.md#capture-mode). A feed black for long: click "Refresh devices" |
-| Headset pose and tracker state | The 3D model follows; the pose card is green; trackers have enough battery | Model still: hold the tracker's power button to reactivate it and restart the app on the Pico. Yellow: tracker out of view, bring it back. Check left / right, odd left and even right, see [Reading a tracker SN](../common/pico4.md#pico-tracker-sn) |
+| Headset pose and tracker state | The 3D model follows; the pose card is green; trackers have enough battery | Model still: hold the tracker's power button to reactivate it and restart the app on the Pico. Yellow: “Tracker out of view”, bring it back; “Tracker not connected”, check the tracker is on and paired. Check left / right, odd left and even right, see [Reading a tracker SN](../common/pico4.md#pico-tracker-sn) |
 | Both grippers' opening | About 100% fully open, about 0% closed (about 0.02rad) | Recalibrate at [System → Gripper configuration](system.md#gripper) |
 | Free disk space | "Disk" below 70% | At 70% recording is refused; [export and archive](projects-export.md#archive) or delete recordings |
 | Recording state | "Standby"; "Start recording" clickable | If gray, the reason is shown below the status line ("Pico not ready", "Tracker not ready" or no project / task); fix it first |

@@ -13,6 +13,9 @@
 - 上传改为逐条记账，远端文件名与本地一致（`<录制编号>.g1.xhe.mcap`）；外网流量有线优先。
 - 版本基线、项目设置、开录门槛与故障排查按 0.6.0 更新。
 - 夹爪模型对齐 XTac-UMI-Description v0.4.2：主夹爪与 RS00 从夹爪新增 IMU 参考坐标系（`<side>_imu_link` / `taccap_imu_link`）；见[夹爪模型](coordinates.md#gripper-model)。
+- 夹爪 IMU 标定元数据 `calibration` 与腕部相机外参更新（URDF v0.4.1，TCP 后方 14.0 → 11.7 cm，旧录制不改写）；见[夹爪 IMU](../backpack/xhe-format.md#imu-gripper) 与[静态变换](../backpack/xhe-format.md#tf)。
+- 追踪器：修复换过 tracker 后不能开录；新增「tracker 未连接」提示，见[故障排查](../backpack/troubleshooting.md#tracker)。
+- 新增工程模式下的[产线自检](../backpack/system.md#selftest)：整机硬件检查、TF 卡读写测试、单项重测与 JSON 报告。
 
 ## v0.1.5（2026-12-11） {#v015}
 

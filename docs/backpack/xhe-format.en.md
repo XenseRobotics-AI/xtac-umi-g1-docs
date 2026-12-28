@@ -96,6 +96,19 @@ The gripper IMU runs in one of two modes depending on gripper firmware capabilit
 - **Sample count**: in native mode each gripper IMU yields about 1125 samples per second (about 5.6 times as many); `quality.imu_lost_samples` is the estimated number lost from gaps in capture time, shown on the History page as "Gripper IMU lost N samples". It is a warning, not a failed recording.
 - **Axes**: from gripper firmware **1.3.4.6 the IMU axes changed**; the collector writes readings as reported, without conversion. Convert an old-firmware reading `(x, y, z)` to the new axes as `(−z, −x, y)`; tell old and new recordings apart by the gripper firmware version in the device information. Flash both grippers with the same firmware.
 - **Mount**: only with gripper firmware 1.3.4.6 or later and an IMU stream on that side does `/tf_static` include `{side}_tcp → {side}_gripper → {side}_gripper_imu` (URDF design values, not per-unit calibration); earlier firmware reports the chip's own axes, for which the transform would be wrong, so it is omitted. See [Static transforms](#tf).
+- **Calibration metadata**: when the gripper firmware supports it, the channel metadata key `calibration` records the gripper IMU calibration at recording start (read once when the gripper connects, before streaming begins, and frozen when recording starts). Gripper firmware 1.3.3 lacks the command, so the key is not written and recording is unchanged; a failed read only warns and does not affect connecting or recording. The JSON structure is below.
+
+The `calibration` JSON:
+
+| Key | Description |
+|---|---|
+| `revision` | revision number of the stored calibration; **0 does not mean uncalibrated** — check `offset.valid` for a user calibration |
+| `offset` | `{gyro, accel, valid}`: `gyro` and `accel` are the zero offsets (chip axes, signed words of the chip's offset registers); `valid` means a stored user offset calibration is active, otherwise only the chip's factory trim applies |
+| `mag` | `{hard_iron, soft_iron}`: hard-iron and soft-iron compensation (device axes); written only when a magnetometer calibration is valid |
+| `model` | `{flags, bias, slope, temperature, matrix}`: residual compensation model (device axes, SI); `flags` lists the modelled terms (`accel`, `gyro`, `temperature`), and a `temperature` term adds `slope` and the temperature range `temperature: [low, high]`; omitted when there is no residual term |
+
+- **What is already applied**: offset and magnetometer compensation are already applied to the samples, so do not apply them again; the residual compensation (`model`) is **not** applied to the samples.
+- **Recalibration**: after recalibrating, reconnect the gripper to read the new values.
 
 **Sample companion topics**: every raw sensor topic has a `<topic>/sample_info` (`xhe.SampleInfo`), one message per original message with the same timestamp, carrying the clock, counter and status bits the device reported for that sample.
 
@@ -171,6 +184,9 @@ The exposure point the timestamps refer to is in the channel metadata `exposure_
 | `{left,right}_tcp` → `{left,right}_gripper` → `{left,right}_gripper_imu` | Optional | Optional | Optional | gripper URDF design values; written only with gripper firmware 1.3.4.6 or later and an IMU stream on that side, see [Gripper IMU](#imu-gripper) |
 | `head` → `head_{left,right}_optical` | — | Required | — | camera extrinsics reported by the headset, converted into `head` |
 | `head` → `head_optical` | — | — | Required | as above |
+
+!!! note "Recordings before 0.6.0-rc.6"
+    In 0.6.0-rc.6 `{left,right}_tcp → {left,right}_wrist_optical` changed to the v0.4.1 values above: the origin moved from 14.0 cm behind TCP to 11.7 cm, with the orientation and height unchanged. Recordings from 0.6.0-rc.5 or earlier hold the camera position **2.3 cm** further back than new ones, and old recordings are not rewritten. When using them with old recordings, replace the translation `(−0.1396717, 0, 0.059425)` m with `(−0.1167217, 0, 0.059425)` m; for old recordings left as they are, the file's `/tf_static` is authoritative.
 
 ## Message definitions {#messages}
 
@@ -351,7 +367,7 @@ Fields of each entry: `device_id` (required, serial number; channel metadata `de
 | Camera and visuotactile `…/frame_info` | `device_id`, `device_clock`, `exposure_reference` (always `midpoint` for UMI), `capture_time_source`; `exposure_source` too for a fixed manual exposure |
 | Camera intrinsics | `source`; headset cameras also `reported_intrinsics_order`, `reported_distortion_model`, `reported_distortion_coefficients`, `kannala_brandt_refit` |
 | Raw sensor channels and their `…/sample_info` | `device_id` (required, points into `xhe.devices`), `device_clock`, `flags`, `query_clock` |
-| IMU | `accel_scale`, `gyro_scale`, `mag_scale`, `temperature_scale`, `rate_hz` |
+| IMU | `accel_scale`, `gyro_scale`, `mag_scale`, `temperature_scale`, `rate_hz`; gripper IMU also `calibration` (JSON, see [Gripper IMU](#imu-gripper)) |
 | Poses | `source`, `primary`, `world_frame` (always `world`), `child_frame` |
 | Velocities and accelerations | `source` |
 | Tracking state | `state_map` (JSON: device code → `TrackingState.State`; trackers only) |
@@ -385,6 +401,7 @@ Fields of each entry: `device_id` (required, serial number; channel metadata `de
 - **Two gripper calibration keys missing**: `xhe.calibration.grippers` carries only `side`, `gripper_open_rad` and `source`; the spec's `gripper_closed_rad` and `calibrated_at` are not written.
 - **Three gripper IMU channel keys missing**: `accel_range`, `gyro_range` and `factory_calibration_applied` are not written. `rate_hz` is the requested rate (200, or 1125 / divider in native mode); the data shows the actual rate.
 - **Gripper IMU mount is written to `/tf_static` only from firmware 1.3.4.6**: earlier firmware omits it, see [Gripper IMU](#imu-gripper).
+- **Gripper IMU calibration metadata `calibration`**: written to the channel metadata of `/imu/{side}/gripper` (JSON, structure in [Gripper IMU](#imu-gripper)); spec 0.3 does not list the key, and it is not written when the gripper firmware lacks 0x6B.
 - **No per-frame exposure on the wrist fisheye** (device limit): unless the exposure is fixed and manual, `exposure_us` is not written and the camera's `unavailable` lists `exposure`; the exposure mode and value at record start are in `xhe.capture.camera_controls`.
 
 Optional in the spec and not written by 0.6.0: `/time/clock/<domain>` (use the companion topics' `receive_time` and `device_time` and `/time/mapping/<domain>` instead), `/imu/head` and `/imu/{left,right}/tracker` (marked not integrated in the spec), `/pose/head_<source>`, every stream's `…/image`, and the `xhe.episode` keys not listed under [Metadata records](#metadata).

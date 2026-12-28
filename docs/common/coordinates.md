@@ -75,7 +75,7 @@
 其他要点：
 
 - 主夹爪的 `<side>_follower_link` 与从夹爪的 `taccap_base_link` 重合；带转接件的模型以 `taccap_mount_link` 为根。
-- **腕部相机**：`*_camera_link` 为相机安装基准，位于球罩窗口轴线上、窗口圈后方 22.7mm；`*_camera_optical_link` 为镜窗外表面顶点，即相机视点。相机外参和仿真相机使用 `*_camera_optical_link`，背包版 XHE 录制的腕部相机外参与它一致；渲染器若在其前方另加视点偏移，设为 0。
+- **腕部相机**：`*_camera_link` 为相机安装基准，位于球罩窗口轴线上、窗口圈后方 22.7mm；`*_camera_optical_link` 为镜窗外表面顶点，即相机视点。相机外参和仿真相机使用 `*_camera_optical_link`，背包版 XHE 录制的腕部相机外参与它一致（0.6.0-rc.6 之前的录制为旧值，见 [XHE 数据格式](../backpack/xhe-format.md#tf)）；渲染器若在其前方另加视点偏移，设为 0。
 - **IMU**：主夹爪为 `<side>_imu_link`，RS00 从夹爪为 `taccap_imu_link`，固定在各自本体上、轴向与 EEF 相同；带转接件时相对本体的位姿不变。
 - 质量、末端（EEF）、铰链位置等参数见[坐标系、法兰与命名说明](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.2/docs/TACCAP_FLANGE_FRAMES-zh.md)。
 
