@@ -35,9 +35,9 @@ Find the cause and fix by symptom, using the voice announcement, the [gripper LE
     - For "Pico offline", check the XTac UMI XR connection; see [The app's screen](../common/pico4.md#pico-toolkit-ui).
 
 ??? failure "Cannot start recording after swapping a tracker during a session"
-    **Cause:** 0.6.0-rc.6 and earlier remember every tracker seen in the session and require all of them online; after a swap they never all come back, and swapping the original back does not recover it.
+    **Cause:** versions before 0.6.0 remember every tracker seen in the session and require all of them online; after a swap they never all come back, and swapping the original back does not recover it.
 
-    **Fix:** upgrade to 0.6.0-rc.7 or later. An old tracker that has been offline for 3 seconds is removed from the list once enough trackers are online; before upgrading, reconnect the headset. A tracker dropping out during recording still stops recording as before.
+    **Fix:** upgrade to 0.6.0 or later. An old tracker that has been offline for 3 seconds is removed from the list once enough trackers are online; before upgrading, reconnect the headset. A tracker dropping out during recording still stops recording as before.
 
 ??? failure "The pose is online, but the 3D model does not move"
     **Cause:** the tracker app in the headset has not fully started.

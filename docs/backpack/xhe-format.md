@@ -96,14 +96,14 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 - **样本数量**：原生模式下每个夹爪 IMU 约每秒 1125 条（约 5.6 倍），录制后统计 `quality.imu_lost_samples` 为按采集时间缺口估算的丢失条数，历史页显示「夹爪 IMU 丢样 N 条」。该项是告警，不判录制失败。
 - **轴向**：夹爪固件 **1.3.4.6 起 IMU 三轴方向改变**，采集端照原样写入、不换算。旧固件读数 `(x, y, z)` 换成新方向为 `(−z, −x, y)`；新旧录制用设备信息中的夹爪固件版本区分。左右夹爪须刷同一版固件。
 - **安装位置**：只有夹爪固件 1.3.4.6 及以上且该侧有 IMU 时，`/tf_static` 才写入 `{side}_tcp → {side}_gripper → {side}_gripper_imu`（URDF 设计值，非逐台标定）；此前固件的 IMU 轴向是芯片自身轴向，写这份变换会错，因此不写。见[静态变换](#tf)。
-- **标定元数据**：夹爪固件支持时，通道元数据 `calibration` 记录录制开始时的夹爪 IMU 标定（连上夹爪、开流之前读一次，开录时冻结）。夹爪固件 1.3.3 没有该命令，不写这个键，录制照旧；读不到只告警，不影响连接和开录。JSON 结构见下。
+- **标定元数据**：夹爪固件支持时，通道元数据 `calibration` 记录录制开始时的夹爪 IMU 标定（连上夹爪、开流之前读一次，开录时冻结）。夹爪固件 1.3.3 及更早不支持，不写这个键，录制照旧；读不到只告警，不影响连接和开录。JSON 结构见下。
 
 `calibration` 的 JSON：
 
 | 键 | 说明 |
 |---|---|
 | `revision` | 设备存储标定的修订号；**0 不代表没有标定**，是否有用户标定看 `offset.valid` |
-| `offset` | `{gyro, accel, valid}`：`gyro`、`accel` 为零偏（芯片轴，芯片零偏寄存器的有符号字）；`valid` 为存储的用户零偏标定有效，否则只有芯片出厂 trim |
+| `offset` | `{gyro, accel, valid}`：`gyro`、`accel` 为零偏（芯片轴）；`valid` 表示设备存储的用户零偏标定有效，否则只有芯片出厂标定 |
 | `mag` | `{hard_iron, soft_iron}`：硬铁、软铁补偿（设备轴）；只有磁标定有效时写 |
 | `model` | `{flags, bias, slope, temperature, matrix}`：残差补偿模型（设备轴、SI）；`flags` 列出有模型的项（`accel`、`gyro`、`temperature`），有 `temperature` 时另有 `slope` 与温度范围 `temperature: [low, high]`；没有残差项时不写 |
 
@@ -400,7 +400,7 @@ UMI 不写规格中的 `operator_id`、`scene_id`、`success`、`primary_hand`�
 - **夹爪标定少两个键**：`xhe.calibration.grippers` 只写 `side`、`gripper_open_rad`、`source`，不写规格中的 `gripper_closed_rad`、`calibrated_at`。
 - **夹爪 IMU 通道元数据少三个键**：不写 `accel_range`、`gyro_range`、`factory_calibration_applied`。`rate_hz` 为请求的采样率（200，或原生模式的 1125 / 分频），实际频率以数据为准。
 - **夹爪 IMU 安装位姿只在固件 1.3.4.6 及以上写入 `/tf_static`**：更早固件不写，见[夹爪 IMU](#imu-gripper)。
-- **夹爪 IMU 标定元数据 `calibration`**：写 `/imu/{side}/gripper` 的通道元数据 `calibration`（JSON，结构见[夹爪 IMU](#imu-gripper)），规格 0.3 未列该键；夹爪固件不支持 0x6B 时不写。
+- **夹爪 IMU 标定元数据 `calibration`**：写 `/imu/{side}/gripper` 的通道元数据 `calibration`（JSON，结构见[夹爪 IMU](#imu-gripper)），规格 0.3 未列该键；夹爪固件不支持时不写。
 - **腕部鱼眼无逐帧曝光**（设备限制）：非固定手动曝光时不写 `exposure_us`，相机 `unavailable` 中列 `exposure`；开录时的曝光模式和值见 `xhe.capture.camera_controls`。
 
 规格中可选、0.6.0 不写的内容：`/time/clock/<domain>`（用伴随话题的 `receive_time`、`device_time` 与 `/time/mapping/<domain>` 代替）、`/imu/head` 与 `/imu/{left,right}/tracker`（规格中标为未接入）、`/pose/head_<source>`、每路的 `…/image`，以及 `xhe.episode` 中[元数据记录](#metadata)未列出的键。
