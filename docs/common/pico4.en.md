@@ -74,6 +74,8 @@ Native 5.1 can also be updated over the air with "Check for updates" in its pane
 - **0.4.6**: steadier pose reporting.
 - **0.4.4 (2026-11-26)**: improved pose and IMU capture and tracker time sync; report rate about 60Hz.
 
+## Network connection {#pico-network}
+
 The Backpack Kit is wired only; the Developer Kit is wired by default, with wireless for debugging only.
 
 !!! warning "Do not use wireless for real collection"
