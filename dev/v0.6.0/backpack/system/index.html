@@ -1138,6 +1138,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#wired-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        有线优先
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1166,6 +1177,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#config-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        配置码
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tf-card" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1181,6 +1203,17 @@
     <span class="md-ellipsis">
       
         系统更新
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selftest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        产线自检（工程模式）
       
     </span>
   </a>
@@ -2133,6 +2166,11 @@
 <td>技术支持提供新包</td>
 </tr>
 <tr>
+<td><a href="#config-code">配置码</a></td>
+<td>生成或粘贴配置码，配齐项目、任务和上传配置</td>
+<td>多台设备统一配置</td>
+</tr>
+<tr>
 <td><a href="#encryption">录制加密</a></td>
 <td>查看加密状态与公钥指纹</td>
 <td>核对设备是否加密</td>
@@ -2147,6 +2185,11 @@
 <td>升级</td>
 <td>有新版本时</td>
 </tr>
+<tr>
+<td><a href="#selftest">产线自检</a>（工程模式）</td>
+<td>整机硬件自检，生成报告</td>
+<td>刷机、装机后</td>
+</tr>
 </tbody>
 </table>
 <p><strong id="language">界面语言</strong>：跟随浏览器显示中文或英文（其他语言显示英文）；可在系统页侧栏或手机版设置中临时切换，刷新后恢复。</p>
@@ -2157,7 +2200,7 @@
 <h2 id="device-info">设备信息<a class="headerlink" href="#device-info" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/device-info.webp" data-desc-position="bottom"><img alt="设备信息页" src="../../assets/backpack/device-info.webp"></a></p>
 <p>只读页面，显示采集端版本与设备 SN、头显状态与序列号、左右爪 SN 与固件版本、相机清单（离线的标注「（离线）」）。报修时记设备 SN 和头显序列号，不记 IP。</p>
-<p><strong>导出诊断</strong>：点「导出诊断」下载加密 ZIP（含运行日志、dmesg、前两次启动的日志与版本信息），原样交给技术支持。其他反馈材料见<a href="../../common/reference/#support">支持与反馈</a>。</p>
+<p><strong>导出诊断</strong>：点「导出诊断」下载加密 ZIP（含运行日志、dmesg、前两次启动的日志、本次开机的网络服务日志与版本信息；新增 <code>network.txt</code> 列出地址、路由、DNS 和 Wi-Fi 信号），原样交给技术支持。其他反馈材料见<a href="../../common/reference/#support">支持与反馈</a>。</p>
 <p><strong>清理残留数据</strong>：点「扫描数据」列出残留文件与空文件夹，勾选后点「删除所选」。删除不可恢复；录制或处理数据时不能清理；提示「清理列表已失效」时重新扫描。</p>
 <h2 id="gripper">夹爪配置<a class="headerlink" href="#gripper" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/gripper.webp" data-desc-position="bottom"><img alt="夹爪配置页" src="../../assets/backpack/gripper.webp"></a></p>
@@ -2208,7 +2251,7 @@
 </tr>
 </tbody>
 </table>
-<p>其余各项见<a href="../monitor-record/#project-task">选项目与任务</a>。选中项目后头显自动同步项目设置，需配套新版<a href="../../common/pico4/#pico-app">头显应用</a>。</p>
+<p>其余各项见<a href="../monitor-record/#project-task">选项目与任务</a>。选中项目后头显自动同步项目设置，需配套原生 5.1 <a href="../../common/pico4/#pico-app">头显应用</a>。</p>
 <h3 id="undistort">腕部鱼眼矫正<a class="headerlink" href="#undistort" title="锚点链接">¶</a></h3>
 <p>开启后导出时将腕部画面矫正为直线透视，录制文件始终保存原始鱼眼图。</p>
 <p>1080p 项目需要实际的 1920×1080 鱼眼标定（夹爪固件 1.3.1 及以上）。「未标定 · 按默认内参矫正」提示适用于旧版配置：使用同型号镜头通用参数，可正常采集导出，精度略低于逐台标定，但不能代替 1080p 标定。</p>
@@ -2343,6 +2386,8 @@
 <p class="admonition-title">改有线 IP 可能断开当前页面</p>
 <p>有线访问时用新地址重新打开。改错时用热点进入，改回「自动（DHCP）」。</p>
 </div>
+<h3 id="wired-first">有线优先<a class="headerlink" href="#wired-first" title="锚点链接">¶</a></h3>
+<p>同时接网线和 Wi-Fi 时，上传、DNS 和对时等外网流量走有线（局域网访问平板仍优先走 Wi-Fi）；拔掉网线自动切回 Wi-Fi。插着网线但外网流量没有走有线时，「有线自动上传」卡片会提示，需要检查有线网络能否上外网。</p>
 <h2 id="camera-profiles">相机参数包<a class="headerlink" href="#camera-profiles" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/backpack/camera-profiles.webp" data-desc-position="bottom"><img alt="相机参数包页" src="../../assets/backpack/camera-profiles.webp"></a></p>
 <p>相机参数包（<code>.xpack</code>）出厂内置，仅在技术支持提供新包时导入。</p>
@@ -2381,12 +2426,21 @@
 <p>启用加密后：</p>
 <ul>
 <li>只能在 XHE 项目中录制，V1 项目拒绝开录。</li>
-<li>每条录制保存为密文 <code>&lt;录制编号&gt;.xhe.encrypt.mcap</code> 和设备签名的清单 <code>&lt;录制编号&gt;.manifest.json</code>，两者须一起交给平台。</li>
-<li>设备上不能回放或导出加密录制；可以下载、上传密文，或复制到 TF 卡，见<a href="../projects-export/#encrypted">加密录制</a>。</li>
+<li>每条录制保存为密文 <code>&lt;录制编号&gt;.g1.xhe.mcap.encrypt</code> 和设备签名的清单 <code>&lt;录制编号&gt;.manifest.json</code>，两者须一起交给平台；去掉 <code>.encrypt</code> 即解密后的明文名。旧版本录的 <code>&lt;录制编号&gt;.xhe.encrypt.mcap</code> 照常下载、上传，不改名。</li>
+<li>新建项目时设备按当前加密状态把项目固定为加密或普通，历史页在加密项目和任务旁显示锁标识；已有项目不自动迁移，加密设备上请为加密录制新建项目。</li>
+<li>设备上不能回放或导出加密录制；可以下载密文（单条或任务导出里多选打包）、上传密文（手动或开启有线自动上传后自动上传），或复制到 TF 卡，见<a href="../projects-export/#encrypted">加密录制</a>。</li>
 <li>系统更新和 Collector 升级不会清除公钥。</li>
+<li>解密用离线解密工具，见<a href="../projects-export/#decrypt">解密加密录制</a>。</li>
 </ul>
-<!-- TODO(0.6.0): 解密脚本（Python）与使用说明随正式版对外提供，届时补链接 -->
-
+<h2 id="config-code">配置码<a class="headerlink" href="#config-code" title="锚点链接">¶</a></h2>
+<p>在「系统 → 配置码」可把一台设备上配好的项目、任务和上传配置生成一段配置码，在另一台设备上粘贴即可配齐。适合给多台背包统一配置。</p>
+<ul>
+<li><strong>生成</strong>：勾选要导出的项目（含其任务和用到的上传配置）及设备设置（自动上传、录制质检、语音播报），点「生成」，复制 <code>XTAC1.</code> 开头的文字。只需发给需要的人。</li>
+<li><strong>应用</strong>：在目标设备粘贴配置码，点「检查」查看每一项将是「新建」「修改」「不变」还是「冲突」；无冲突时点「应用配置」。</li>
+<li><strong>冲突</strong>：同名但采集设置或上传去向不同，整段配置码不能应用，本机不做任何改动。按名称匹配，只新建和修改，不删除。</li>
+<li><strong>不含</strong>：设备绑定、标定、序列号、录制加密公钥和 Wi-Fi 设置。</li>
+<li>配置码含上传密钥且没有加密，拿到它的人就能使用这些密钥；不要发到群里。</li>
+</ul>
 <h2 id="tf-card">TF 卡<a class="headerlink" href="#tf-card" title="锚点链接">¶</a></h2>
 <p>开启「录制后复制到 TF 卡」的 XHE 项目，停录约 10 秒后自动把录制复制到后面板 TF 卡槽中的卡，内置 M.2 硬盘上的原件保留。</p>
 <div class="admonition danger">
@@ -2432,6 +2486,53 @@
 <p>拔卡前点「安全释放」，提示「已安全释放」后再拔。复制中释放会中止当前这一条，下次插卡后重新复制。卡的问题见<a href="../troubleshooting/#tf-card">故障排查</a>。</p>
 <h2 id="update">系统更新<a class="headerlink" href="#update" title="锚点链接">¶</a></h2>
 <p>见<a href="../versions/#upgrade">版本与升级</a>。</p>
+<h2 id="selftest">产线自检（工程模式）<a class="headerlink" href="#selftest" title="锚点链接">¶</a></h2>
+<p>工程模式下「系统」页出现「产线自检」，用于刷机或装机后一键检查整机硬件，并生成可下载的 JSON 报告。工程模式在技术支持指导下开启。录制中不能运行自检。</p>
+<p><strong>运行前选择</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>夹爪形态</td>
+<td>双爪</td>
+<td>双爪、仅左爪或仅右爪</td>
+</tr>
+<tr>
+<td>要求 Pico</td>
+<td>开</td>
+<td>无头显形态关掉</td>
+</tr>
+<tr>
+<td>要求 SoftAP</td>
+<td>开</td>
+<td>不检热点时关掉</td>
+</tr>
+<tr>
+<td>热点真连检测</td>
+<td>开</td>
+<td>自检期间用手机或平板连接热点，90 秒内有设备连上即通过，超时判失败；关闭「要求 SoftAP」时不可用</td>
+</tr>
+<tr>
+<td>要求 TF 卡</td>
+<td>开</td>
+<td>关掉后跳过 TF 卡读写测试</td>
+</tr>
+</tbody>
+</table>
+<p>点「开始产线自检」运行整轮，界面逐项显示「通过」「失败」「跳过」。</p>
+<p><strong>检查内容</strong>：设备身份（设备 SN、CPU 序列号等）、数据盘挂载与容量、TF 卡读写、相机（枚举、逐颗拉帧、矫正）、夹爪 MCU 与传感器遥测、硬件编码、SoftAP 配网热点与真连检测、相机参数包、Pico 头显。</p>
+<ul>
+<li><strong>TF 卡读写测试</strong>：在卡上写入测试数据，读回校验并测速，测完删除；不格式化，不碰卡上已有的文件。没插卡判失败，可在运行前关掉「要求 TF 卡」。</li>
+<li><strong>重测</strong>：每项可单独「重测」，也可「重测全部失败项」；重测结果并回最近一轮报告。只跑了部分项的报告标「仅部分项目」，其「通过」不代表整机通过；重启后需重跑整轮。</li>
+<li><strong>报告</strong>：点「下载报告 JSON」下载整份报告；「历史报告」可回看之前的报告，矫正对照图随报告留档在设备上。</li>
+<li><strong>设备贴纸信息</strong>：页面下方列出设备 SN、WiFi 热点名称与密码和访问入口。</li>
+</ul>
 
 
 

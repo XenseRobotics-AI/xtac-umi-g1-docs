@@ -1134,10 +1134,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#v060-rc1" class="md-nav__link">
+  <a href="#v060" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.6.0-rc.1 (2026-12-11, release candidate)
+        0.6.0 (2026-12-24)
       
     </span>
   </a>
@@ -2138,7 +2138,7 @@
 <h1 id="versions-and-upgrades">Versions and upgrades<a class="headerlink" href="#versions-and-upgrades" title="锚点链接">¶</a></h1>
 <p>Go by the versions read on the device: the collection unit and gripper firmware on the console's System → <a href="../system/#device-info">Device information</a>, the headset in Pico settings, the tablet in its system settings.</p>
 <h2 id="baseline">Version baseline<a class="headerlink" href="#baseline" title="锚点链接">¶</a></h2>
-<p>Baseline for XTac UMI Collector 0.6.0-rc.1 (release candidate); check it after upgrading any component.</p>
+<p>Baseline for XTac UMI Collector 0.6.0; check it after upgrading any component.</p>
 <table>
 <thead>
 <tr>
@@ -2160,7 +2160,7 @@
 </tr>
 <tr>
 <td>XTac UMI Collector (collection unit)</td>
-<td>0.6.0-rc.1</td>
+<td>0.6.0</td>
 <td>Console System → <a href="../system/#device-info">Device information</a>. See <a href="#bundle">Importing an upgrade bundle</a></td>
 </tr>
 <tr>
@@ -2169,13 +2169,13 @@
 <td>Headset Settings → General → About. See <a href="../../common/pico4/#pico-system">Pico4 headset and tracker setup</a></td>
 </tr>
 <tr>
-<td>XTac UMI XR (headset app)</td>
-<td><strong>0.4.6</strong> or later; <strong>0.4.9</strong> or later for H.264 directly from the headset in XHE projects; headset microphone audio and headset H.265 need the newer XR (to be released)</td>
+<td>XTac UMI XR (headset app, native)</td>
+<td><strong>5.1</strong> or later; needs Collector 0.6.0-rc.3 or later. The legacy UE 0.4.9 still works on older collectors, without headset audio or headset H.265</td>
 <td>Headset app library. See <a href="../../common/pico4/#pico-app">Installing or upgrading XTac UMI XR</a></td>
 </tr>
 <tr>
 <td>Leader gripper firmware</td>
-<td><strong>1.3.3</strong> or later</td>
+<td><strong>1.3.3</strong> or later; native IMU from 1.3.4, <strong>1.3.4.6</strong> makes the IMU axes match the gripper body and writes the mount to <code>/tf_static</code></td>
 <td>Console System → <a href="../system/#device-info">Device information</a>. See <a href="#gripper-firmware">Gripper firmware</a></td>
 </tr>
 <tr>
@@ -2228,14 +2228,14 @@
 <h3 id="bundle">Importing an upgrade bundle<a class="headerlink" href="#bundle" title="锚点链接">¶</a></h3>
 <div class="admonition danger">
 <p class="admonition-title">Upload or export all recordings before upgrading</p>
-<p>Store the data off the device and verify the copies are readable. After upgrading to 0.5.4 you cannot downgrade, and older versions cannot read the new data.</p>
+<p>Store the data off the device and verify the copies are readable. After upgrading to 0.6.0 do not roll back to 0.5.4 or earlier: older versions cannot read the new data.</p>
 </div>
-<!-- TODO: 0.5.4 OTA 包文件名、大小、SHA256 与发布日期 -->
+<!-- TODO(0.6.0): OTA bundle file name, size, SHA256 and release date -->
 <p>Obtain the aarch64 OTA bundle from <a href="../../common/reference/#support">technical support</a>. It updates only the Collector application; the RK3588 system stays on V1.2.3. New projects default to XHE; choose V1 when <a href="../monitor-record/#project-task">creating the project</a> if you need Training MCAP or LeRobot.</p>
 <ol>
 <li>Stop recording and complete the backup.</li>
 <li>System → System update: click "Upload firmware package", choose the <code>.tar.zst</code> file, click "Upload and verify".</li>
-<li>Confirm the "Version pending application" card shows 0.5.4.</li>
+<li>Confirm the "Version pending application" card shows 0.6.0.</li>
 <li>Click "Apply update and restart" and confirm; "Update applied" means done. If it times out, refresh the page.</li>
 <li>Confirm the version in <a href="../system/#device-info">Device information</a> and test recording, playback and export with a short sample.</li>
 </ol>
@@ -2267,20 +2267,32 @@
 </div>
 <h2 id="history">Version highlights<a class="headerlink" href="#history" title="锚点链接">¶</a></h2>
 <p>Only recent versions are listed; earlier changes are shown on the device the first time you open the console after upgrading.</p>
-<h3 id="v060-rc1">0.6.0-rc.1 (2026-12-11, release candidate)<a class="headerlink" href="#v060-rc1" title="锚点链接">¶</a></h3>
+<h3 id="v060">0.6.0 (2026-12-24)<a class="headerlink" href="#v060" title="锚点链接">¶</a></h3>
+<p><strong>Firmware and companions</strong>: leader gripper firmware 1.3.3 or later; use native headset app 5.1, and upgrade Collector with this version before updating the headset app. TF card copy needs backpack system V1.3.1-rc.2.</p>
 <div class="admonition warning">
-<p class="admonition-title">Check before upgrading</p>
+<p class="admonition-title">Before upgrading</p>
 <ul>
-<li><strong>Rollback not verified</strong>: 0.6.0 adds fields to the device database; rolling back to 0.5.4 after upgrading is not guaranteed.</li>
-<li><strong>TF card</strong>: TF card copy requires backpack system V1.3.1-rc.2, preinstalled on new devices only. The V1.2.3 system repartitions and formats unrecognized cards as ext4; do not insert cards holding data into these devices.</li>
+<li><strong>Do not roll back</strong>: after recording encrypted files with the new name (<code>.g1.xhe.mcap.encrypt</code>), do not roll back to 0.6.0-rc.3 or earlier, which treat the ciphertext as an ordinary recording; nor to 0.6.0-rc.1, 0.5.5 or earlier, where uploaded XHE recordings are uploaded again and date folders uploaded by this version may refuse further uploads.</li>
+<li><strong>TF card</strong>: TF card copy needs backpack system V1.3.1-rc.2, preinstalled on new devices only. The V1.2.3 system repartitions and formats unrecognized cards as ext4, so do not insert cards holding data into these devices.</li>
+<li><strong>Gripper IMU axes</strong>: from gripper firmware 1.3.4.6 the IMU axes differ from older firmware; flash both grippers with the same firmware. Converting old data is in <a href="../xhe-format/#imu-gripper">XHE data format</a>.</li>
+<li><strong>Wrist camera extrinsics</strong>: recordings made before 0.6.0-rc.6 place the wrist camera 2.3 cm further back than new ones (14.0 cm behind TCP, now 11.7 cm); old recordings are not rewritten. Convert as described in <a href="../xhe-format/#tf">XHE data format</a>.</li>
 </ul>
 </div>
 <ol>
-<li><strong>Recording encryption</strong>: on devices with a preinstalled platform public key, every XHE recording is encrypted as it is written; encrypted files can only be downloaded, uploaded or copied on the device, not replayed or exported, and only XHE projects can be used. Devices without the key work as before. See <a href="../system/#encryption">Recording encryption</a>.</li>
-<li><strong>Headset microphone</strong>: XHE recordings capture the headset microphone automatically (Opus, written as received to <code>/audio/head</code>); requires the newer XR (to be released). Older XR versions record no audio; everything else works as before. See <a href="../xhe-format/#topics">XHE data format</a>.</li>
-<li><strong>Headset H.265</strong>: when creating an XHE project, choose H.264 or H.265 for "Headset video codec" under advanced options.</li>
-<li><strong>TF card copy</strong>: XHE projects can turn on "Copy to TF card after recording"; copies are verified by reading back, and "Safely eject" is supported. See <a href="../system/#tf-card">TF card</a>.</li>
-<li><strong>Video color</strong>: recorded and exported H.264 / H.265 now carry color description metadata, fixing color shifts in browsers, VLC and other players.</li>
+<li><strong>Recording encryption</strong>: on devices with a platform public key, every XHE recording is encrypted as it is written; the device can only download, download as a package, upload or copy the ciphertext, not play it back or export it; only XHE projects can record, and each project is fixed as encrypted or plain by the device's encryption state; the History page shows a lock. Encrypted files are <code>&lt;episode ID&gt;.g1.xhe.mcap.encrypt</code> with the device-signed <code>.manifest.json</code>. Offline decryptor <code>taccap-decryptor</code> (Windows / Linux). See <a href="../system/#encryption">Recording encryption</a> and <a href="../projects-export/#encrypted">Encrypted recordings</a>.</li>
+<li><strong>Native headset app 5.1</strong>: full-screen passthrough with an operation panel, starting-pose guide, system settings configured automatically (6DoF, independent tracking, 60Hz tracking, safety boundary off by default), in-panel OTA updates. Needs this Collector version.</li>
+<li><strong>Headset video</strong>: XHE projects may choose 2560×1920 or 3248×2464 per eye and 60fps (3248×2464 at 30fps only); headset-encoded H.264 or H.265. Live preview is capped at 320×240 per eye at 30fps.</li>
+<li><strong>Headset microphone</strong>: XHE recordings capture audio automatically; native 5.1 records each of the four microphones as raw PCM (48kHz, 16 bit, about 23 MB/min), older headset apps record mono Opus. See <a href="../xhe-format/#topics">XHE data format</a>.</li>
+<li><strong>Headset and tracker IMU</strong>: velocity and acceleration recorded per reading at 200Hz (native 5.1); native gripper IMU (firmware 1.3.4) records every FIFO record at 1125Hz, lost samples count as quality warnings. The gripper IMU mount is written to <code>/tf_static</code> (firmware 1.3.4.6 and later).</li>
+<li><strong>TF card copy</strong>: XHE projects can turn on "Copy to TF card after recording", verified by reading back, with "Safely eject". See <a href="../system/#tf-card">TF card</a>.</li>
+<li><strong>Uploads</strong>: XHE recordings upload and commit one by one, so after a drop, power cut or cancel only the rest is sent; fixes "publish cursor corrupted", "directory ownership record mismatch" and "camera not ready" blocking uploads or recording; remote names match local names, <code>&lt;episode ID&gt;.g1.xhe.mcap</code>. Encrypted recordings support packaged download, ticked upload from task export and auto-upload when wired.</li>
+<li><strong>Config code</strong>: paste one piece of text to set up projects, tasks and upload configurations (includes upload credentials). See <a href="../system/#config-code">Config code</a>.</li>
+<li><strong>Network</strong>: with Ethernet and Wi-Fi both connected, internet traffic uses Ethernet; the "Auto-upload when wired" card warns when internet traffic is not on Ethernet; diagnostics add <code>network.txt</code>.</li>
+<li><strong>Other</strong>: H.264 / H.265 streams declare colour metadata, fixing colour shifts in players; cameras are identified by serial number only, fixing swapped tactile camera feeds; playback no longer stays stuck on "playback already in progress" after a write failure; LeRobot export no longer mislabels new recordings as legacy; preview capped at 320×240 per eye.</li>
+<li><strong>Gripper IMU calibration recorded</strong>: when the gripper firmware supports it, the channel metadata <code>calibration</code> of <code>/imu/{side}/gripper</code> records the calibration frozen at recording start (chip zero offsets, magnetometer hard and soft iron, residual compensation model); needs gripper firmware 1.3.4 or later and is not written by 1.3.3. Offset and magnetometer compensation are already applied to samples; residual compensation is not. See <a href="../xhe-format/#imu-gripper">Gripper IMU</a>.</li>
+<li><strong>Wrist camera extrinsics</strong>: <code>{side}_tcp → {side}_wrist_optical</code> now uses the URDF v0.4.1 values: the origin moved to the outer apex of the lens window, from 14.0 cm behind TCP to 11.7 cm, with orientation and height unchanged; recordings before 0.6.0-rc.6 hold the old values, 2.3 cm apart, and are not rewritten. See <a href="../xhe-format/#tf">XHE data format</a>.</li>
+<li><strong>Trackers</strong>: fixes being unable to start recording after swapping a tracker during a session; an old tracker offline for 3 seconds is removed from the list once enough trackers are online (dropping out during recording still stops it); an unconnected tracker now shows "Tracker not connected" instead of "Tracker out of view".</li>
+<li><strong>Production self-test (engineering mode)</strong>: one-click hardware check of the whole device with a downloadable JSON report: device identity, data drive, TF card read/write verification, camera enumeration and capture, gripper MCU, telemetry, hardware encoding, rectification, SoftAP and connection test, camera parameter packages, Pico; retests single items or all failed items. See <a href="../system/#selftest">Production self-test</a>.</li>
 </ol>
 <h3 id="v054">0.5.4 (2026-12-10)<a class="headerlink" href="#v054" title="锚点链接">¶</a></h3>
 <p><strong>Firmware requirements</strong>: leader and follower grippers require firmware <strong>1.3.3 or later</strong>; flash it before upgrading Collector. See the <a href="#baseline">version baseline</a>.</p>

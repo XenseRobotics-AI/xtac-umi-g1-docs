@@ -1138,6 +1138,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#wired-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wired preferred
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1166,6 +1177,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#config-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tf-card" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1181,6 +1203,17 @@
     <span class="md-ellipsis">
       
         System update
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selftest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production self-test (engineering mode)
       
     </span>
   </a>
@@ -2133,6 +2166,11 @@
 <td>Technical support provides a new pack</td>
 </tr>
 <tr>
+<td><a href="#config-code">Config code</a></td>
+<td>Generate or paste a config code to set up projects, tasks and upload configurations</td>
+<td>Uniform setup across devices</td>
+</tr>
+<tr>
 <td><a href="#encryption">Recording encryption</a></td>
 <td>View encryption status and key fingerprints</td>
 <td>Checking whether the device encrypts</td>
@@ -2147,6 +2185,11 @@
 <td>Upgrade</td>
 <td>When a new version is available</td>
 </tr>
+<tr>
+<td><a href="#selftest">Production self-test</a> (engineering mode)</td>
+<td>Whole-device hardware self-test with a report</td>
+<td>After flashing or assembly</td>
+</tr>
 </tbody>
 </table>
 <p><strong id="language">Interface language</strong>: follows the browser, Chinese or English (other languages fall back to English); switch temporarily in the System page sidebar or the mobile settings; reloading restores it.</p>
@@ -2157,7 +2200,7 @@
 <h2 id="device-info">Device information<a class="headerlink" href="#device-info" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/device-info-en.webp" data-desc-position="bottom"><img alt="Device information page" src="../../../assets/backpack/device-info-en.webp"></a></p>
 <p>Read-only: Collector version and device SN, headset status and serial number, each gripper's SN and firmware version, and the camera list (offline ones marked "(Offline)"). When reporting a fault, note the device SN and headset serial number, not the IP.</p>
-<p><strong>Export diagnostics</strong>: click "Export diagnostics" to download an encrypted ZIP (application logs, dmesg, logs from the two previous boots, version information) and send it to technical support unchanged. Other information to include is in <a href="../../common/reference/#support">Support and feedback</a>.</p>
+<p><strong>Export diagnostics</strong>: click "Export diagnostics" to download an encrypted ZIP (application logs, dmesg, logs from the two previous boots, the network service log of this boot and version information; <code>network.txt</code> lists addresses, routes, DNS and Wi-Fi signal) and send it to technical support unchanged. Other information to include is in <a href="../../common/reference/#support">Support and feedback</a>.</p>
 <p><strong>Clean up leftover data</strong>: click "Scan data" to list leftover files and empty folders, tick items and click "Delete selected". Deletion cannot be undone; cleanup is refused while recording or processing data; if told the list has expired, scan again.</p>
 <h2 id="gripper">Gripper configuration<a class="headerlink" href="#gripper" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/gripper-en.webp" data-desc-position="bottom"><img alt="Gripper configuration page" src="../../../assets/backpack/gripper-en.webp"></a></p>
@@ -2208,7 +2251,7 @@
 </tr>
 </tbody>
 </table>
-<p>For the other items, see <a href="../monitor-record/#project-task">Picking a project and task</a>. Selecting a project syncs its settings to the headset automatically; this requires a newer <a href="../../common/pico4/#pico-app">headset app</a>.</p>
+<p>For the other items, see <a href="../monitor-record/#project-task">Picking a project and task</a>. Selecting a project syncs its settings to the headset automatically; this requires the native 5.1 <a href="../../common/pico4/#pico-app">headset app</a>.</p>
 <h3 id="undistort">Wrist fisheye rectification<a class="headerlink" href="#undistort" title="锚点链接">¶</a></h3>
 <p>When on, the wrist view is rectified to straight-line perspective at export; recordings always keep the raw fisheye image.</p>
 <p>1080p projects require device-specific 1920×1080 fisheye calibration (gripper firmware 1.3.1 or later). "Not calibrated · rectified with default intrinsics" applies to legacy settings: it uses the lens model's generic parameters, so capture and export work normally with slightly lower precision than per-unit calibration, but it does not replace 1080p calibration.</p>
@@ -2343,6 +2386,8 @@
 <p class="admonition-title">Changing the wired IP can drop the current page</p>
 <p>If connected over wired, reopen the console at the new address. If it goes wrong, get in via the hotspot and switch back to "Automatic (DHCP)".</p>
 </div>
+<h3 id="wired-first">Wired preferred<a class="headerlink" href="#wired-first" title="锚点链接">¶</a></h3>
+<p>When Ethernet and Wi-Fi are both connected, internet traffic (uploads, DNS, time sync) goes over Ethernet; LAN access from the tablet still prefers Wi-Fi. Unplugging the cable switches back to Wi-Fi automatically. When a cable is plugged in but internet traffic is not going over it, the "Auto-upload when wired" card says so; check that the wired network reaches the internet.</p>
 <h2 id="camera-profiles">Camera parameter packages<a class="headerlink" href="#camera-profiles" title="锚点链接">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../assets/backpack/camera-profiles-en.webp" data-desc-position="bottom"><img alt="Camera parameter packages page" src="../../../assets/backpack/camera-profiles-en.webp"></a></p>
 <p>Camera parameter packages (<code>.xpack</code>) are built in at the factory; import one only when technical support provides a new pack.</p>
@@ -2381,12 +2426,21 @@
 <p>With encryption on:</p>
 <ul>
 <li>Only XHE projects can record; V1 projects are refused.</li>
-<li>Each recording is stored as the encrypted file <code>&lt;episode ID&gt;.xhe.encrypt.mcap</code> and the device-signed manifest <code>&lt;episode ID&gt;.manifest.json</code>; both must go to the platform together.</li>
-<li>Encrypted recordings cannot be replayed or exported on the device; you can download or upload the encrypted files, or copy them to a TF card; see <a href="../projects-export/#encrypted">Encrypted recordings</a>.</li>
+<li>Each recording is stored as the encrypted file <code>&lt;episode ID&gt;.g1.xhe.mcap.encrypt</code> and the device-signed manifest <code>&lt;episode ID&gt;.manifest.json</code>; both must go to the platform together. Removing <code>.encrypt</code> gives the decrypted file name. Older recordings named <code>&lt;episode ID&gt;.xhe.encrypt.mcap</code> still download and upload as they are, without renaming.</li>
+<li>When a project is created, the device fixes it as encrypted or plain according to the current encryption state; the History page marks encrypted projects and tasks with a lock. Existing projects are not migrated; on an encrypted device, create a new project for encrypted recordings.</li>
+<li>Encrypted recordings cannot be replayed or exported on the device; you can download the encrypted files (per episode, or several at once as a ZIP from task export), upload them (manually, or automatically when wired auto-upload is on), or copy them to a TF card; see <a href="../projects-export/#encrypted">Encrypted recordings</a>.</li>
 <li>System updates and Collector upgrades do not remove the public key.</li>
+<li>Decrypt with the offline decryptor, see <a href="../projects-export/#decrypt">Decrypting encrypted recordings</a>.</li>
 </ul>
-<!-- TODO(0.6.0): 解密脚本（Python）与使用说明随正式版对外提供，届时补链接 -->
-
+<h2 id="config-code">Config code<a class="headerlink" href="#config-code" title="锚点链接">¶</a></h2>
+<p>On "System → Config code", generate one code from the projects, tasks and upload configurations set up on one device; paste it on another device to set them up. Useful for keeping several backpacks identically configured.</p>
+<ul>
+<li><strong>Generate</strong>: tick the projects to export (with their tasks and the upload configurations they use) and device settings (auto upload, recording quality check, voice prompts), click "Generate" and copy the text starting with <code>XTAC1.</code>. Send it only to people who need it.</li>
+<li><strong>Apply</strong>: paste the code on the target device, click "Check" to see whether each item will be "new", "modified", "unchanged" or "conflict"; when there are no conflicts, click "Apply".</li>
+<li><strong>Conflicts</strong>: the same name with different capture settings or upload destination blocks the whole code and nothing on the device changes. Matching is by name; codes only create and modify, never delete.</li>
+<li><strong>Not included</strong>: device bindings, calibration, serial numbers, the recording encryption key and Wi-Fi settings.</li>
+<li>The code contains upload credentials, encoded but not encrypted: anyone who has it can use those credentials. Do not post it in group chats.</li>
+</ul>
 <h2 id="tf-card">TF card<a class="headerlink" href="#tf-card" title="锚点链接">¶</a></h2>
 <p>For XHE projects with "Copy to TF card after recording" on, recordings are copied to the card in the rear-panel TF slot about 10 seconds after recording stops; the originals on the built-in M.2 drive are kept.</p>
 <div class="admonition danger">
@@ -2432,6 +2486,53 @@
 <p>Before removing the card, tap "Safely eject" and wait for "Safely ejected". Ejecting during a copy stops the current recording's copy; it is copied again the next time a card is inserted. For card problems see <a href="../troubleshooting/#tf-card">Troubleshooting</a>.</p>
 <h2 id="update">System update<a class="headerlink" href="#update" title="锚点链接">¶</a></h2>
 <p>See <a href="../versions/#upgrade">Versions and upgrades</a>.</p>
+<h2 id="selftest">Production self-test (engineering mode)<a class="headerlink" href="#selftest" title="锚点链接">¶</a></h2>
+<p>In engineering mode the System page shows "Production self-test", which checks the whole device's hardware after flashing or assembly and saves a downloadable JSON report. Engineering mode is enabled with guidance from technical support. The self-test cannot run during recording.</p>
+<p><strong>Options before a run</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gripper configuration</td>
+<td>Dual gripper</td>
+<td>Dual gripper, left gripper only or right gripper only</td>
+</tr>
+<tr>
+<td>Require Pico</td>
+<td>On</td>
+<td>Turn off for the configuration without a headset</td>
+</tr>
+<tr>
+<td>Require SoftAP</td>
+<td>On</td>
+<td>Turn off when not testing the hotspot</td>
+</tr>
+<tr>
+<td>Hotspot connection test</td>
+<td>On</td>
+<td>During the self-test connect a phone or tablet to the hotspot; it passes once a device connects within 90 seconds and fails on timeout; unavailable with "Require SoftAP" off</td>
+</tr>
+<tr>
+<td>Require TF card</td>
+<td>On</td>
+<td>When off, the TF card read/write test is skipped</td>
+</tr>
+</tbody>
+</table>
+<p>Click "Start production self-test" to run the whole round; each item shows "Passed", "Failed" or "Skipped".</p>
+<p><strong>What is checked</strong>: device identity (device SN, CPU serial and so on), data drive mount and capacity, TF card read/write, cameras (enumeration, frame capture per camera, rectification), gripper MCU and sensor telemetry, hardware encoding, SoftAP setup hotspot and connection test, camera parameter packages, Pico headset.</p>
+<ul>
+<li><strong>TF card read/write test</strong>: writes test data to the card, reads it back for verification and measures speed, then deletes it; it does not format the card or touch existing files. No card fails the item; turn off "Require TF card" before running to skip it.</li>
+<li><strong>Retest</strong>: each item can be retested alone, or use "Retest all failed items"; retest results are merged into the latest report. A report that ran only some items is marked "Partial run", and its "Passed" does not mean the whole device passed; after a restart, rerun the whole round.</li>
+<li><strong>Report</strong>: "Download JSON report" downloads the whole report; "Report history" opens earlier reports, and rectification comparison images are kept on the device with the report.</li>
+<li><strong>Device sticker information</strong>: the bottom of the page lists the device SN, Wi-Fi hotspot name and password, and access URLs.</li>
+</ul>
 
 
 

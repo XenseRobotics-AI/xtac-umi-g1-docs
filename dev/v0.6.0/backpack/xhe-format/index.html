@@ -1034,6 +1034,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#imu-gripper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        夹爪 IMU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#calibration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1108,7 +1119,7 @@
   <a href="#collector-060" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Collector 0.6.0-rc.1 与规格 0.3 的差异
+        Collector 0.6.0 与规格 0.3 的差异
       
     </span>
   </a>
@@ -2070,7 +2081,7 @@
 
 
 <h1 id="xhe">XHE 数据格式<a class="headerlink" href="#xhe" title="锚点链接">¶</a></h1>
-<p>XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：每条录制一个 <code>.xhe.mcap</code> 文件，只含原始层（设备原始数据，不对齐、不推算）。本页定义 XTac UMI G1（UMI 夹爪）的原始层，依据 XHE 规格 0.3，对应 Collector 0.6.0-rc.1。与 V1 项目导出格式的区别见<a href="../projects-export/">项目、回放与导出</a>。</p>
+<p>XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：每条录制一个 <code>.xhe.mcap</code> 文件，只含原始层（设备原始数据，不对齐、不推算）。本页定义 XTac UMI G1（UMI 夹爪）的原始层，依据 XHE 规格 0.3，对应 Collector 0.6.0。与 V1 项目导出格式的区别见<a href="../projects-export/">项目、回放与导出</a>。</p>
 <ul>
 <li><strong>获取</strong>：在<a href="../projects-export/#export">任务导出</a>中下载 ZIP 或上传到远端。</li>
 <li><strong>范围</strong>：TCP 位姿、开合度、30Hz 对齐等派生量不在文件中，按<a href="#derive">常用换算</a>自行计算。</li>
@@ -2090,7 +2101,7 @@
 </tr>
 <tr>
 <td>文件名</td>
-<td>本机为 <code>&lt;录制编号&gt;.g1.xhe.mcap</code>；上传到远端为 <code>&lt;录制编号&gt;.xhe.mcap</code>。加密录制见<a href="#encrypted">下文</a></td>
+<td>本机、下载和上传均为 <code>&lt;录制编号&gt;.g1.xhe.mcap</code>（0.6.0 之前上传的为 <code>&lt;录制编号&gt;.xhe.mcap</code>）。加密录制见<a href="#encrypted">下文</a></td>
 </tr>
 <tr>
 <td>只记原始数据</td>
@@ -2098,7 +2109,7 @@
 </tr>
 <tr>
 <td>原生频率</td>
-<td>相机 30fps、视触觉 60fps、夹爪编码器 100Hz、夹爪 IMU 200Hz（夹爪固件 1.3.3；双向对时只影响时钟对齐精度）、位姿按头显上报频率；一个样本一条消息，不丢、不补、不重采样，视频通道元数据 <code>time_mapping: native</code></td>
+<td>相机 30fps（XHE 可选 60fps）、视触觉 60fps、夹爪编码器 100Hz、夹爪 IMU 200Hz（夹爪固件 1.3.3，或夹爪固件 1.3.4 起原生按芯片 FIFO 逐条记录，默认 1125Hz，见<a href="#imu-gripper">夹爪 IMU</a>）、头显与追踪器的速度/加速度 200Hz（原生头显应用 5.1 起每条读数各自成条；旧版头显应用每个位姿帧一条）、位姿按头显上报频率（原生头显应用 100Hz）；一个样本一条消息，不丢、不补、不重采样，视频通道元数据 <code>time_mapping: native</code></td>
 </tr>
 <tr>
 <td>消息编码</td>
@@ -2106,7 +2117,7 @@
 </tr>
 <tr>
 <td>视频</td>
-<td>H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧为带参数集的关键帧（IDR），之后按固定帧数间隔，相邻关键帧不超过 2 秒。腕部与视触觉由采集端编码为 H.264，间隔 2 秒（30fps 相机每 60 帧，60fps 视触觉每 120 帧）。头显相机可由头显自行编码（H.264 或 H.265，按项目的「头显视频编码」，码流原样写入），此时 <code>xhe.capture.streams</code> 中该路带 <code>encoded_by</code>，通道元数据 <code>codec</code> 为实际编码</td>
+<td>H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧为带参数集的关键帧（IDR），之后按固定帧数间隔，相邻关键帧不超过 2 秒。腕部与视触觉由采集端编码为 H.264，间隔 2 秒（30fps 相机每 60 帧，60fps 视触觉每 120 帧）。头显相机可由头显自行编码（H.264 或 H.265，按项目的「头显视频编码」，码流原样写入），此时 <code>xhe.capture.streams</code> 中该路带 <code>encoded_by</code>，通道元数据 <code>codec</code> 为实际编码。头显画面尺寸按项目设置：双目每眼 1280×960（XHE 可选 2560×1920、3248×2464），右眼单目 1920×1440（XHE 可选 2560×1920、3248×2464），帧率 30 或 60fps（XHE，3248×2464 只支持 30fps）</td>
 </tr>
 <tr>
 <td>压缩</td>
@@ -2133,8 +2144,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>&lt;录制编号&gt;.xhe.encrypt.mcap</code></td>
-<td>密文，解密后即本页定义的 XHE 文件</td>
+<td><code>&lt;录制编号&gt;.g1.xhe.mcap.encrypt</code></td>
+<td>密文，解密后即本页定义的 XHE 文件（0.6.0-rc.3 及更早录的为 <code>&lt;录制编号&gt;.xhe.encrypt.mcap</code>，照旧）</td>
 </tr>
 <tr>
 <td><code>&lt;录制编号&gt;.manifest.json</code></td>
@@ -2142,9 +2153,7 @@
 </tr>
 </tbody>
 </table>
-<p>两份文件须一起交给平台解密。</p>
-<!-- TODO(0.6.0): 解密脚本（Python）与使用说明发布后补链接 -->
-
+<p>两份文件须一起交给平台，用离线解密工具解密，见<a href="../projects-export/#decrypt">解密加密录制</a>。</p>
 <!-- TODO: 头显直出码流的关键帧间隔由头显的编码器决定，没有实测数据；拿到一集头显 H.264/H.265 录制后确认实际间隔，再补进“视频”一行。 -->
 
 <h2 id="profile">Profile<a class="headerlink" href="#profile" title="锚点链接">¶</a></h2>
@@ -2166,12 +2175,12 @@
 <tr>
 <td>双爪 + 头显双目</td>
 <td><code>umi.pico-stereo</code></td>
-<td><code>umi</code> + 头显双目（每眼 1280×960）+ 头显位姿</td>
+<td><code>umi</code> + 头显双目（每眼 1280×960，XHE 可选 2560×1920 或 3248×2464）+ 头显位姿</td>
 </tr>
 <tr>
 <td>双爪 + 头显右单目</td>
 <td><code>umi.pico-mono</code></td>
-<td><code>umi</code> + 头显右目（1920×1440）+ 头显位姿</td>
+<td><code>umi</code> + 头显右目（1920×1440，XHE 可选 2560×1920 或 3248×2464）+ 头显位姿</td>
 </tr>
 </tbody>
 </table>
@@ -2206,8 +2215,8 @@
 <td>—</td>
 <td>必有</td>
 <td>—</td>
-<td>30fps</td>
-<td>头显双目鱼眼，每眼 1280×960</td>
+<td>30 或 60fps</td>
+<td>头显双目鱼眼，每眼 1280×960（XHE 可选 2560×1920、3248×2464）</td>
 </tr>
 <tr>
 <td><code>/camera/head/video</code></td>
@@ -2215,8 +2224,8 @@
 <td>—</td>
 <td>—</td>
 <td>必有</td>
-<td>30fps</td>
-<td>头显右目鱼眼，1920×1440</td>
+<td>30 或 60fps</td>
+<td>头显右目鱼眼，1920×1440（XHE 可选 2560×1920、3248×2464）</td>
 </tr>
 <tr>
 <td>每路相机的 <code>…/calibration</code></td>
@@ -2383,11 +2392,82 @@
 <td>必有</td>
 <td>必有</td>
 <td>必有</td>
-<td>200Hz</td>
-<td>夹爪 IMU，<code>frame_id = {left,right}_gripper_imu</code>；标称频率见通道元数据 <code>rate_hz</code></td>
+<td>200Hz 或原生 1125Hz</td>
+<td>夹爪 IMU，<code>frame_id = {left,right}_gripper_imu</code>；标称频率见通道元数据 <code>rate_hz</code>，见<a href="#imu-gripper">夹爪 IMU</a></td>
 </tr>
 </tbody>
 </table>
+<h3 id="imu-gripper">夹爪 IMU<a class="headerlink" href="#imu-gripper" title="锚点链接">¶</a></h3>
+<p>夹爪 IMU 按夹爪固件能力有两种模式，都写 <code>/imu/{left,right}/gripper</code>（<code>xhe.Imu</code>，<code>frame_id = {left,right}_gripper_imu</code>）：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>固定频率（夹爪固件 1.3.3）</th>
+<th>原生（夹爪固件 1.3.4 起）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>样本</td>
+<td>固件从 1125Hz 芯片 FIFO 挑样凑 200Hz</td>
+<td>芯片 FIFO 每条记录各上报一次</td>
+</tr>
+<tr>
+<td>频率</td>
+<td>200Hz</td>
+<td>1125Hz / 分频（1–11，默认 1，即 1125Hz）；通道元数据 <code>rate_hz</code> 为标称值，实际以每条样本的时间为准</td>
+</tr>
+<tr>
+<td>低通</td>
+<td>约 197 / 246Hz（陀螺 / 加计）</td>
+<td>分频 1 时同左；分频越大越低</td>
+</tr>
+<tr>
+<td>丢样</td>
+<td>不计数</td>
+<td>样本数记入 <code>quality.imu_lost_samples</code> / <code>quality.encoder_lost_samples</code>，见下</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>是否启用</strong>：按固件能力应答决定，不看版本号；旧固件照旧走 200Hz。采集端出错会自动重开，重开仍不稳定时退回 200Hz。</li>
+<li><strong>样本数量</strong>：原生模式下每个夹爪 IMU 约每秒 1125 条（约 5.6 倍），录制后统计 <code>quality.imu_lost_samples</code> 为按采集时间缺口估算的丢失条数，历史页显示「夹爪 IMU 丢样 N 条」。该项是告警，不判录制失败。</li>
+<li><strong>轴向</strong>：夹爪固件 <strong>1.3.4.6 起 IMU 三轴方向改变</strong>，采集端照原样写入、不换算。旧固件读数 <code>(x, y, z)</code> 换成新方向为 <code>(−z, −x, y)</code>；新旧录制用设备信息中的夹爪固件版本区分。左右夹爪须刷同一版固件。</li>
+<li><strong>安装位置</strong>：只有夹爪固件 1.3.4.6 及以上且该侧有 IMU 时，<code>/tf_static</code> 才写入 <code>{side}_tcp → {side}_gripper → {side}_gripper_imu</code>（URDF 设计值，非逐台标定）；此前固件的 IMU 轴向是芯片自身轴向，写这份变换会错，因此不写。见<a href="#tf">静态变换</a>。</li>
+<li><strong>标定元数据</strong>：夹爪固件支持时，通道元数据 <code>calibration</code> 记录录制开始时的夹爪 IMU 标定（连上夹爪、开流之前读一次，开录时冻结）。夹爪固件 1.3.3 及更早不支持，不写这个键，录制照旧；读不到只告警，不影响连接和开录。JSON 结构见下。</li>
+</ul>
+<p><code>calibration</code> 的 JSON：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>revision</code></td>
+<td>设备存储标定的修订号；<strong>0 不代表没有标定</strong>，是否有用户标定看 <code>offset.valid</code></td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td><code>{gyro, accel, valid}</code>：<code>gyro</code>、<code>accel</code> 为零偏（芯片轴）；<code>valid</code> 表示设备存储的用户零偏标定有效，否则只有芯片出厂标定</td>
+</tr>
+<tr>
+<td><code>mag</code></td>
+<td><code>{hard_iron, soft_iron}</code>：硬铁、软铁补偿（设备轴）；只有磁标定有效时写</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td><code>{flags, bias, slope, temperature, matrix}</code>：残差补偿模型（设备轴、SI）；<code>flags</code> 列出有模型的项（<code>accel</code>、<code>gyro</code>、<code>temperature</code>），有 <code>temperature</code> 时另有 <code>slope</code> 与温度范围 <code>temperature: [low, high]</code>；没有残差项时不写</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>补偿是否已生效</strong>：零偏与磁力计补偿已经作用在样本里，读取时不要再补一次；残差补偿（<code>model</code>）<strong>没有</strong>作用在样本里。</li>
+<li><strong>重新标定</strong>：重新标定后要重新连接夹爪才会读到新值。</li>
+</ul>
 <p><strong>样本伴随话题</strong>：每个原始传感器话题都有 <code>&lt;话题&gt;/sample_info</code>（<code>xhe.SampleInfo</code>），与原话题逐条对应、时间戳相同，记录设备对该样本上报的时钟、计数和状态位。</p>
 <table>
 <thead>
@@ -2453,12 +2533,12 @@
 <tbody>
 <tr>
 <td><code>/audio/head</code></td>
-<td><code>foxglove.CompressedAudio</code></td>
+<td><code>foxglove.RawAudio</code>（四路麦克风）或 <code>foxglove.CompressedAudio</code>（旧版头显应用）</td>
 <td>可选</td>
 <td>可选</td>
 <td>可选</td>
-<td>每包 1 条</td>
-<td>头显麦克风，Opus 包原样写入（<code>format = opus</code>），不解码；时间戳为包内首个采样的时刻</td>
+<td>每块 1 条（20ms）</td>
+<td>头显麦克风，原样写入，不解码；时间戳为块内首个采样的时刻。两种类型不会出现在同一条录制里</td>
 </tr>
 <tr>
 <td><code>/audio/head/sample_info</code></td>
@@ -2473,7 +2553,9 @@
 </table>
 <ul>
 <li><strong>何时有</strong>：XHE 录制且头显应用支持录音时写入；旧版头显应用或开录被拒（如无麦克风权限）时没有，原因记在 <code>xhe.capture</code> 的 <code>audio</code> 中。</li>
-<li><strong>流参数</strong>：在通道元数据中，<code>sample_rate</code>、<code>channels</code>、<code>frame_samples</code>、<code>bitrate</code>、<code>input</code>；当前头显应用为 48kHz 单声道、每包 960 个采样（20ms）、32kbps。</li>
+<li><strong>四路麦克风</strong>（原生头显应用 5.1）：头显录下四个麦克风（<code>UNPROCESSED</code>）各自的原始声音，48kHz、16 bit、每块 4 声道交错 PCM（<code>format = pcm-s16</code>），<code>foxglove.RawAudio</code> 的 <code>number_of_channels = 4</code>。声道与头显上哪个麦克风的对应关系未定义；没有自动增益，人声比单声道小；每分钟约增加 23 MB。读取时按消息类型分别处理。</li>
+<li><strong>单声道 Opus</strong>（旧版头显应用，或四路打不开时）：Opus 包原样写入 <code>foxglove.CompressedAudio</code>（<code>format = opus</code>），48kHz 单声道、每包 960 个采样（20ms）、32kbps。</li>
+<li><strong>流参数</strong>：在通道元数据中，<code>sample_rate</code>、<code>channels</code>、<code>frame_samples</code>、<code>bitrate</code>（仅 Opus）、<code>input</code>；四路 PCM 时为 <code>channels = 4</code>、<code>frame_samples = 960</code>。</li>
 <li><strong>时间</strong>：头显单调时钟经与头显相机相同的双向换算到主机时间轴（<code>time_source = device_two_way</code>）；换算不可用时用接收时刻（<code>receive</code>）。</li>
 </ul>
 <p><strong>其他可选话题</strong></p>
@@ -2593,6 +2675,13 @@
 <td>夹爪模型设计值（非逐台标定），原点为镜窗外表面顶点（相机视点），与 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a> v0.4.2 的 <code>*_camera_optical_link</code> 一致（见<a href="../../common/coordinates/#gripper-model">夹爪模型</a>）</td>
 </tr>
 <tr>
+<td><code>{left,right}_tcp</code> → <code>{left,right}_gripper</code> → <code>{left,right}_gripper_imu</code></td>
+<td>可选</td>
+<td>可选</td>
+<td>可选</td>
+<td>夹爪 URDF 设计值；仅夹爪固件 1.3.4.6 及以上且该侧有 IMU 时写，见<a href="#imu-gripper">夹爪 IMU</a></td>
+</tr>
+<tr>
 <td><code>head</code> → <code>head_{left,right}_optical</code></td>
 <td>—</td>
 <td>必有</td>
@@ -2608,6 +2697,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">0.6.0-rc.6 之前的录制</p>
+<p><code>{left,right}_tcp → {left,right}_wrist_optical</code> 在 0.6.0-rc.6 改为上面 v0.4.1 的值：原点从 TCP 后方 14.0 cm 移到 11.7 cm，朝向和高度不变。0.6.0-rc.5 及更早录制的相机位置比新录制靠后 <strong>2.3 cm</strong>，旧录制不改写。与旧录制一起用时把平移 <code>(−0.1396717, 0, 0.059425)</code> m 换成 <code>(−0.1167217, 0, 0.059425)</code> m，未改写的旧录制以文件中的 <code>/tf_static</code> 为准。</p>
+</div>
 <h2 id="messages">消息定义<a class="headerlink" href="#messages" title="锚点链接">¶</a></h2>
 <p><strong>Foxglove 标准类型</strong>：<code>CompressedVideo</code>、<code>CameraCalibration</code>、<code>PoseInFrame</code>、<code>FrameTransforms</code>、<code>JointStates</code>，字段见 <a href="https://docs.foxglove.dev/docs/visualization/message-schemas/introduction">Foxglove 文档</a>。</p>
 <p><strong><code>xhe.*</code> 自定义类型</strong>（<code>optional</code> 字段可能不设，读取时查 presence）：</p>
@@ -3186,7 +3279,7 @@
 <tr>
 <td><code>audio</code></td>
 <td>否</td>
-<td>JSON：键为 <code>/audio/head</code>，值含 <code>source</code>（<code>pico_microphone</code>）、<code>packets</code>、<code>lost_packets</code>、<code>samples</code>、<code>end_received</code>、<code>complete</code>，以及头显上报的 <code>device_samples</code>、<code>device_sent_packets</code>、<code>device_dropped_packets</code>、<code>device_error</code> 和开录失败时的 <code>start_error</code>；<code>complete</code> 为 true 表示全部收到、无丢包</td>
+<td>JSON：键为 <code>/audio/head</code>，值含 <code>source</code>（<code>pico_microphone</code>）、<code>packets</code>、<code>lost_packets</code>、<code>samples</code>、<code>end_received</code>、<code>complete</code>，以及头显上报的 <code>device_samples</code>、<code>device_sent_packets</code>、<code>device_dropped_packets</code>、<code>device_error</code> 和开录失败时的 <code>start_error</code>；<code>complete</code> 为 true 表示全部收到、无丢包。四路 PCM 时仍用同一结构，<code>samples</code> 为目标采样块数</td>
 </tr>
 <tr>
 <td><code>headset_mount</code>、<code>export_quality</code></td>
@@ -3273,7 +3366,7 @@
 </tr>
 <tr>
 <td>IMU</td>
-<td><code>accel_scale</code>、<code>gyro_scale</code>、<code>mag_scale</code>、<code>temperature_scale</code>、<code>rate_hz</code></td>
+<td><code>accel_scale</code>、<code>gyro_scale</code>、<code>mag_scale</code>、<code>temperature_scale</code>、<code>rate_hz</code>；夹爪 IMU 另有 <code>calibration</code>（JSON，见<a href="#imu-gripper">夹爪 IMU</a>）</td>
 </tr>
 <tr>
 <td>位姿</td>
@@ -3338,20 +3431,22 @@
 </tr>
 </tbody>
 </table>
-<h2 id="collector-060">Collector 0.6.0-rc.1 与规格 0.3 的差异<a class="headerlink" href="#collector-060" title="锚点链接">¶</a></h2>
+<h2 id="collector-060">Collector 0.6.0 与规格 0.3 的差异<a class="headerlink" href="#collector-060" title="锚点链接">¶</a></h2>
 <p><span id="collector-054"></span></p>
 <ul>
 <li>
-<p><strong>头显麦克风先于规格写入</strong>：<code>/audio/head</code> 按 <code>foxglove.CompressedAudio</code> 写入，规格 0.3 尚未收录该类型。</p>
+<p><strong>头显麦克风先于规格写入</strong>：<code>/audio/head</code> 按 <code>foxglove.CompressedAudio</code>（单声道 Opus）或 <code>foxglove.RawAudio</code>（四路 PCM）写入，规格 0.3 尚未收录这两种类型。</p>
 </li>
 <li>
 <p><strong>夹爪单向对时无换算记录</strong>：夹爪退回单向换算（固件不支持双向对时或未进入交换模式）时不写 <code>/time/mapping/mcu_&lt;side&gt;</code>，样本 <code>time_source</code> 为 <code>device_one_way</code>；双向对时的录制有此记录。</p>
 </li>
 <li><strong>夹爪标定少两个键</strong>：<code>xhe.calibration.grippers</code> 只写 <code>side</code>、<code>gripper_open_rad</code>、<code>source</code>，不写规格中的 <code>gripper_closed_rad</code>、<code>calibrated_at</code>。</li>
-<li><strong>夹爪 IMU 通道元数据少三个键</strong>：不写 <code>accel_range</code>、<code>gyro_range</code>、<code>factory_calibration_applied</code>。<code>rate_hz</code> 为请求的采样率（200 或 100），实际频率以数据为准。</li>
+<li><strong>夹爪 IMU 通道元数据少三个键</strong>：不写 <code>accel_range</code>、<code>gyro_range</code>、<code>factory_calibration_applied</code>。<code>rate_hz</code> 为请求的采样率（200，或原生模式的 1125 / 分频），实际频率以数据为准。</li>
+<li><strong>夹爪 IMU 安装位姿只在固件 1.3.4.6 及以上写入 <code>/tf_static</code></strong>：更早固件不写，见<a href="#imu-gripper">夹爪 IMU</a>。</li>
+<li><strong>夹爪 IMU 标定元数据 <code>calibration</code></strong>：写 <code>/imu/{side}/gripper</code> 的通道元数据 <code>calibration</code>（JSON，结构见<a href="#imu-gripper">夹爪 IMU</a>），规格 0.3 未列该键；夹爪固件不支持时不写。</li>
 <li><strong>腕部鱼眼无逐帧曝光</strong>（设备限制）：非固定手动曝光时不写 <code>exposure_us</code>，相机 <code>unavailable</code> 中列 <code>exposure</code>；开录时的曝光模式和值见 <code>xhe.capture.camera_controls</code>。</li>
 </ul>
-<p>规格中可选、0.6.0-rc.1 不写的内容：<code>/time/clock/&lt;domain&gt;</code>（用伴随话题的 <code>receive_time</code>、<code>device_time</code> 与 <code>/time/mapping/&lt;domain&gt;</code> 代替）、<code>/imu/head</code> 与 <code>/imu/{left,right}/tracker</code>（规格中标为未接入）、<code>/pose/head_&lt;source&gt;</code>、每路的 <code>…/image</code>，以及 <code>xhe.episode</code> 中<a href="#metadata">元数据记录</a>未列出的键。</p>
+<p>规格中可选、0.6.0 不写的内容：<code>/time/clock/&lt;domain&gt;</code>（用伴随话题的 <code>receive_time</code>、<code>device_time</code> 与 <code>/time/mapping/&lt;domain&gt;</code> 代替）、<code>/imu/head</code> 与 <code>/imu/{left,right}/tracker</code>（规格中标为未接入）、<code>/pose/head_&lt;source&gt;</code>、每路的 <code>…/image</code>，以及 <code>xhe.episode</code> 中<a href="#metadata">元数据记录</a>未列出的键。</p>
 <div class="admonition warning">
 <p class="admonition-title">对外分享前去掉设备信息、处理人脸</p>
 <p><code>xhe.devices</code> 与通道元数据含设备序列号，腕部与头显画面未做人脸打码。提供给第三方或公开发布前，删除或替换这些信息并处理画面。</p>

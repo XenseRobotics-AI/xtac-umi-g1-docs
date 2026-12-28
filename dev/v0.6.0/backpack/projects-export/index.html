@@ -1152,6 +1152,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="加密录制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decrypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        解密加密录制
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2247,7 +2264,7 @@
 <li><strong>导出提示</strong>：开录时双手不在<a href="../monitor-record/#initial-pose">初始范围</a>内的条目会提示「N 条录制开录时双手位置不在设定范围内」并列出编号，不影响导出。</li>
 </ol>
 <h3 id="download">下载到设备<a class="headerlink" href="#download" title="锚点链接">¶</a></h3>
-<p>浏览器下载 ZIP。XHE 项目可按任务或从历史项目多选录制，ZIP 内为原始 <code>.xhe.mcap</code>：设备上的 <code>&lt;录制编号&gt;.g1.xhe.mcap</code> 在下载和上传时命名为 <code>&lt;录制编号&gt;.xhe.mcap</code>，内容不变。</p>
+<p>浏览器下载 ZIP。XHE 项目可按任务或从历史项目多选录制，ZIP 内为原始 <code>.xhe.mcap</code>：设备、下载和上传的文件名均为 <code>&lt;录制编号&gt;.g1.xhe.mcap</code>，内容不变。</p>
 <p>勾选「下载完成后自动删除背包上的数据」可释放空间，「删除范围」二选一：</p>
 <ul>
 <li><strong>原始录制和导出包</strong>（默认）：删除原始文件和本次压缩包。</li>
@@ -2257,10 +2274,10 @@
 <h3 id="upload">上传到远端<a class="headerlink" href="#upload" title="锚点链接">¶</a></h3>
 <p>选择<a href="../system/#upload">上传后端</a>（或点「＋ 新建上传后端…」），可勾选「上传完成后自动归档（删除本地源，只留元数据）」。未配置后端时使用设备保存的全局凭据。</p>
 <ul>
-<li><strong>上传内容</strong>：XHE 项目每条录制一个 <code>&lt;录制编号&gt;.xhe.mcap</code>；V1 项目按所选格式上传 LeRobot 数据集或每条一个 <code>.train.mcap</code>。</li>
+<li><strong>上传内容</strong>：XHE 项目每条录制一个 <code>&lt;录制编号&gt;.g1.xhe.mcap</code>（与设备上的文件名一致；0.6.0 之前上传的为 <code>&lt;录制编号&gt;.xhe.mcap</code>）；V1 项目按所选格式上传 LeRobot 数据集或每条一个 <code>.train.mcap</code>。</li>
 <li><strong>远端目录</strong>：<code>项目名称 / 前缀-任务名-日期 /</code>，同一天追加到同一目录。腾讯云 COS 可加一级桶内路径前缀；「按设备分目录」在项目名称后加一级出厂 SN。已有旧版上传记录的任务沿用原目录。</li>
 <li><strong>确认清单</strong>：打包后在「确认本次上传文件」中核对文件数、总大小和列表，点「确认上传」开始传输。</li>
-<li><strong>进度</strong>：显示当前组与文件序号、已传字节、速度、当前组剩余时间和重试次数。失败自动重试，S3 支持断点续传；中途失败时远端 LeRobot 数据集保持上一批的完整状态。</li>
+<li><strong>进度</strong>：显示当前组与文件序号、已传字节、速度、当前组剩余时间和重试次数。失败自动重试，S3 支持断点续传；中途失败时远端 LeRobot 数据集保持上一批的完整状态。XHE 上传逐条记账：每条远端确认后即记下，中途取消或断网后再次上传只传剩下的（提示「已上传并记录 k 条，其余 m 条下次上传时继续」）。</li>
 <li><strong>续传同一数据集</strong>：视频编码须与远端一致。</li>
 </ul>
 <table>
@@ -2545,7 +2562,7 @@
 <li>下载的是设备原件，不转码、不矫正、不做 30Hz 重采样。</li>
 </ol>
 <h2 id="encrypted">加密录制<a class="headerlink" href="#encrypted" title="锚点链接">¶</a></h2>
-<p><a href="../system/#encryption">启用录制加密</a>的设备上，每条录制保存为密文 <code>&lt;录制编号&gt;.xhe.encrypt.mcap</code> 和设备签名的清单 <code>&lt;录制编号&gt;.manifest.json</code>。设备不解密，只能原样取出：</p>
+<p><a href="../system/#encryption">启用录制加密</a>的设备上，每条录制保存为密文 <code>&lt;录制编号&gt;.g1.xhe.mcap.encrypt</code> 和设备签名的清单 <code>&lt;录制编号&gt;.manifest.json</code>（旧版本录的为 <code>&lt;录制编号&gt;.xhe.encrypt.mcap</code>，照常处理，不改名）。设备不解密，只能原样取出：</p>
 <table>
 <thead>
 <tr>
@@ -2555,12 +2572,20 @@
 </thead>
 <tbody>
 <tr>
-<td>下载密文 / 下载清单</td>
-<td>录制行的按钮，两份都下载才算已下载</td>
+<td>下载密文</td>
+<td>录制行的「下载密文」下载 ZIP（<code>&lt;录制编号&gt;-encrypted.zip</code>），密文和清单都在里面</td>
+</tr>
+<tr>
+<td>打包下载</td>
+<td>在任务「导出」中勾选一条或多条录制，选「下载到设备」，下载一个 ZIP（<code>&lt;任务 id&gt;-encrypted.zip</code>）；包内为 <code>&lt;项目名&gt;/&lt;任务名&gt;/</code> 下的密文和清单，默认跳过已下载过的录制。整包发完才记为已下载，中断可重试</td>
 </tr>
 <tr>
 <td>上传密文</td>
-<td>把密文和清单原样上传到项目绑定的上传后端；STS 不支持</td>
+<td>在任务「导出」中勾选录制，选「上传到远端」和上传配置（需支持密文，STS 不支持）；点「准备上传」核对目录、文件、大小和归档选项，确认后开始。已上传的跳过</td>
+</tr>
+<tr>
+<td>有线自动上传</td>
+<td>项目绑定上传配置并打开项目和设备两级「有线自动上传」后，连接有线网络会自动上传所有待上传的密文和清单，无需逐次确认；录制中不启动，检测到开录会中止</td>
 </tr>
 <tr>
 <td>复制到 TF 卡</td>
@@ -2569,13 +2594,20 @@
 </tbody>
 </table>
 <ul>
-<li>不能回放，也不能导出 LeRobot 或 MCAP；任务导出只包含明文录制。</li>
-<li>不走自动上传，需在项目页逐条上传或下载。</li>
+<li>不能回放，也不能导出 LeRobot 或 MCAP；任务导出只包含明文录制，预检提示被排除的加密录制条数。</li>
+<li>不能在录制行逐条上传；逐条下载或打包下载均可。</li>
 <li>密文和清单须一起交给平台解密，缺清单的录制无法确认来源。</li>
 <li>归档和删除时清单随密文一起删除。</li>
+<li>历史页在加密项目和任务旁显示锁标识；加密录制请使用加密项目（新建项目时按设备加密状态固定，见<a href="../system/#encryption">录制加密</a>）。</li>
 </ul>
-<!-- TODO(0.6.0): 解密脚本与使用说明发布后补链接 -->
-
+<h3 id="decrypt">解密加密录制<a class="headerlink" href="#decrypt" title="锚点链接">¶</a></h3>
+<p>加密录制由平台的离线解密工具（Windows / Linux 桌面程序，<code>taccap-decryptor</code>）解密，向<a href="../../common/reference/#support">技术支持</a>获取：</p>
+<ol>
+<li>准备好平台私钥（PKCS#8 PEM，不带口令）、可选的设备公钥目录（烧录时收回的 <code>device-keys/</code>）和输出目录。</li>
+<li>选择要解密的数据：设备导出的 ZIP 包、存放录制的文件夹，或单条 <code>.encrypt</code> 文件，点「扫描」查看每条将解密、跳过或无法处理及原因。</li>
+<li>点「开始解密」。结果写到 <code>&lt;输出目录&gt;/&lt;原相对目录&gt;/&lt;录制编号&gt;.g1.xhe.mcap</code>，并生成 <code>decrypt-report.csv</code>。</li>
+</ol>
+<p>配置了设备公钥目录时逐条验证：清单签名者是登记过的设备、签名有效、硬件序列号与登记一致、密文大小和 SHA-256 与清单一致，任何一项不过不解密。未配置时只逐块校验密文完整性，结果标为「未验证来源」，仅用于来源已经确认的数据。</p>
 <h2 id="archive">归档<a class="headerlink" href="#archive" title="锚点链接">¶</a></h2>
 <p>归档<strong>删除设备上的原始文件，只保留记录</strong>，之后不能回放、重新导出或下载原始 MCAP。</p>
 <p>在导出对话框勾选录制后点「归档」，或上传时勾选「上传完成后自动归档」。从未上传或下载过的录制需额外确认。</p>

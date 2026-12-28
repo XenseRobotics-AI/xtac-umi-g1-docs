@@ -2015,14 +2015,20 @@
 </details>
 <h2 id="tracker">Headset and trackers<a class="headerlink" href="#tracker" title="锚点链接">¶</a></h2>
 <details class="failure">
-<summary>The pose card's status dot is yellow, with “Tracker out of view” or “Pose stale”</summary>
-<p><strong>Cause:</strong> the tracker pose is invalid (out of view, tracking fault, not powered on or not paired). "Pico offline" means the headset is not connected to the backpack.</p>
+<summary>The pose card's status dot is yellow, with “Tracker out of view”, “Tracker not connected” or “Pose stale”</summary>
+<p><strong>Cause:</strong> the tracker pose is invalid (out of view, tracking fault, not powered on or not paired). "Tracker not connected" means the backpack is not receiving that tracker (not powered on, not paired, or not connected to the headset); "Pico offline" means the headset is not connected to the backpack.</p>
 <p><strong>Fix:</strong></p>
 <ul>
 <li>Move the grippers back into the headset's view.</li>
 <li>Confirm the trackers show blue, are <a href="../../common/pico4/#pico-tracker-bind">paired to the headset</a> and are in independent tracking mode.</li>
+<li>For "Tracker not connected", confirm the tracker is powered on and paired, then check the headset-to-backpack connection.</li>
 <li>For "Pico offline", check the XTac UMI XR connection; see <a href="../../common/pico4/#pico-toolkit-ui">The app's screen</a>.</li>
 </ul>
+</details>
+<details class="failure">
+<summary>Cannot start recording after swapping a tracker during a session</summary>
+<p><strong>Cause:</strong> versions before 0.6.0 remember every tracker seen in the session and require all of them online; after a swap they never all come back, and swapping the original back does not recover it.</p>
+<p><strong>Fix:</strong> upgrade to 0.6.0 or later. An old tracker that has been offline for 3 seconds is removed from the list once enough trackers are online; before upgrading, reconnect the headset. A tracker dropping out during recording still stops recording as before.</p>
 </details>
 <details class="failure">
 <summary>The pose is online, but the 3D model does not move</summary>
@@ -2033,6 +2039,16 @@
 <summary>Left and right gripper poses are swapped</summary>
 <p><strong>Cause:</strong> trackers fitted or paired on the wrong sides (odd left, even right).</p>
 <p><strong>Fix:</strong> check against <a href="../../common/pico4/#pico-tracker-sn">Reading a tracker SN</a> and swap them back.</p>
+</details>
+<details class="failure">
+<summary>Recording fails or headset settings do not apply after installing or updating the headset app</summary>
+<p><strong>Reason</strong>: The native 5.1 headset app reports camera settings that need Collector 0.6.0-rc.3 or later; older collectors reject them.</p>
+<p><strong>Fix</strong>: Upgrade the backpack Collector to 0.6.0 first, then install or update the headset app, see <a href="../../common/pico4/#pico-native">Native headset app</a>.</p>
+</details>
+<details class="failure">
+<summary>The old “XENSE XR console” or its connection controls are missing on the headset</summary>
+<p><strong>Reason</strong>: From native 5.1 the app opens straight into full-screen passthrough; connection and settings are in the operation panel in the view.</p>
+<p><strong>Fix</strong>: Point the right controller at the panel and pick the "XTac 背包" connection mode, then tap "连接". The app configures 6DoF, independent tracking and 60Hz tracking by itself. See <a href="../../common/pico4/#pico-native">Native headset app</a>.</p>
 </details>
 <h2 id="connect">Connecting and reaching the console<a class="headerlink" href="#connect" title="锚点链接">¶</a></h2>
 <p><span id="tablet-adb"></span></p>
@@ -2124,6 +2140,26 @@
 <p><strong>Fix:</strong> create an XHE project to record; see <a href="../monitor-record/#project-task">Picking a project and task</a>.</p>
 </details>
 <details class="failure">
+<summary>The History page marks encrypted recordings with a lock, or says the project and device encryption states differ</summary>
+<p><strong>Reason</strong>: A device with recording encryption on can only use encrypted projects; a project is fixed as encrypted or plain when created, and existing plain projects are not migrated.</p>
+<p><strong>Fix</strong>: Create a new project (it will be encrypted), see <a href="../system/#encryption">Recording encryption</a>. The History page marks encrypted projects and tasks "Encrypted".</p>
+</details>
+<details class="failure">
+<summary>Message: “A cable is connected, but internet traffic is not using Ethernet”</summary>
+<p><strong>Reason</strong>: The cable is connected but the wired network does not reach the internet, or routing has not switched to Ethernet.</p>
+<p><strong>Fix</strong>: Check that the wired network reaches the internet. Uploads and time sync switch to Ethernet automatically; LAN access from the tablet still uses Wi-Fi, see <a href="../system/#wired-first">Wired preferred</a>.</p>
+</details>
+<details class="failure">
+<summary>Encrypted file names differ, or the decryptor does not recognize them</summary>
+<p><strong>Reason</strong>: From 0.6.0-rc.4 the encrypted file is named <code>&lt;episode ID&gt;.g1.xhe.mcap.encrypt</code>; the new decryptor reads the old name <code>&lt;episode ID&gt;.xhe.encrypt.mcap</code> too.</p>
+<p><strong>Fix</strong>: Use the new offline decryptor, see <a href="../projects-export/#decrypt">Decrypting encrypted recordings</a>.</p>
+</details>
+<details class="failure">
+<summary>A tactile camera feed appears on the wrong camera, or a camera reports an error at record start</summary>
+<p><strong>Reason</strong>: Camera node numbers swap after re-enumeration; versions before 0.6.0-rc.4 opened the old node.</p>
+<p><strong>Fix</strong>: Upgrade to Collector 0.6.0; if a camera changes node while starting to record, recording is refused—retry.</p>
+</details>
+<details class="failure">
 <summary>Recording refused: “… gripper firmware version … is too old; this Collector version requires … or later”</summary>
 <p><strong>Cause:</strong> gripper firmware below 1.3.3; see the <a href="../versions/#baseline">version baseline</a>.</p>
 <p><strong>Fix:</strong> upgrade to 1.3.3 as in <a href="../versions/#gripper-firmware">Gripper firmware</a>. Reconnect USB for a leader; reconnect 24V power for a follower, leaving USB connected. Check the version before recording.</p>
@@ -2181,6 +2217,11 @@
 <summary>The recording card shows “Low FPS”, or the episode is marked suspect after stopping</summary>
 <p><strong>Cause:</strong> usually a USB cable, port or bandwidth issue.</p>
 <p><strong>Fix:</strong> replug the cable, confirm the frame rate is back, then delete the episode and re-record.</p>
+</details>
+<details class="failure">
+<summary>After stopping, an episode is marked “Gripper IMU lost N samples” or “Gripper encoder lost N samples”</summary>
+<p><strong>Reason</strong>: With the native IMU (gripper firmware 1.3.4 and later, 1125Hz), any gap in capture time is counted; encoder firmware before 1.3.4.5 occasionally skipped sequence numbers.</p>
+<p><strong>Fix</strong>: The episode is still usable and not marked failed. If it happens often, check the gripper cable and power; for encoder losses upgrade gripper firmware to 1.3.4.5 or later. See <a href="../xhe-format/#imu-gripper">XHE data format · Gripper IMU</a>.</p>
 </details>
 <details class="failure">
 <summary>About 5 seconds of lost data after a leader gripper is powered up again</summary>

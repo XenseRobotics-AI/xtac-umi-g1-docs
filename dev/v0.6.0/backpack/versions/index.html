@@ -1134,10 +1134,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#v060-rc1" class="md-nav__link">
+  <a href="#v060" class="md-nav__link">
     <span class="md-ellipsis">
       
-        0.6.0-rc.1（2026-12-11，候选版）
+        0.6.0（2026-12-24）
       
     </span>
   </a>
@@ -2138,7 +2138,7 @@
 <h1 id="版本与升级">版本与升级<a class="headerlink" href="#版本与升级" title="锚点链接">¶</a></h1>
 <p>版本号以设备读数为准：采集单元与夹爪固件看控制台 系统 → <a href="../system/#device-info">设备信息</a>，头显看 Pico 设置，平板看系统设置。</p>
 <h2 id="baseline">版本基线<a class="headerlink" href="#baseline" title="锚点链接">¶</a></h2>
-<p>按 XTac UMI Collector 0.6.0-rc.1（候选版）配套，升级任一组件后对照核对。</p>
+<p>按 XTac UMI Collector 0.6.0 配套，升级任一组件后对照核对。</p>
 <table>
 <thead>
 <tr>
@@ -2160,7 +2160,7 @@
 </tr>
 <tr>
 <td>XTac UMI Collector（采集单元）</td>
-<td>0.6.0-rc.1</td>
+<td>0.6.0</td>
 <td>控制台 系统 → <a href="../system/#device-info">设备信息</a>；见<a href="#bundle">导入升级包</a></td>
 </tr>
 <tr>
@@ -2169,13 +2169,13 @@
 <td>头显 设置 → 通用 → 关于；见 <a href="../../common/pico4/#pico-system">Pico4 头显与追踪器</a></td>
 </tr>
 <tr>
-<td>XTac UMI XR（头显应用）</td>
-<td><strong>0.4.6</strong> 及以上；XHE 项目头显直出 H.264 需 <strong>0.4.9</strong> 及以上；头显麦克风录音与头显 H.265 需新版 XR（待发布）</td>
-<td>头显应用库；见<a href="../../common/pico4/#pico-app">安装或升级 XTac UMI XR</a></td>
+<td>XTac UMI XR（头显应用，原生）</td>
+<td><strong>5.1</strong> 及以上；需 Collector 0.6.0-rc.3 及以上。旧 UE 版 0.4.9 仍可在旧采集端上使用，无头显麦克风与头显 H.265</td>
+<td>头显应用库或面板「检查更新」；见<a href="../../common/pico4/#pico-app">安装或升级 XTac UMI XR</a></td>
 </tr>
 <tr>
 <td>主夹爪固件</td>
-<td><strong>1.3.3</strong> 及以上</td>
+<td><strong>1.3.3</strong> 及以上；1.3.4 起支持原生 IMU，<strong>1.3.4.6</strong> 起 IMU 轴向与夹爪本体一致并写入 <code>/tf_static</code></td>
 <td>控制台 系统 → <a href="../system/#device-info">设备信息</a>；见<a href="#gripper-firmware">夹爪固件</a></td>
 </tr>
 <tr>
@@ -2228,14 +2228,14 @@
 <h3 id="bundle">导入升级包<a class="headerlink" href="#bundle" title="锚点链接">¶</a></h3>
 <div class="admonition danger">
 <p class="admonition-title">升级前务必上传或导出全部录制数据</p>
-<p>将数据保存到设备外并确认副本可读。升级至 0.5.4 后不能降级，旧版本无法读取新版数据。</p>
+<p>将数据保存到设备外并确认副本可读。升级至 0.6.0 后不要回退到 0.5.4 及更早版本：旧版本无法读取新版数据。</p>
 </div>
-<!-- TODO: 0.5.4 OTA 包文件名、大小、SHA256 与发布日期 -->
+<!-- TODO(0.6.0): OTA 包文件名、大小、SHA256 与发布日期 -->
 <p>向<a href="../../common/reference/#support">技术支持</a>获取 aarch64 OTA 包。此包仅更新 Collector 应用，RK3588 系统保持 V1.2.3。新项目默认 XHE，需要 Training MCAP 或 LeRobot 时<a href="../monitor-record/#project-task">新建项目</a>选 V1。</p>
 <ol>
 <li>停止录制并完成备份。</li>
 <li>系统 → 系统更新，点击「上传固件包」，选择 <code>.tar.zst</code> 文件，点击「上传并校验」。</li>
-<li>在「待应用版本」卡核对版本为 0.5.4。</li>
+<li>在「待应用版本」卡核对版本为 0.6.0。</li>
 <li>点击「应用更新并重启」并确认，提示「更新已应用」即完成；超时则刷新页面。</li>
 <li>在<a href="../system/#device-info">设备信息</a>确认版本，用短样本检查录制、回放和导出。</li>
 </ol>
@@ -2267,20 +2267,32 @@
 </div>
 <h2 id="history">各版本要点<a class="headerlink" href="#history" title="锚点链接">¶</a></h2>
 <p>只列近期版本；更早版本的内容在升级后首次进入控制台时显示。</p>
-<h3 id="v060-rc1">0.6.0-rc.1（2026-12-11，候选版）<a class="headerlink" href="#v060-rc1" title="锚点链接">¶</a></h3>
+<h3 id="v060">0.6.0（2026-12-24）<a class="headerlink" href="#v060" title="锚点链接">¶</a></h3>
+<p><strong>固件与配套</strong>：主夹爪固件 1.3.3 及以上；头显应用用原生 5.1，需先用本版升级 Collector 再更新头显应用。TF 卡复制需要背包系统 V1.3.1-rc.2。</p>
 <div class="admonition warning">
 <p class="admonition-title">升级前请确认</p>
 <ul>
-<li><strong>回退未验证</strong>：0.6.0 在设备数据库中新增字段，升级后不保证能回退到 0.5.4。</li>
+<li><strong>不要回退</strong>：录过新名字的加密录制（<code>.g1.xhe.mcap.encrypt</code>）后不要回退到 0.6.0-rc.3 及更早版本，它们会把密文当成普通录制；也不要回退到 0.6.0-rc.1 或 0.5.5 及更早版本，已上传的 XHE 录制会重传、上传过的日期目录可能无法继续上传。</li>
 <li><strong>TF 卡</strong>：TF 卡复制需要背包系统 V1.3.1-rc.2，仅新设备出厂预装。V1.2.3 系统会把无法识别的卡重新分区并格式化为 ext4，不要在这些设备上插入存有数据的卡。</li>
+<li><strong>夹爪 IMU 轴向</strong>：夹爪固件 1.3.4.6 起 IMU 三轴方向与旧固件不同，左右夹爪请刷同一版固件，旧数据换算见 <a href="../xhe-format/#imu-gripper">XHE 数据格式</a>。</li>
+<li><strong>腕部相机外参</strong>：0.6.0-rc.6 之前的录制腕部相机位置比新录制靠后 2.3 cm（TCP 后方 14.0 cm，新值为 11.7 cm），旧录制不改写；换算见 <a href="../xhe-format/#tf">XHE 数据格式</a>。</li>
 </ul>
 </div>
 <ol>
-<li><strong>录制加密</strong>：预置平台公钥的设备，每条 XHE 录制写盘时即加密，设备上只能下载、上传或复制密文，不能回放或导出；只能使用 XHE 项目。未预置公钥的设备与以前相同。见<a href="../system/#encryption">录制加密</a>。</li>
-<li><strong>头显麦克风</strong>：XHE 录制自动录下头显麦克风（Opus，原样写入 <code>/audio/head</code>），需新版 XR（待发布）；旧版 XR 不录音，其余照常。见 <a href="../xhe-format/#topics">XHE 数据格式</a>。</li>
-<li><strong>头显 H.265</strong>：新建 XHE 项目时可在高级选项选「头显视频编码」H.264 或 H.265。</li>
-<li><strong>TF 卡复制</strong>：XHE 项目可开启「录制后复制到 TF 卡」，复制后读回校验，支持「安全释放」。见 <a href="../system/#tf-card">TF 卡</a>。</li>
-<li><strong>视频颜色</strong>：录制和导出的 H.264 / H.265 写明色彩描述，修正浏览器、VLC 等播放器中的颜色偏移。</li>
+<li><strong>录制加密</strong>：预置平台公钥的设备，每条 XHE 录制写盘时即加密，设备上只能下载、打包下载、上传或复制密文，不能回放或导出；只能使用 XHE 项目，项目按设备加密状态固定为加密或普通，历史页有锁标识。密文名为 <code>&lt;录制编号&gt;.g1.xhe.mcap.encrypt</code>，配设备签名清单 <code>.manifest.json</code>。离线解密工具 <code>taccap-decryptor</code>（Windows / Linux）。见<a href="../system/#encryption">录制加密</a>、<a href="../projects-export/#encrypted">加密录制</a>。</li>
+<li><strong>头显应用原生 5.1</strong>：全屏透视 + 操作面板，起始位姿引导，系统设置自动配好（6DoF、独立追踪、追踪 60Hz、安全边界默认关），面板内 OTA 更新。需本版 Collector。</li>
+<li><strong>头显画面</strong>：XHE 项目可选每眼 2560×1920、3248×2464 与 60fps（3248×2464 只 30fps）；头显直出 H.264 或 H.265。实时预览每眼最大 320×240，按 30fps 显示。</li>
+<li><strong>头显麦克风</strong>：XHE 录制自动录音，原生 5.1 录四路麦克风原始 PCM（48kHz、16 bit，约 23 MB/分钟），旧头显应用为单声道 Opus。见 <a href="../xhe-format/#topics">XHE 数据格式</a>。</li>
+<li><strong>头显与追踪器 IMU</strong>：速度、加速度按 200Hz 逐条记录（原生 5.1）；夹爪原生 IMU（固件 1.3.4）按芯片 FIFO 逐条 1125Hz，丢样计入质量告警。夹爪 IMU 安装位姿写入 <code>/tf_static</code>（固件 1.3.4.6 及以上）。</li>
+<li><strong>TF 卡复制</strong>：XHE 项目可开启「录制后复制到 TF 卡」，读回校验，支持「安全释放」。见 <a href="../system/#tf-card">TF 卡</a>。</li>
+<li><strong>上传</strong>：XHE 录制逐条上传、逐条记账，中途断网、断电或取消后只传剩下的；修复「发布游标损坏」「本地目录归属记录不匹配」「camera not ready」导致无法上传或开录的问题；远端文件名与本地一致为 <code>&lt;录制编号&gt;.g1.xhe.mcap</code>。加密录制支持打包下载、任务导出里勾选上传与有线自动上传。</li>
+<li><strong>配置码</strong>：粘贴一段文字配齐项目、任务和上传配置（含上传密钥）。见<a href="../system/#config-code">配置码</a>。</li>
+<li><strong>网络</strong>：同时接网线和 Wi-Fi 时外网流量走有线；「有线自动上传」卡片提示外网是否走有线；诊断包新增 <code>network.txt</code>。</li>
+<li><strong>其他</strong>：H.264 / H.265 写明色彩描述，修正播放器颜色偏移；相机只按序列号识别，修复触觉相机画面串路；回放写失败后不再一直提示「已有回放正在进行」；LeRobot 导出不再误判旧版录制；预览每眼最大 320×240。</li>
+<li><strong>夹爪 IMU 标定写入录制</strong>：夹爪固件支持时，<code>/imu/{side}/gripper</code> 的通道元数据 <code>calibration</code> 记录开录时冻结的标定（芯片零偏、磁力计硬铁软铁、残差补偿模型）；需夹爪固件 1.3.4 及以上，1.3.3 不写。零偏与磁补偿已作用在样本里，残差补偿未作用。见<a href="../xhe-format/#imu-gripper">夹爪 IMU</a>。</li>
+<li><strong>腕部相机外参</strong>：<code>{side}_tcp → {side}_wrist_optical</code> 改为 URDF v0.4.1 的值，原点移到镜窗外表面顶点，TCP 后方 14.0 cm 改为 11.7 cm，朝向和高度不变；0.6.0-rc.6 之前的录制为新旧差 2.3 cm 的旧值，不改写，见 <a href="../xhe-format/#tf">XHE 数据格式</a>。</li>
+<li><strong>追踪器</strong>：修复连接期间换过 tracker 后一直不能开录，旧 tracker 离线满 3 秒且在线数量已够时自动从名单移除（录制中掉线照旧停录）；tracker 没连上时提示「tracker 未连接」，不再显示成「tracker 出视野」。</li>
+<li><strong>产线自检（工程模式）</strong>：一键检查整机硬件并生成可下载的 JSON 报告：设备身份、数据盘、TF 卡读写校验、相机枚举与拉帧、夹爪 MCU、遥测、硬件编码、矫正、SoftAP 及真连检测、相机参数包、Pico；支持单项或全部失败项重测。见<a href="../system/#selftest">产线自检</a>。</li>
 </ol>
 <h3 id="v054">0.5.4（2026-12-10）<a class="headerlink" href="#v054" title="锚点链接">¶</a></h3>
 <p><strong>固件要求</strong>：主、从夹爪固件须为 <strong>1.3.3 或更高版本</strong>，升级 Collector 前先刷好，见<a href="#baseline">版本基线</a>。</p>

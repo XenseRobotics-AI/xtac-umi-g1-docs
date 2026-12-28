@@ -1152,6 +1152,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Encrypted recordings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decrypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decrypting encrypted recordings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2247,7 +2264,7 @@
 <li><strong>Export notice</strong>: episodes that started with a hand outside the <a href="../monitor-record/#initial-pose">starting range</a> are listed under "N recordings start with a hand outside the configured range"; the export still completes.</li>
 </ol>
 <h3 id="download">Download to device<a class="headerlink" href="#download" title="锚点链接">¶</a></h3>
-<p>The browser downloads a ZIP. For XHE projects, select recordings by task or from earlier projects; the ZIP holds the original <code>.xhe.mcap</code> files: <code>&lt;episode ID&gt;.g1.xhe.mcap</code> on the device is named <code>&lt;episode ID&gt;.xhe.mcap</code> for download and upload, with identical content.</p>
+<p>The browser downloads a ZIP. For XHE projects, select recordings by task or from earlier projects; the ZIP holds the original <code>.xhe.mcap</code> files. The name is <code>&lt;episode ID&gt;.g1.xhe.mcap</code> on the device, in downloads and in uploads, with identical content.</p>
 <p>Tick "Delete data from the backpack after the download completes" to free space, and pick one "What to delete" option:</p>
 <ul>
 <li><strong>Recordings and export package</strong> (default): delete the original files and this package.</li>
@@ -2257,10 +2274,10 @@
 <h3 id="upload">Upload to remote<a class="headerlink" href="#upload" title="锚点链接">¶</a></h3>
 <p>Pick an <a href="../system/#upload">upload backend</a> (or "+ New upload backend…"), and optionally tick "Automatically archive after upload (delete local source files; keep metadata only)". With no backend configured, the upload uses the global credentials saved on the device.</p>
 <ul>
-<li><strong>What is uploaded</strong>: XHE projects upload one <code>&lt;episode ID&gt;.xhe.mcap</code> per recording; V1 projects upload a LeRobot dataset or one <code>.train.mcap</code> per recording, depending on the format.</li>
+<li><strong>What is uploaded</strong>: XHE projects upload one <code>&lt;episode ID&gt;.g1.xhe.mcap</code> per recording (the same name as on the device; uploads before 0.6.0 used <code>&lt;episode ID&gt;.xhe.mcap</code>); V1 projects upload a LeRobot dataset or one <code>.train.mcap</code> per recording, depending on the format.</li>
 <li><strong>Remote folders</strong>: <code>project name / prefix-task name-date /</code>; the same day appends to the same folder. Tencent Cloud COS can prefix a path inside the bucket; "Separate directory per device" adds a factory SN level after the project name. Tasks with earlier upload records keep their original folder.</li>
 <li><strong>Confirm the file list</strong>: after packing, check the file count, total size and list in "Confirm files to upload", then click "Confirm upload".</li>
-<li><strong>Progress</strong>: shows the current group and file number, bytes sent, speed, the current group's time remaining and retry attempts. Failures retry automatically and S3 transfers resume; a failed upload leaves a remote LeRobot dataset at the previous complete batch.</li>
+<li><strong>Progress</strong>: shows the current group and file number, bytes sent, speed, the current group's time remaining and retry attempts. Failures retry automatically and S3 transfers resume; a failed upload leaves a remote LeRobot dataset at the previous complete batch. XHE uploads are recorded one by one: each recording is marked once the remote confirms it, and a later upload after a cancel or drop sends only the rest ("k uploaded and recorded; the remaining m continue on the next upload").</li>
 <li><strong>Appending to the same dataset</strong>: the video codec must match the remote data.</li>
 </ul>
 <table>
@@ -2545,7 +2562,7 @@
 <li>The download is the original file on the device, with no transcoding, rectification or 30Hz resampling.</li>
 </ol>
 <h2 id="encrypted">Encrypted recordings<a class="headerlink" href="#encrypted" title="锚点链接">¶</a></h2>
-<p>On devices with <a href="../system/#encryption">recording encryption</a> on, each recording is stored as the encrypted file <code>&lt;episode ID&gt;.xhe.encrypt.mcap</code> and the device-signed manifest <code>&lt;episode ID&gt;.manifest.json</code>. The device does not decrypt; files can only be taken off as stored:</p>
+<p>On devices with <a href="../system/#encryption">recording encryption</a> on, each recording is stored as the encrypted file <code>&lt;episode ID&gt;.g1.xhe.mcap.encrypt</code> and the device-signed manifest <code>&lt;episode ID&gt;.manifest.json</code> (recordings made by earlier versions are <code>&lt;episode ID&gt;.xhe.encrypt.mcap</code>; they are handled as they are, without renaming). The device does not decrypt; files can only be taken off as stored:</p>
 <table>
 <thead>
 <tr>
@@ -2555,12 +2572,20 @@
 </thead>
 <tbody>
 <tr>
-<td>Download encrypted / Download manifest</td>
-<td>Buttons on the recording row; a recording counts as downloaded only when both are downloaded</td>
+<td>Download encrypted</td>
+<td>The "Download encrypted" button on the recording row downloads a ZIP (<code>&lt;episode ID&gt;-encrypted.zip</code>) with the encrypted file and manifest</td>
+</tr>
+<tr>
+<td>Packaged download</td>
+<td>In task export, tick one or more recordings and choose "Download to device" to download one ZIP (<code>&lt;task ID&gt;-encrypted.zip</code>); inside, encrypted files and manifests sit under <code>&lt;project name&gt;/&lt;task name&gt;/</code>; downloaded recordings are skipped by default. Recordings count as downloaded when the whole package has been sent; an interrupted download can be retried</td>
 </tr>
 <tr>
 <td>Upload encrypted</td>
-<td>Uploads the encrypted file and manifest as stored to the project's upload backend; STS is not supported</td>
+<td>In task export, tick recordings and choose "Upload to remote" with an upload configuration (must support encrypted files; STS does not); click "Prepare upload" to check folder, files, size and archive options, then confirm. Already uploaded ones are skipped</td>
+</tr>
+<tr>
+<td>Auto-upload when wired</td>
+<td>With an upload configuration bound to the project and "Auto-upload when wired" on at both project and device level, connecting Ethernet uploads every pending encrypted file and manifest automatically without confirmation; not started during recording, and aborted if recording starts</td>
 </tr>
 <tr>
 <td>Copy to TF card</td>
@@ -2569,13 +2594,20 @@
 </tbody>
 </table>
 <ul>
-<li>No playback, and no LeRobot or MCAP export; task exports include only unencrypted recordings.</li>
-<li>Not uploaded automatically; upload or download them one by one on the Project page.</li>
+<li>No playback, and no LeRobot or MCAP export; task exports include only unencrypted recordings and the precheck reports how many encrypted recordings were excluded.</li>
+<li>There is no per-row upload button; download one by one or as a package.</li>
 <li>Hand the encrypted file and manifest to the platform together for decryption; without the manifest, a recording's origin cannot be confirmed.</li>
 <li>Archiving and deleting remove the manifest together with the encrypted file.</li>
+<li>The History page marks encrypted projects and tasks with a lock; use an encrypted project for encrypted recordings (fixed at project creation by the device's encryption state, see <a href="../system/#encryption">Recording encryption</a>).</li>
 </ul>
-<!-- TODO(0.6.0): 解密脚本与使用说明发布后补链接 -->
-
+<h3 id="decrypt">Decrypting encrypted recordings<a class="headerlink" href="#decrypt" title="锚点链接">¶</a></h3>
+<p>The platform's offline decryptor (Windows / Linux desktop program, <code>taccap-decryptor</code>) decrypts encrypted recordings; get it from <a href="../../common/reference/#support">technical support</a>:</p>
+<ol>
+<li>Prepare the platform private key (PKCS#8 PEM, no passphrase), an optional device public key folder (the <code>device-keys/</code> collected at provisioning) and an output folder.</li>
+<li>Choose the data: a ZIP exported from the device, a folder of recordings, or a single <code>.encrypt</code> file; click "Scan" to see which recordings will be decrypted, skipped or cannot be handled, with the reason.</li>
+<li>Click "Start decrypting". Results go to <code>&lt;output&gt;/&lt;original relative folder&gt;/&lt;episode ID&gt;.g1.xhe.mcap</code>, and a <code>decrypt-report.csv</code> is written.</li>
+</ol>
+<p>With a device public key folder, each recording is verified: the manifest is signed by a registered device, the signature is valid, the hardware serial number matches the registration, and the encrypted file size and SHA-256 match the manifest; if any check fails the recording is not decrypted. Without the folder only the block-by-block integrity of the encrypted file is checked and results are marked "unverified origin", for data whose origin is already known.</p>
 <h2 id="archive">Archive<a class="headerlink" href="#archive" title="锚点链接">¶</a></h2>
 <p>Archiving <strong>deletes the raw files on the device and keeps only the record</strong>; archived recordings can no longer be played back, re-exported or downloaded as raw MCAP.</p>
 <p>Tick recordings in the export dialog and click Archive, or tick "Automatically archive after upload (delete local source files; keep metadata only)" when uploading. Recordings never uploaded or downloaded need an extra confirmation.</p>

@@ -1883,7 +1883,7 @@
   <a href="#v016" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v0.1.6 (preview, for Collector 0.6.0-rc.1)
+        v0.1.6 (for Collector 0.6.0)
       
     </span>
   </a>
@@ -1991,14 +1991,19 @@
 
 <h1 id="release-notes">Documentation release notes<a class="headerlink" href="#release-notes" title="锚点链接">¶</a></h1>
 <p>Matching software and main changes for each documentation version. Software changes are in <a href="../../backpack/versions/#history">Backpack Kit versions</a>, <a href="../../pc/versions/#whats-new">Developer Kit versions</a> and <a href="../../sdk/#migrate">SDK migration</a>.</p>
-<h2 id="v016">v0.1.6 (preview, for Collector 0.6.0-rc.1)<a class="headerlink" href="#v016" title="锚点链接">¶</a></h2>
-<p>Matching: Collector 0.6.0-rc.1 (release candidate), newer XR (to be released), SDK 0.5.2 (firmware 1.3.3), collection v0.1.6.</p>
+<h2 id="v016">v0.1.6 (for Collector 0.6.0)<a class="headerlink" href="#v016" title="锚点链接">¶</a></h2>
+<p>Matching: Collector 0.6.0, XTac UMI XR native 5.1, SDK 0.5.2 (firmware 1.3.3), collection v0.1.6.</p>
 <ul>
-<li>Added <a href="../../backpack/system/#encryption">recording encryption</a> and how to retrieve <a href="../../backpack/projects-export/#encrypted">encrypted recordings</a>.</li>
-<li>Added <a href="../../backpack/system/#tf-card">TF card copy</a> (requires backpack system V1.3.1-rc.2).</li>
-<li>XHE recordings add the headset microphone (<code>/audio/head</code>), and headset-encoded video supports H.265; <a href="../../backpack/xhe-format/">XHE data format</a> updated accordingly.</li>
-<li>Version baseline, project settings, recording checks and troubleshooting updated for 0.6.0-rc.1.</li>
+<li>Added <a href="../../backpack/system/#encryption">recording encryption</a>, ways to retrieve <a href="../../backpack/projects-export/#encrypted">encrypted recordings</a> (packaged download, ticked upload from task export) and the offline <a href="../../backpack/projects-export/#decrypt">decryptor</a>.</li>
+<li>Added <a href="../../backpack/system/#tf-card">TF card copy</a> (requires backpack system V1.3.1-rc.2) and <a href="../../backpack/system/#config-code">config codes</a>.</li>
+<li>Added the <a href="../pico4/#pico-native">native headset app 5.1</a>: full-screen passthrough and operation panel, starting-pose guide, in-panel OTA; headset sizes of 2560×1920 / 3248×2464 per eye and 60fps.</li>
+<li>XHE recordings add the headset's four microphones (<code>/audio/head</code>, PCM or Opus), headset 200Hz IMU, native gripper IMU at 1125Hz, the gripper IMU mount and the 1.3.4.6 axis change; <a href="../../backpack/xhe-format/">XHE data format</a> updated accordingly.</li>
+<li>Uploads commit one recording at a time, with remote names matching local names (<code>&lt;episode ID&gt;.g1.xhe.mcap</code>); internet traffic prefers Ethernet.</li>
+<li>Version baseline, project settings, recording checks and troubleshooting updated for 0.6.0.</li>
 <li>Gripper models follow XTac-UMI-Description v0.4.2: IMU reference frames added to the leader and RS00 follower grippers (<code>&lt;side&gt;_imu_link</code> / <code>taccap_imu_link</code>); see <a href="../coordinates/#gripper-model">Gripper models</a>.</li>
+<li>Gripper IMU calibration metadata <code>calibration</code> and updated wrist camera extrinsics (URDF v0.4.1, 14.0 → 11.7 cm behind TCP; old recordings are not rewritten); see <a href="../../backpack/xhe-format/#imu-gripper">Gripper IMU</a> and <a href="../../backpack/xhe-format/#tf">Static transforms</a>.</li>
+<li>Trackers: fixes being unable to record after a tracker swap; adds the "Tracker not connected" message, see <a href="../../backpack/troubleshooting/#tracker">Troubleshooting</a>.</li>
+<li>Adds the engineering-mode <a href="../../backpack/system/#selftest">production self-test</a>: whole-device hardware check, TF card read/write test, item retests and a JSON report.</li>
 </ul>
 <h2 id="v015">v0.1.5 (2026-12-11)<a class="headerlink" href="#v015" title="锚点链接">¶</a></h2>
 <p>Matching: Collector 0.5.4, XR 0.4.9, SDK 0.5.2 (firmware 1.3.3), collection v0.1.6.</p>
