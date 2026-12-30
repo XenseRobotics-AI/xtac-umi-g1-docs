@@ -671,18 +671,7 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tracking" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        定位与同步
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="定位与同步">
+    <nav class="md-nav" aria-label="从夹爪">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -698,6 +687,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定位与同步
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2150,6 +2150,33 @@
 </tbody>
 </table>
 <p>使用见<a href="../../follower/">从夹爪</a>；法兰接口、坐标系与三维模型见 <a href="https://github.com/XenseRobotics-AI/xtac-umi-description">XTac-UMI-Description</a>。</p>
+<h3 id="headset-video">头显图像规格<a class="headerlink" href="#headset-video" title="锚点链接">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>分辨率与帧率</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>双目（每眼）</strong></td>
+<td><strong>1280×960 @ 30 fps</strong></td>
+<td>左右眼各录一路。这是基础档位，Collector 0.6.0 RC1/RC2 的长测已验证。<a href="https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&amp;position=246">长测报告</a></td>
+</tr>
+<tr>
+<td><strong>右眼单目</strong></td>
+<td><strong>1920×1440 @ 30 fps</strong></td>
+<td>只录右眼一路。这个数字来自截图中的旧规格，是否从 Collector 0.5.0 起支持，暂未核实。<a href="https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&amp;position=353">新版兼容说明</a></td>
+</tr>
+<tr>
+<td><strong>XHE 可选每眼</strong></td>
+<td><strong>1920×1440 @ 60 fps</strong>、<strong>2560×1920 @ 30/60 fps</strong>、<strong>3248×2464 @ 30 fps</strong></td>
+<td>选用 <strong>XHE 项目 + Collector 0.6.0-rc.3 或更新版本 + 原生头显 App 5.1 系列</strong>。高分辨率或 60 fps 档位要求头显视频使用 H.264/H.265。选双目时，表中分辨率和帧率按每眼计。<strong>3248×2464 最高 30 fps</strong>。<a href="https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&amp;position=353">Collector 档位与兼容要求</a> · <a href="https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&amp;position=354">头显双目实测</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="tracking">定位与同步<a class="headerlink" href="#tracking" title="锚点链接">¶</a></h2>
 <table>
 <thead>
@@ -2178,33 +2205,6 @@
 <tr>
 <td>坐标系</td>
 <td>X 前、Y 左、Z 上，见<a href="../../common/coordinates/">坐标系</a></td>
-</tr>
-</tbody>
-</table>
-<h3 id="headset-video">头显图像规格<a class="headerlink" href="#headset-video" title="锚点链接">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>模式</th>
-<th>分辨率与帧率</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>双目（每眼）</strong></td>
-<td><strong>1280×960 @ 30 fps</strong></td>
-<td>左右眼各录一路。这是基础档位，Collector 0.6.0 RC1/RC2 的长测已验证。<a href="https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&amp;position=246">长测报告</a></td>
-</tr>
-<tr>
-<td><strong>右眼单目</strong></td>
-<td><strong>1920×1440 @ 30 fps</strong></td>
-<td>只录右眼一路。这个数字来自截图中的旧规格，是否从 Collector 0.5.0 起支持，暂未核实。<a href="https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&amp;position=353">新版兼容说明</a></td>
-</tr>
-<tr>
-<td><strong>XHE 可选每眼</strong></td>
-<td><strong>1920×1440 @ 60 fps</strong>、<strong>2560×1920 @ 30/60 fps</strong>、<strong>3248×2464 @ 30 fps</strong></td>
-<td>选用 <strong>XHE 项目 + Collector 0.6.0-rc.3 或更新版本 + 原生头显 App 5.1 系列</strong>。高分辨率或 60 fps 档位要求头显视频使用 H.264/H.265。选双目时，表中分辨率和帧率按每眼计。<strong>3248×2464 最高 30 fps</strong>。<a href="https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&amp;position=353">Collector 档位与兼容要求</a> · <a href="https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&amp;position=354">头显双目实测</a></td>
 </tr>
 </tbody>
 </table>
