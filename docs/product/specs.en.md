@@ -13,7 +13,7 @@ Wiring: [Gripper connection and serial numbers](../common/gripper.md). Editions:
 | Opening travel | 0–150mm (each unit's calibrated value applies) |
 | Visuotactile sensors | 2 (one per finger), see [Visuotactile sensor](#sensor) |
 | Wrist fisheye camera | 190° field of view, 640×480 and 1920×1080, both at 30fps |
-| Gripper IMU | Six axes at 1125 Hz (3-axis accelerometer + 3-axis gyroscope). The 3-axis magnetometer runs independently at 100 Hz. Native mode supports recording every sample to disk. Legacy firmware mode records at 200 Hz |
+| Gripper IMU | 9 axes: acceleration and angular rate up to 1125 Hz (divider 1–11) and magnetometer up to 100 Hz, via the [SDK](../sdk/index.md#migrate); Backpack Kit records at 200 Hz (gripper firmware 1.3.3), and from gripper firmware 1.3.4 the native mode records every sample at 1125 Hz by default |
 | Opening encoder | 100Hz |
 | Connector and power | USB Type-C (locking), DC 5V / 500mA bus power, no internal battery |
 | Operating temperature | 0–50°C |
@@ -32,7 +32,7 @@ Xense GS-PS visuotactile sensor; see the [product page](https://www.xenserobotic
 | Deformation accuracy | 0.1mm |
 | Modalities | 3D shape, 6-axis force, 3D force distribution, slip detection |
 | G1 tactile camera input | Up to 640×480 @ 120 fps, MJPEG |
-| Backpack Kit XHE tactile recording | 60 fps. Rectified images default to 700×400, with 400×700 available |
+| Backpack Kit XHE tactile recording | 60 fps; rectified and color-corrected on the collector to 700×400. Export orientation is 700×400 by default, or 400×700 |
 | V1 LeRobot export | 30 fps |
 
 ## Follower gripper {#follower}
@@ -58,12 +58,12 @@ Usage: [Follower gripper](../follower/index.md). Flange interface, frames and 3D
 |---|---|
 | Pose source | Pico4 Ultra Enterprise headset + trackers, 6-DoF |
 | Pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) native 5.1 reports headset and tracker poses at 100 Hz |
-| Headset IMU | Read at 200 Hz. XHE records each inertial sample. Output is at 100 Hz |
-| Tracker inertial data | Read at 200 Hz per tracker |
-| <span id="headset-video">Headset video specifications</span> | Stereo (per eye): 1280×960 @ 30 fps<br>Right eye only: 1920×1440 @ 30 fps<br>Optional XHE settings (per eye): 1920×1440 @ 60 fps, 2560×1920 @ 30/60 fps, 3248×2464 @ 30 fps<br>XHE settings require Collector 0.6.0, a 5.1-series native headset app, and headset-encoded H.264 or H.265 video |
+| Headset IMU | Every reading recorded at 200 Hz; poses are still reported at 100 Hz |
+| Tracker inertial data | Recorded at 200 Hz per tracker |
+| <span id="headset-video">Headset video specifications</span> | Stereo (per eye): 1280×960 @ 30 fps; XHE options: 1280×960 @ 60 fps, 1920×1440 @ 30/60 fps, 2560×1920 @ 30/60 fps, 3248×2464 @ 30 fps<br>Right eye only: 1920×1440 @ 30 fps; XHE options: 1920×1440 @ 60 fps, 2560×1920 @ 30/60 fps, 3248×2464 @ 30 fps<br>XHE requires Collector 0.6.0 and a 5.1-series native headset app; 2560×1920 and above, and 60 fps, are encoded by the headset as H.264/H.265 |
 | Positioning accuracy | < 3mm |
 | Multi-device time sync | 5ms |
-| Recording start and cue | Data streams share a common recording start time. The wait for the start cue is capped at 2.5 seconds |
+| Recording start and cue | When the headset encodes its video, all streams are aligned to the headset's first keyframe as the common start (waiting up to about 2.5 seconds); the start cue sounds only once the start is fixed |
 | Coordinate frame | X forward, Y left, Z up, see [Coordinate frames](../common/coordinates.md) |
 
 ## The backpack {#backpack}

@@ -14,7 +14,7 @@ XHE (Xense Human-Experience) is the default recording format from Collector 0.5.
 | Raw data only | recorded as the device reports it. The only transform is remapping the headset SDK axes to `world`; no TCP pose, no opening, no alignment |
 | Native rates | cameras 30fps (60fps optional in XHE), visuotactile 60fps, gripper encoder 100Hz, gripper IMU 200Hz (gripper firmware 1.3.3; from gripper firmware 1.3.4 the chip FIFO is recorded natively, default 1125Hz, see [Gripper IMU](#imu-gripper)), headset and tracker velocity/acceleration 200Hz (native headset app 5.1 writes every reading as its own message; older headset apps write one per pose frame), poses at the headset's report rate (100Hz with the native headset app); one message per sample, nothing dropped, filled in or resampled; video channel metadata `time_mapping: native` |
 | Message encoding | protobuf throughout, one type per topic. [Foxglove standard types](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction) where available, `xhe.*` otherwise (see [Message definitions](#messages)); message definitions are stored in the MCAP schema records |
-| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. The collector encodes wrist and visuotactile streams to H.264 with keyframes 2 seconds apart (every 60 frames at 30fps, every 120 frames for 60fps visuotactile). Headset cameras may be encoded by the headset itself (H.264 or H.265, per the project's "Headset video codec"; written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec. Headset image sizes follow the project: stereo 1280×960 per eye (XHE also 2560×1920, 3248×2464), right eye only 1920×1440 (XHE also 2560×1920, 3248×2464), at 30 or 60fps (XHE; 3248×2464 only at 30fps) |
+| Video | H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. The collector encodes wrist and visuotactile streams to H.264 with keyframes 2 seconds apart (every 60 frames at 30fps, every 120 frames for 60fps visuotactile). Headset cameras may be encoded by the headset itself (H.264 or H.265, per the project's "Headset video codec"; written as produced); such a stream carries `encoded_by` in `xhe.capture.streams`, and its channel metadata `codec` is the actual codec. Headset image sizes follow the project: stereo 1280×960 per eye (XHE also 1920×1440, 2560×1920, 3248×2464), right eye only 1920×1440 (XHE also 2560×1920, 3248×2464), at 30 or 60fps (XHE; 3248×2464 only at 30fps) |
 | Compression | the file is not compressed |
 | Layer | every channel's metadata carries `layer`; all are `raw` in an XHE recording |
 | Missing values | fields the device did not report are left unset (proto3 `optional`; check presence when reading); a missing sample has no message. No 0, -1 or NaN placeholders |
@@ -39,7 +39,7 @@ The `profile` in the `xhe.schema` metadata record names the devices used and det
 | Console capture mode | `profile` | Contents |
 |---|---|---|
 | Dual gripper | `umi` | 2 grippers, each with 1 wrist fisheye + 2 visuotactile sensors + encoder + IMU; trackers located by the headset, no headset cameras recorded, headset pose optional |
-| Dual gripper + stereo headset | `umi.pico-stereo` | `umi` + headset stereo cameras (1280×960 per eye, XHE also 2560×1920 or 3248×2464) + headset pose |
+| Dual gripper + stereo headset | `umi.pico-stereo` | `umi` + headset stereo cameras (1280×960 per eye, XHE also 1920×1440, 2560×1920 or 3248×2464) + headset pose |
 | Dual gripper + headset right eye | `umi.pico-mono` | `umi` + headset right camera (1920×1440, XHE also 2560×1920 or 3248×2464) + headset pose |
 
 ## Topics {#topics}
@@ -51,7 +51,7 @@ Topics are named `/<modality>/<position>/<part>/<stream>`. `{left,right}` means 
 | Topic | Message type | `umi` | `pico-stereo` | `pico-mono` | Rate | Description |
 |---|---|---|---|---|---|---|
 | `/camera/{left,right}/wrist/video` | `foxglove.CompressedVideo` | Required | Required | Required | 30fps | wrist fisheye, unrectified; 640×480 or 1920×1080 as set in the project |
-| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | Required | — | 30 or 60fps | headset stereo fisheye, 1280×960 per eye (XHE also 2560×1920, 3248×2464) |
+| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | Required | — | 30 or 60fps | headset stereo fisheye, 1280×960 per eye (XHE also 1920×1440, 2560×1920, 3248×2464) |
 | `/camera/head/video` | `foxglove.CompressedVideo` | — | — | Required | 30 or 60fps | headset right fisheye, 1920×1440 (XHE also 2560×1920, 3248×2464) |
 | `…/calibration` for every camera | `foxglove.CameraCalibration` | Required | Required | Required | 1 per episode | intrinsics, see [Camera intrinsics](#calibration) |
 | `…/frame_info` for every camera | `xhe.FrameInfo` | Required | Required | Required | one per video frame | per-frame info, see [Per-frame info](#timing) |

@@ -42,12 +42,12 @@ The tracker on top of the gripper provides the 6-DoF pose; XTac UMI XR on the he
 | Item | Version |
 |---|---|
 | Current (native headset app) | **5.1** |
-| Large resolutions (2560×1920 / 3248×2464 per eye), 60fps, headset 200Hz IMU, headset microphone, headset H.265 (from Collector 0.6.0) | **5.1** |
+| Large resolutions (1920×1440 per eye in stereo, 2560×1920 / 3248×2464 per eye), 60fps, headset 200Hz IMU, headset microphone, headset H.265 (from Collector 0.6.0) | **5.1** |
 | Legacy UE app (0.4.9 is the standard version) | Still works on older collectors; none of the above |
 
 - Get the APK from [technical support](reference.md#support). On the Backpack Kit, upgrade the backpack first, then XR: native 5.1 needs Collector 0.6.0-rc.3 or later, and older collectors reject the camera settings it reports.
 - Native 5.1 installs as `com.xense.xtacumi`; it can coexist with the legacy UE app. Use the native app.
-- Headset video (from Collector 0.5.0): stereo at **1280×960** per eye or right eye only at **1920×1440**, at 30fps; XHE projects may choose 2560×1920 or 3248×2464 per eye and 60fps, see [project settings](../backpack/monitor-record.md#project-task).
+- Headset video (from Collector 0.5.0): stereo at **1280×960** per eye or right eye only at **1920×1440**, at 30fps; XHE projects may choose 1920×1440 per eye in stereo, 2560×1920 or 3248×2464 per eye, and 60fps (except 3248×2464), see [project settings](../backpack/monitor-record.md#project-task).
 - Headset encoding: the headset encodes the video itself and it is recorded as received; the codec follows the project's "Headset video codec" (H.264 / H.265), and the backpack encodes when the headset does not support the selected codec.
 - Headset microphone: XHE recordings capture audio automatically; XR must be allowed to use the microphone. Native 5.1 records each of the four microphones as raw PCM (48kHz, 16 bit).
 
@@ -69,7 +69,7 @@ Native 5.1 can also be updated over the air with "Check for updates" in its pane
 
 **Release history**
 
-- **5.1 (Dec 2026, native headset app)**: replaces the UE app. Four microphones, headset 200Hz IMU, 2560×1920 / 3248×2464 per eye and 60fps, encoder bitrate cap 60 Mbps per eye, starting-pose guide, in-panel OTA updates. See [Native headset app](#pico-native).
+- **5.1 (Dec 2026, native headset app)**: replaces the UE app. Four microphones, headset 200Hz IMU, 1920×1440 per eye in stereo, 2560×1920 / 3248×2464 per eye and 60fps, encoder bitrate cap 60 Mbps per eye, starting-pose guide, in-panel OTA updates. See [Native headset app](#pico-native).
 - **0.4.9 (2026-12-10, UE app)**: headset-encoded H.264; pose data takes priority when bandwidth is short; no floor boundary confirmation at startup; refresh rate fixed at 90Hz (72Hz at low battery).
 - **0.4.6**: steadier pose reporting.
 - **0.4.4 (2026-11-26)**: improved pose and IMU capture and tracker time sync; report rate about 60Hz.

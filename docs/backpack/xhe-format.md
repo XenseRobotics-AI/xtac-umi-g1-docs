@@ -14,7 +14,7 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | 只记原始数据 | 按设备上报原样记录。唯一的变换是把头显 SDK 坐标轴换到 `world`；不计算 TCP 位姿和开合度，不做对齐 |
 | 原生频率 | 相机 30fps（XHE 可选 60fps）、视触觉 60fps、夹爪编码器 100Hz、夹爪 IMU 200Hz（夹爪固件 1.3.3，或夹爪固件 1.3.4 起原生按芯片 FIFO 逐条记录，默认 1125Hz，见[夹爪 IMU](#imu-gripper)）、头显与追踪器的速度/加速度 200Hz（原生头显应用 5.1 起每条读数各自成条；旧版头显应用每个位姿帧一条）、位姿按头显上报频率（原生头显应用 100Hz）；一个样本一条消息，不丢、不补、不重采样，视频通道元数据 `time_mapping: native` |
 | 消息编码 | 一律 protobuf，每个话题一种类型。优先用 [Foxglove 标准类型](https://docs.foxglove.dev/docs/visualization/message-schemas/introduction)，其余用 `xhe.*`（见[消息定义](#messages)）；消息定义存于 MCAP schema 记录 |
-| 视频 | H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧为带参数集的关键帧（IDR），之后按固定帧数间隔，相邻关键帧不超过 2 秒。腕部与视触觉由采集端编码为 H.264，间隔 2 秒（30fps 相机每 60 帧，60fps 视触觉每 120 帧）。头显相机可由头显自行编码（H.264 或 H.265，按项目的「头显视频编码」，码流原样写入），此时 `xhe.capture.streams` 中该路带 `encoded_by`，通道元数据 `codec` 为实际编码。头显画面尺寸按项目设置：双目每眼 1280×960（XHE 可选 2560×1920、3248×2464），右眼单目 1920×1440（XHE 可选 2560×1920、3248×2464），帧率 30 或 60fps（XHE，3248×2464 只支持 30fps） |
+| 视频 | H.264 或 H.265，码流原样，一条消息一帧，无 B 帧；每路首帧为带参数集的关键帧（IDR），之后按固定帧数间隔，相邻关键帧不超过 2 秒。腕部与视触觉由采集端编码为 H.264，间隔 2 秒（30fps 相机每 60 帧，60fps 视触觉每 120 帧）。头显相机可由头显自行编码（H.264 或 H.265，按项目的「头显视频编码」，码流原样写入），此时 `xhe.capture.streams` 中该路带 `encoded_by`，通道元数据 `codec` 为实际编码。头显画面尺寸按项目设置：双目每眼 1280×960（XHE 可选 1920×1440、2560×1920、3248×2464），右眼单目 1920×1440（XHE 可选 2560×1920、3248×2464），帧率 30 或 60fps（XHE，3248×2464 只支持 30fps） |
 | 压缩 | 文件整体不压缩 |
 | 层 | 每个通道的元数据都有 `layer`，XHE 录制中均为 `raw` |
 | 缺失值 | 设备未报的字段不设（proto3 `optional`，读取时查 presence）；整条样本缺失则无该消息。不用 0、-1、NaN 占位 |
@@ -39,7 +39,7 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | 控制台采集模式 | `profile` | 组成 |
 |---|---|---|
 | 双爪 | `umi` | 2 只夹爪，每只 1 路腕部鱼眼 + 2 路视触觉 + 编码器 + IMU；追踪器由头显定位，不录头显相机，头显位姿可选 |
-| 双爪 + 头显双目 | `umi.pico-stereo` | `umi` + 头显双目（每眼 1280×960，XHE 可选 2560×1920 或 3248×2464）+ 头显位姿 |
+| 双爪 + 头显双目 | `umi.pico-stereo` | `umi` + 头显双目（每眼 1280×960，XHE 可选 1920×1440、2560×1920 或 3248×2464）+ 头显位姿 |
 | 双爪 + 头显右单目 | `umi.pico-mono` | `umi` + 头显右目（1920×1440，XHE 可选 2560×1920 或 3248×2464）+ 头显位姿 |
 
 ## 话题 {#topics}
@@ -51,7 +51,7 @@ XHE（Xense Human-Experience）是 Collector 0.5.0 起的默认录制格式：�
 | 话题 | 消息类型 | `umi` | `pico-stereo` | `pico-mono` | 频率 | 说明 |
 |---|---|---|---|---|---|---|
 | `/camera/{left,right}/wrist/video` | `foxglove.CompressedVideo` | 必有 | 必有 | 必有 | 30fps | 腕部鱼眼，未矫正；640×480 或 1920×1080，按项目设置 |
-| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | 必有 | — | 30 或 60fps | 头显双目鱼眼，每眼 1280×960（XHE 可选 2560×1920、3248×2464） |
+| `/camera/head/{left,right}/video` | `foxglove.CompressedVideo` | — | 必有 | — | 30 或 60fps | 头显双目鱼眼，每眼 1280×960（XHE 可选 1920×1440、2560×1920、3248×2464） |
 | `/camera/head/video` | `foxglove.CompressedVideo` | — | — | 必有 | 30 或 60fps | 头显右目鱼眼，1920×1440（XHE 可选 2560×1920、3248×2464） |
 | 每路相机的 `…/calibration` | `foxglove.CameraCalibration` | 必有 | 必有 | 必有 | 每集 1 条 | 内参，见[相机内参](#calibration) |
 | 每路相机的 `…/frame_info` | `xhe.FrameInfo` | 必有 | 必有 | 必有 | 与视频逐帧对应 | 逐帧信息，见[逐帧信息](#timing) |
