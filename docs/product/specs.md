@@ -59,10 +59,17 @@
 |---|---|
 | 位姿来源 | Pico4 Ultra 企业版头显 + 运动追踪器，6-DoF |
 | 位姿上报 | [XTac UMI XR](../common/pico4.md#pico-app) 原生 5.1（100Hz；追踪器 100Hz，SDK IMU 200Hz） |
-| 头显图像规格（自 Collector 0.5.0 起） | 双目（每眼）：1280×960 @ 30fps<br>右眼单目：1920×1440 @ 30fps<br>XHE 可选每眼 2560×1920 @ 30/60fps、3248×2464 @ 30fps（需原生 5.1） |
 | 空间定位精度 | < 3mm |
 | 多设备时间同步 | 5ms |
 | 坐标系 | X 前、Y 左、Z 上，见[坐标系](../common/coordinates.md) |
+
+### 头显图像规格 {#headset-video}
+
+| 模式 | 分辨率与帧率 | 说明 |
+|---|---|---|
+| **双目（每眼）** | **1280×960 @ 30 fps** | 左右眼各录一路。这是基础档位，Collector 0.6.0 RC1/RC2 的长测已验证。[长测报告](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=246) |
+| **右眼单目** | **1920×1440 @ 30 fps** | 只录右眼一路。这个数字来自截图中的旧规格，是否从 Collector 0.5.0 起支持，暂未核实。[新版兼容说明](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=353) |
+| **XHE 可选每眼** | **1920×1440 @ 60 fps**、**2560×1920 @ 30/60 fps**、**3248×2464 @ 30 fps** | 选用 **XHE 项目 + Collector 0.6.0-rc.3 或更新版本 + 原生头显 App 5.1 系列**。高分辨率或 60 fps 档位要求头显视频使用 H.264/H.265。选双目时，表中分辨率和帧率按每眼计。**3248×2464 最高 30 fps**。[Collector 档位与兼容要求](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=353) · [头显双目实测](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=354) |
 
 ## 数采背包 {#backpack}
 
