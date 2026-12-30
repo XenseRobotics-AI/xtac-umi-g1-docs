@@ -55,11 +55,11 @@ Usage: [Follower gripper](../follower/index.md). Flange interface, frames and 3D
 
 ### Headset video specifications {#headset-video}
 
-| Mode | Resolution and frame rate | Notes |
-|---|---|---|
-| **Stereo (per eye)** | **1280×960 @ 30 fps** | Records one stream per eye. This baseline mode was verified in long-duration tests with Collector 0.6.0 RC1/RC2. [Long-duration test report](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=246) |
-| **Right eye only** | **1920×1440 @ 30 fps** | Records a single stream from the right eye. This setting comes from an older specification shown in a screenshot. Support in Collector 0.5.0 is still unverified. [Updated compatibility notes](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=353) |
-| **Optional XHE settings (per eye)** | **1920×1440 @ 60 fps**, **2560×1920 @ 30/60 fps**, **3248×2464 @ 30 fps** | Requires **an XHE project, Collector 0.6.0-rc.3 or later, and a 5.1-series native headset app**. High-resolution or 60 fps settings require H.264 or H.265 encoding for headset video. In stereo mode, the resolution and frame rate apply to each eye. **3248×2464 is limited to 30 fps.** [Collector settings and compatibility requirements](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=353) · [Stereo headset test results](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=354) |
+| Mode | Resolution and frame rate |
+|---|---|
+| **Stereo (per eye)** | **1280×960 @ 30 fps** |
+| **Right eye only** | **1920×1440 @ 30 fps** |
+| **Optional XHE settings (per eye)** | **1920×1440 @ 60 fps**, **2560×1920 @ 30/60 fps**, **3248×2464 @ 30 fps** |
 
 ## Tracking and synchronization {#tracking}
 
