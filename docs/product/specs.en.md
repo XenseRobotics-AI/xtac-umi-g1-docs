@@ -13,7 +13,7 @@ Wiring: [Gripper connection and serial numbers](../common/gripper.md). Editions:
 | Opening travel | 0–150mm (each unit's calibrated value applies) |
 | Visuotactile sensors | 2 (one per finger), see [Visuotactile sensor](#sensor) |
 | Wrist fisheye camera | 190° field of view, 640×480 and 1920×1080, both at 30fps |
-| IMU | 9-axis: accelerometer and gyroscope up to 1125Hz, magnetometer 100Hz (via the [SDK](../sdk/index.md#migrate)); the Backpack Kit records at 200Hz (gripper firmware 1.3.3), and from gripper firmware 1.3.4 the native IMU records every sample at 1125Hz by default |
+| Gripper IMU | Six axes at 1125 Hz (3-axis accelerometer + 3-axis gyroscope). The 3-axis magnetometer runs independently at 100 Hz. Native mode supports recording every sample to disk. Legacy firmware mode records at 200 Hz |
 | Opening encoder | 100Hz |
 | Connector and power | USB Type-C (locking), DC 5V / 500mA bus power, no internal battery |
 | Operating temperature | 0–50°C |
@@ -27,14 +27,13 @@ Xense GS-PS visuotactile sensor; see the [product page](https://www.xenserobotic
 | Imaging | Tri-color illumination |
 | Sensing area | 623mm² |
 | Elastomer thickness | 2–5mm |
-| Image resolution | 640 × 480 |
-| Sampling rate | 60Hz |
 | Range | 0–25N |
 | Force accuracy | 0.2N |
 | Deformation accuracy | 0.1mm |
 | Modalities | 3D shape, 6-axis force, 3D force distribution, slip detection |
-
-Backpack Kit XHE records the rectified, color-corrected 700×400 image at 60fps; aligned LeRobot datasets are 30fps.
+| G1 tactile camera input | Up to 640×480 @ 120 fps, MJPEG |
+| Backpack Kit XHE tactile recording | 60 fps. Rectified images default to 700×400, with 400×700 available |
+| V1 LeRobot export | 30 fps |
 
 ## Follower gripper {#follower}
 
@@ -53,22 +52,18 @@ Backpack Kit XHE records the rectified, color-corrected 700×400 image at 60fps;
 
 Usage: [Follower gripper](../follower/index.md). Flange interface, frames and 3D models: [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description).
 
-### Headset video specifications {#headset-video}
-
-| Mode | Resolution and frame rate | Notes |
-|---|---|---|
-| **Stereo (per eye)** | **1280×960 @ 30 fps** | Records one stream per eye. This baseline mode was verified in long-duration tests with Collector 0.6.0 RC1/RC2. [Long-duration test report](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=246) |
-| **Right eye only** | **1920×1440 @ 30 fps** | Records a single stream from the right eye. This setting comes from an older specification shown in a screenshot. Support in Collector 0.5.0 is still unverified. [Updated compatibility notes](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=353) |
-| **Optional XHE settings (per eye)** | **1920×1440 @ 60 fps**, **2560×1920 @ 30/60 fps**, **3248×2464 @ 30 fps** | Requires **an XHE project, Collector 0.6.0-rc.3 or later, and a 5.1-series native headset app**. High-resolution or 60 fps settings require H.264 or H.265 encoding for headset video. In stereo mode, the resolution and frame rate apply to each eye. **3248×2464 is limited to 30 fps.** [Collector settings and compatibility requirements](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=353) · [Stereo headset test results](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=354) |
-
 ## Tracking and synchronization {#tracking}
 
 | Parameter | Specification |
 |---|---|
 | Pose source | Pico4 Ultra Enterprise headset + trackers, 6-DoF |
-| Pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) native 5.1 (100Hz; trackers 100Hz, SDK IMU 200Hz) |
+| Pose streaming | [XTac UMI XR](../common/pico4.md#pico-app) native 5.1 reports headset and tracker poses at 100 Hz |
+| Headset IMU | Read at 200 Hz. XHE records each inertial sample. Output is at 100 Hz |
+| Tracker inertial data | Read at 200 Hz per tracker |
+| <span id="headset-video">Headset video specifications</span> | Stereo (per eye): 1280×960 @ 30 fps<br>Right eye only: 1920×1440 @ 30 fps<br>Optional XHE settings (per eye): 1920×1440 @ 60 fps, 2560×1920 @ 30/60 fps, 3248×2464 @ 30 fps<br>XHE settings require Collector 0.6.0, a 5.1-series native headset app, and headset-encoded H.264 or H.265 video |
 | Positioning accuracy | < 3mm |
 | Multi-device time sync | 5ms |
+| Recording start and cue | Data streams share a common recording start time. The wait for the start cue is capped at 2.5 seconds |
 | Coordinate frame | X forward, Y left, Z up, see [Coordinate frames](../common/coordinates.md) |
 
 ## The backpack {#backpack}
@@ -80,6 +75,9 @@ The Backpack Kit's collection unit; see [The XTac UMI Backpack](../backpack/inde
 | Processor | RK3588 |
 | Storage | eMMC system disk + 1TB NVMe data disk (recordings and exports); the TF card slot can back up recordings automatically (requires system V1.3.1-rc.2); see [TF card](../backpack/system.md#tf-card) |
 | Disk-full rule | New recordings are blocked at 70% data-disk usage |
+| Recording encryption | Devices with [recording encryption](../backpack/system.md#encryption) enabled encrypt XHE recordings as they are written |
+| Offline decryption | Use the [offline decryptor](../backpack/projects-export.md#decrypt) to decrypt encrypted recordings |
+| Headset audio | XHE supports headset microphone recording |
 | Exported data size | LeRobot dataset about 0.5GB per hour |
 | Power | 12V 3A power adapter, or a 20000mAh power bank through a 12V PD power cable |
 | Power draw | About 20W |

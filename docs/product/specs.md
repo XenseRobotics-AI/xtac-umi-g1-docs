@@ -13,7 +13,7 @@
 | 开合行程 | 0–150mm（每台以标定结果为准） |
 | 视触觉传感器 | 2 个（左右指各一），见[视触觉传感器](#sensor) |
 | 腕部鱼眼相机 | 视场角 190°，支持 640×480 和 1920×1080，均为 30fps |
-| IMU | 9 轴：加速度与角速度最高 1125Hz、磁力计 100Hz（经 [SDK](../sdk/index.md#migrate)）；背包版录制 200Hz（夹爪固件 1.3.3），夹爪固件 1.3.4 起原生 IMU 默认 1125Hz 逐条记录 |
+| 夹爪 IMU | 六轴 1125 Hz（三轴加速度计 + 三轴陀螺仪），三轴磁力计独立 100 Hz。原生模式支持逐样本落盘，旧固件模式按 200 Hz 记录 |
 | 开合编码器 | 100Hz |
 | 接口与供电 | USB Type-C（锁紧接头），DC 5V / 500mA 总线供电，无内置电池 |
 | 工作温度 | 0–50°C |
@@ -27,14 +27,13 @@
 | 成像方式 | 三色光 |
 | 传感面积 | 623mm² |
 | 柔性层厚度 | 2–5mm |
-| 图像分辨率 | 640 × 480 |
-| 采样频率 | 60Hz |
 | 量程 | 0–25N |
 | 合力精度 | 0.2N |
 | 变形场精度 | 0.1mm |
 | 感知模态 | 三维形貌、六维合力、三维分布力、滑移检测 |
-
-背包版 XHE 录制矫正、校色后的 700×400 图像，60fps；对齐后的 LeRobot 数据集为 30fps。
+| G1 触觉相机输入 | 最高 640×480 @ 120 fps，MJPEG |
+| 背包版 XHE 触觉录制 | 60 fps，矫正后默认 700×400，可选 400×700 |
+| V1 导出 LeRobot | 30 fps |
 
 ## 从夹爪 {#follower}
 
@@ -53,22 +52,18 @@
 
 使用见[从夹爪](../follower/index.md)；法兰接口、坐标系与三维模型见 [XTac-UMI-Description](https://github.com/XenseRobotics-AI/xtac-umi-description)。
 
-### 头显图像规格 {#headset-video}
-
-| 模式 | 分辨率与帧率 | 说明 |
-|---|---|---|
-| **双目（每眼）** | **1280×960 @ 30 fps** | 左右眼各录一路。这是基础档位，Collector 0.6.0 RC1/RC2 的长测已验证。[长测报告](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=246) |
-| **右眼单目** | **1920×1440 @ 30 fps** | 只录右眼一路。这个数字来自截图中的旧规格，是否从 Collector 0.5.0 起支持，暂未核实。[新版兼容说明](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=353) |
-| **XHE 可选每眼** | **1920×1440 @ 60 fps**、**2560×1920 @ 30/60 fps**、**3248×2464 @ 30 fps** | 选用 **XHE 项目 + Collector 0.6.0-rc.3 或更新版本 + 原生头显 App 5.1 系列**。高分辨率或 60 fps 档位要求头显视频使用 H.264/H.265。选双目时，表中分辨率和帧率按每眼计。**3248×2464 最高 30 fps**。[Collector 档位与兼容要求](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=353) · [头显双目实测](https://applink.feishu.cn/client/chat/open?openChatId=oc_bfe404446d330a5904f00cb73eee0abb&position=354) |
-
 ## 定位与同步 {#tracking}
 
 | 参数 | 规格 |
 |---|---|
 | 位姿来源 | Pico4 Ultra 企业版头显 + 运动追踪器，6-DoF |
-| 位姿上报 | [XTac UMI XR](../common/pico4.md#pico-app) 原生 5.1（100Hz；追踪器 100Hz，SDK IMU 200Hz） |
+| 位姿上报 | [XTac UMI XR](../common/pico4.md#pico-app) 原生 5.1，头显与追踪器位姿均以 100 Hz 上报 |
+| 头显 IMU | 200 Hz 读取，XHE 逐样本记录惯性数据，按 100 Hz 输出 |
+| Tracker 惯性数据 | 每只按 200 Hz 读取 |
+| <span id="headset-video">头显图像规格</span> | 双目（每眼）：1280×960 @ 30 fps<br>右眼单目：1920×1440 @ 30 fps<br>XHE 可选档位（每眼）：1920×1440 @ 60 fps、2560×1920 @ 30/60 fps、3248×2464 @ 30 fps<br>XHE 档位要求：Collector 0.6.0、原生头显 App 5.1 系列、头显直出 H.264/H.265 |
 | 空间定位精度 | < 3mm |
 | 多设备时间同步 | 5ms |
+| 录制起点与提示音 | 各路数据使用统一的录制起点，开录时最多等待提示音 2.5 秒 |
 | 坐标系 | X 前、Y 左、Z 上，见[坐标系](../common/coordinates.md) |
 
 ## 数采背包 {#backpack}
@@ -80,6 +75,9 @@
 | 处理器 | RK3588 |
 | 存储 | eMMC 系统盘 + 1TB NVMe 数据盘（录制与导出）；TF 卡槽可自动备份录制（需系统 V1.3.1-rc.2），见 [TF 卡](../backpack/system.md#tf-card) |
 | 满盘规则 | 数据盘占用达 70% 时禁止新录制 |
+| 录制加密 | [启用录制加密](../backpack/system.md#encryption)的设备在写入 XHE 录制时加密 |
+| 离线解密 | 加密录制可用[离线解密工具](../backpack/projects-export.md#decrypt)解密 |
+| 头显录音 | XHE 支持头显麦克风录音 |
 | 导出数据量 | LeRobot 数据集约 0.5GB/小时 |
 | 供电 | 12V 3A 电源适配器，或 20000mAh 充电宝经 12V PD 电源线供电 |
 | 功耗 | 约 20W |
