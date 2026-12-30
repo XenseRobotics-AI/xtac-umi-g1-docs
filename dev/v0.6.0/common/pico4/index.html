@@ -2084,7 +2084,7 @@
 <td><strong>5.1</strong></td>
 </tr>
 <tr>
-<td>大分辨率（每眼 2560×1920 / 3248×2464）、60fps、头显 200Hz IMU、头显麦克风、头显 H.265（收集端 0.6.0 起）</td>
+<td>大分辨率（双目每眼 1920×1440、每眼 2560×1920 / 3248×2464）、60fps、头显 200Hz IMU、头显麦克风、头显 H.265（收集端 0.6.0 起）</td>
 <td><strong>5.1</strong></td>
 </tr>
 <tr>
@@ -2096,7 +2096,7 @@
 <ul>
 <li>APK 向<a href="../reference/#support">技术支持</a>获取。背包版先升级背包再升级 XR：原生 5.1 需 Collector 0.6.0-rc.3 及以上，旧版 Collector 会拒收它上报的相机设置。</li>
 <li>原生 5.1 包名 <code>com.xense.xtacumi</code>，安装后可与旧 UE 版并存，使用原生版。</li>
-<li>头显视频（自 Collector 0.5.0 起）：双目每眼 <strong>1280×960</strong> 或右眼单目 <strong>1920×1440</strong>，30fps；XHE 项目可选每眼 2560×1920、3248×2464 与 60fps，见<a href="../../backpack/monitor-record/#project-task">项目设置</a>。</li>
+<li>头显视频（自 Collector 0.5.0 起）：双目每眼 <strong>1280×960</strong> 或右眼单目 <strong>1920×1440</strong>，30fps；XHE 项目可选双目每眼 1920×1440、每眼 2560×1920 或 3248×2464，以及 60fps（3248×2464 除外），见<a href="../../backpack/monitor-record/#project-task">项目设置</a>。</li>
 <li>头显编码：头显自行编码，原样录制；编码按项目的「头显视频编码」（H.264 / H.265），头显不支持所选编码时由背包编码。</li>
 <li>头显麦克风：XHE 录制时自动录音，需允许 XR 使用麦克风。录下四路麦克风各自的原始声音（48kHz、16 bit），需原生 5.1。</li>
 </ul>
@@ -2118,7 +2118,7 @@
 <p>升级原生 5.1 也可在头显里面板点「检查更新」经 OTA 更新，见<a href="#pico-native">原生头显应用</a>。</p>
 <p><strong>版本记录</strong></p>
 <ul>
-<li><strong>5.1（2026-12，原生头显应用）</strong>：取代 UE 版。四路麦克风、头显 200Hz IMU、每眼 2560×1920 / 3248×2464 与 60fps、编码码率上限 60 Mbps/眼、起始位姿引导、面板内 OTA 更新。见<a href="#pico-native">原生头显应用</a>。</li>
+<li><strong>5.1（2026-12，原生头显应用）</strong>：取代 UE 版。四路麦克风、头显 200Hz IMU、双目每眼 1920×1440、每眼 2560×1920 / 3248×2464 与 60fps、编码码率上限 60 Mbps/眼、起始位姿引导、面板内 OTA 更新。见<a href="#pico-native">原生头显应用</a>。</li>
 <li><strong>0.4.9（2026-12-10，UE 版）</strong>：支持头显直出 H.264；带宽不足时优先上报位姿；启动不再弹出地面边界确认；刷新率固定 90Hz（低电量时保持 72Hz）。</li>
 <li><strong>0.4.6</strong>：位姿上报更稳定。</li>
 <li><strong>0.4.4（2026-11-26）</strong>：改进位姿、IMU 采集与追踪器时间同步，上报频率约 60Hz。</li>

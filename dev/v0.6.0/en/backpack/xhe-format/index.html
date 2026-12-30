@@ -2117,7 +2117,7 @@
 </tr>
 <tr>
 <td>Video</td>
-<td>H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. The collector encodes wrist and visuotactile streams to H.264 with keyframes 2 seconds apart (every 60 frames at 30fps, every 120 frames for 60fps visuotactile). Headset cameras may be encoded by the headset itself (H.264 or H.265, per the project's "Headset video codec"; written as produced); such a stream carries <code>encoded_by</code> in <code>xhe.capture.streams</code>, and its channel metadata <code>codec</code> is the actual codec. Headset image sizes follow the project: stereo 1280×960 per eye (XHE also 2560×1920, 3248×2464), right eye only 1920×1440 (XHE also 2560×1920, 3248×2464), at 30 or 60fps (XHE; 3248×2464 only at 30fps)</td>
+<td>H.264 or H.265, bitstream as produced, one frame per message, no B-frames; each stream starts with a keyframe (IDR) with parameter sets, then one every fixed number of frames, at most 2 seconds apart. The collector encodes wrist and visuotactile streams to H.264 with keyframes 2 seconds apart (every 60 frames at 30fps, every 120 frames for 60fps visuotactile). Headset cameras may be encoded by the headset itself (H.264 or H.265, per the project's "Headset video codec"; written as produced); such a stream carries <code>encoded_by</code> in <code>xhe.capture.streams</code>, and its channel metadata <code>codec</code> is the actual codec. Headset image sizes follow the project: stereo 1280×960 per eye (XHE also 1920×1440, 2560×1920, 3248×2464), right eye only 1920×1440 (XHE also 2560×1920, 3248×2464), at 30 or 60fps (XHE; 3248×2464 only at 30fps)</td>
 </tr>
 <tr>
 <td>Compression</td>
@@ -2175,7 +2175,7 @@
 <tr>
 <td>Dual gripper + stereo headset</td>
 <td><code>umi.pico-stereo</code></td>
-<td><code>umi</code> + headset stereo cameras (1280×960 per eye, XHE also 2560×1920 or 3248×2464) + headset pose</td>
+<td><code>umi</code> + headset stereo cameras (1280×960 per eye, XHE also 1920×1440, 2560×1920 or 3248×2464) + headset pose</td>
 </tr>
 <tr>
 <td>Dual gripper + headset right eye</td>
@@ -2216,7 +2216,7 @@
 <td>Required</td>
 <td>—</td>
 <td>30 or 60fps</td>
-<td>headset stereo fisheye, 1280×960 per eye (XHE also 2560×1920, 3248×2464)</td>
+<td>headset stereo fisheye, 1280×960 per eye (XHE also 1920×1440, 2560×1920, 3248×2464)</td>
 </tr>
 <tr>
 <td><code>/camera/head/video</code></td>
